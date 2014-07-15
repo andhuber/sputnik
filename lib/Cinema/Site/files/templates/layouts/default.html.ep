@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title><%= title %></title></head>
+<body>
+  <div class="menu">
+  <a href="<%== url_for('/') %>"> Startseite </a> |
+  <a href="<%== url_for('/contact') %>"> Kontakt </a> |
+  <a href="<%== url_for('/prices') %>"> Preise </a> |
+  <a href="<%== url_for('/cinema') %>"> Das Kino </a> |
+  <a href="<%== url_for('/maps') %>"> Lageplan </a> |
+  <a href="<%== url_for('/news') %>"> Neuigkeiten </a> |
+  <a href="<%== url_for('/program') %>"> aktuelles Program </a>
+  </div>
+  
+  <%= content %>
+</body>
+</html>

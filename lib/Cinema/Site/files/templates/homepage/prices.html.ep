@@ -1,0 +1,80 @@
+% layout 'default';
+% title 'Preisliste';
+
+<table border="0" cellpadding="0" cellspacing="0" width="600">
+<tbody><tr>
+<td width="30"><img src="img/transparent.gif" height="1" width="30"></td>
+<td width="570"><img src="img/transparent.gif" height="31" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+<b style="color:#C4CACA">Eintrittspreise </b>
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+Alle Gäste zahlen nur 6,00 € von Montags bis Donnerstags und 7,50 € am Wochenende (Freitags bis Sonntags) und an Feiertagen. Der Eintritt für Kinofilme, die in der Kinobar gespielt werden, beträgt immer 5,50 €<br>
+Der Eintritt für Kinder in Kinderfilmen beträgt 3,50 €, begleitende Erwachsene zahlen nur 5,00 €<br>
+Überlängenzuschläge erheben wir bei der Filmlaufzeit von über 120 Minuten (0,50 €), von über 130 Minuten (1,00 €) und von über 160 Minuten (2,00 €)<br>
+Ermäßigungen:<br>
+Mit Gildepass : 1 € Ermäßigung auf den regulären Eintrittspreis<br>
+Mit Berlinpass: 5 € Mo-Do in allen Vorstellungen (Leider gilt der Berlinpass nicht für Vorstellungen am Wochenende und nicht an Feiertagen)<br>
+Gutscheine und 5 er Karten können an der Kinokasse erworben werden. Bitte sprecht uns an!<br>
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+<b style="color:#C4CACA">TICKETRESERVIERUNGEN</b>
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+<table align="left" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr>
+<td colspan="2"><img src="img/transparent.gif" height="4" width="1"></td>
+</tr>
+<tr>
+<td width="10"><img src="images/kinoheldteaser.jpg"></td>
+<td><img src="img/transparent.gif" height="1" width="10"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="img/transparent.gif" height="4" width="1"></td>
+</tr>
+</tbody></table>
+Neu! ab 1. Mai könnt Ihr auch online Karten reserviern und kaufen!<br>
+Natürlich können Kinotickets auch nach wie vor telefonisch unter Tel: 030-6941147 reserviert werden!<br>
+***************************************************************************<br>
+Kostenlose Online-Reservierungen über CinetIxx<br>
+<a href="http://www.cinetixx.de" class="seitentextemail" target="_blank">www.cinetixx.de</a><br>
+http://<a href="http://www.cinetixx.de/Kinoprogramm/sputnikkino" class="seitentextemail" target="_blank">www.cinetixx.de/Kinoprogramm/sputnikkino</a><br>
+***************************************************************************<br>
+ONLINE KARTENVERKAUF (in Kürze!)<br>
+<a href="http://www.kinoheld.de" class="seitentextemail" target="_blank">www.kinoheld.de</a><br>
+http://<a href="http://www.kinoheld.de/Kino-Berlin/Sputnik" class="seitentextemail" target="_blank">www.kinoheld.de/Kino-Berlin/Sputnik</a>%20Kino<br>
+***************************************************************************
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="img/transparent.gif" height="26" width="1"></td>
+</tr>
+</tbody></table>

@@ -1,0 +1,49 @@
+use strict;
+use warnings;
+
+use 5.10.1;
+use Module::Build;
+
+my $builder = Module::Build->new(
+  module_name => 'Cinema::Site',
+  dist_author => 'Stefan Seide',
+  license => 'perl',
+  
+  requires => {
+    'perl' => '5.10.1',
+    'Mojolicious' => '5.14',  # secrets 
+    #'Mojolicious::Plugin::Memorize' => 0,
+    #'Mojolicious::Plugin::Humane' => '0.07',
+    'DBI' => 0,
+    'DBD::mysql' => 0,
+    'EV' => 0,
+    'Mojolicious::Plugin::DSC' => '>= 0.999',
+    'DBIx::Connector' => 0,
+    'DBIx::Simple::Class' => '>= 1.006',
+    # sql-abstract waere nett, zieht aber scheinbar viele Abhaengigkeiten rein
+    #'SQL::Abstract' => 0,
+    'Crypt::Eksblowfish::Bcrypt' => 0,
+    'Term::Prompt' => 0,
+    'File::ShareDir' => 0,
+    'File::Copy::Recursive' => 0,
+    'File::Next' => 0,
+  },
+  configure_requires => {
+    'Module::Build' => 0.38,
+  },
+
+  share_dir => 'lib/Cinema/Site/files',
+
+  meta_merge => {
+    resources  => {
+      repository => "https://git.trilobyte-se.de/git/kino/sputnik-website.git",
+      bugtracker => "https://redmine.trilobyte-se.de/projects/sputnik-website/issues",
+    },
+    no_index => {
+      file      => [ 'README.pod', 'README' ],
+    },
+  }
+);
+
+$builder->create_build_script;
+

@@ -1,0 +1,60 @@
+sputnik-website
+
+Diese Modul ist das Hauptmodule für die neue Webseite des Sputnik Kino sowie
+etwaiger weiterer Kinos (Freiluftkino Insel etc.)
+
+INSTALLATION FOR DEVELOPMENT
+
+First - install cpan-minus and base database packages for perl via system package management.
+
+	apt-get install cpanm libdbi-perl libdbd-mysql-perl
+
+Now install this module with all dependencies. These special dependencies should be installed
+into its own user-directory (e.g. ~/perl5)
+
+	cd <project-dir>
+	perl Build.PL
+	Build installdeps --cpan_client 'cpanm -l perl5'
+	
+Now this path (<project-dir>/perl5) can be added to the shell environment variable PERL5LIB or 
+set within the eclipse project or server startup script:
+	
+	echo 'export PERL5LIB=<project-dir>/perl5/lib/perl5:$PERL5LIB' >> ~/.profile
+	source ~/.profile
+
+Or inside Eclipse within the perl project:
+
+	Project -> Properties -> "Perl Include Path"
+	enter "${project_loc}/perl5/lib/perl5" and press "Add to List"
+	OK
+		
+		
+Other actions for build script ("Build help" lists all):
+
+	Build
+	Build test
+	Build dist
+	Build distinstall 
+	Build install
+
+SUPPORT AND DOCUMENTATION
+
+After installing, you can find documentation for this module with the
+perldoc command.
+
+    perldoc sputnik::website
+
+You can also look for information at:
+
+	Project Homepage
+		https://redmine.trilobyte-se.de/projects/sputnik-website
+		
+    Search Issues
+        https://redmine.trilobyte-se.de/projects/sputnik-website/issues
+
+
+LICENSE AND COPYRIGHT
+
+Copyright (C) 2014 "Stefan Seide"
+
+All rights reserved.

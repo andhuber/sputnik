@@ -1,0 +1,47 @@
+% layout 'default';
+% title 'Kontakt';
+
+<table border="0" cellpadding="0" cellspacing="0" width="600">
+<tbody><tr>
+<td width="30"><img src="img/transparent.gif" height="1" width="30"></td>
+<td width="570"><img src="img/transparent.gif" height="31" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+<b style="color:#C4CACA">Sputnik-Kino, Höfe am Südstern</b>
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+<td class="seitentext" valign="top">
+Veranstaltungsservice &amp; Medienagentur Andrea Stosiek<br>
+Hasenheide 54<br>
+10967 Berlin<br>
+<br>
+030/ 694 11 47<br>
+Mail an: <a href="javascript:antispam('sputnik-kino.com','post')" class="seitentextemail">post<img src="img/at_weiss.gif" name="at11296" style="margin-bottom:-2px" border="0">sputnik-kino.com</a><br>
+<br>
+UstNr: 31/ 548/61582<br>
+<br>
+Neu! Sputnik Kino bei Myspace: http://<a href="http://www.myspace.com/sputnik_kino" class="seitentextemail" target="_blank">www.myspace.com/sputnik_kino</a><br>
+<br>
+<br>
+<br>
+freundlich erstellt und mit praktischem CMS versehen von <br>
+<a href="http://www.cfnt.de" target="_blank" class="seitentextemail">CFNT Internet Dienstleistungen</a> <br>
+<a href="http://www.cfnt.de" class="seitentextemail" target="_blank">www.cfnt.de</a>
+</td>
+</tr>
+<tr>
+<td><img src="img/transparent.gif" height="18" width="1"></td>
+<td><img src="img/transparent.gif" height="1" width="1"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="img/transparent.gif" height="26" width="1"></td>
+</tr>
+</tbody></table>
