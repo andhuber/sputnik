@@ -19,7 +19,8 @@ my $builder = Module::Build->new(
     'EV' => 0,
     'Mojolicious::Plugin::DSC' => '>= 0.999',
     'DBIx::Connector' => 0,
-    'DBIx::Simple::Class' => '>= 1.006',
+    'DBIx::Custom' => 0,
+    #'DBIx::Simple::Class' => '>= 1.006',
     # sql-abstract waere nett, zieht aber scheinbar viele Abhaengigkeiten rein
     #'SQL::Abstract' => 0,
     'Crypt::Eksblowfish::Bcrypt' => 0,

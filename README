@@ -14,28 +14,31 @@ into its own user-directory (e.g. ~/perl5)
 
 	cd <project-dir>
 	perl Build.PL
-	Build installdeps --cpan_client 'cpanm -l perl5'
+	./Build installdeps --cpan_client 'cpanm -l perl5'
 	
 Now this path (<project-dir>/perl5) can be added to the shell environment variable PERL5LIB or 
 set within the eclipse project or server startup script:
 	
 	echo 'export PERL5LIB=<project-dir>/perl5/lib/perl5:$PERL5LIB' >> ~/.profile
-	source ~/.profile
+	. ~/.profile
 
 Or inside Eclipse within the perl project:
 
 	Project -> Properties -> "Perl Include Path"
 	enter "${project_loc}/perl5/lib/perl5" and press "Add to List"
 	OK
-		
-		
-Other actions for build script ("Build help" lists all):
 
-	Build
-	Build test
-	Build dist
-	Build distinstall 
-	Build install
+
+USAGE DURING DEVELOPMENT
+
+Start Mojolicious built-in web server:
+
+    cd <project-dir>
+    ./script/cinema_site daemon
+    
+Now you can connect with the url given at the command line 
+(http://127.0.0.1:3000)
+
 
 SUPPORT AND DOCUMENTATION
 

@@ -45,7 +45,7 @@ sub startup {
   
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff
-  $r->get('/news')->to('news#viewPublic');
+  $r->get('/news')->to('news#viewLatest');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
