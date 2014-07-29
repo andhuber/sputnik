@@ -1,0 +1,11 @@
+% layout 'default';
+% title 'Loginseite - Administrationsbereich';
+%= notifications 'humane' => [qw/warn success/];
+<div>
+<form method="post">
+<div>Username: <input autofocus="autofocus" name="name"/> </div>
+<div>Password: <input name="pass"/> </div>
+<input type="submit" value="LOGIN" name='login'/>
+</form>
+</div>
+<a href="<%== url_for('/') %>">click here</a> to go back to main page

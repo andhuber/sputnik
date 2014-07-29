@@ -1,5 +1,7 @@
 package Cinema::Site::Homepage;
 use Mojo::Base 'Mojolicious::Controller';
+use Cinema::Service::UserService;
+
 
 # This action will render the main index page
 sub index {
@@ -10,36 +12,84 @@ sub index {
   $self->render();
 }
 
+
 # This action will render the impressum page
 sub impressum {
   my $self = shift;
-
   # Render template "homepage/impressum.html.ep" with message
   $self->render();
 }
 
+
 # This action will render the "about cinema" page
 sub cinema {
   my $self = shift;
-
   # Render template "homepage/cinema.html.ep" with message
   $self->render();
 }
 
+
 # This action will render the maps page
 sub maps {
   my $self = shift;
-
   # Render template "homepage/maps.html.ep" with message
   $self->render();
 }
 
+
 # This action will render the prices page
 sub prices {
   my $self = shift;
-
   # Render template "homepage/prices.html.ep" with message
   $self->render();
 }
 
+
+# user login formular
+sub login {
+  my $self = shift;
+  my $name = $self->param('name');
+  my $pass = $self->param('pass');
+  my $from = $self->param('from');
+
+  # Render template "homepage/login.html.ep" with message
+  # send login flash (later)
+  unless ( defined $name ) {
+  	$self->render();
+  	return;
+  }
+  $self->app->log->info("login called with $name / $pass" );
+  
+  # no try to auth...
+  my $user = Cinema::Service::UserService->auth_login( $name, $pass );
+  $self->app->log->info('login auth user: '.($user?$user:'<undef>') );
+  
+  unless ( defined $user ) {
+  	# send popup to notify user and return to login form
+    $self->notify(warn => 'Password or User does not match' );
+  	$self->render();
+  	return;
+  }
+  
+  # store user in session and send back to "from" if set
+  $self->notify(success => 'Welcome '.$user->fullname.'!' );
+  $self->session->{id} = $user->user_id;
+  $self->session->{login} = $user->login;
+  $self->session->{user} = $user;
+  
+  $self->app->log->info("login auth ok - shall redirect? $from" );
+  $from = '/' unless defined $from;
+  $self->redirect_to( $from );
+}
+
+
+sub logout {
+  my $self = shift;
+  $self->session( expires => 1 );
+  $self->notify(success => 'Goodbye' );
+  $self->redirect_to( $self->home_page );
+}
+
+
 1;
+#

@@ -13,4 +13,24 @@ sub viewLatest {
   $self->render();
 }
 
+
+sub edit {
+  my $self = shift;
+  $self->render();
+}
+
+
+sub create {
+  my $self = shift;
+  $self->render();
+}
+
+
+sub delete {
+  my $self = shift;
+  $self->render();
+}
+
+
+
 1;

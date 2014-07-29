@@ -1,4 +1,5 @@
 % layout 'default';
 % title 'Startseite des Sputnik Kino';
+%= notifications 'humane' => [qw/warn success/];
 <h2><%= $msg %></h2>
 <a href="<%== url_for %>">click here</a> to reload the page

@@ -6,7 +6,14 @@ use warnings;
 use FindBin;
 BEGIN { 
 	unshift @INC, "$FindBin::Bin/../lib";
-	unshift @INC, "$FindBin::Bin/../perl5/lib/perl5";
+	
+	my $dep_dir = "$FindBin::Bin/../perl5/lib/perl5";
+	my @add_dirs = <$dep_dir/*linux-gnu*>;
+	
+	unshift @INC, $dep_dir;
+	for my $adir (@add_dirs) {
+		unshift @INC, $adir;
+	}
 }
 
 # Start command line interface for application
