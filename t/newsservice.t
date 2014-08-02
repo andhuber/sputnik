@@ -1,6 +1,6 @@
 use Test::More tests => 3;
 
-require_ok( 'Cinema::Service::NewsService' );
+use_ok( 'Cinema::Service::NewsService' );
 
 my @result = Cinema::Service::NewsService->list();
 

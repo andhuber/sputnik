@@ -7,10 +7,17 @@ use File::Basename 'dirname';
 use File::Spec::Functions 'catdir';
 use File::ShareDir 'dist_dir';
 
+use Cinema::Service::DbHelper;
 use Cinema::Service::UserService;
 
 # Every CPAN module needs a version
 our $VERSION = '0.1';
+
+# ====== class variables =========
+# database handle - initialized on startup
+has 'dbi';
+has 'userService';
+
 
 # This method will run once at server start
 sub startup {
@@ -30,27 +37,45 @@ sub startup {
   $self->renderer->paths->[0] = -d $templates ? $templates : catdir(dist_dir('Cinema-Site'), 'templates');
       
 
+  # get db handle for service use...
+  my $dbi = Cinema::Service::DbHelper::get_db_handle;
+  $self->dbi($dbi);
+  
+  
   # Authentication - uses UserService to check/load user
+  # lazy load UserService
   $self->plugin('authentication' => {
     'autoload_user' => 1,
     'session_key' => 'dfDRrterweerewrffw',
     'load_user' => sub { 
     	my ($app, $uid) = @_;
-    	my $user = Cinema::Service::UserService->get( user_id=>$uid );
+    	unless ( $app->userService ) {
+    		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
+    		$app->userService( $srv );
+    	}
+    	my $user = $app->userService->get( user_id=>$uid );
     	return $user; },
     'validate_user' => sub { 
 		my ($app, $username, $password, $extradata) = @_;
-		my $user = Cinema::Service::UserService->auth_login( $username, $password );
+    	unless ( $app->userService ) {
+    		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
+    		$app->userService( $srv );
+    	}
+		my $user = $app->userService->auth_login( $username, $password );
 		return $user->user_id if defined $user;
 		return undef; },
     'current_user_fn' => 'user', # compatibility with old code
-});
+  });
+  
   # Documentation browser under "/perldoc"
   $self->plugin('PODRenderer');
   $self->plugin('Notifications' => {'Humane' => {base_class => 'libnotify'}} );
 
   # Router
+  # public routes
   my $r = $self->routes;
+  
+  # private routes - auth needed
   my $members_only = $r->route('/members')->to(cb => sub {
     my $self = shift;
     $self->app->log->info('protected ressource called, user has auth: ' 

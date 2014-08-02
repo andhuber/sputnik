@@ -60,8 +60,12 @@ sub login {
   }
   $self->app->log->info("login called with $name / $pass" );
   
-  # no try to auth...
-  my $user = Cinema::Service::UserService->auth_login( $name, $pass );
+  # now try to auth...
+  unless ( defined $self->app->userService ) {
+  	my $srv = new Cinema::Service::UserService( dbi => $self->app->dbi );
+  	$self->app->userService( $srv ); 
+  }
+  my $user = $self->app->userService->auth_login( $name, $pass );
   $self->app->log->info('login auth user: '.($user?$user:'<undef>') );
   
   unless ( defined $user ) {

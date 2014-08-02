@@ -12,6 +12,8 @@ my $builder = Module::Build->new(
   requires => {
     'perl' => '5.10.1',
     'Moose' => 0,
+    #'Try::Tiny' => 0,
+    #'TryCatch' => 0,
     'Mojolicious' => '5.14',  # secrets 
     #'Mojolicious::Plugin::Memorize' => 0,
     #'Mojolicious::Plugin::Humane' => '0.07',
@@ -21,8 +23,6 @@ my $builder = Module::Build->new(
     'EV' => 0,
     'DBIx::Connector' => 0,
     'DBIx::Custom' => 0,
-    #'DBIx::Simple::Class' => '>= 1.006',
-    #'Mojolicious::Plugin::DSC' => '>= 0.999',
     # sql-abstract waere nett, zieht aber scheinbar viele Abhaengigkeiten rein
     #'SQL::Abstract' => 0,
     'Crypt::Eksblowfish::Bcrypt' => 0,
