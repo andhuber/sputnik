@@ -48,20 +48,20 @@ sub startup {
     'autoload_user' => 1,
     'session_key' => 'dfDRrterweerewrffw',
     'load_user' => sub { 
-    	my ($app, $uid) = @_;
-    	unless ( $app->userService ) {
+    	my ($ctl, $uid) = @_;
+    	unless ( $self->userService ) {
     		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
-    		$app->userService( $srv );
+    		$self->app->userService( $srv );
     	}
-    	my $user = $app->userService->get( user_id=>$uid );
+    	my $user = $self->userService->get( user_id=>$uid );
     	return $user; },
     'validate_user' => sub { 
-		my ($app, $username, $password, $extradata) = @_;
-    	unless ( $app->userService ) {
+		my ($ctl, $username, $password, $extradata) = @_;
+    	unless ( $self->userService ) {
     		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
-    		$app->userService( $srv );
+    		$self->userService( $srv );
     	}
-		my $user = $app->userService->auth_login( $username, $password );
+		my $user = $self->userService->auth_login( $username, $password );
 		return $user->user_id if defined $user;
 		return undef; },
     'current_user_fn' => 'user', # compatibility with old code

@@ -61,14 +61,15 @@ sub login {
   $self->app->log->info("login called with $name / $pass" );
   
   # now try to auth...
-  unless ( defined $self->app->userService ) {
-  	my $srv = new Cinema::Service::UserService( dbi => $self->app->dbi );
-  	$self->app->userService( $srv ); 
-  }
-  my $user = $self->app->userService->auth_login( $name, $pass );
-  $self->app->log->info('login auth user: '.($user?$user:'<undef>') );
+  #unless ( defined $self->app->userService ) {
+  #	my $srv = new Cinema::Service::UserService( dbi => $self->app->dbi );
+  #	$self->app->userService( $srv ); 
+  #}
+  #my $user = $self->app->userService->auth_login( $name, $pass );
+  my $auth_ok = $self->authenticate($name, $pass);
+  $self->app->log->info("login auth user: $auth_ok");
   
-  unless ( defined $user ) {
+  unless ( $auth_ok ) {
   	# send popup to notify user and return to login form
     $self->notify(warn => 'Password or User does not match' );
   	$self->render();
@@ -76,10 +77,10 @@ sub login {
   }
   
   # store user in session and send back to "from" if set
-  $self->notify(success => 'Welcome '.$user->fullname.'!' );
-  $self->session->{id} = $user->user_id;
-  $self->session->{login} = $user->login;
-  $self->session->{user} = $user;
+  $self->notify(success => 'Welcome '.$self->user->fullname.'!' );
+  #$self->session->{id} = $user->user_id;
+  #$self->session->{login} = $user->login;
+  #$self->session->{user} = $user;
   
   $self->app->log->info("login auth ok - shall redirect? $from" );
   $from = '/' unless defined $from;
