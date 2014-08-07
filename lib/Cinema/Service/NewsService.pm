@@ -3,14 +3,65 @@ package Cinema::Service::NewsService;
 use DbModel::news;
 use DBIx::Custom;
 
-
 sub __get_db_handle() {
 	my $dbi = DBIx::Custom->connect(
 			dsn => "dbi:mysql:dbname=sputnik",
-			user => 'sputnik',
-			password => 'GGhhJJkk',
+			user => 'root',
+			password => 'toor',
 			option => {mysql_enable_utf8 => 1} );
 	return $dbi;
+}
+
+sub show() {
+	my $self = shift;
+	my $id = shift;
+	my $dbi = __get_db_handle();
+	$dbi->include_model('DbModel');
+	my $where = $dbi->where;
+	$where->clause("id=$id");
+	
+	my $result = $dbi->model('news')->select(where => $where);
+	my $row = $result->fetch_hash_one;
+	
+	return $row;
+};
+
+sub insert {
+	my $self = shift;
+	my $pieceOfNews = shift;
+	my $title = $pieceOfNews->{"title"};
+	my $author = $pieceOfNews->{"author"};
+	my $body = $pieceOfNews->{"body"};
+	my $dbi = __get_db_handle();
+	$dbi->include_model('DbModel');
+	$dbi->insert({title => $title, author => $author, body => $body}, 
+			table => 'news');
+}
+
+sub update {
+	my $self = shift;
+	my $id = shift;
+	my $pieceOfNews = shift;
+	my $title = $pieceOfNews->{"title"};
+	my $author = $pieceOfNews->{"author"};
+	my $body = $pieceOfNews->{"body"};
+	my $dbi = __get_db_handle();
+	$dbi->include_model('DbModel');
+	$dbi->update({title => $title, author => $author, body => $body},
+	    table => 'news',
+	    where => {id => $id},
+	  	);
+}
+
+sub delete {
+	my $self = shift;
+	my $id = shift;
+	my $dbi = __get_db_handle();
+	$dbi->include_model('DbModel');
+	$dbi->delete(
+    	table => 'news',
+    	where => {id => $id},
+  );
 }
 
 
