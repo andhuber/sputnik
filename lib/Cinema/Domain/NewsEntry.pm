@@ -1,4 +1,4 @@
-package Ciname::Domain::NewsEntry;
+package Cinema::Domain::NewsEntry;
 
 use Moose; #does use strict; use warnings; for you
 use Time::Piece;
