@@ -2,13 +2,14 @@ package Cinema::Domain::NewsEntry;
 
 use Moose; #does use strict; use warnings; for you
 use Time::Piece;
-use POSIX qw(mktime strptime);
+use POSIX qw(mktime);
 
 
-has id => ( is => 'r', isa => 'Int', required => 1 );
+has id => ( is => 'rw', isa => 'Int', required => 1 );
 has title => ( is => 'rw', isa => 'Str', required => 1 );
 has body  => ( is => 'rw', isa => 'Str', required => 1 );
 has author => ( is => 'rw', isa => 'Str', required => 1 );
+has is_active => ( is => 'rw', isa => 'Bool', default => 1 );
 
 # the following two are unix timestamps
 # seconds are enough: '2014-07-31 12:50:00'

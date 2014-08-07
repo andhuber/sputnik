@@ -1,64 +1,82 @@
 package Cinema::Service::NewsService;
-#use Cinema::DbModel::news;
-use DbModel::news;
+
 use DBIx::Custom;
+use Moose; #does use strict; use warnings; for you
+use DBIx::Custom;
+use Cinema::Domain::NewsEntry;
+use namespace::autoclean; 
+
+has dbi => ( is => 'rw', isa => 'Item', required => 0, 
+				default => sub { shift->__get_db_handle() }, );
 
 sub __get_db_handle() {
-	my $dbi = DBIx::Custom->connect(
+	my $self = shift;
+	if ( ! defined $self->dbi ) {
+		$self->dbi( DBIx::Custom->connect(
 			dsn => "dbi:mysql:dbname=sputnik",
-			user => 'root',
-			password => 'toor',
-			option => {mysql_enable_utf8 => 1} );
-	return $dbi;
+			user => 'sputnik',
+			password => 'GGhhJJkk',
+			option => {mysql_enable_utf8 => 1} ));
+		my $dbiopt = $self->dbi->default_option;
+		$dbiopt->{'PrintError'} = 1;
+		$dbiopt->{'RaiseError'} = 0;
+		
+		$self->dbi->dbi_option( $dbiopt );
+		$self->dbi->include_model('DbModel');
+		#$self->dbi->include_model('Cinema::DbModel');
+	}
+	return $self->dbi;
 }
+
 
 sub show() {
 	my $self = shift;
 	my $id = shift;
-	my $dbi = __get_db_handle();
-	$dbi->include_model('DbModel');
-	my $where = $dbi->where;
+	my $where = $self->dbi->where;
 	$where->clause("id=$id");
 	
-	my $result = $dbi->model('news')->select(where => $where);
+	my $result = $self->dbi->model('news')->select(where => $where);
 	my $row = $result->fetch_hash_one;
-	
+
+	#TODO -> $row in Newsentry Object	
 	return $row;
 };
 
+
 sub insert {
 	my $self = shift;
+	#TODO  piecoOfNews als NewsEntry object
 	my $pieceOfNews = shift;
 	my $title = $pieceOfNews->{"title"};
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
-	my $dbi = __get_db_handle();
-	$dbi->include_model('DbModel');
-	$dbi->insert({title => $title, author => $author, body => $body}, 
+
+	$self->dbi->insert({title => $title, author => $author, body => $body}, 
 			table => 'news');
+	# return new id, set in NewsEntry object too - similiar to create user
 }
+
 
 sub update {
 	my $self = shift;
+	# all parameters in NewsEntry object
 	my $id = shift;
 	my $pieceOfNews = shift;
 	my $title = $pieceOfNews->{"title"};
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
-	my $dbi = __get_db_handle();
-	$dbi->include_model('DbModel');
-	$dbi->update({title => $title, author => $author, body => $body},
+	
+	$self->dbi->update({title => $title, author => $author, body => $body},
 	    table => 'news',
 	    where => {id => $id},
 	  	);
 }
 
+
 sub delete {
 	my $self = shift;
 	my $id = shift;
-	my $dbi = __get_db_handle();
-	$dbi->include_model('DbModel');
-	$dbi->delete(
+	$self->dbi->delete(
     	table => 'news',
     	where => {id => $id},
   );
@@ -66,15 +84,12 @@ sub delete {
 
 
 sub list {
+	my $self = shift;
 	my $maxCount = ~0;
 	if ( (scalar @_) == 2 ) {
 		$maxCount = $_[1] + 1;
 	}
-	my $dbi = __get_db_handle();
-	
-	#$dbi->include_model('Cinema::DbModel');
-	$dbi->include_model('DbModel');
-	$result = $dbi->model('news')->select();
+	my $result = $self->dbi->model('news')->select();
 	my @newsList;
 	
 	# get result as an array
@@ -88,6 +103,11 @@ sub list {
 		#print "ID $row->{'id'}: $row->{'title'} / $row->{'author'}\n";
 		#print "  Time: $row->{'created_time'} / $row->{'modified_time'}\n";
 		#print "  $row->{'body'}\n\n";
+		
+		# nned conversion from db time <-> string
+		#my $news = new Cinema::Domain::NewsEntry($row);
+		#push @newsList, $news;
+		
 		push @newsList, $row;
 	}
 	return @newsList;

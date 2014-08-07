@@ -3,7 +3,7 @@ package Cinema::Service::ProgramService;
 use TryCatch;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
-#use DbModel::show;
+
 use Cinema::Domain::Movies::Show;
 use Cinema::Domain::Movies::Movie;
 use namespace::autoclean; 

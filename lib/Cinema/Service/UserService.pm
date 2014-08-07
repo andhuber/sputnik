@@ -3,7 +3,6 @@ package Cinema::Service::UserService;
 use TryCatch;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
-use DbModel::news;
 use Cinema::Domain::User;
 use namespace::autoclean; 
 

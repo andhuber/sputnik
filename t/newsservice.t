@@ -1,32 +1,36 @@
-use Test::More tests => 9;
+use Test::More tests => 10;
 
 # 1. generic service test
 use_ok( 'Cinema::Service::NewsService' );
 
-# 2. - 3. list
-my @result = Cinema::Service::NewsService->list();
+# 2. new service
+my $srv = new Cinema::Service::NewsService();
+ok( $srv, 'new service object created');
+
+# 3+. list
+my @result = $srv->list();
 isnt( @result, undef, 'result defined' );
 ok( (scalar @result) > 0, 'no empty result set' );
 
-# 4. - 5. insert
+# 5+. insert
 my $news = { "title" => "titel", "author" => "autor", "body" => "body"};
-Cinema::Service::NewsService->insert($news);
-$res = Cinema::Service::NewsService->show(4);
+$srv->insert($news);
+$res = $srv->show(4);
 is( $res->{'id'}, "10", 'new news entry has been created');
 is( $res->{'title'}, "titel", 'news entry has correct title property');
 
-# 6. - 7. show
-my $res = Cinema::Service::NewsService->show(10);
+# 7+. show
+my $res = $srv->show(10);
 ok( $res, "show method works" );
 is( $res->{'id'}, "10", 'news id returns correct value');
 
-# 8. update
+# 9. update
 $news = { "title" => "neuerTitel", "author" => "neuerAutor", "body" => "neuerBody"};
-Cinema::Service::NewsService->update(10, $news);
-$res = Cinema::Service::NewsService->show(10);
+$srv->update(10, $news);
+$res = $srv->show(10);
 is( $res->{'title'}, "neuerTitel", 'entry with given id has been updated correctly');
 
-# 9. delete
-Cinema::Service::NewsService->delete(11);
-$res = Cinema::Service::NewsService->show(11);
+# 10. delete
+$srv->delete(11);
+$res = $srv->show(11);
 is( $res, undef, 'entry with given id has been successfully deleted');
