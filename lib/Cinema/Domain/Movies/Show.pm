@@ -7,7 +7,7 @@ use POSIX qw(strftime);
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
 has movie_id => ( is => 'rw', isa => 'Int', required => 1 );
-has start_time => ( is => 'rw', isa =>'DateTime', required => 1 );
+has start_time => ( is => 'rw', isa =>'Item', required => 1 );
 has movie => ( is => 'rw', isa => 'Item', required => 1 );
 has version => ( is => 'rw', isa => 'Str', required => 1 );
 has kino => ( is => 'rw', isa => 'Str' );
