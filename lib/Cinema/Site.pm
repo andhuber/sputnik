@@ -9,6 +9,8 @@ use File::ShareDir 'dist_dir';
 
 use Cinema::Service::DbHelper;
 use Cinema::Service::UserService;
+use strict;
+use warnings;
 
 # Every CPAN module needs a version
 our $VERSION = '0.1';
@@ -98,6 +100,10 @@ sub startup {
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/news')->to('news#viewLatest');
+  $r->get('/news/edit')->to('news#edit');
+  $r->post('/news/edit')->to('news#editPost');
+  $r->route('/news/create')->to('news#create');
+  $r->route('/news/delete/:id')->to('news#delete');
 
   $members_only->route('/news/edit')->to('news#edit');
   $members_only->route('/news/create')->to('news#create');

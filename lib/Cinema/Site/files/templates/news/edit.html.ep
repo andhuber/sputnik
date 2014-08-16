@@ -1,4 +1,69 @@
 % layout 'default';
 % title 'Edit News';
 
-Hier kann man mal die News editieren (denke ich,..)
+%= stylesheet "../js/pagedown/pagedown.css"
+%= javascript "../js/pagedown-extra/Markdown.Extra.js" 
+%= javascript "../js/jquery-1.9.1.min.js"
+%= javascript "../js/pagedown/Markdown.Converter.js" 
+%= javascript "../js/pagedown/Markdown.Editor.js" 
+%= javascript "../js/pagedown/Markdown.Sanitizer.js"
+%= javascript "../js/galileo-edit.js"
+%= javascript "../js/humane.min.js"
+
+
+<div class="wmd-panel">
+  <div class="well form-inline">
+    <label class="nav-header">Page Title</label>
+    <input 
+      type="text" 
+      id="page-title" 
+      placeholder="Page Title" 
+      value="<%= $news->{'title'} %>"
+    >
+    <button class="btn" id="save-md" onclick="saveButton()">
+      Save Page
+    </button>
+  </div>
+  <div id="wmd-button-bar"></div>
+  <textarea class="wmd-input" id="wmd-input"><%= $news->{'body'} %></textarea>
+  <div id="wmd-preview" class="page-contents"></div>
+</div>
+<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
+
+<div>
+	Übergebene Id: <%= $newsId %>
+</div>
+
+%= javascript begin
+
+	var converter;
+
+	(function () {
+	    converter = new Markdown.Converter();
+		var editor = new Markdown.Editor(converter);
+		editor.run();
+    })();
+    
+    function saveButton() {
+	  var title = $("#page-title").val();
+	  var body = converter.makeHtml($("#wmd-input").val());
+	  // alert(body);
+	  
+	  	var xhr = new XMLHttpRequest();
+		xhr.open("POST", "/news/edit");
+		xhr.setRequestHeader('Content-Type', 'application/json');
+		xhr.onreadystatechange = function () {
+		    if (xhr.readyState == 4 && xhr.status == 200) {
+		        //alert(xhr.responseText);
+		    }
+		}
+		
+		item = {}
+        item ["title"] = title;
+        item ["body"] = body;
+		
+		xhr.send(JSON.stringify(item));
+	  
+	  //editor.save( title );
+	}
+% end

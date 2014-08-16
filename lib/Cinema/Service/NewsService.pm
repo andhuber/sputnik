@@ -69,7 +69,7 @@ sub update {
 	$self->dbi->update({title => $title, author => $author, body => $body},
 	    table => 'news',
 	    where => {id => $id},
-	  	);
+	);
 }
 
 
