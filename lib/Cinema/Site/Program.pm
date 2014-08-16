@@ -1,11 +1,61 @@
 package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
+use DateTime;
+use Cinema::Service::ProgramService;
+
+
+has 'programService';
+
+
+sub __lazy_load_service {
+	my $self = shift;
+   	unless ( $self->programService ) {
+   		my $srv = new Cinema::Service::ProgramService( dbi => $self->app->dbi );
+   		$self->programService( $srv );
+   	}
+   	return $self->programService
+}
 
 # This action will render a template
 sub viewCurrentWeek {
   my $self = shift;
-
+  
+  # program from now to next thursday -> use friday becase end is exclusive
+  my $desired_day = 5;
+  my $date_now = DateTime->today();
+  my $date_th = DateTime->today();
+  $date_th->add( days=>($date_th->day_of_week ) % 7 );
+   
+  my $srv = $self->__lazy_load_service();
+  my @showlist = $srv->list($date_now, $date_th);
+  
+  my @reslist;
+  my $cur_day = '';
+  my $a_day = {};
+  for my $show (@showlist) {
+	  if ( ! defined $a_day->{'day'} ) {
+		 $a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+		 $a_day->{'movies'} = [];
+		 $cur_day = $show->datetime->day_name;
+	  }
+	  else {
+	  	 my $movie_day = $show->datetime->day_name;
+	  	 if ( $cur_day ne $movie_day ) {
+	  	 	# start a new day, save the last to our result set
+	  	 	push @reslist, $a_day;
+	  	 	$a_day = {};
+	        $a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+   			$a_day->{'movies'} = [];
+		    $cur_day = $show->datetime->day_name;
+	  	 }
+	  }
+	  push $a_day->{'movies'}, $show;
+  }
+  # and push last one
+  push @reslist, $a_day;
+  
   # Render template "program/viewCurrentWeek.html.ep" with message
+  $self->stash( list => \@reslist );
   $self->render();
 }
 

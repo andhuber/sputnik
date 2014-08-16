@@ -10,7 +10,10 @@ use namespace::autoclean;
 
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
-				default => sub { shift->__get_db_handle() }, );
+				default => sub { shift->__get_db_handle() } );
+has timezone => ( is => 'ro', isa => 'Item', 
+				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
+
 
 sub __get_db_handle() {
 	my $self = shift;
@@ -39,18 +42,19 @@ sub list {
 	my @showList;
 	
 	my $where = $self->dbi->where();
-	my $param = { starttime => [
-      $start_date // $self->dbi->not_exists,
-      $end_date // $self->dbi->not_exists
-    ]};
-	$where->clause( ['and', ':show.starttime{>=}', ':show.starttime{<=}', 'show.cancelled is null'] );
-	$where->param($param);	
+	# the // operator test if left-hand side is defined, otherwise returns right-hand side
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
 			column => $show_model->list_column,
 			where => $where,
-			order => 'show.starttime' );
+			append => ' order by show.startTime asc, auditorium.name desc' );
 	
 	# get result as an hash
 	my $row;
@@ -71,6 +75,7 @@ sub list {
 				kino => $row->{'auditorium.name'},
 				movie => $movie
 		);
+		$show->timezone( $self->timezone );
 		push @showList, $show;
 	}
 	return @showList;

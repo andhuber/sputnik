@@ -30,6 +30,7 @@ my $builder = Module::Build->new(
     'File::ShareDir' => 0,
     'File::Copy::Recursive' => 0,
     'File::Next' => 0,
+    'DateTime::Format::DateParse' => 0
   },
   configure_requires => {
     'Module::Build' => 0.38,

@@ -2,4 +2,14 @@
 % title 'Welcome';
 <h2>Das Programm dieser Woche</h2>
 
-...wird hier irgendwann noch zu sehen sein.
+<div class="prglist">
+% for my $day (@$list) {
+  <h2><%= $day->{'day'} %></h2>
+  % for my $show (@{$day->{'movies'}}) {
+    <span class='prgtime'><%= $show->get_time() %></span>
+    <span class='prgtitle'><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %></span> 
+    <span class='prgkino'><%= $show->kino %></span>
+    <br/>
+  % }
+% }
+</div>
