@@ -18,17 +18,16 @@ sub viewLatest {
 # render edit.html.ep
 sub edit {
 	my $self = shift;
-	#my $newsId = shift;
 	
 	my $srv = new Cinema::Service::NewsService();
 	
-	
-	my @newsList = $srv->show(1);
-	my $pieceOfNews = $newsList[0];
+	my @newsList = $srv->list();
+	my @list = $srv->show(1);
+	my $pieceOfNews = $list[0];
 
   	# Render template "news/viewLatest.html.ep" with message
-  	$self->stash(newsId => 1, news => $pieceOfNews);
-	$self->render( );
+  	$self->stash(list => \@newsList, news => $pieceOfNews);
+	$self->render();
 }
 
 # render json data

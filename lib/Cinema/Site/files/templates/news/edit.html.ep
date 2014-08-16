@@ -10,6 +10,14 @@
 %= javascript "../js/galileo-edit.js"
 %= javascript "../js/humane.min.js"
 
+<div>
+% for my $news (@$list) {
+<p><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
+<br/>
+<%== $news->{'body'} %>
+</p>
+% }
+</div>
 
 <div class="wmd-panel">
   <div class="well form-inline">
@@ -18,21 +26,18 @@
       type="text" 
       id="page-title" 
       placeholder="Page Title" 
-      value="<%= $news->{'title'} %>"
+      value="<%== $news->{'title'} %>"
     >
     <button class="btn" id="save-md" onclick="saveButton()">
       Save Page
     </button>
   </div>
   <div id="wmd-button-bar"></div>
-  <textarea class="wmd-input" id="wmd-input"><%= $news->{'body'} %></textarea>
+  <textarea class="wmd-input" id="wmd-input"><%== $news->{'body_markdown'} %></textarea>
   <div id="wmd-preview" class="page-contents"></div>
 </div>
 <div id="wmd-preview" class="wmd-panel wmd-preview"></div>
 
-<div>
-	Übergebene Id: <%= $newsId %>
-</div>
 
 %= javascript begin
 
@@ -41,26 +46,24 @@
 	(function () {
 	    converter = new Markdown.Converter();
 		var editor = new Markdown.Editor(converter);
+		
+		
 		editor.run();
     })();
     
     function saveButton() {
 	  var title = $("#page-title").val();
 	  var body = converter.makeHtml($("#wmd-input").val());
-	  // alert(body);
+	  var body_markdown = $("#wmd-input").val();
 	  
 	  	var xhr = new XMLHttpRequest();
 		xhr.open("POST", "/news/edit");
 		xhr.setRequestHeader('Content-Type', 'application/json');
-		xhr.onreadystatechange = function () {
-		    if (xhr.readyState == 4 && xhr.status == 200) {
-		        //alert(xhr.responseText);
-		    }
-		}
 		
 		item = {}
         item ["title"] = title;
         item ["body"] = body;
+        item ["body_markdown"] = body_markdown;
 		
 		xhr.send(JSON.stringify(item));
 	  

@@ -50,8 +50,9 @@ sub insert {
 	my $title = $pieceOfNews->{"title"};
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
+	my $body_markdown = $pieceOfNews->{"body_markdown"};
 
-	$self->dbi->insert({title => $title, author => $author, body => $body}, 
+	$self->dbi->insert({title => $title, author => $author, body => $body, body_markdown => $body_markdown}, 
 			table => 'news');
 	# return new id, set in NewsEntry object too - similiar to create user
 }
@@ -65,8 +66,9 @@ sub update {
 	my $title = $pieceOfNews->{"title"};
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
+	my $body_markdown = $pieceOfNews->{"body_markdown"};
 	
-	$self->dbi->update({title => $title, author => $author, body => $body},
+	$self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown},
 	    table => 'news',
 	    where => {id => $id},
 	);

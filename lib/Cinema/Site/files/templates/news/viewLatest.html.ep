@@ -5,9 +5,9 @@ Die letzten neuesten und aktuellsten News wo gibt!
 
 <div>
 % for my $news (@$list) {
-<p><%= $news->{'title'} %> (<%= $news->{'author'} %>, <%= $news->{'created_time'} %>)
+<p><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 <br/>
-<%= $news->{'title'} %>
+<%== $news->{'body'} %>
 </p>
 % }
 </div>
