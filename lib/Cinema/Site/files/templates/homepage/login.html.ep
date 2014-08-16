@@ -1,11 +1,35 @@
 % layout 'default';
 % title 'Loginseite - Administrationsbereich';
 %= notifications 'humane' => [qw/warn success/];
-<div>
+
+<h3>Anmeldung zum geschützten Bereich</h3>
 <form method="post">
-<div>Username: <input autofocus="autofocus" name="name"/> </div>
-<div>Password: <input name="pass"/> </div>
-<input type="submit" value="LOGIN" name='login'/>
-</form>
+<div class="row">
+  <div class="small-2 columns">
+    <label for="user-lbl">Username:</label>
+  </div> 
+  <div class="small-4 columns end">
+    <input id="user-lbl" autofocus="autofocus" name="name"/>
+  </div>
 </div>
-<a href="<%== url_for('/') %>">click here</a> to go back to main page
+<br/>
+<div class="row">
+  <div class="small-2 columns">
+    <label for="pass-lbl">Password:</label>
+  </div>
+  <div class="small-4 columns end">
+    <input id="pass-lbl" name="pass"/>
+  </div>
+</div>
+<div class="row">&nbsp;</div>
+<div class="row">
+  <div class="small-4 columns">
+    <input type="submit" class="small button" value="LOGIN" name='login'/>
+  </div>
+</div>
+</form>
+<div class="row">
+  <div class="small-12 columns">
+  <a href="<%== url_for('/') %>">click here</a> to go back to main page
+  </div>
+</div>

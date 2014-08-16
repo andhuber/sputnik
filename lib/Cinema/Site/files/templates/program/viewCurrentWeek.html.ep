@@ -1,15 +1,19 @@
 % layout 'default';
 % title 'Welcome';
-<h2>Das Programm dieser Woche</h2>
 
-<div class="prglist">
+<div class="row"><div class="column-12"><h2>Das Programm dieser Woche</h2></div></div>
+
+<div id="prglist">
 % for my $day (@$list) {
-  <h2><%= $day->{'day'} %></h2>
+  <div class="row header">
+    <div class="small-12 columns"><h3><%= $day->{'day'} %></h3></div>
+  </div>
   % for my $show (@{$day->{'movies'}}) {
-    <span class='prgtime'><%= $show->get_time() %></span>
-    <span class='prgtitle'><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %></span> 
-    <span class='prgkino'><%= $show->kino %></span>
-    <br/>
+   <div class="row">
+     <span class='small-1 columns'><%= $show->get_time() %></span>
+     <span class='small-2 small-push-9 columns text-right'><%= $show->kino %></span>
+     <span class='small-9 small-pull-2 columns'><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %></span> 
+   </div>
   % }
 % }
 </div>

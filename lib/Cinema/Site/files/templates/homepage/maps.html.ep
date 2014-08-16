@@ -8,7 +8,7 @@
 </tr>
 <tr>
 <td><img src="img/transparent.gif" height="1" width="1"></td>
-<td class="seitentext" valign="top">
+<td valign="top">
 <b style="color:#C4CACA">Sputnik-Kino, Höfe am Südstern</b>
 </td>
 </tr>
@@ -18,7 +18,7 @@
 </tr>
 <tr>
 <td><img src="img/transparent.gif" height="1" width="1"></td>
-<td class="seitentext" valign="top">
+<td valign="top">
 <table align="left" border="0" cellpadding="0" cellspacing="0">
 <tbody><tr>
 <td colspan="2"><img src="img/transparent.gif" height="4" width="1"></td>
@@ -45,8 +45,8 @@ U7, U8 U-Bahn-Station Hermannplatz
 </tr>
 <tr>
 <td><img src="img/transparent.gif" height="1" width="1"></td>
-<td class="seitentext" valign="top">
-<a href="pagbilder/lageplansputnik-kino070920133718.jpg" target="_blank" class="pdf">Lageplan Sputnik-Kino (JPG 41 KB)</a>
+<td valign="top">
+<a href="pagbilder/lageplansputnik-kino070920133718.jpg" target="_blank">Lageplan Sputnik-Kino (JPG 41 KB)</a>
 </td>
 </tr>
 <tr>

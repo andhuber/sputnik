@@ -1,13 +1,16 @@
 % layout 'default';
 % title 'News';
 
-Die letzten neuesten und aktuellsten News wo gibt!
+<h3>Die letzten neuesten und aktuellsten News wo gibt!</h3>
 
-<div>
+<div id="newslist">
 % for my $news (@$list) {
-<p><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
-<br/>
+<hr/>
+<div>
+<h4><%== $news->{'title'} %>
+<small>(<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)</small></h4>
 <%== $news->{'body'} %>
-</p>
+<br/>
+</div>
 % }
 </div>
