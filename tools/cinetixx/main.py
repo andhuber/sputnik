@@ -58,6 +58,3 @@ days = 7
 if len( sys.argv ) > 1:
 	days = int( sys.argv[1] )
 main.insertAll( startDate, days )
-
-
-

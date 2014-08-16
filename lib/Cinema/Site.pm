@@ -53,7 +53,7 @@ sub startup {
     	my ($ctl, $uid) = @_;
     	unless ( $self->userService ) {
     		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
-    		$self->app->userService( $srv );
+    		$self->userService( $srv );
     	}
     	my $user = $self->userService->get( user_id=>$uid );
     	return $user; },
