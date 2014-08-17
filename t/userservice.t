@@ -44,7 +44,6 @@ isnt( $getUser, undef, 'get user by login' );
 # cannot get attribute on undef - exeption with exit, therefor unless clause (error counted above)
 is( $getUser->login, 'testadmin', 'correct user found for login' ) unless getUser;
 
-
 # get user by user_id
 $getUser2 = $srv->get(user_id=> $getUser->user_id);
 isnt( $getUser2, undef, 'get user by user_id' );
@@ -60,7 +59,6 @@ ok( ! $auth_ok, 'password check when pass false');
 
 $auth_ok = $srv->auth_login('testadmin');
 ok( ! $auth_ok, 'password check when pass undef');
-
 
 # change password:
 $user2 = $srv->get(login=>'testadmin');

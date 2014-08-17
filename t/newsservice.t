@@ -20,9 +20,9 @@ is( $res->{'id'}, "10", 'new news entry has been created');
 is( $res->{'title'}, "titel", 'news entry has correct title property');
 
 # 7+. show
-my $res = $srv->show(10);
+my $res = $srv->show(12);
 ok( $res, "show method works" );
-is( $res->{'id'}, "10", 'news id returns correct value');
+is( $res->{'id'}, "12", 'news id returns correct value');
 
 # 9. update
 $news = { "title" => "neuerTitel", "author" => "neuerAutor", "body" => "neuerBody"};

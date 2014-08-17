@@ -1,14 +1,13 @@
 % layout 'default';
 % title 'Edit News';
 
-%= stylesheet "../js/pagedown/pagedown.css"
-%= javascript "../js/pagedown-extra/Markdown.Extra.js" 
-%= javascript "../js/jquery-1.9.1.min.js"
-%= javascript "../js/pagedown/Markdown.Converter.js" 
-%= javascript "../js/pagedown/Markdown.Editor.js" 
-%= javascript "../js/pagedown/Markdown.Sanitizer.js"
-%= javascript "../js/galileo-edit.js"
-%= javascript "../js/humane.min.js"
+%== stylesheet url_for('/js/pagedown/pagedown.css')
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
+%== javascript url_for('/js/jquery-1.9.1.min.js')
+%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
+%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
+%== javascript url_for('/js/galileo-edit.js')
 
 <div>
 % for my $news (@$list) {
@@ -47,7 +46,6 @@
 	    converter = new Markdown.Converter();
 		var editor = new Markdown.Editor(converter);
 		
-		
 		editor.run();
     })();
     
@@ -66,7 +64,6 @@
         item ["body_markdown"] = body_markdown;
 		
 		xhr.send(JSON.stringify(item));
-	  
-	  //editor.save( title );
+		alert("Datensatz erfolgreich gespeichert");
 	}
 % end
