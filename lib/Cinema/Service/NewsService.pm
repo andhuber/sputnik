@@ -3,6 +3,8 @@ package Cinema::Service::NewsService;
 use DBIx::Custom;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
+
+use Cinema::Service::DbHelper;
 use Cinema::Domain::NewsEntry;
 use namespace::autoclean; 
 
@@ -12,18 +14,7 @@ has dbi => ( is => 'rw', isa => 'Item', required => 0,
 sub __get_db_handle() {
 	my $self = shift;
 	if ( ! defined $self->dbi ) {
-		$self->dbi( DBIx::Custom->connect(
-			dsn => "dbi:mysql:dbname=sputnik",
-			user => 'sputnik',
-			password => 'GGhhJJkk',
-			option => {mysql_enable_utf8 => 1} ));
-		my $dbiopt = $self->dbi->default_option;
-		$dbiopt->{'PrintError'} = 1;
-		$dbiopt->{'RaiseError'} = 0;
-		
-		$self->dbi->dbi_option( $dbiopt );
-		$self->dbi->include_model('DbModel');
-		#$self->dbi->include_model('Cinema::DbModel');
+		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
 	}
 	return $self->dbi;
 }

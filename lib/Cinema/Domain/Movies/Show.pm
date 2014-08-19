@@ -2,6 +2,7 @@ package Cinema::Domain::Movies::Show;
 
 use Moose; #does use strict; use warnings; for you
 use DateTime::Format::DateParse;
+use DateTime::Locale;
 
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
@@ -22,12 +23,15 @@ sub get_day {
 
 sub _build_datetime {
 	my $self = shift;
-	return DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
+	# TODO - konfigurierbar
+	$dt->set_locale('de_DE');
+	return $dt;
 }
 
 sub get_time {
 	my $self = shift;
-	return $self->datetime->hour .':' . $self->datetime->minute; 	
+	return sprintf("%02d:%02d", $self->datetime->hour, $self->datetime->minute);
 }
 
 no Moose;

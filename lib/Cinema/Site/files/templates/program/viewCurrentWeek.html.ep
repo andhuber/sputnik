@@ -10,9 +10,9 @@
   </div>
   % for my $show (@{$day->{'movies'}}) {
    <div class="row">
-     <span class='small-1 columns'><%= $show->get_time() %></span>
-     <span class='small-2 small-push-9 columns text-right'><%= $show->kino %></span>
-     <span class='small-9 small-pull-2 columns'><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %></span> 
+     <span class='small-2 large-1 columns'><%= $show->get_time() %></span>
+     <span class='small-2 small-push-8 large-2 large-push-9 columns text-right'><%= $show->kino %></span>
+     <span class='small-8 small-pull-2 large-9 large-pull-2 columns'><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %></span> 
    </div>
   % }
 % }
