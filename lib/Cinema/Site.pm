@@ -101,7 +101,8 @@ sub startup {
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/news')->to('news#viewLatest');
   $r->get('/news/edit')->to('news#edit');
-  $r->post('/news/edit')->to('news#editPost');
+  $r->get('/news/edit/:id')->to('news#editGet');
+  $r->post('/news/edit/:id')->to('news#editPost');
   $r->route('/news/create')->to('news#create');
   $r->route('/news/delete/:id')->to('news#delete');
 

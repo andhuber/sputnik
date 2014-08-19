@@ -7,35 +7,42 @@
 %== javascript url_for('/js/pagedown/Markdown.Converter.js') 
 %== javascript url_for('/js/pagedown/Markdown.Editor.js') 
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
-%== javascript url_for('/js/galileo-edit.js')
 
 <div>
+% my $i = 1;
 % for my $news (@$list) {
-<p><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
+<div id="ad<%== $i %>"><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
+<a href="#" onclick="toggleEditor(<%== $i %>, 1);">Edit</a>
+<a href="#">Publish</a>
+<a href="#">Delete</a>
 <br/>
-<%== $news->{'body'} %>
-</p>
-% }
+<%== $news->{'body'} %> 
 </div>
 
-<div class="wmd-panel">
-  <div class="well form-inline">
-    <label class="nav-header">Page Title</label>
-    <input 
-      type="text" 
-      id="page-title" 
-      placeholder="Page Title" 
-      value="<%== $news->{'title'} %>"
-    >
-    <button class="btn" id="save-md" onclick="saveButton()">
-      Save Page
-    </button>
-  </div>
-  <div id="wmd-button-bar"></div>
-  <textarea class="wmd-input" id="wmd-input"><%== $news->{'body_markdown'} %></textarea>
-  <div id="wmd-preview" class="page-contents"></div>
+<div id="edit<%== $i %>">
+	<div class="wmd-panel">
+	  <div class="well form-inline">
+	    <label class="nav-header">Titel</label>
+	    <input 
+	      type="text" 
+	      id="page-title" 
+	      placeholder="Titel" 
+	      value="<%== $news->{'title'} %>"
+	    >
+	  </div>
+	  <div id="wmd-button-bar"></div>
+	  <textarea class="wmd-input" id="wmd-input"></textarea>
+	  <div id="wmd-preview" class="page-contents"></div>
+	  <button class="btn" id="save-md" onclick="saveButton(<%== $i %>)">
+	      Speichern
+	   </button>
+	</div>
+	<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
 </div>
-<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
+
+% $i++;
+% }
+</div>
 
 
 %= javascript begin
@@ -45,25 +52,54 @@
 	(function () {
 	    converter = new Markdown.Converter();
 		var editor = new Markdown.Editor(converter);
-		
+		$(".wmd-panel").css('display','none');
 		editor.run();
     })();
     
-    function saveButton() {
+    function saveButton(id) {
 	  var title = $("#page-title").val();
 	  var body = converter.makeHtml($("#wmd-input").val());
 	  var body_markdown = $("#wmd-input").val();
 	  
-	  	var xhr = new XMLHttpRequest();
-		xhr.open("POST", "/news/edit");
-		xhr.setRequestHeader('Content-Type', 'application/json');
-		
 		item = {}
         item ["title"] = title;
         item ["body"] = body;
         item ["body_markdown"] = body_markdown;
 		
-		xhr.send(JSON.stringify(item));
-		alert("Datensatz erfolgreich gespeichert");
+		$.ajax({
+			url: "/news/edit/" + id,
+			type: 'POST',
+			data: JSON.stringify(item),
+			dataType: 'json'
+			}).success(function(data) {
+				alert("Datensatz erfolgreich gespeichert");
+		});
+		
+		toggleEditor(id, 0);
 	}
+	
+	function toggleEditor(id, open) {
+		var editId = "#edit" + id;
+		var children = $(editId).children(".wmd-panel");
+		var hidden = $(children).is(":hidden");
+		if(open == 1 && hidden == true) {
+			children.slideToggle(800);
+			getEditData(id, $(editId).find('textarea'));
+			
+		} else if(open == 0 && hidden == false) {
+			children.slideToggle(800);
+		}
+    } 
+    
+    function getEditData(id, element) {
+    
+    	var url = "/news/edit/" + id;
+    	$.ajax({
+			url: url
+			}).success(function(data) {
+				var body = (data["body_markdown"] == null || data["body_markdown"] == "") ? data["body"] : data["body_markdown"];
+			  	element.val(body);
+		});
+    
+    }
 % end

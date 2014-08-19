@@ -84,6 +84,14 @@ sub delete {
   );
 }
 
+sub publish {
+	my $self = shift;
+	my $id = shift;
+	$self->dbi->update({published => 1},
+	    table => 'news',
+	    where => {id => $id},
+	);
+}
 
 sub list {
 	my $self = shift;

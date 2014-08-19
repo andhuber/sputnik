@@ -1,4 +1,4 @@
-use Test::More tests => 10;
+use Test::More tests => 11;
 
 # 1. generic service test
 use_ok( 'Cinema::Service::NewsService' );
@@ -34,3 +34,8 @@ is( $res->{'title'}, "neuerTitel", 'entry with given id has been updated correct
 $srv->delete(11);
 $res = $srv->show(11);
 is( $res, undef, 'entry with given id has been successfully deleted');
+
+# 11. publish
+$srv->publish(1);
+$res = $srv->show(1);
+is( $res->{'published'}, 1, 'entry successfully published');

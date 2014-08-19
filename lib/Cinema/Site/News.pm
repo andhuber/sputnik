@@ -19,9 +19,7 @@ sub viewLatest {
 # render edit.html.ep
 sub edit {
 	my $self = shift;
-	
 	my $srv = new Cinema::Service::NewsService();
-	
 	my @newsList = $srv->list();
 	
 	# iterate over list and shorten entries
@@ -33,23 +31,31 @@ sub edit {
 		  	my $shortenedBody = substr($strippedBody, 0, $pos);
 	  		$element->{'body'} = $shortenedBody.' ...';
 		} else {
-			$element->{'body'} = $strippedBody
+			$element->{'body'} = $strippedBody;
 		} 
 		
 		$element->{'created_time'} = $element->{'modified_time'} // $element->{'created_time'};
 	}
 	
-	my @list = $srv->show(1);
+  	# Render template "news/viewLatest.html.ep" with message
+  	$self->stash(list => \@newsList);
+	$self->render();
+}
+
+sub editGet {
+	my $self = shift;
+	my $id = $self->param('id');
+	my $srv = new Cinema::Service::NewsService();
+	my @list = $srv->show($id);
 	my $pieceOfNews = $list[0];
 	
-  	# Render template "news/viewLatest.html.ep" with message
-  	$self->stash(list => \@newsList, news => $pieceOfNews);
-	$self->render();
+	$self->render(json => $pieceOfNews);
 }
 
 # render json data
 sub editPost {
 	my $self = shift;
+	my $id = $self->param('id');
 	
 	my $jsondata = $self->req->json;
 	if(defined $self->user) {
@@ -58,10 +64,6 @@ sub editPost {
 	else {
 		$jsondata->{"author"} = 'Cheffe';
 	}
-	
-	# check doku -> get news id from session
-	my $session = $self->session;
-	my $id = 1;
 	
 	my $srv = new Cinema::Service::NewsService();
 	$srv->update($id, $jsondata);
