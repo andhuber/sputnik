@@ -36,6 +36,9 @@
 	  <button class="btn" id="save-md" onclick="saveButton(<%== $i %>)">
 	      Speichern
 	   </button>
+	   <button class="btn" id="cancel-md" onclick="cancel(<%== $i %>)">
+	      Abbrechen
+	   </button>
 	</div>
 	<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
 </div>
@@ -78,14 +81,20 @@
 		toggleEditor(id, 0);
 	}
 	
+	function cancel(id) {
+		toggleEditor(id, 0);
+		$(editId).find('textarea').val("");
+	}
+	
 	function toggleEditor(id, open) {
 		var editId = "#edit" + id;
 		var children = $(editId).children(".wmd-panel");
 		var hidden = $(children).is(":hidden");
+		// open on edit
 		if(open == 1 && hidden == true) {
 			children.slideToggle(800);
 			getEditData(id, $(editId).find('textarea'));
-			
+		// close on save or cancel		
 		} else if(open == 0 && hidden == false) {
 			children.slideToggle(800);
 		}
