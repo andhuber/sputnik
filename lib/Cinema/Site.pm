@@ -103,7 +103,7 @@ sub startup {
   $r->get('/news/edit')->to('news#edit');
   $r->get('/news/edit/:id')->to('news#editGet');
   $r->post('/news/edit/:id')->to('news#editPost');
-  $r->route('/news/create')->to('news#create');
+  $r->post('/news/create')->to('news#create');
   $r->route('/news/delete/:id')->to('news#delete');
   $r->route('/news/publish/:id')->to('news#publish');
 

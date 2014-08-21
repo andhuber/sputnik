@@ -73,7 +73,17 @@ sub editPost {
 
 sub create {
   my $self = shift;
-  $self->render();
+  my $srv = new Cinema::Service::NewsService();
+  
+  my $jsondata = $self->req->json;
+  if(defined $self->user) {
+	$jsondata->{"author"} = $self->user->fullname;
+  }
+  else {
+	$jsondata->{"author"} = 'Cheffe';
+  }
+  $srv->insert($jsondata);
+  $self->render(json => 'ok');
 }
 
 sub delete {

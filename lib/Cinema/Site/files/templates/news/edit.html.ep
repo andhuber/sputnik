@@ -8,6 +8,9 @@
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
 %== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
 
+<div id="addNews">
+	<button  onclick="create()">+++ Create News +++</button>
+</div>
 
 <div id="newsList">
 % for my $news (@$list) {
@@ -25,6 +28,8 @@
 	
 	<div id="edit<%== $news->{'id'} %>">
 	</div>
+	
+	<br/>
 % }
 </div>
 

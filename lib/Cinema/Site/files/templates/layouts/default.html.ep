@@ -40,7 +40,7 @@
       <li><a href="<%== url_for('/members/news/create') %>" class="small secondary button expand"> Create News </a></li>
 
       <li><a href="<%== url_for('/news/edit') %>"> Edit News </a></li>
-  	  <li><a href="<%== url_for('/news/create') %>"> Create News </a></li>
+  	  <!--  li><a href="<%== url_for('/news/create') %>"> Create News </a></li-->
   	</ul>
     </div>  
     </div>
