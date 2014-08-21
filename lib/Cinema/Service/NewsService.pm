@@ -7,6 +7,7 @@ use DBIx::Custom;
 use Cinema::Service::DbHelper;
 use Cinema::Domain::NewsEntry;
 use namespace::autoclean; 
+use DateTime;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
 				default => sub { shift->__get_db_handle() }, );
@@ -58,8 +59,9 @@ sub update {
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
 	my $body_markdown = $pieceOfNews->{"body_markdown"};
+	my $timestamp = DateTime->now(time_zone=>'local');
 	
-	$self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown},
+	$self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown, modified_time => $timestamp},
 	    table => 'news',
 	    where => {id => $id},
 	);

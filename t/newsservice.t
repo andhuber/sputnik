@@ -26,8 +26,8 @@ is( $res->{'id'}, "12", 'news id returns correct value');
 
 # 9. update
 $news = { "title" => "neuerTitel", "author" => "neuerAutor", "body" => "neuerBody"};
-$srv->update(10, $news);
-$res = $srv->show(10);
+$srv->update(1, $news);
+$res = $srv->show(1);
 is( $res->{'title'}, "neuerTitel", 'entry with given id has been updated correctly');
 
 # 10. delete
