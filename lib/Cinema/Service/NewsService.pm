@@ -86,6 +86,15 @@ sub publish {
 	);
 }
 
+sub unpublish {
+	my $self = shift;
+	my $id = shift;
+	$self->dbi->update({published => 0},
+	    table => 'news',
+	    where => {id => $id},
+	);
+}
+
 sub list {
 	my $self = shift;
 	my $maxCount = ~0;

@@ -76,12 +76,30 @@ sub create {
   $self->render();
 }
 
-
 sub delete {
   my $self = shift;
-  $self->render();
+  my $id = $self->param('id');
+  my $srv = new Cinema::Service::NewsService();
+  $srv->delete($id);
+  $self->render(json => 'ok');
 }
 
+sub publish {
+  my $self = shift;
+  my $id = $self->param('id');
+  
+  my $jsondata = $self->req->json;
+  my $doPublish = $jsondata-> {'publish'};
+  my $srv = new Cinema::Service::NewsService();
+  
+  if($doPublish == 1) {
+  	$srv->publish($id);
+  } else {
+  	$srv->unpublish($id);
+  }
+  
+  $self->render(json => 'ok');
+}
 
 
 1;

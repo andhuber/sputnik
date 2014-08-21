@@ -105,6 +105,7 @@ sub startup {
   $r->post('/news/edit/:id')->to('news#editPost');
   $r->route('/news/create')->to('news#create');
   $r->route('/news/delete/:id')->to('news#delete');
+  $r->route('/news/publish/:id')->to('news#publish');
 
   $members_only->route('/news/edit')->to('news#edit');
   $members_only->route('/news/create')->to('news#create');

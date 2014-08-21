@@ -14,11 +14,11 @@
 	<div id="ad<%== $news->{'id'} %>"><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');">Edit</a>
 	% if($news->{'published'} == 0) {
-	<a href="#">Publish</a>
+	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)">Publish</a>
 	% } else {
-	<a href="#">Unpublish</a>
+	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)">Unpublish</a>
 	% }
-	<a href="#">Delete</a>
+	<a href="#" onclick="deleteEntry(<%== $news->{'id'} %>)">Delete</a>
 	<br/>
 	<%== $news->{'body'} %> 
 	</div>
