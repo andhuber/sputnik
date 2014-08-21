@@ -30,7 +30,6 @@ sub show() {
 	my $result = $self->dbi->model('news')->select(where => $where);
 	my $row = $result->fetch_hash_one;
 
-	#TODO -> $row in Newsentry Object	
 	return $row;
 };
 
@@ -122,9 +121,16 @@ sub list {
 		
 		push @newsList, $row;
 	}
+	
+	@newsList = sort { fetchTimestamp($b) cmp fetchTimestamp($a) } @newsList;
 	return @newsList;
 } 
 
+sub fetchTimestamp {
+	my $obj = shift;
+	my $timestamp = $obj->{'modified_time'} // $obj->{'created_time'};
+	return $timestamp; 
+}
 
 $ENV{DBIX_CUSTOM_DEBUG} = 1;
 1;
