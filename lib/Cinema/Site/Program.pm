@@ -20,7 +20,7 @@ sub __lazy_load_service {
 sub viewCurrentWeek {
   my $self = shift;
   
-  # program from now to next thursday -> use friday becase end is exclusive
+  # program from now to next thursday -> use friday because end is exclusive
   my $desired_day = 5;
   my $date_now = DateTime->today();
   my $date_th = DateTime->today();
