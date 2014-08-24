@@ -23,11 +23,16 @@ sub viewCurrentWeek {
   # program from now to next thursday -> use friday because end is exclusive
   my $desired_day = 5;
   my $date_now = DateTime->today();
-  my $date_th = DateTime->today();
-  $date_th->add( days=>($date_th->day_of_week ) % 7 );
+  my $date_thursday = DateTime->today();
+  if ( $date_thursday->day_of_week < $desired_day ) {
+	  $date_thursday->add( days=>(5 - $date_thursday->day_of_week) );
+  }
+  else {
+	  $date_thursday->add( days=>(7 - ($date_thursday->day_of_week % 5)) );
+  }
    
   my $srv = $self->__lazy_load_service();
-  my @showlist = $srv->list($date_now, $date_th);
+  my @showlist = $srv->list($date_now, $date_thursday);
   
   my @reslist;
   my $cur_day = '';
