@@ -51,53 +51,51 @@ sub startup {
     'session_key' => 'dfDRrterweerewrffw',
     'load_user' => sub { 
     	my ($ctl, $uid) = @_;
-    	unless ( $self->userService ) {
-    		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
-    		$self->userService( $srv );
+    	unless ( $ctl->app->userService ) {
+    		my $srv = new Cinema::Service::UserService( dbi => $ctl->app->dbi );
+    		$ctl->app->userService( $srv );
     	}
-    	my $user = $self->userService->get( user_id=>$uid );
+    	my $user = $ctl->app->userService->get( user_id=>$uid );
     	return $user; },
     'validate_user' => sub { 
 		my ($ctl, $username, $password, $extradata) = @_;
-    	unless ( $self->userService ) {
-    		my $srv = new Cinema::Service::UserService( dbi => $self->dbi );
-    		$self->userService( $srv );
+    	unless ( $ctl->app->userService ) {
+    		my $srv = new Cinema::Service::UserService( dbi => $ctl->app->dbi );
+    		$ctl->app->userService( $srv );
     	}
-		my $user = $self->userService->auth_login( $username, $password );
+		my $user = $ctl->app->userService->auth_login( $username, $password );
 		return $user->user_id if defined $user;
-		return undef; },
-    'current_user_fn' => 'user', # compatibility with old code
+		return undef; }
   });
   
   # Documentation browser under "/perldoc"
-  $self->plugin('PODRenderer');
+#  $self->plugin('PODRenderer');
   $self->plugin('Notifications' => {'Humane' => {base_class => 'libnotify'}} );
 
   # Router
+  # =========================================
   # public routes
   my $r = $self->routes;
   
   # private routes - auth needed
-  my $members_only = $r->route('/members')->to(cb => sub {
+  my $auth_bridge = $r->bridge('/members')->to(cb => sub {
     my $self = shift;
     $self->app->log->info('protected ressource called, user has auth: ' 
     		.$self->is_user_authenticated );
     $self->redirect_to('/login') and return 0 unless($self->is_user_authenticated);
     return 1;
   });
- 
-  # default test route - to be deleted
-  $r->get('/welcome')->to('example#welcome');
-  
+
   # Normal route to controller
   $r->get('/')->to('homepage#index');
   $r->get('/contact')->to('homepage#impressum');
   $r->get('/cinema')->to('homepage#cinema');
   $r->get('/maps')->to('homepage#maps');
   $r->get('/prices')->to('homepage#prices');
+  $r->get('/logout')->to('admin#logout');
   $r->route('/login')->via('GET','POST')->to('admin#login');
-  $r->route('/admin')->to('admin#admin');
-  $r->route('/admin/update')->to('admin#updateDB');
+  $r->get('/admin')->to('admin#admin');
+  $r->get('/admin/updatedb')->to('admin#updateDB');
   
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff
@@ -109,13 +107,17 @@ sub startup {
   $r->route('/news/delete/:id')->to('news#delete');
   $r->route('/news/publish/:id')->to('news#publish');
 
-  $members_only->route('/news/edit')->to('news#edit');
-  $members_only->route('/news/create')->to('news#create');
-  $members_only->route('/news/delete/:id')->to('news#delete');
+  $r->get('/test/news/edit')->to('news#edit');
+  $auth_bridge->route('news/edit')->to('news#edit');
+  #$auth_bridge->route('news/edit')->to(controller => 'news2', action => 'edit');
+  #$auth_bridge->route('news/create')->to('news#create');
+  #$auth_bridge->route('news/delete/:id')->to('news#delete');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/program')->to('program#viewCurrentWeek');
+
 }
 
+$ENV{MOJO_BASE_DEBUG} = 1;
 1;
