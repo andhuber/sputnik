@@ -44,6 +44,26 @@ sub prices {
   $self->render();
 }
 
+sub operations {
+  my $self = shift;
+  $self->render();
+}
+
+sub updateDB {
+  my $self = shift;
+ 
+ my $output;
+  # call python /tools/cinetixx/main.py here
+  open (EXEC, '-|',  
+  	"python " .  $self->app->home . "/../../../tools/cinetixx/main.py")
+  	or $output = "can't execute script: $!";
+  
+  while(my $line = <EXEC>) {
+  	$output .= $line;
+  }
+  $self->render(json => $output);
+}
+
 
 # user login formular
 sub login {
