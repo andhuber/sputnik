@@ -16,10 +16,10 @@
 % for my $news (@$list) {
 	<div id="ad<%== $news->{'id'} %>"><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');">Edit</a>
-	% if($news->{'published'} == 0) {
-	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)">Publish</a>
-	% } else {
+	% if ($news->{'published'}) {
 	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)">Unpublish</a>
+	% } else {
+	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)">Publish</a>
 	% }
 	<a href="#" onclick="deleteEntry(<%== $news->{'id'} %>)">Delete</a>
 	<br/>

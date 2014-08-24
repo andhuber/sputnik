@@ -1,4 +1,4 @@
-package Cinema::Site::Homepage;
+package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
 use Cinema::Service::UserService;
 
@@ -8,6 +8,7 @@ sub updateDB {
  
   my $output;
   # call python /tools/cinetixx/main.py here
+  # todo: update path to script later on to be included in web-app
   open (EXEC, '-|',  
   	"python " .  $self->app->home . "/../../../tools/cinetixx/main.py")
   	or $output = "can't execute script: $!";
@@ -51,7 +52,7 @@ sub login {
   }
   
   # store user in session and send back to "from" if set
-  $self->notify(success => 'Welcome '.$self->user->fullname.'!' );
+  $self->notify(success => 'Welcome '.$self->current_user->fullname.'!' );
   #$self->session->{id} = $user->user_id;
   #$self->session->{login} = $user->login;
   #$self->session->{user} = $user;
@@ -66,7 +67,7 @@ sub logout {
   my $self = shift;
   $self->session( expires => 1 );
   $self->notify(success => 'Goodbye' );
-  $self->redirect_to( $self->home_page );
+  $self->redirect_to('/');
 }
 
 

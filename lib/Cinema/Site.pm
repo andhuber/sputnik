@@ -101,17 +101,19 @@ sub startup {
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/news')->to('news#viewLatest');
   $r->get('/news/edit')->to('news#edit');
-  $r->get('/news/edit/:id')->to('news#editGet');
-  $r->post('/news/edit/:id')->to('news#editPost');
+  $r->get('/news/edit/:id')->to('news#get_item');
+  $r->post('/news/edit/:id')->to('news#edit_item');
   $r->post('/news/create')->to('news#create');
-  $r->route('/news/delete/:id')->to('news#delete');
-  $r->route('/news/publish/:id')->to('news#publish');
+  $r->route('/news/delete/:id')->to('news#delete_item');
+  $r->post('/news/publish/:id')->to('news#publish');
 
-  $r->get('/test/news/edit')->to('news#edit');
-  $auth_bridge->route('news/edit')->to('news#edit');
-  #$auth_bridge->route('news/edit')->to(controller => 'news2', action => 'edit');
-  #$auth_bridge->route('news/create')->to('news#create');
-  #$auth_bridge->route('news/delete/:id')->to('news#delete');
+  # setup all news route with auth for RESTful service
+  $auth_bridge->get('news')->to('news#edit');
+  $auth_bridge->get('news/:id')->to('news#get_item');
+  $auth_bridge->post('news/:id')->to('news#edit_item');
+  $auth_bridge->delete('news/:id')->to('news#delete_item');
+  $auth_bridge->route('news/create')->via('POST','PUT')->to('news#create');
+  $auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff

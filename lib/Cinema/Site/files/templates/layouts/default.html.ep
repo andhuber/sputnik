@@ -41,6 +41,9 @@
 
       <li><a href="<%== url_for('/news/edit') %>"> Edit News </a></li>
   	  <li><a href="<%== url_for('/admin') %>"> Admin Area </a></li>
+  	  % if ( $self->is_user_authenticated ) {
+  	  <li><a href="<%== url_for('/logout') %>"> Logout </a></li>
+  	  % }
   	</ul>
     </div>  
     </div>

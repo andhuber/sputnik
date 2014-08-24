@@ -6,22 +6,29 @@ use Mojo::Message::Request;
 use Mojo::JSON qw(decode_json);
 use HTML::Restrict;
 
+
+has newsService => sub { 
+		new Cinema::Service::NewsService( dbi => shift->app->dbi )
+	};
+
+
 # This action will render a template
 sub viewLatest {
-  my $self = shift;
-  my $srv = new Cinema::Service::NewsService();
-  my @newsList = $srv->list(10);
-  # Render template "news/viewLatest.html.ep" with message
-  $self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
-  $self->stash( list => \@newsList );
-  $self->render();
+	my $self = shift;
+	my @newsList = $self->newsService->list(10);
+	# Render template "news/viewLatest.html.ep" with message
+	$self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
+	$self->stash( list => \@newsList );
+	$self->render();
 }
 
-# render edit.html.ep
+
+# render edit_list.html.ep
 sub edit {
 	my $self = shift;
-	my $srv = new Cinema::Service::NewsService();
-	my @newsList = $srv->list();
+	$self->app->log->info('edit news called - listing all news');
+	
+	my @newsList = $self->newsService->list();
 	
 	# iterate over list and shorten entries
 	my $cropAt = 30;
@@ -43,21 +50,25 @@ sub edit {
 	$self->render();
 }
 
-sub editGet {
+# render json data
+sub get_item {
 	my $self = shift;
 	my $id = $self->param('id');
-	my $srv = new Cinema::Service::NewsService();
-	my @list = $srv->show($id);
+	$self->render(text => "item not found", status => 404) unless defined ($id);
+	
+	my @list = $self->newsService->show($id);
 	my $pieceOfNews = $list[0];
 	
 	$self->app->log->info("editGet called, rendering entry with id " . $id);
-	$self->render(json => $pieceOfNews);
+	$self->render(json => $pieceOfNews );
 }
 
+
 # render json data
-sub editPost {
+sub edit_item {
 	my $self = shift;
 	my $id = $self->param('id');
+	$self->render(text => "item not found", status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
 	if(defined $self->user) {
@@ -68,55 +79,58 @@ sub editPost {
 	}
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
-	
-	my $srv = new Cinema::Service::NewsService();
-	$srv->update($id, $jsondata);
+	$self->newsService->update($id, $jsondata);
 	$self->render(json => 'ok');
 }
 
+
 sub create {
-  my $self = shift;
-  my $srv = new Cinema::Service::NewsService();
+	my $self = shift;
   
-  my $jsondata = $self->req->json;
-  if(defined $self->user) {
-	$jsondata->{"author"} = $self->user->fullname;
-  }
-  else {
-	$jsondata->{"author"} = 'Cheffe';
-  }
-  $self->app->log->info("create called, creating new entry");
-  $srv->insert($jsondata);
-  $self->render(json => 'ok');
+	my $jsondata = $self->req->json;
+	if(defined $self->user) {
+		$jsondata->{"author"} = $self->user->fullname;
+	}
+	else {
+		$jsondata->{"author"} = 'Cheffe';
+	}
+	$self->app->log->info("create called, creating new entry");
+	$self->newsService->insert($jsondata);
+	$self->render(json => 'ok');
 }
+
 
 sub delete {
-  my $self = shift;
-  my $id = $self->param('id');
-  my $srv = new Cinema::Service::NewsService();
+	my $self = shift;
+	my $id = $self->param('id');
   
-  $self->app->log->info("delete called, deleting entry with id " . $id);
-  $srv->delete($id);
-  $self->render(json => 'ok');
+	$self->app->log->info("delete called, deleting entry with id " . $id);
+	$self->newsService->delete($id);
+	$self->render(json => 'ok');
 }
 
+
 sub publish {
-  my $self = shift;
-  my $id = $self->param('id');
+	my $self = shift;
+	my $id = $self->param('id');
+	my $doPublish = 0;
+    if ( defined $self->param('publish') ) {
+    	$doPublish = 1 if ( lc($self->param('publish')) eq 'true' );
+    }
+    else {
+		my $jsondata = $self->req->json;
+		$doPublish = $jsondata-> {'publish'};
+    }
   
-  my $jsondata = $self->req->json;
-  my $doPublish = $jsondata-> {'publish'};
-  my $srv = new Cinema::Service::NewsService();
+	if($doPublish == 1) {
+  		$self->app->log->info("pubishing entry with id " . $id);
+  		$self->newsService->publish($id);
+	} else {
+		$self->app->log->info("unpubishing entry with id " . $id);
+		$self->newsService->unpublish($id);
+	}
   
-  if($doPublish == 1) {
-  	$self->app->log->info("pubishing entry with id " . $id);
-  	$srv->publish($id);
-  } else {
-  	$self->app->log->info("unpubishing entry with id " . $id);
-  	$srv->unpublish($id);
-  }
-  
-  $self->render(json => 'ok');
+	$self->render(json => 'ok');
 }
 
 

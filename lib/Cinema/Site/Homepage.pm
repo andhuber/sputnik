@@ -1,6 +1,5 @@
 package Cinema::Site::Homepage;
 use Mojo::Base 'Mojolicious::Controller';
-use Cinema::Service::UserService;
 
 
 # This action will render the main index page
