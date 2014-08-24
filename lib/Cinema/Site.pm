@@ -95,9 +95,9 @@ sub startup {
   $r->get('/cinema')->to('homepage#cinema');
   $r->get('/maps')->to('homepage#maps');
   $r->get('/prices')->to('homepage#prices');
-  $r->route('/login')->via('GET','POST')->to('homepage#login');
-  $r->route('/admin')->to('homepage#admin');
-  $r->route('/admin/update')->to('homepage#updateDB');
+  $r->route('/login')->via('GET','POST')->to('admin#login');
+  $r->route('/admin')->to('admin#admin');
+  $r->route('/admin/update')->to('admin#updateDB');
   
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff

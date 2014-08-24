@@ -4,5 +4,5 @@
 /.includepath
 /.project
 /perl5
-
+*.pyc
 /Build
