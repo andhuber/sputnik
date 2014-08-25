@@ -94,8 +94,11 @@ sub startup {
   $r->get('/prices')->to('homepage#prices');
   $r->get('/logout')->to('admin#logout');
   $r->route('/login')->via('GET','POST')->to('admin#login');
+
+
   $r->get('/admin')->to('admin#admin');
   $r->get('/admin/updatedb')->to('admin#updateDB');
+
   
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff
