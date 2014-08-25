@@ -5,17 +5,8 @@ use DbModel -base;
 
 has table => 'show';
 
-# all fields in this table
+# all keys in this table
 has primary_key => 'id';
-has movie_id => 'movie_id';
-has startTime => 'starttime';
-has version => 'version';
-has kino_id => 'auditorium_id';
-#has title => 'title';
-#has director => 'director';
-#has cast => 'cast';
-#has country => 'country';
-#has year => 'year';
 
 # join to get all data from related tables with column list below
 has join => sub { [ 'left outer join auditorium on show.auditorium_id = auditorium.id',
@@ -26,5 +17,10 @@ has join => sub { [ 'left outer join auditorium on show.auditorium_id = auditori
 has list_column => sub { [ { show => [ 'id', 'movie_id', 'starttime', 'version']},
 		{auditorium => [ 'name' ]},
 		{movie => [ 'title', 'director', 'cast', 'country', 'year']} ] };
-    
+
+has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'starttime', 'version']},
+		{auditorium => [ 'name' ]},
+		{movie => [ 'title', 'originalTitle', 'director', 'cast', 'country', 'year', 'descriptionShort', 
+			'descriptionLong', 'rating', 'durationMinutes', 'genre', 'producer', 'distributor', 
+			'trailerLink', 'website' ]} ] };
 1;

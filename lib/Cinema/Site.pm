@@ -97,6 +97,9 @@ sub startup {
   $r->get('/admin')->to('admin#admin');
   $r->get('/admin/updatedb')->to('admin#updateDB');
   
+  # load bianry images from our db
+  $r->get('/m-image/:id')->to('program#get_image');
+  
   # news system - view
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/news')->to('news#viewLatest');
@@ -118,8 +121,12 @@ sub startup {
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/program')->to('program#viewCurrentWeek');
+  $r->get('/program/show/:id')->to('program#view_show');
+  $r->get('/program/movie/:id')->to('program#view_movie');
 
 }
 
-$ENV{MOJO_BASE_DEBUG} = 1;
+
+#$ENV{MOJO_BASE_DEBUG} = 1;
+
 1;

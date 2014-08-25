@@ -1,4 +1,5 @@
-use Test::More tests => 6;
+use Test::More tests => 16;
+use DateTime;
 
 use_ok( 'Cinema::Service::ProgramService' );
 use_ok( 'Cinema::Domain::Movies::Movie' );
@@ -7,6 +8,24 @@ use_ok( 'Cinema::Domain::Movies::Show' );
 my $srv = new Cinema::Service::ProgramService();
 ok( $srv, 'new program service created');
 
-my @result = $srv->list();
+# list all
+# list all from today
+
+# list from today for next X days
+my @result = $srv->list( DateTime->today(), DateTime->today()->add(days=>4) );
 isnt( @result, undef, 'result defined' );
 ok( (scalar @result) > 0, 'no empty result set' );
+
+my $movie = $srv->item_movie(250);
+ok( $movie, 'get movie 250');
+is( $movie->id, 250, 'get movie id 250 ok');
+isnt( $movie->title, undef, 'get movie title ok');
+isnt( $movie->duration, undef, 'get show duration ok');
+
+my $show = $srv->item_show(520);
+ok( $show, 'get show 520');
+is( $show->id, 520, 'get show id 520 ok');
+isnt( $show->start_time, undef, 'get show start time ok');
+isnt( $show->movie->title, undef, 'get show title ok');
+isnt( $show->movie->duration, undef, 'get show duration ok');
+isnt( $show->kino, undef, 'get kino name ok');

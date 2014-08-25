@@ -1,0 +1,70 @@
+% layout 'default';
+% title 'Filmdetails - '.$movie->title;
+
+<div class="row"><div class="column-12"><h2>Das Programm dieser Woche</h2></div></div>
+
+<a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a>
+
+<div id="prgmovie">
+  <div class="row header">
+    <div class="small-12 columns"><h3><%= $movie->title %></h3></div>
+  </div>
+  <div class="row">
+  % if ( $movie->image_url ) {
+    <span class='small-3 columns'><img src="<%= $movie->image_url->[0] %>" alt="Filmfoto"/></span>
+    <span class='small-9 columns'><%= $movie->longDesc %></span>
+  % } else {
+    <span class='small-12 columns'><%= $movie->longDesc %></span>
+  % }
+  </div>
+
+  % if ( defined $movie->website ) {
+    <a href="<%= $movie->website %>" target="_blank">direkt zum Film &gt;&gt;&gt;</a>
+  % } elsif ( defined $movie->trailer )  {
+	<a href="<%= $movie->trailer %>" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>
+  % }
+  <hr/>
+  % if ( $movie->genre ) {
+  <div class="row">
+    <div class="small-3 columns">Genre:</div>
+    <div class="small-9 columns"><%= $movie->genre %></div>
+  </div>
+  % }
+  % if ( $movie->cast ) {
+  <div class="row">
+    <div class="small-3 columns">Darsteller:</div>
+    <div class="small-9 columns"><%= $movie->cast %></div>
+  </div>
+  % }
+  % if ( $movie->director ) {
+  <div class="row">
+    <div class="small-3 columns">Regie:</div>
+    <div class="small-9 columns"><%= $movie->director %></div>
+  </div>
+  % }
+  % if ( $movie->country ) {
+  <div class="row">
+    <div class="small-3 columns">Land:</div>
+    <div class="small-9 columns"><%= $movie->country %></div>
+  </div>
+  % }
+  % if ( $movie->year ) {
+  <div class="row">
+    <div class="small-3 columns">Jahr:</div>
+    <div class="small-9 columns"><%= $movie->year %></div>
+  </div>
+  % }
+  % if ( $movie->duration ) {
+  <div class="row">
+    <div class="small-3 columns">Länge:</div>
+    <div class="small-9 columns"><%= $movie->duration %> Min</div>
+  </div>
+  % }
+  % if ( $movie->rating ) {
+  <div class="row">
+    <div class="small-3 columns">FSK:</div>
+    <div class="small-9 columns"><%= $movie->rating %></div>
+  </div>
+  % }
+</div>
+<a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a>

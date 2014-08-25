@@ -1,6 +1,5 @@
 package Cinema::Service::ProgramService;
 
-use TryCatch;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
 
@@ -25,7 +24,7 @@ sub __get_db_handle() {
 }
 
 
-sub list {
+sub list() {
 	my $self = shift;
 	my $start_date = shift;
 	my $end_date = shift;
@@ -51,16 +50,13 @@ sub list {
 	while ( $row = $result->fetch_hash ) {
 		my $movie = Cinema::Domain::Movies::Movie->new(
 				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'},
-				director => $row->{'movie.director'},
-				cast => $row->{'movie.cast'},
-				country => $row->{'movie.country'},
-				year => $row->{'movie.year'}
+				title => $row->{'movie.title'}
 		);
+		$movie->set_database_hash( $row );
 		my $show = Cinema::Domain::Movies::Show->new(
 				id => $row->{'show.id'},
 				movie_id => $row->{'show.movie_id'}, 
-				start_time => $row->{'show.starttime'},
+				startTime => $row->{'show.starttime'},
 				version => $row->{'show.version'},
 				kino => $row->{'auditorium.name'},
 				movie => $movie
@@ -70,6 +66,95 @@ sub list {
 	}
 	return @showList;
 } 
+
+
+sub item_show() {
+	my $self = shift;
+	my $sid = shift;
+	return undef unless (defined $sid);
+		
+	my $where = $self->dbi->where();
+	my $param = { 
+		showid => $sid
+    };
+	$where->clause( ['and', 'show.id >= :showid', 'show.cancelled is null'] );
+	$where->param( $param );	
+	
+	my $show_model = $self->dbi->model('show');
+	my $result = $show_model->select( 
+			column => $show_model->detail_column,
+			where => $where );
+	
+	# get result as an hash
+	my $show;
+	my $row;
+	if ( $row = $result->fetch_hash_one ) {
+		my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'show.movie_id'},
+				title => $row->{'movie.title'}
+		);
+		$movie->set_database_hash( $row );
+		
+		$show = Cinema::Domain::Movies::Show->new(
+				id => $row->{'show.id'},
+				movie_id => $row->{'show.movie_id'}, 
+				startTime => $row->{'show.starttime'},
+				version => $row->{'show.version'},
+				kino => $row->{'auditorium.name'},
+				movie => $movie
+		);
+		$show->timezone( $self->timezone );
+	}
+	return $show;
+}
+
+
+sub item_movie() {
+	my $self = shift;
+	my $mid = shift;
+	return undef unless (defined $mid);
+		
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select(
+			where => {'movie.id' => $mid } );
+	
+	my $movie;
+	my $row;
+	if ( $row = $result->fetch_hash_one ) {
+		$movie = Cinema::Domain::Movies::Movie->new($row);
+	}
+	
+	$row = undef;
+	$result = undef;
+	if ( defined $movie ) {
+		$result = $movie_model->select(
+				column => $movie_model->image_column,
+				where => {'movie.id' => $mid } );
+		while ( $row = $result->fetch_hash ) {
+			my $url = $row->{'image.linkUrl'};
+			my $mime = $row->{'image.mimetype'};
+			my $logo = $row->{'image.isLogo'};
+			
+			if ( defined $url && length($url) > 0 ) {
+				if ( $logo ) {
+					$movie->logo_url( $url );
+				}
+				else {
+					push $movie->image_url, $url;
+				}
+			}
+		}
+	}
+	return $movie;
+}
+
+
+sub shows_for_movie() {
+	my $self = shift;
+	my $mid = shift;
+	
+	return undef;
+}
 
 
 $ENV{DBIX_CUSTOM_DEBUG} = 1;
