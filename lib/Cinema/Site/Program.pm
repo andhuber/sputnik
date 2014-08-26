@@ -4,17 +4,10 @@ use DateTime;
 use Cinema::Service::ProgramService;
 
 
-has 'programService';
+has programService => sub { 
+		new Cinema::Service::ProgramService( dbi => shift->app->dbi )
+	};
 
-
-sub __lazy_load_service {
-	my $self = shift;
-   	unless ( $self->programService ) {
-   		my $srv = new Cinema::Service::ProgramService( dbi => $self->app->dbi );
-   		$self->programService( $srv );
-   	}
-   	return $self->programService
-}
 
 # This action will render a template
 sub viewCurrentWeek {
@@ -30,9 +23,9 @@ sub viewCurrentWeek {
   else {
 	  $date_thursday->add( days=>(7 - ($date_thursday->day_of_week % 5)) );
   }
-   
-  my $srv = $self->__lazy_load_service();
-  my @showlist = $srv->list($date_now, $date_thursday);
+  
+  $self->app->log->debug('show program from '.$date_now.' to '.$date_thursday ); 
+  my @showlist = $self->programService->list($date_now, $date_thursday);
   
   my @reslist;
   my $cur_day = '';
@@ -63,5 +56,35 @@ sub viewCurrentWeek {
   $self->stash( list => \@reslist );
   $self->render();
 }
+
+
+sub view_show() {
+	my $self = shift;
+	my $sid = $self->param('id');
+	
+	$self->app->log->debug('show details for show '.$sid ); 
+	my $show = $self->programService->get_show($sid);
+	$self->stash( show => $show );
+	$self->render();
+}
+
+
+sub view_movie() {
+	my $self = shift;
+	my $mid = $self->param('id');
+	
+	$self->app->log->debug('show details for movie '.$mid ); 
+	my $movie = $self->programService->item_movie($mid);
+	$self->stash( movie => $movie );
+	$self->render();
+}
+
+
+sub get_image() {
+	my $self = shift;
+	my $mid = $self->param('id');
+	
+}
+
 
 1;

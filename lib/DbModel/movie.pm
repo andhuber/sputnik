@@ -4,21 +4,19 @@ use DbModel -base;
 #use Cinema::DbModel -base;
 
 has table => 'movie';
-
 has primary_key => 'id';
-has title => 'title';
-has original_title => 'originalTitle';
-has short_descr => 'descriptionShort';
-has long_descr => 'descriptionLong';
-has genre => 'genre';
-has year => 'year';
-has cast => 'cast';
-has country => 'country';
-has director => 'director';
-has durationMinutes => 'durationMinutes';
-has website => 'website';
-has trailer_link => 'trailerLink';
-has producer => 'producer';
-has rating => 'rating';
-  
+
+# join to get all data from related tables with column list below
+has join => sub { [ 'left outer join image on movie.id = image.movie_id',
+	'left outer join show on movie.id = show.movie_id',
+	'left outer join auditorium on show.auditorium_id = auditorium.id',
+	 ] };
+
+
+has image_column =>  sub { [ {movie => [ 'id' ]},
+		{image => [ 'isLogo', 'linkUrl', 'mimetype' ]} ] };
+
+has show_list_column => sub { [ {movie => [ 'id' ]},
+		{auditorium => [ 'name' ]},
+		{show => [ 'id', 'movie_id', 'starttime', 'version']},]};
 1;
