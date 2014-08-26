@@ -37,7 +37,6 @@
   
       <ul class="side-nav small-offset-1 small-9">  
       <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
-      <!--  li><a href="<%== url_for('/members/news/create') %>" class="small secondary button expand"> Create News </a></li-->
 
       <li><a href="<%== url_for('/news/edit') %>"> Edit News </a></li>
   	  <li><a href="<%== url_for('/admin') %>"> Admin Area </a></li>
@@ -45,6 +44,10 @@
   	  <li><a href="<%== url_for('/logout') %>"> Logout </a></li>
   	  % }
   	</ul>
+  	
+  	<%= include 'layouts/nav_menu' %>
+  
+  	
     </div>  
     </div>
     

@@ -1,0 +1,13 @@
+%= memorize main => begin 
+  % my @pages = $self->app->pagesService->list();
+  <ul class="side-nav small-offset-1 small-9">
+      <li class="nav-header">Navigation</li>
+      % for my $page (@pages) {
+        <li>
+          %= tag a => href => "/show" . $page->{"url"} => begin
+            %= $page->{"title"}
+          % end
+        </li>
+      % }
+    </ul>
+% end

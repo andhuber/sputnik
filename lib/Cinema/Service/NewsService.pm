@@ -21,7 +21,7 @@ sub __get_db_handle() {
 }
 
 
-sub show() {
+sub show {
 	my $self = shift;
 	my $id = shift;
 	my $where = $self->dbi->where;

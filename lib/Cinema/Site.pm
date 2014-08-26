@@ -9,6 +9,7 @@ use File::ShareDir 'dist_dir';
 
 use Cinema::Service::DbHelper;
 use Cinema::Service::UserService;
+use Cinema::Service::PagesService;
 use strict;
 use warnings;
 
@@ -19,7 +20,7 @@ our $VERSION = '0.1';
 # database handle - initialized on startup
 has 'dbi';
 has 'userService';
-
+has 'pagesService';
 
 # This method will run once at server start
 sub startup {
@@ -43,7 +44,8 @@ sub startup {
   my $dbi = Cinema::Service::DbHelper::get_db_handle;
   $self->dbi($dbi);
   
-  
+ $self->pagesService( new Cinema::Service::PagesService(dbi => $dbi));
+
   # Authentication - uses UserService to check/load user
   # lazy load UserService
   $self->plugin('authentication' => {
@@ -71,6 +73,7 @@ sub startup {
   # Documentation browser under "/perldoc"
 #  $self->plugin('PODRenderer');
   $self->plugin('Notifications' => {'Humane' => {base_class => 'libnotify'}} );
+  $self->plugin( 'Memorize' );
 
   # Router
   # =========================================
@@ -88,13 +91,14 @@ sub startup {
 
   # Normal route to controller
   $r->get('/')->to('homepage#index');
-  $r->get('/contact')->to('homepage#impressum');
+  #$r->get('/contact')->to('homepage#impressum');
   $r->get('/cinema')->to('homepage#cinema');
   $r->get('/maps')->to('homepage#maps');
   $r->get('/prices')->to('homepage#prices');
   $r->get('/logout')->to('admin#logout');
   $r->route('/login')->via('GET','POST')->to('admin#login');
 
+  $r->get('/show/:url')->to('pages#show');
 
   $r->get('/admin')->to('admin#admin');
   $r->get('/admin/updatedb')->to('admin#updateDB');
