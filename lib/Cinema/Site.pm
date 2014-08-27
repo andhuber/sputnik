@@ -125,6 +125,9 @@ sub startup {
   $auth_bridge->route('news/create')->via('POST','PUT')->to('news#create');
   $auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
   
+  $r->get('pages/edit')->to('pages#edit');
+  $auth_bridge->get('program/edit')->to('program#edit');
+  
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
   $r->get('/program')->to('program#viewCurrentWeek');

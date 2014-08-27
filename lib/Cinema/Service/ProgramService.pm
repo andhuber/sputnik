@@ -85,7 +85,7 @@ sub item_show() {
 			column => $show_model->detail_column,
 			where => $where );
 	
-	# get result as an hash
+	# get result as a hash
 	my $show;
 	my $row;
 	if ( $row = $result->fetch_hash_one ) {

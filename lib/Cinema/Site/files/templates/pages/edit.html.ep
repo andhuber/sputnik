@@ -1,0 +1,46 @@
+% layout 'default';
+% title 'Edit News';
+
+%== stylesheet url_for('/js/pagedown/pagedown.css')
+%== javascript url_for('/js/jquery-1.9.1.min.js')
+%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
+%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
+
+<div id="addPage">
+	<button  onclick="create()">+++ Create new Page +++</button>
+</div>
+
+<div id="pageList">
+<table>
+% for my $page (@$list) {
+	<tr>
+	<td id="ad<%== $page->{'id'} %>"><%== $page->{'title'} %></td>
+	
+	<td>
+		% if ($page->{'editable'}) {
+			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>');">Edit |</a>
+			% if ($page->{'published'}) {
+			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)"> Unpublish |</a>
+			% } else {
+			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)"> Publish &#160&#160&#160 |</a>
+			% }
+			<a href="#" onclick="deleteEntry(<%== $page->{'id'} %>)"> Delete </a>
+		% } else {
+			Seite nicht editierbar &#160&#160&#160&#160
+		% }
+		<a href="#" onclick="moveUp(<%== $page->{'id'} %>)">| Move one up</a>
+		<a href="#" onclick="moveDown(<%== $page->{'id'} %>)">| Move one down</a>
+		
+	</td>
+	
+	<div id="edit<%== $page->{'id'} %>">
+	</div>
+	<br/>
+% }
+
+</table>
+</div>
+
+%== javascript url_for('/js/pageEdit.js') 

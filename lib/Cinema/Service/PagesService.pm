@@ -20,7 +20,8 @@ sub __get_db_handle() {
 	return $self->dbi;
 }
 
-sub get {
+# do not touch - needed in pages#show / Site.pm for routing
+sub getByUrl {
 	my $self = shift;
 	my $url = shift;
 	my $where = $self->dbi->where;
@@ -32,24 +33,105 @@ sub get {
 	return $row;
 }
 
-sub list {
+sub getById {
+	my $self = shift;
+	my $id = shift;
+	my $result = $self->dbi->model('pages')->select(where => {id => $id} );
+	return $result->fetch_hash_one;
+}
+
+sub findIdByOrder {
+	my $self = shift;
+	my $order = shift;
+	my $result = $self->dbi->model('displayorder')->select(where => {displayorder => $order});
+	return $result->fetch_hash_one->{"page_id"};
+}
+
+sub findOrderById {
+	my $self = shift;
+	my $id = shift;
+	my $result = $self->dbi->model('displayorder')->select(where => {page_id => $id});
+	return $result->fetch_hash_one->{"displayorder"};
+}
+
+sub sortedList {
 	my $self = shift;
 	my $maxCount = ~0;
 	if ( (scalar @_) == 2 ) {
 		$maxCount = $_[1] + 1;
 	}
-	my $result = $self->dbi->model('pages')->select();
+	my $result = $self->dbi->model('displayorder')->select(append => ' order by displayorder asc' );
+	
 	my @pagesList;
 	
-	# get result as an hash
+	# get result as a hash
 	my $row;
 	while ( (--$maxCount > 0) && ($row = $result->fetch_hash) ) {
 		
 		push @pagesList, $row;
 	}
-	
 	return @pagesList;
-} 
+}
+
+sub updateOrder {
+	my $self = shift;
+	my $id = shift;
+	my $order = shift;
+	$self->dbi->update({displayorder => $order},
+	    table => 'displayorder',
+	    where => {page_id => $id}
+	);
+}
+
+sub moveDown {
+	my $self = shift;
+	my $id = shift;
+	#my $mode = shift;
+	
+	# find out current position
+	my $order = $self->findOrderById($id);
+	
+	my $entries = scalar $self->sortedList();
+	my $newOrder = $order;
+	
+	# if item is not on last position
+	if($order != $entries) {
+		$newOrder++;
+		
+		# find item on position to be occupied
+		my $otherId = $self->findIdByOrder($newOrder);
+		
+		# move item one down
+		$self->updateOrder($id, $newOrder);
+		
+		# move other item one up
+		$self->updateOrder($otherId, $order);
+	} 
+	else {
+		# rest goes one down each, start with last-but-one
+		for(my $i = $entries - 1; $i > 0; $i--) {
+			# find item on position to be occupied
+			my $loopId = $self->findIdByOrder($i);
+			$newOrder = $i;
+			$newOrder++;
+			$self->updateOrder($loopId, $newOrder);
+		}
+		
+		# last item goes to first position
+		$self->updateOrder($id, 1);
+	}
+	
+	
+	
+	# find item on position to be occupied
+	#my $otherId = $self->findIdByOrder($newOrder);
+	
+	# move item one down
+	#$self->updateOrder($id, $newOrder);
+	
+	# move other item one up
+	#$self->updateOrder($otherId, $order);
+}
 
 $ENV{DBIX_CUSTOM_DEBUG} = 1;
 1;
