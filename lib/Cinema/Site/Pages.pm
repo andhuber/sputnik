@@ -38,6 +38,38 @@ sub move {
 	$self->render(json => 'ok');
 }
 
+sub publish {
+	my $self = shift;
+	my $id = $self->param('id');
+	my $doPublish = 0;
+	
+    if ( defined $self->param('publish') ) {
+    	$doPublish = 1 if ( lc($self->param('publish')) eq 'true' );
+    }
+    else {
+		my $jsondata = $self->req->json;
+		$doPublish = $jsondata-> {'publish'};
+    }
+  
+	if($doPublish == 1) {
+  		$self->app->log->info("pubishing page with id " . $id);
+  		$self->app->pagesService->publish($id);
+	} else {
+		$self->app->log->info("unpubishing page with id " . $id);
+		$self->app->pagesService->unpublish($id);
+	}
+  
+	$self->render(json => 'ok');
+}
+
+sub delete_item {
+	my $self = shift;
+	my $id = $self->param('id');
+  
+	$self->app->log->info("delete called, deleting page with id " . $id);
+	$self->app->pagesService->delete_item($id);
+	$self->render(json => 'ok');
+}
 
 1;
 #

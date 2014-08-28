@@ -127,6 +127,12 @@ sub startup {
   
   $r->get('/pages/edit')->to('pages#edit');
   $r->post('/pages/move/:id')->to('pages#move');
+  $r->get('/pages/edit/:id')->to('pages#get_item');
+  $r->post('/pages/edit/:id')->to('pages#edit_item');
+  $r->post('/pages/create')->to('pages#create');
+  $r->route('/pages/delete/:id')->to('pages#delete_item');
+  $r->post('/pages/publish/:id')->to('pages#publish');
+  
   $auth_bridge->get('/program/edit')->to('program#edit');
   
   # program - view

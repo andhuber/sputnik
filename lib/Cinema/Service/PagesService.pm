@@ -133,7 +133,7 @@ sub update {
 	);
 }
 
-sub delete {
+sub delete_item {
 	my $self = shift;
 	my $id = shift;
 	

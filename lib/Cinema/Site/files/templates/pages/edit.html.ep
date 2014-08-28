@@ -9,22 +9,18 @@
 </div>
 
 <div id="pageList">
-<table>
 % for my $page (@$list) {
-	<tr>
-	<td id="ad<%== $page->{'id'} %>"><%== $page->{'title'} %></td>
-	
-	<td>
+	<div id="ad<%== $page->{'id'} %>"><%== $page->{'title'} %> &#160&#160&#160
 		% if ($page->{'editable'}) {
-			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>');">Edit |</a>
+			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>');"> Edit |</a>
 			% if ($page->{'published'}) {
 			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)"> Unpublish |</a>
 			% } else {
-			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)"> Publish &#160&#160&#160 |</a>
+			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)"> Publish |</a>
 			% }
-			<a href="#" onclick="deleteEntry(<%== $page->{'id'} %>)"> Delete </a>
+			<a href="#" onclick="deletePage(<%== $page->{'id'} %>)"> Delete </a>
 		% } else {
-			Seite nicht editierbar &#160&#160&#160&#160
+			Seite nicht editierbar 
 		% }
 		<a href="#" onclick="move(<%== $page->{'id'} %>, 0)">| Move one up</a>
 		<a href="#" onclick="move(<%== $page->{'id'} %>, -1)">| Move one down</a>
@@ -32,15 +28,14 @@
 		<!-- test items for drag & drop -->
 		<!-- a href="#" onclick="move(<%== $page->{'id'} %>, 1)">| Move to front</a-->
 		<!--a href="#" onclick="move(<%== $page->{'id'} %>, 4)">| Move to end</a-->
-		
-	</td>
+	</div>
 	
 	<div id="edit<%== $page->{'id'} %>">
 	</div>
+	
 	<br/>
 % }
 
-</table>
 </div>
 
 %== javascript url_for('/js/pageEdit.js') 

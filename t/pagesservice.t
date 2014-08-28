@@ -1,6 +1,4 @@
-use Test::More tests => 13;
-
-# requirements: 3 pages must already exist, none of them with url '/home' or '/myHome'
+use Test::More tests => 11;
 
 # 1. use 
 use_ok( 'Cinema::Service::PagesService' );
@@ -14,16 +12,23 @@ my $id1;
 my $id2; 
 my $item;
 my $page;
-my $url = 'home';
 
 # 4.+ create
-$page = { "title" => "Home", "url" => $url, "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
+$page = { "title" => "Home", "url" => 'home', "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
 my $entries = scalar $srv->sortedList();
 $id1 = $srv->insert($page);
 $item = $srv->getById($id1);
 my $newEntries = scalar $srv->sortedList();
 is($entries + 1, $newEntries, 'new entry has been created');
 is( $item->{'title'}, "Home", 'get item by url works correctly');
+
+# insert 3 more pages
+$page = { "title" => "Aktuell", "url" => 'news', "body" => "<div>brandneu</div>", "body_markdown" => "**brandneu**"};
+$srv->insert($page);
+$page = { "title" => "Preise", "url" => 'prices', "body" => "<div>alles super billig</div>", "body_markdown" => "**alles super billig**"};
+$srv->insert($page);
+$page = { "title" => "Impressum", "url" => 'contact', "body" => "<div>soll ich dir meine Adresse verraten?</div>", "body_markdown" => "**soll ich dir meine Adresse verraten?**"};
+$srv->insert($page);
 
 # 6. update
 $id1 = $item->{'id'};
@@ -57,7 +62,7 @@ is($id4, $srv->findIdByOrder(3), 'moves up from 4 to 3');
 # 12.+ delete first item and check if deleted
 $id1 = $srv->findIdByOrder(1); 
 $id2 = $srv->findIdByOrder(2); 
-$srv->delete($id1);
+$srv->delete_item($id1);
 $res = $srv->getById($id1);
 is( $res, undef, 'entry with given id has been successfully deleted');
 # check if second item is now on first position
