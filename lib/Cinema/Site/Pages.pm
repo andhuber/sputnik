@@ -28,6 +28,19 @@ sub edit {
 	$self->render();
 }
 
+# render json data
+sub get_item {
+	my $self = shift;
+	my $id = $self->param('id');
+	$self->render(text => "item not found", status => 404) unless defined ($id);
+	
+	my @list = $self->app->pagesService->getById($id);
+	my $page = $list[0];
+	
+	$self->app->log->info("editGet called, rendering entry with id " . $id);
+	$self->render(json => $page );
+}
+
 sub edit_item {
 	my $self = shift;
 	my $id = $self->param('id');
