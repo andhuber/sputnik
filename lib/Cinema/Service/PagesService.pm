@@ -138,23 +138,35 @@ sub moveUp {
 	}
 }
 	
-sub move {
+# for possible drag & drop implementation, tested and works
+sub moveToPos {
 	my $self = shift;
 	my $id = shift;
-	my $newOrder = shift;
-	my $entries = scalar $self->sortedList();
+	my $pos = shift;
+	my $order = $self->findOrderById($id);
 	
-	# move each item one down, starting with last-but-one
-	for(my $i = $entries - 1; $i > 0; $i--) {
-		# find item on position to be occupied
-		my $loopId = $self->findIdByOrder($i);
-		$newOrder = $i;
-		$newOrder++;
-		$self->updateOrder($loopId, $newOrder);
+	# case item goes up
+	if($order > $pos) {
+		# move each item one DOWN, starting with current position -1, ending with desired position
+		for(my $i = $order - 1; $i >= $pos; $i--) {
+			my $loopId = $self->findIdByOrder($i);
+			my $newOrder = $i;
+			$newOrder++;
+			$self->updateOrder($loopId, $newOrder);
+		}
 	}
-	
-	# last item goes to first position
-	$self->updateOrder($id, 1);
+	# case item goes down
+	elsif($order < $pos) {
+		# move each item one UP, starting with current position, ending with given position
+		for(my $i = $pos; $i > $order; $i--) {
+			my $loopId = $self->findIdByOrder($i);
+			my $newOrder = $i;
+			$newOrder--;
+			$self->updateOrder($loopId, $newOrder);
+		}
+	}
+	# item goes to given position
+	$self->updateOrder($id, $pos);
 }
 
 

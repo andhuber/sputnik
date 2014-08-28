@@ -1,5 +1,6 @@
 package Cinema::Site::Pages;
 use Mojo::Base 'Mojolicious::Controller';
+use Scalar::Util qw(looks_like_number);
 
 sub show {
 	my $self = shift;
@@ -31,6 +32,8 @@ sub move {
 		$self->app->pagesService->moveDown($id);
 	} elsif($mode eq 'up') {
 		$self->app->pagesService->moveUp($id);
+	} elsif(looks_like_number($mode)) {
+		$self->app->pagesService->moveToPos($id, $mode);
 	}
 	$self->render(json => 'ok');
 }
