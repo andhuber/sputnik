@@ -26,8 +26,8 @@
 		% } else {
 			Seite nicht editierbar &#160&#160&#160&#160
 		% }
-		<a href="#" onclick="moveUp(<%== $page->{'id'} %>)">| Move one up</a>
-		<a href="#" onclick="moveDown(<%== $page->{'id'} %>)">| Move one down</a>
+		<a href="#" onclick="move(<%== $page->{'id'} %>, 1)">| Move one up</a>
+		<a href="#" onclick="move(<%== $page->{'id'} %>, 0)">| Move one down</a>
 		
 	</td>
 	

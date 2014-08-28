@@ -107,23 +107,57 @@ sub moveDown {
 		$self->updateOrder($otherId, $order);
 	} 
 	else {
-		# move each item one down, starting with last-but-one
-		for(my $i = $entries - 1; $i > 0; $i--) {
-			# find item on position to be occupied
-			my $loopId = $self->findIdByOrder($i);
-			$newOrder = $i;
-			$newOrder++;
-			$self->updateOrder($loopId, $newOrder);
-		}
-		
-		# last item goes to first position
-		$self->updateOrder($id, 1);
-	}
-	
-	sub move {
-		
+		# whatever needs doing here. error alert? aber so doof sind unsere user doch nicht :-)
 	}
 }
+	
+sub moveUp {
+	my $self = shift;
+	my $id = shift;
+	
+	# find out current position
+	my $order = $self->findOrderById($id);
+	
+	my $newOrder = $order;
+	
+	# if item is not on first position
+	if($order != 1) {
+		$newOrder--;
+		
+		# find item on position to be occupied
+		my $otherId = $self->findIdByOrder($newOrder);
+		
+		# move item one down
+		$self->updateOrder($id, $newOrder);
+		
+		# move other item one up
+		$self->updateOrder($otherId, $order);
+	} 
+	else {
+		# whatever needs doing here. error alert? aber so doof sind unsere user doch nicht :-)
+	}
+}
+	
+sub move {
+	my $self = shift;
+	my $id = shift;
+	my $newOrder = shift;
+	my $entries = scalar $self->sortedList();
+	
+	# move each item one down, starting with last-but-one
+	for(my $i = $entries - 1; $i > 0; $i--) {
+		# find item on position to be occupied
+		my $loopId = $self->findIdByOrder($i);
+		$newOrder = $i;
+		$newOrder++;
+		$self->updateOrder($loopId, $newOrder);
+	}
+	
+	# last item goes to first position
+	$self->updateOrder($id, 1);
+}
+
 
 $ENV{DBIX_CUSTOM_DEBUG} = 1;
+
 1;
