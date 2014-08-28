@@ -86,7 +86,6 @@ sub updateOrder {
 sub moveDown {
 	my $self = shift;
 	my $id = shift;
-	#my $mode = shift;
 	
 	# find out current position
 	my $order = $self->findOrderById($id);
@@ -108,7 +107,7 @@ sub moveDown {
 		$self->updateOrder($otherId, $order);
 	} 
 	else {
-		# rest goes one down each, start with last-but-one
+		# move each item one down, starting with last-but-one
 		for(my $i = $entries - 1; $i > 0; $i--) {
 			# find item on position to be occupied
 			my $loopId = $self->findIdByOrder($i);
@@ -121,16 +120,9 @@ sub moveDown {
 		$self->updateOrder($id, 1);
 	}
 	
-	
-	
-	# find item on position to be occupied
-	#my $otherId = $self->findIdByOrder($newOrder);
-	
-	# move item one down
-	#$self->updateOrder($id, $newOrder);
-	
-	# move other item one up
-	#$self->updateOrder($otherId, $order);
+	sub move {
+		
+	}
 }
 
 $ENV{DBIX_CUSTOM_DEBUG} = 1;

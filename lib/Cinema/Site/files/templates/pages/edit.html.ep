@@ -3,10 +3,6 @@
 
 %== stylesheet url_for('/js/pagedown/pagedown.css')
 %== javascript url_for('/js/jquery-1.9.1.min.js')
-%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
-%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
-%== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
-%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
 
 <div id="addPage">
 	<button  onclick="create()">+++ Create new Page +++</button>
