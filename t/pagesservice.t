@@ -1,32 +1,38 @@
-use Test::More tests => 15;
+use Test::More tests => 13;
 
+# requirements: 3 pages must already exist, none of them with url '/home' or '/myHome'
+
+# 1. use 
 use_ok( 'Cinema::Service::PagesService' );
 
+# 2.+ service
 my $srv = new Cinema::Service::PagesService();
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
  
-my $id1 = $srv->findIdByOrder(1);
-my $id2 = $srv->findIdByOrder(2);
+my $id1;
+my $id2; 
+my $item;
+my $page;
+my $url = 'home';
 
-# 5. get item by url
-my $item = $srv->getByUrl("bloedsinn");
-is($item->{"id"}, 5, 'returns correct item for url');
-
-# insert
-my $page = { "title" => "mjam", "url" => "mjam", "body" => "<div>mjam mjam</div>", "body_markdown" => "**mjam mjam**"};
+# 4.+ create
+$page = { "title" => "Home", "url" => $url, "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
+my $entries = scalar $srv->sortedList();
 $srv->insert($page);
-$item = $srv->getByUrl("lala");
-is( $item->{'title'}, "toller Titel", 'new entry has been created');
+$item = $srv->getByUrl($url);
+my $newEntries = scalar $srv->sortedList();
+is($entries + 1, $newEntries, 'new entry has been created');
+is( $item->{'title'}, "Home", 'get item by url works correctly');
 
-
-# update
-$page = { "title" => "toller Titel", "url" => "lala", "body" => "<div>blubb blubb</div>", "body_markdown" => "**blubb blubb**"};
+# 6. update
+$id1 = $item->{'id'};
+$page = { "title" => "Sweet Home", "url" => "myHome", "body" => "<div>my home is my castle</div>", "body_markdown" => "**my home is my castle**"};
 $srv->update($id1, $page);
 $item = $srv->getById($id1);
-is( $item->{'title'}, "mjam", 'entry with given id has been updated correctly');
+is( $item->{'title'}, "Sweet Home", 'entry with given id has been updated correctly');
 
-# publish / unpublish
+# 7.+ publish / unpublish
 $srv->publish($id1);
 $item = $srv->getById($id1);
 is($item->{"published"}, 1, 'item has been published successfully');
@@ -35,36 +41,12 @@ $srv->unpublish($id1);
 $item = $srv->getById($id1);
 is($item->{"published"}, 0, 'item has been unpublished successfully');
 
-# delete first item and check if deleted
-$srv->delete($id1);
-$res = $srv->getById($id1);
-is( $res, undef, 'entry with given id has been successfully deleted');
-# check if second item is now on first position
-$res = $srv->findIdByOrder(1);
-is( $res, $id2, 'second entry has moved to first position');
+# 9. get item id by order
+my $order = $srv->findOrderById($id1);
+$id2 = $srv->findIdByOrder($order);
+is($id1, $id2, 'returns correct id for order');
 
-# 4. get item by id
-$item = $srv->getById(1);
-is($item->{"url"}, "/contact", 'returns correct item for id');
-
-# 6. get item id by order
-my $id = $srv->findIdByOrder(1);
-$item = $srv->getById($id);
-is($item->{"url"}, "/home", 'returns correct item for order');
-
-# 7. get order by item id
-my $order = $srv->findOrderById(1);
-is($order, 2, 'returns correct order for item id');
-
-# 8. update order
-$srv->updateOrder(4, 5);
-$id = $srv->findIdByOrder(5);
-is($id, 4, 'updates order correctly');
-
-# reverse update, not to mess up db
-$srv->updateOrder(4, 1);
-
-# 9.+ move down
+# 10.+ move down
 my $id3 = $srv->findIdByOrder(3);
 my $id4 = $srv->findIdByOrder(4);
 $srv->moveDown($id3);
@@ -72,8 +54,14 @@ $srv->moveDown($id3);
 is($id3, $srv->findIdByOrder(4), 'moves down from 3 to 4');
 is($id4, $srv->findIdByOrder(3), 'moves up from 4 to 3');
 
-$srv->moveDown($id3);
-is($id3, $srv->findIdByOrder(1), 'moves "down" to first position if on last');
-is($id4, $srv->findIdByOrder(4), 'moves rest down');
+# 12.+ delete first item and check if deleted
+$id1 = $srv->findIdByOrder(1); 
+$id2 = $srv->findIdByOrder(2); 
+$srv->delete($id1);
+$res = $srv->getById($id1);
+is( $res, undef, 'entry with given id has been successfully deleted');
+# check if second item is now on first position
+$res = $srv->findIdByOrder(1);
+is( $res, $id2, 'second entry has moved to first position');
 
 done_testing();
