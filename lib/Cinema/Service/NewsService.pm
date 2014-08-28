@@ -2,12 +2,12 @@ package Cinema::Service::NewsService;
 
 use DBIx::Custom;
 use Moose; #does use strict; use warnings; for you
-use DBIx::Custom;
 
 use Cinema::Service::DbHelper;
 use Cinema::Domain::NewsEntry;
 use namespace::autoclean; 
 use DateTime;
+use TryCatch;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
 				default => sub { shift->__get_db_handle() }, );
@@ -36,16 +36,24 @@ sub show {
 
 sub insert {
 	my $self = shift;
-	#TODO  piecoOfNews als NewsEntry object
+	# TODO  piecoOfNews als NewsEntry object - Whoever wrote this and what does it mean?!
 	my $pieceOfNews = shift;
 	my $title = $pieceOfNews->{"title"};
 	my $author = $pieceOfNews->{"author"};
 	my $body = $pieceOfNews->{"body"};
 	my $body_markdown = $pieceOfNews->{"body_markdown"};
-
-	$self->dbi->insert({title => $title, author => $author, body => $body, body_markdown => $body_markdown}, 
+	my $last_id = 0;
+	
+	try {
+		$self->dbi->insert({title => $title, author => $author, body => $body, body_markdown => $body_markdown}, 
 			table => 'news');
-	# return new id, set in NewsEntry object too - similiar to create user
+		$last_id = $self->dbi->select('last_insert_id()')->value;
+	} 
+	catch ($err) {
+		# error in $_
+		warn "caught error: $err";
+	}
+	return $last_id;
 }
 
 

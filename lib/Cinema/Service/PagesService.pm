@@ -8,6 +8,7 @@ use Cinema::Service::DbHelper;
 use Cinema::Domain::NewsEntry;
 use namespace::autoclean; 
 use DateTime;
+use TryCatch;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
 				default => sub { shift->__get_db_handle() }, );
@@ -90,18 +91,27 @@ sub insert {
 	my $url = '/' . $page->{"url"};
 	my $body = $page->{"body"};
 	my $body_markdown = $page->{"body_markdown"};
+	my $last_id = 0;
 
-	$self->dbi->insert({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
-	    table => 'pages');
-	    
+	try {
+		$self->dbi->insert({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+		    table => 'pages');
+		$last_id = $self->dbi->select('last_insert_id()')->value;
+	}
+	catch ($err) {
+		# error in $_
+		warn "caught error: $err";
+	}
+	  
 	# insert entry in displayorder table, default: at end of list   
-	$self->assignOrder($page->{"url"});
+	$self->assignOrder($last_id);
+	
+	return $last_id; 
 }
 
 sub assignOrder {
 	my $self = shift;
-	my $url = shift;
-	my $id = $self->getByUrl($url)->{'id'};
+	my $id = shift;
 	my $entries = scalar $self->sortedList();
 	
 	$self->dbi->insert({displayorder => ++$entries, page_id => $id},

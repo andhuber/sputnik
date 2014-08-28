@@ -19,8 +19,8 @@ my $url = 'home';
 # 4.+ create
 $page = { "title" => "Home", "url" => $url, "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
 my $entries = scalar $srv->sortedList();
-$srv->insert($page);
-$item = $srv->getByUrl($url);
+$id1 = $srv->insert($page);
+$item = $srv->getById($id1);
 my $newEntries = scalar $srv->sortedList();
 is($entries + 1, $newEntries, 'new entry has been created');
 is( $item->{'title'}, "Home", 'get item by url works correctly');
