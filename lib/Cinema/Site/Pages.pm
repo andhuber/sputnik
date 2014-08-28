@@ -11,12 +11,33 @@ sub show {
 	$self->render();
 }
 
+sub create {
+	my $self = shift;
+	my $jsondata = $self->req->json;
+	
+	$self->app->log->info("create called, creating new page");
+	$self->app->pagesService->insert($jsondata);
+	$self->render(json => 'ok');
+}
+
 sub edit {
 	my $self = shift;
 	my @list = $self->app->pagesService->sortedList();
 	$self->app->log->info("pages/edit called, rendering pages list for /pages/edit");
 	$self->stash( list => \@list );
 	$self->render();
+}
+
+sub edit_item {
+	my $self = shift;
+	my $id = $self->param('id');
+	$self->render(text => "item not found", status => 404) unless defined ($id);
+	
+	my $jsondata = $self->req->json;
+	
+	$self->app->log->info("editPost called, updating entry with id " . $id);
+	$self->app->pagesService->update($id, $jsondata);
+	$self->render(json => 'ok');
 }
 
 sub move {

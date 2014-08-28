@@ -14,7 +14,7 @@ my $item;
 my $page;
 
 # 4.+ create
-$page = { "title" => "Home", "url" => 'home', "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
+$page = { "title" => "Home", "url" => '/home', "body" => "<div>home sweet home</div>", "body_markdown" => "**home sweet home**"};
 my $entries = scalar $srv->sortedList();
 $id1 = $srv->insert($page);
 $item = $srv->getById($id1);
@@ -23,11 +23,11 @@ is($entries + 1, $newEntries, 'new entry has been created');
 is( $item->{'title'}, "Home", 'get item by url works correctly');
 
 # insert 3 more pages
-$page = { "title" => "Aktuell", "url" => 'news', "body" => "<div>brandneu</div>", "body_markdown" => "**brandneu**"};
+$page = { "title" => "Aktuell", "url" => '/news', "body" => "<div>brandneu</div>", "body_markdown" => "**brandneu**"};
 $srv->insert($page);
-$page = { "title" => "Preise", "url" => 'prices', "body" => "<div>alles super billig</div>", "body_markdown" => "**alles super billig**"};
+$page = { "title" => "Preise", "url" => '/prices', "body" => "<div>alles super billig</div>", "body_markdown" => "**alles super billig**"};
 $srv->insert($page);
-$page = { "title" => "Impressum", "url" => 'contact', "body" => "<div>soll ich dir meine Adresse verraten?</div>", "body_markdown" => "**soll ich dir meine Adresse verraten?**"};
+$page = { "title" => "Impressum", "url" => '/contact', "body" => "<div>soll ich dir meine Adresse verraten?</div>", "body_markdown" => "**soll ich dir meine Adresse verraten?**"};
 $srv->insert($page);
 
 # 6. update

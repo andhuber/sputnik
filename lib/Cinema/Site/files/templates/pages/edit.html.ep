@@ -1,8 +1,12 @@
 % layout 'default';
-% title 'Edit News';
+% title 'Edit Pages';
 
 %== stylesheet url_for('/js/pagedown/pagedown.css')
 %== javascript url_for('/js/jquery-1.9.1.min.js')
+%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
+%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
 
 <div id="addPage">
 	<button  onclick="create()">+++ Create new Page +++</button>
@@ -10,9 +14,9 @@
 
 <div id="pageList">
 % for my $page (@$list) {
-	<div id="ad<%== $page->{'id'} %>"><%== $page->{'title'} %> &#160&#160&#160
+	<div id="page<%== $page->{'id'} %>"><%== $page->{'title'} %> &#160&#160&#160
 		% if ($page->{'editable'}) {
-			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>');"> Edit |</a>
+			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>', '<%== $page->{'url'} %>');"> Edit |</a>
 			% if ($page->{'published'}) {
 			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)"> Unpublish |</a>
 			% } else {
@@ -35,7 +39,35 @@
 	
 	<br/>
 % }
+</div>
 
+<div id="editor">
+<div class="wmd-panel">
+  <div class="well form-inline">
+    <label class="nav-header">Titel</label>
+    <input 
+      type="text" 
+      id="page-title" 
+      placeholder="Titel" 
+    >
+    <label class="nav-header">URL</label>
+    <input 
+      type="text" 
+      id="page-url" 
+      placeholder="URL mit /, z.B. '/home'" 
+    >
+  </div>
+  <div id="wmd-button-bar"></div>
+  <textarea class="wmd-input" id="wmd-input"></textarea>
+  <div id="wmd-preview" class="page-contents"></div>
+  <button class="btn" id="save-md">
+      Speichern
+  </button>
+  <button class="btn" id="cancel-md">
+      Abbrechen
+  </button>
+</div>
+<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
 </div>
 
 %== javascript url_for('/js/pageEdit.js') 

@@ -88,7 +88,7 @@ sub insert {
 	my $self = shift;
 	my $page = shift;
 	my $title = $page->{"title"};
-	my $url = '/' . $page->{"url"};
+	my $url = $page->{"url"};
 	my $body = $page->{"body"};
 	my $body_markdown = $page->{"body_markdown"};
 	my $last_id = 0;
