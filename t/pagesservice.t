@@ -5,14 +5,47 @@ use_ok( 'Cinema::Service::PagesService' );
 my $srv = new Cinema::Service::PagesService();
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
-
-# 4. get item by id
-my $item = $srv->getById(1);
-is($item->{"url"}, "/contact", 'returns correct item for id');
+ 
+my $id1 = $srv->findIdByOrder(1);
+my $id2 = $srv->findIdByOrder(2);
 
 # 5. get item by url
-$item = $srv->getByUrl("contact");
-is($item->{"id"}, 1, 'returns correct item for url');
+my $item = $srv->getByUrl("bloedsinn");
+is($item->{"id"}, 5, 'returns correct item for url');
+
+# insert
+my $page = { "title" => "mjam", "url" => "mjam", "body" => "<div>mjam mjam</div>", "body_markdown" => "**mjam mjam**"};
+$srv->insert($page);
+$item = $srv->getByUrl("lala");
+is( $item->{'title'}, "toller Titel", 'new entry has been created');
+
+
+# update
+$page = { "title" => "toller Titel", "url" => "lala", "body" => "<div>blubb blubb</div>", "body_markdown" => "**blubb blubb**"};
+$srv->update($id1, $page);
+$item = $srv->getById($id1);
+is( $item->{'title'}, "mjam", 'entry with given id has been updated correctly');
+
+# publish / unpublish
+$srv->publish($id1);
+$item = $srv->getById($id1);
+is($item->{"published"}, 1, 'item has been published successfully');
+
+$srv->unpublish($id1);
+$item = $srv->getById($id1);
+is($item->{"published"}, 0, 'item has been unpublished successfully');
+
+# delete first item and check if deleted
+$srv->delete($id1);
+$res = $srv->getById($id1);
+is( $res, undef, 'entry with given id has been successfully deleted');
+# check if second item is now on first position
+$res = $srv->findIdByOrder(1);
+is( $res, $id2, 'second entry has moved to first position');
+
+# 4. get item by id
+$item = $srv->getById(1);
+is($item->{"url"}, "/contact", 'returns correct item for id');
 
 # 6. get item id by order
 my $id = $srv->findIdByOrder(1);

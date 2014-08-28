@@ -83,6 +83,93 @@ sub updateOrder {
 	);
 }
 
+sub insert {
+	my $self = shift;
+	my $page = shift;
+	my $title = $page->{"title"};
+	my $url = '/' . $page->{"url"};
+	my $body = $page->{"body"};
+	my $body_markdown = $page->{"body_markdown"};
+
+	$self->dbi->insert({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+	    table => 'pages');
+	    
+	# insert entry in displayorder table, default: at end of list   
+	$self->assignOrder($page->{"url"});
+}
+
+sub assignOrder {
+	my $self = shift;
+	my $url = shift;
+	my $id = $self->getByUrl($url)->{'id'};
+	my $entries = scalar $self->sortedList();
+	
+	$self->dbi->insert({displayorder => ++$entries, page_id => $id},
+	    table => 'displayorder');
+}
+
+sub update {
+	my $self = shift;
+	my $id = shift;
+	my $page = shift;
+	my $title = $page->{"title"};
+	my $url = '/' . $page->{"url"};
+	my $body = $page->{"body"};
+	my $body_markdown = $page->{"body_markdown"};
+	
+	$self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+	    table => 'pages',
+	    where => {id => $id},
+	);
+}
+
+sub delete {
+	my $self = shift;
+	my $id = shift;
+	
+	# update order before deleting a page
+	my $order = $self->findOrderById($id);
+	$self->updateOrderForAllItems($order);
+	
+	# delete page
+	$self->dbi->delete(
+    	table => 'pages',
+    	where => {id => $id},
+  );
+}
+
+sub publish {
+	my $self = shift;
+	my $id = shift;
+	$self->dbi->update({published => 1},
+	    table => 'pages',
+	    where => {id => $id},
+	);
+}
+
+sub unpublish {
+	my $self = shift;
+	my $id = shift;
+	$self->dbi->update({published => 0},
+	    table => 'pages',
+	    where => {id => $id},
+	);
+}
+
+sub updateOrderForAllItems {
+	my $self = shift;
+	my $order = shift;
+	
+	my $entries = scalar $self->sortedList();
+	# move each item one up, starting with one below to-be-deleted item, ending with last item
+	for(my $i = $order + 1; $i <= $entries; $i++) {
+		my $loopId = $self->findIdByOrder($i);
+		my $newOrder = $i;
+		$newOrder--;
+		$self->updateOrder($loopId, $newOrder);
+	}
+}
+
 sub moveDown {
 	my $self = shift;
 	my $id = shift;
@@ -117,7 +204,6 @@ sub moveUp {
 	
 	# find out current position
 	my $order = $self->findOrderById($id);
-	
 	my $newOrder = $order;
 	
 	# if item is not on first position
@@ -157,7 +243,7 @@ sub moveToPos {
 	}
 	# case item goes down
 	elsif($order < $pos) {
-		# move each item one UP, starting with current position, ending with given position
+		# move each item one UP, starting with desired position, ending with current position + 1
 		for(my $i = $pos; $i > $order; $i--) {
 			my $loopId = $self->findIdByOrder($i);
 			my $newOrder = $i;

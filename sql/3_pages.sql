@@ -4,7 +4,6 @@ CREATE TABLE `sputnik`.`pages` (
   `published` TINYINT NOT NULL DEFAULT 0,
   `title` VARCHAR(255) NOT NULL,
   `body` MEDIUMTEXT NOT NULL,
-  `body_markup` MEDIUMTEXT,
+  `body_markdown` MEDIUMTEXT,
   `editable` TINYINT NOT NULL DEFAULT 1,
-  `displayorder` INT NOT NULL,
   PRIMARY KEY (`id`));
