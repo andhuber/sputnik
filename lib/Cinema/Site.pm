@@ -114,7 +114,7 @@ sub startup {
   $r->get('/news/edit/:id')->to('news#get_item');
   $r->post('/news/edit/:id')->to('news#edit_item');
   $r->post('/news/create')->to('news#create');
-  $r->route('/news/delete/:id')->to('news#delete_item');
+  $r->delete('/news/delete/:id')->to('news#delete_item');
   $r->post('/news/publish/:id')->to('news#publish');
 
   # setup all news route with auth for RESTful service
