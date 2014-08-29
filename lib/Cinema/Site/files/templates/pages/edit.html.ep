@@ -7,6 +7,8 @@
 %== javascript url_for('/js/pagedown/Markdown.Editor.js') 
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
 %== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
+%== javascript url_for('/js/he.js') 
+%== javascript url_for('/js/to-markdown.js') 
 
 <div id="addPage">
 	<button  onclick="create()">+++ Create new Page +++</button>
