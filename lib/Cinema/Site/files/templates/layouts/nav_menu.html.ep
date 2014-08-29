@@ -1,4 +1,4 @@
-%= memorize main => begin 
+%= memorize nav_menu => begin 
   % my @pages = $self->app->pagesService->sortedList();
   <ul class="side-nav small-offset-1 small-9">
       <li class="nav-header">Navigation</li>

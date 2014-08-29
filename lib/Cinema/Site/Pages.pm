@@ -17,6 +17,7 @@ sub create {
 	
 	$self->app->log->info("create called, creating new page");
 	$self->app->pagesService->insert($jsondata);
+	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
 }
 
@@ -50,6 +51,7 @@ sub edit_item {
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
 	$self->app->pagesService->update($id, $jsondata);
+	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
 }
 
@@ -69,6 +71,7 @@ sub move {
 	} elsif(looks_like_number($mode)) {
 		$self->app->pagesService->moveToPos($id, $mode);
 	}
+	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
 }
 
@@ -92,7 +95,7 @@ sub publish {
 		$self->app->log->info("unpubishing page with id " . $id);
 		$self->app->pagesService->unpublish($id);
 	}
-  
+  	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
 }
 
@@ -102,6 +105,7 @@ sub delete_item {
   
 	$self->app->log->info("delete called, deleting page with id " . $id);
 	$self->app->pagesService->delete_item($id);
+	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
 }
 

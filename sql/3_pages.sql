@@ -7,3 +7,4 @@ CREATE TABLE `sputnik`.`pages` (
   `body_markdown` MEDIUMTEXT,
   `editable` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`));
+  CREATE UNIQUE INDEX uq_url ON `pages`(`url`);

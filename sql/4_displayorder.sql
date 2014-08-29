@@ -6,7 +6,7 @@ CREATE TABLE `sputnik`.`displayorder` (
 
 ALTER TABLE `sputnik`.`displayorder` 
 ADD CONSTRAINT `page`
-  FOREIGN KEY (`pages_id`)
+  FOREIGN KEY (`page_id`)
   REFERENCES `sputnik`.`pages` (`id`)
   ON DELETE CASCADE
   ON UPDATE CASCADE;
