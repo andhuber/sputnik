@@ -5,7 +5,7 @@
       % for my $page (@pages) {
       	% 	if( $page->{'published'} ) {
         <li>
-          %= tag a => href => "/show" . $page->{"url"} => begin
+          %= tag a => href => "/show" . $page->{"url"} => class => "small secondary button expand" => begin
             %= $page->{"title"}
           % end
         </li>

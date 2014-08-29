@@ -61,7 +61,7 @@ sub move {
 	$self->render(text => "item not found", status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
-	my $mode = $jsondata->{"mode"};
+	my $mode = $self->param('dir');
 	$self->app->log->info("pages/move called, id: " + $id + ", mode: " + $mode);
 	
 	if($mode eq 'down') {
@@ -81,7 +81,7 @@ sub publish {
 	my $doPublish = 0;
 	
     if ( defined $self->param('publish') ) {
-    	$doPublish = 1 if ( lc($self->param('publish')) eq 'true' );
+    	$doPublish = 1 if ( lc($self->param('publish')) == 1 );
     }
     else {
 		my $jsondata = $self->req->json;

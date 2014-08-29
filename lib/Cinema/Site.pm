@@ -100,40 +100,32 @@ sub startup {
 
   $r->get('/show/:url')->to('pages#show');
 
-  $r->get('/admin')->to('admin#admin');
-  $r->get('/admin/updatedb')->to('admin#updateDB');
+  $auth_bridge->get('/admin')->to('admin#admin');
+  $auth_bridge->get('/admin/updatedb')->to('admin#updateDB');
 
-  
-  # load bianry images from our db
+  # load binary images from our db
   $r->get('/m-image/:id')->to('program#get_image');
   
   # news system - view
-  #   for admins: list-all / edit / create / delete n stuff
   $r->get('/news')->to('news#viewLatest');
-  $r->get('/news/edit')->to('news#edit');
-  $r->get('/news/edit/:id')->to('news#get_item');
-  $r->post('/news/edit/:id')->to('news#edit_item');
-  $r->post('/news/create')->to('news#create');
-  $r->delete('/news/delete/:id')->to('news#delete_item');
-  $r->post('/news/publish/:id')->to('news#publish');
 
   # setup all news route with auth for RESTful service
-  $auth_bridge->get('news')->to('news#edit');
-  $auth_bridge->get('news/:id')->to('news#get_item');
-  $auth_bridge->post('news/:id')->to('news#edit_item');
-  $auth_bridge->delete('news/:id')->to('news#delete_item');
-  $auth_bridge->route('news/create')->via('POST','PUT')->to('news#create');
+  $auth_bridge->get('/news')->to('news#edit');
+  $auth_bridge->get('/news/:id')->to('news#get_item');
+  $auth_bridge->post('/news/:id')->to('news#edit_item');
+  $auth_bridge->delete('/news/:id')->to('news#delete_item');
+  $auth_bridge->post('/news')->to('news#create');
   $auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
   
-  $r->get('/pages/edit')->to('pages#edit');
-  $r->post('/pages/move/:id')->to('pages#move');
-  $r->get('/pages/edit/:id')->to('pages#get_item');
-  $r->post('/pages/edit/:id')->to('pages#edit_item');
-  $r->post('/pages/create')->to('pages#create');
-  $r->route('/pages/delete/:id')->to('pages#delete_item');
-  $r->post('/pages/publish/:id')->to('pages#publish');
+  $auth_bridge->get('/pages')->to('pages#edit');
+  $auth_bridge->get('/pages/:id/move/:dir')->to('pages#move');
+  $auth_bridge->get('/pages/:id')->to('pages#get_item');
+  $auth_bridge->post('/pages/:id')->to('pages#edit_item');
+  $auth_bridge->post('/pages')->to('pages#create');
+  $auth_bridge->delete('/pages/:id/delete')->to('pages#delete_item');
+  $auth_bridge->get('/pages/:id/publish/:publish')->to('pages#publish');
   
-  $auth_bridge->get('/program/edit')->to('program#edit');
+  $auth_bridge->get('/program')->to('program#edit');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff

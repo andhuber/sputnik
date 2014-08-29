@@ -100,7 +100,7 @@ sub create {
 }
 
 
-sub delete {
+sub delete_item {
 	my $self = shift;
 	my $id = $self->param('id');
   
@@ -115,7 +115,7 @@ sub publish {
 	my $id = $self->param('id');
 	my $doPublish = 0;
     if ( defined $self->param('publish') ) {
-    	$doPublish = 1 if ( lc($self->param('publish')) eq 'true' );
+    	$doPublish = 1 if ( lc($self->param('publish')) == 1 );
     }
     else {
 		my $jsondata = $self->req->json;

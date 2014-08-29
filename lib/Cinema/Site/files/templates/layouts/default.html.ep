@@ -26,6 +26,20 @@
     <div class="medium-4 large-3 columns innerbg">
       <div class="row">
       <ul class="side-nav small-offset-1 small-9">  
+
+      <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
+      <li><a href="<%== url_for('/members/pages') %>" class="small secondary button expand"> Edit Pages </a></li>
+      <li><a href="<%== url_for('/members/program') %>" class="small secondary button expand"> Edit Movie Details </a></li>
+      
+  	  <li><a href="<%== url_for('/members/admin') %>" class="small secondary button expand"> Admin Area </a></li>
+  	  % if ( $self->is_user_authenticated ) {
+  	  <li><a href="<%== url_for('/logout') %>" class="small secondary button expand"> Logout </a></li>
+  	  % }
+  	</ul>
+  	
+  	<%= include 'layouts/nav_menu' %>
+      
+      <ul class="side-nav small-offset-1 small-9">  
       <li><a href="<%== url_for('/') %>" class="small secondary button expand"> Startseite </a></li>
       <li><a href="<%== url_for('/contact') %>" class="small secondary button expand"> Kontakt </a></li>
       <li><a href="<%== url_for('/prices') %>" class="small secondary button expand"> Preise </a></li>
@@ -35,22 +49,6 @@
       <li><a href="<%== url_for('/program') %>" class="small secondary button expand"> aktuelles Program </a></li>
       </ul>
   
-      <ul class="side-nav small-offset-1 small-9">  
-      <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
-
-      <li><a href="<%== url_for('/news/edit') %>"> Edit News </a></li>
-      <li><a href="<%== url_for('/pages/edit') %>"> Edit Pages </a></li>
-      <li><a href="<%== url_for('/program/edit') %>"> Edit Movie Details </a></li>
-      
-  	  <li><a href="<%== url_for('/admin') %>"> Admin Area </a></li>
-  	  % if ( $self->is_user_authenticated ) {
-  	  <li><a href="<%== url_for('/logout') %>"> Logout </a></li>
-  	  % }
-  	</ul>
-  	
-  	<%= include 'layouts/nav_menu' %>
-  
-  	
     </div>  
     </div>
     
