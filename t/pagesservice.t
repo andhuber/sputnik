@@ -1,4 +1,4 @@
-use Test::More tests => 11;
+use Test::More tests => 13;
 
 # 1. use 
 use_ok( 'Cinema::Service::PagesService' );
