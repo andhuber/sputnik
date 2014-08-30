@@ -1,7 +1,7 @@
 %= memorize nav_menu => begin 
   % my @pages = $self->app->pagesService->sortedList();
   <ul class="side-nav small-offset-1 small-9">
-      <li class="nav-header">Navigation</li>
+      <!--  li class="nav-header">Navigation</li-->
       % for my $page (@pages) {
       	% 	if( $page->{'published'} ) {
         <li>
