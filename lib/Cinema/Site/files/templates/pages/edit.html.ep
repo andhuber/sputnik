@@ -81,7 +81,10 @@
 	      Abbrechen
 	  </button>
 	  <button class="btn" id="switch-md">
-		      Zum HTML-Editor 
+		  Zum HTML-Editor 
+	  </button>
+	  <button class="btn" id="preview-md">
+		  Textvorschau 
 	  </button>
   </div>
   
