@@ -44,7 +44,7 @@
     >
   </div>
   <div id="wmd-button-bar"></div>
-  <textarea class="wmd-input" id="wmd-input"></textarea>
+  <textarea id="wmd-input" class="wmd-input"></textarea>
   <div id="wmd-preview" class="page-contents"></div>
   <button class="btn" id="save-md">
       Speichern

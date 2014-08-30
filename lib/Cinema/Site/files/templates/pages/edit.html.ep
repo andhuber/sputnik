@@ -69,7 +69,7 @@
   
   <div id="html-wrapper">
    	  <p>Hier bitte HTML schreiben:</p>
-	  <textarea class="wmd-input" id="html-input"></textarea>
+	  <textarea id="html-input" class="wmd-input"></textarea>
 	  <div id="html-preview" class="page-contents"></div>
   </div>
   
