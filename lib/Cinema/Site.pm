@@ -125,7 +125,9 @@ sub startup {
   $auth_bridge->delete('/pages/:id/delete')->to('pages#delete_item');
   $auth_bridge->get('/pages/:id/publish/:publish')->to('pages#publish');
   
-  $auth_bridge->get('/program')->to('program#edit');
+  $auth_bridge->get('/movies')->to('program#showMovies');
+  $auth_bridge->get('/movies/:id')->to('program#edit_movie');
+  $auth_bridge->post('/movies/:id')->to('program#save_movie');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff

@@ -57,8 +57,48 @@ sub viewCurrentWeek {
   $self->render();
 }
 
+sub showMovies {
+  my $self = shift;
+  
+  # program from now to next thursday -> use friday because end is exclusive
+  my $desired_day = 5;
+  my $date_now = DateTime->today();
+  my $date_thursday = DateTime->today();
+  if ( $date_thursday->day_of_week < $desired_day ) {
+	  $date_thursday->add( days => (5 - $date_thursday->day_of_week) );
+  }
+  else {
+	  $date_thursday->add( days => (7 - ($date_thursday->day_of_week % 5)) );
+  }
+  
+  $self->app->log->debug('show movies from '.$date_now.' to '.$date_thursday ); 
+  
+  my @movieList = $self->programService->listMovies($date_now, $date_thursday);
+  
+  $self->stash( movies => \@movieList);
+  $self->render();
+}
 
-sub view_show() {
+sub edit_movie {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my @res = $self->programService->getMovieDetails($id);
+	my $movie = $res[0];
+	
+	$self->render(json => $movie);
+}
+
+sub save_movie {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my $jsondata = $self->req->json;
+	$self->programService->updateMovieDetails($id, $jsondata);
+	$self->render(json => 'ok');
+}
+
+sub view_show {
 	my $self = shift;
 	my $sid = $self->param('id');
 	

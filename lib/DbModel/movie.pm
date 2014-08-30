@@ -8,15 +8,21 @@ has primary_key => 'id';
 
 # join to get all data from related tables with column list below
 has join => sub { [ 'left outer join image on movie.id = image.movie_id',
-	'left outer join show on movie.id = show.movie_id',
+	'left outer join `show` on movie.id = show.movie_id',
 	'left outer join auditorium on show.auditorium_id = auditorium.id',
 	 ] };
-
 
 has image_column =>  sub { [ {movie => [ 'id' ]},
 		{image => [ 'isLogo', 'linkUrl', 'mimetype' ]} ] };
 
 has show_list_column => sub { [ {movie => [ 'id' ]},
 		{auditorium => [ 'name' ]},
-		{show => [ 'id', 'movie_id', 'starttime', 'version']},]};
+		{show => [ 'id', 'movie_id', 'starttime', 'version']} ]};
+		
+has movieList_column => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 'rating', 'durationMinutes', 
+	'genre', 'country', 'year', 'director', 'cast' ]},
+	{image => [ 'linkUrl' ]} ]};
+	
+has moviesShort_column => sub { [ {movie => [ 'id', 'title' ]} ]};
+
 1;

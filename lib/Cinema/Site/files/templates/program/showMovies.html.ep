@@ -1,0 +1,45 @@
+% layout 'default';
+% title 'Filmdetails';
+
+%== stylesheet url_for('/js/pagedown/pagedown.css')
+%== javascript url_for('/js/jquery-1.9.1.min.js')
+
+<h3>Die Filme dieser Woche:</h3>
+
+<div id="movieList">
+% for my $movie (@$movies) {
+	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %> &#160&#160&#160
+	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);">Edit</a>
+	
+	<div id="edit<%== $movie->{'movie.id'} %>">
+	</div>
+	
+	<br/>
+% }
+</div>
+
+<div id="editor">
+
+  <div class="well form-inline">
+    <label>Titel</label><input type="text" id="title"></input>
+    <label>FSK</label><input type="text" id="rating"></input>
+    <label>Dauer in Minuten</label><input type="text" id="duration"></input>
+    <label>Genre</label><input type="text" id="genre"></input>
+    <label>Land</label><input type="text" id="country"></input>
+    <label>Jahr</label><input type="text" id="year"></input>
+    <label>Regisseur</label><input type="text" id="director"></input>
+    <label>Darsteller</label><input type="text" id="cast"></input>
+    <label>Logo-URL</label><input type="text" id="logo"></input>
+    <label>Text</label><textarea id="description" rows="10"></textarea>
+  </div>
+  
+  <button class="btn" id="save-md">
+      Speichern
+  </button>
+  <button class="btn" id="cancel-md">
+      Abbrechen
+  </button>
+
+</div>
+
+%== javascript url_for('/js/moviesEdit.js') 

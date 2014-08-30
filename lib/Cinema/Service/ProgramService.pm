@@ -15,7 +15,7 @@ has timezone => ( is => 'ro', isa => 'Item',
 				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
 
 
-sub __get_db_handle() {
+sub __get_db_handle {
 	my $self = shift;
 	if ( ! defined $self->dbi ) {
 		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
@@ -23,8 +23,91 @@ sub __get_db_handle() {
 	return $self->dbi;
 }
 
+sub listMovies {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @movieList;
+	
+	my $where = $self->dbi->where();
+	
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->param( $param );
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select( 
+			column => $movie_model->moviesShort_column,
+			where => $where,
+			append => ' group by movie.id order by movie.title asc' );
+			
+	my $row;
+	while ($row = $result->fetch_hash) {
+		push @movieList, $row;
+	}
+	return @movieList;
+}
 
-sub list() {
+sub getMovieDetails {
+	my $self = shift;
+	my $id = shift;
+	
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select( 
+			column => $movie_model->movieList_column,
+			where => {'movie.id' => $id});
+			
+	my $movie = $result->fetch_hash_one;
+			
+	return $movie;
+}
+
+sub updateMovieDetails {
+	my $self = shift;
+	my $id = shift;
+	my $movie = shift;
+	
+	my $title = $movie->{'movie.title'};
+	my $descriptionLong = $movie->{'movie.descriptionLong'};
+	my $rating = $movie->{'rating'};
+	my $durationMinutes = $movie->{'movie.durationMinutes'};
+	my $genre = $movie->{'movie.genre'};
+	my $country = $movie->{'movie.country'};
+	my $year = $movie->{'movie.year'};
+	my $director = $movie->{'movie.director'};
+	my $cast = $movie->{'movie.cast'};
+	
+	$self->dbi->update({title => $title, descriptionLong => $descriptionLong, rating => $rating, 
+		genre => $genre, country => $country, year => $year,
+		director => $director, cast => $cast, durationMinutes => $durationMinutes,
+		updatable => 0},
+	    table => 'movie',
+	    where => {id => $id}
+	);
+	
+	my $imageUrl = $movie->{'image.linkUrl'};
+	$self->updateImage($id, $imageUrl);
+}
+
+sub updateImage {
+	my $self = shift;
+	my $movie_id = shift;
+	my $imageUrl = shift;
+	
+	$self->dbi->update({isLogo => 0},
+	    table => 'image',
+	    where => {movie_id => $movie_id, isLogo => 1}
+	);
+	
+	$self->dbi->update({isLogo => 1, movie_id => $movie_id},
+	    table => 'image',
+	    where => {linkUrl => $imageUrl}
+	);
+}
+
+sub list {
 	my $self = shift;
 	my $start_date = shift;
 	my $end_date = shift;
@@ -68,7 +151,7 @@ sub list() {
 } 
 
 
-sub item_show() {
+sub item_show {
 	my $self = shift;
 	my $sid = shift;
 	return undef unless (defined $sid);
@@ -109,7 +192,7 @@ sub item_show() {
 }
 
 
-sub item_movie() {
+sub item_movie {
 	my $self = shift;
 	my $mid = shift;
 	return undef unless (defined $mid);
@@ -148,8 +231,7 @@ sub item_movie() {
 	return $movie;
 }
 
-
-sub shows_for_movie() {
+sub shows_for_movie {
 	my $self = shift;
 	my $mid = shift;
 	
