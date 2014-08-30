@@ -71,7 +71,7 @@ sub updateMovieDetails {
 	
 	my $title = $movie->{'movie.title'};
 	my $descriptionLong = $movie->{'movie.descriptionLong'};
-	my $rating = $movie->{'rating'};
+	my $rating = $movie->{'movie.rating'};
 	my $durationMinutes = $movie->{'movie.durationMinutes'};
 	my $genre = $movie->{'movie.genre'};
 	my $country = $movie->{'movie.country'};
