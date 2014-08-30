@@ -189,7 +189,18 @@ class WebserviceQuery:
 				show["startTime"] = entry.Beginning
 				show["auditorium"] = entry.Auditorium
 				show["duration"] = entry.Duration
-				show["version"] = entry.LanguageVersion
+				
+				version = entry.LanguageVersion.lower()
+				if 'd' in version and 'deutsch' in version: 
+					show["version"] = 'D'	
+				elif 'omu' in version:
+					show["version"] = 'OmU'
+				elif 'omengu' in version: 
+					show["version"] = 'OmengU'
+				elif 'omspu' in version: 
+					show["version"] = 'OmspU'
+				else:
+					show["version"] = 'OV'
 
 				# call self.client.service.GetShowInformation( showId=show["external_id"] ) for extra information
 

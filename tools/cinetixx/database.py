@@ -64,11 +64,11 @@ class Database:
 
 	# tested ok
 	def updateMovie( self, movie ):
-		genre = ",".join( movie["genre"] )
-		director = ",".join( movie["director"] )
-		cast = ",".join( movie["cast"] )
+		genre = ", ".join( movie["genre"] )
+		director = ", ".join( movie["director"] )
+		cast = ", ".join( movie["cast"] )
 		try:
-			self.cur.execute( "UPDATE movie SET title=%s, durationMinutes=%s, rating=%s, country=%s, year=%s, genre=%s, descriptionLong=%s, distributor=%s, director=%s, cast=%s, flag3D=%s, flagDigital=%s, website=%s WHERE external_id=%s", ( movie["title"], movie["durationMinutes"], movie["rating"], movie["country"], movie["year"], genre, movie["descriptionLong"], movie["distributor"], director, cast, movie["flag3D"], movie["flagDigital"], movie["website"], movie["external_id"] ))
+			self.cur.execute( "UPDATE movie SET title=%s, durationMinutes=%s, rating=%s, country=%s, year=%s, genre=%s, descriptionLong=%s, distributor=%s, director=%s, cast=%s, flag3D=%s, flagDigital=%s, website=%s WHERE external_id=%s AND NOT updatable=0", ( movie["title"], movie["durationMinutes"], movie["rating"], movie["country"], movie["year"], genre, movie["descriptionLong"], movie["distributor"], director, cast, movie["flag3D"], movie["flagDigital"], movie["website"], movie["external_id"]))
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 
