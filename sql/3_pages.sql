@@ -8,3 +8,16 @@ CREATE TABLE `sputnik`.`pages` (
   `editable` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`));
   CREATE UNIQUE INDEX uq_url ON `pages`(`url`);
+
+CREATE TABLE `sputnik`.`displayorder` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `page_id` INT,
+  `displayorder` INT NOT NULL,
+  PRIMARY KEY (`id`));
+
+ALTER TABLE `sputnik`.`displayorder` 
+ADD CONSTRAINT `page`
+  FOREIGN KEY (`page_id`)
+  REFERENCES `sputnik`.`pages` (`id`)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE;
