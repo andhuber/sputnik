@@ -1,0 +1,23 @@
+#!include_default
+# Avoid configuration metadata file
+^MYMETA\.
+\b.settings$
+\b.project$
+
+# Avoid Module::Build generated and utility files.
+\bBuild$
+\bBuild.bat$
+\b_build
+\bBuild.COM$
+\bBUILD.COM$
+\bbuild.com$
+^MANIFEST\.SKIP
+
+# Avoid archives of this distribution
+\bCinema-Site-[\d\.\_]+
+
+# avoid log files
+\blog$
+
+# Avoid local perllib directory
+\bperl5$
