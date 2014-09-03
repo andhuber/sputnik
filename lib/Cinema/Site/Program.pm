@@ -53,6 +53,7 @@ sub viewCurrentWeek {
   push @reslist, $a_day;
   
   # Render template "program/viewCurrentWeek.html.ep" with message
+  # or program/viewCurrentWeek.json.ep program/viewCurrentWeek.rss.ep
   $self->stash( list => \@reslist );
   $self->render();
 }

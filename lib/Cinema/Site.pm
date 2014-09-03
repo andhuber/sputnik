@@ -116,6 +116,13 @@ sub startup {
   $auth_bridge->delete('/news/:id')->to('news#delete_item');
   $auth_bridge->post('/news')->to('news#create');
   $auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
+ 
+  # user management
+  $auth_bridge->get('users')->to('useradmin#list_user');
+  $auth_bridge->post('users')->to('useradmin#create_user');
+  $auth_bridge->get('users/:id')->to('useradmin#get_user');
+  $auth_bridge->put('users/:id')->to('useradmin#edit_user');
+  $auth_bridge->delete('users/:id')->to('useradmin#delete_user');
   
   $auth_bridge->get('/pages')->to('pages#edit');
   $auth_bridge->get('/pages/:id/move/:dir')->to('pages#move');
