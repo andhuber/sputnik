@@ -29,6 +29,13 @@ Or inside Eclipse within the perl project:
 	OK
 
 
+INSTALLATION OF PYTHON WEBSERVICE-IMPORTER
+
+The script needs Python 2.7 and the follwoing packages to be installed:
+
+	apt-get install python-suds python-mysqldb
+	
+
 USAGE DURING DEVELOPMENT
 
 Start Mojolicious built-in web server:
@@ -58,6 +65,6 @@ You can also look for information at:
 
 LICENSE AND COPYRIGHT
 
-Copyright (C) 2014 "Stefan Seide"
+Copyright (C) 2014 "Stefan Seide, Andrea Huber"
 
 All rights reserved.
