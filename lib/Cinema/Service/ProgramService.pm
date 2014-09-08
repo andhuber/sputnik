@@ -60,6 +60,16 @@ sub getMovieDetails {
 			where => {'movie.id' => $id});
 			
 	my $movie = $result->fetch_hash_one;
+	$movie->{'images'} = [];
+			
+	my $images = $movie_model->select( 
+			column => $movie_model->image_column,
+			where => {'movie.id' => $id});
+	
+	my $row;		
+	while ( $row = $images->fetch_hash ) {
+			push($movie->{'images'}, $row);
+	}		
 			
 	return $movie;
 }

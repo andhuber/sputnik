@@ -21,6 +21,12 @@
 <div id="editor">
 
   <div class="well form-inline">
+  	<label>Logo</label>
+  	<div id="images"></div>
+	
+  	<input type="radio" id="logo" name="logo"></input>
+
+  
     <label>Titel</label><input type="text" id="title"></input>
     <label>FSK</label><input type="text" id="rating"></input>
     <label>Dauer in Minuten</label><input type="text" id="duration"></input>
@@ -29,7 +35,7 @@
     <label>Jahr</label><input type="text" id="year"></input>
     <label>Regisseur</label><input type="text" id="director"></input>
     <label>Darsteller</label><input type="text" id="cast"></input>
-    <label>Logo-URL</label><input type="text" id="logo"></input>
+    
     <label>Text</label><textarea id="description" rows="10"></textarea>
   </div>
   

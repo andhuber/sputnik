@@ -41,12 +41,12 @@
       
       <ul class="side-nav small-offset-1 small-9">  
       <li><a href="<%== url_for('/') %>" class="small secondary button expand"> Startseite </a></li>
+      <li><a href="<%== url_for('/program') %>" class="small secondary button expand"> aktuelles Program </a></li>
       <li><a href="<%== url_for('/contact') %>" class="small secondary button expand"> Kontakt </a></li>
       <li><a href="<%== url_for('/prices') %>" class="small secondary button expand"> Preise </a></li>
       <li><a href="<%== url_for('/cinema') %>" class="small secondary button expand"> Das Kino </a></li>
       <li><a href="<%== url_for('/maps') %>" class="small secondary button expand"> Lageplan </a></li>
       <li><a href="<%== url_for('/news') %>" class="small secondary button expand"> Neuigkeiten </a></li>
-      <li><a href="<%== url_for('/program') %>" class="small secondary button expand"> aktuelles Program </a></li>
       </ul>
   
     </div>  

@@ -20,8 +20,7 @@ has show_list_column => sub { [ {movie => [ 'id' ]},
 		{show => [ 'id', 'movie_id', 'starttime', 'version']} ]};
 		
 has movieList_column => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 'rating', 'durationMinutes', 
-	'genre', 'country', 'year', 'director', 'cast' ]},
-	{image => [ 'linkUrl' ]} ]};
+	'genre', 'country', 'year', 'director', 'cast' ]} ]};
 	
 has moviesShort_column => sub { [ {movie => [ 'id', 'title' ]} ]};
 
