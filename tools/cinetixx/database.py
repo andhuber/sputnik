@@ -101,9 +101,12 @@ class Database:
 			print ( "event with id " + str( event["external_id"] ) + " successfully updated" )
 	
 	# tested ok
-	def insertImage( self, image, movieId ):
+	def insertImage( self, image, movieId, isLogo ):
 		try:
-			self.cur.execute( "INSERT INTO image (linkUrl, movie_id, external_id) VALUES(%s, %s, %s)", ( image["link"], movieId, image["external_id"] ) )
+			if( isLogo ):
+				self.cur.execute( "INSERT INTO image (linkUrl, movie_id, external_id, isLogo) VALUES(%s, %s, %s, %s)", ( image["link"], movieId, image["external_id"], 1 ) )
+			else:
+				self.cur.execute( "INSERT INTO image (linkUrl, movie_id, external_id) VALUES(%s, %s, %s)", ( image["link"], movieId, image["external_id"] ) )
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:

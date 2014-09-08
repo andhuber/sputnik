@@ -34,9 +34,14 @@ class Main:
 				database.insertMovie( movie )
 
 				# insert images in image table
+				first = True
 				for image in movie["Images"]:
 					movieId = database.getMovieIdForExternalId( movie["external_id"] )
-					database.insertImage( image, movieId )				
+					if( first ):
+						first = False
+						database.insertImage( image, movieId, True )
+					else: 
+						database.insertImage( image, movieId, False )
 
 			# if entry has more than one movie then it is an event of some sort
 			if len( movies ) > 1:
