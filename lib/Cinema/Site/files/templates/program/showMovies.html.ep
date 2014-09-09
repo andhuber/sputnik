@@ -22,11 +22,12 @@
 
   <div class="well form-inline">
   	<label>Logo</label>
-  	<div id="images"></div>
+  	<div id="images">
+  		<!-- input type="radio" name="logo">
+  			<img src="https://restservice.cinetixx.de/Image/DIE_KARTE_MEINER_TR%c3%84UME_1259024198.jpeg"/>
+  		</input-->
+  	</div>
 	
-  	<input type="radio" id="logo" name="logo"></input>
-
-  
     <label>Titel</label><input type="text" id="title"></input>
     <label>FSK</label><input type="text" id="rating"></input>
     <label>Dauer in Minuten</label><input type="text" id="duration"></input>
