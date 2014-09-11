@@ -71,8 +71,8 @@ sub edit_item {
 	$self->render(text => "item not found", status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
-	if(defined $self->user) {
-		$jsondata->{"author"} = $self->user->fullname;
+	if(defined $self->current_user) {
+		$jsondata->{"author"} = $self->current_user->fullname;
 	}
 	else {
 		$jsondata->{"author"} = 'Cheffe';
