@@ -91,10 +91,7 @@ sub startup {
 
   # Normal route to controller
   $r->get('/')->to('homepage#index');
-  #$r->get('/contact')->to('homepage#impressum');
-  $r->get('/cinema')->to('homepage#cinema');
-  $r->get('/maps')->to('homepage#maps');
-  $r->get('/prices')->to('homepage#prices');
+  $r->get('/contact')->to('homepage#impressum');
   $r->get('/logout')->to('admin#logout');
   $r->route('/login')->via('GET','POST')->to('admin#login');
 
