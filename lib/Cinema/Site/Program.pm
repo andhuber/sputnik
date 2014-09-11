@@ -3,100 +3,112 @@ use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use Cinema::Service::ProgramService;
 
-
-has programService => sub { 
-		new Cinema::Service::ProgramService( dbi => shift->app->dbi )
-	};
-
+has programService => sub {
+	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
+};
 
 # This action will render a template
 sub viewCurrentWeek {
-  my $self = shift;
-  
-  # program from now to next thursday -> use friday because end is exclusive
-  my $desired_day = 5;
-  my $date_now = DateTime->today();
-  my $date_thursday = DateTime->today();
-  if ( $date_thursday->day_of_week < $desired_day ) {
-	  $date_thursday->add( days=>(5 - $date_thursday->day_of_week) );
-  }
-  else {
-	  $date_thursday->add( days=>(7 - ($date_thursday->day_of_week % 5)) );
-  }
-  
-  $self->app->log->debug('show program from '.$date_now.' to '.$date_thursday ); 
-  my @showlist = $self->programService->list($date_now, $date_thursday);
-  
-  my @reslist;
-  my $cur_day = '';
-  my $a_day = {};
-  for my $show (@showlist) {
-	  if ( ! defined $a_day->{'day'} ) {
-		 $a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
-		 $a_day->{'movies'} = [];
-		 $cur_day = $show->datetime->day_name;
-	  }
-	  else {
-	  	 my $movie_day = $show->datetime->day_name;
-	  	 if ( $cur_day ne $movie_day ) {
-	  	 	# start a new day, save the last to our result set
-	  	 	push @reslist, $a_day;
-	  	 	$a_day = {};
-	        $a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
-   			$a_day->{'movies'} = [];
-		    $cur_day = $show->datetime->day_name;
-	  	 }
-	  }
-	  push $a_day->{'movies'}, $show;
-  }
-  # and push last one
-  push @reslist, $a_day;
-  
-  # Render template "program/viewCurrentWeek.html.ep" with message
-  # or program/viewCurrentWeek.json.ep program/viewCurrentWeek.rss.ep
-  $self->stash( list => \@reslist );
-  $self->render();
+	my $self = shift;
+
+	# program from now to next thursday -> use friday because end is exclusive
+	my $desired_day   = 5;
+	my $date_now      = DateTime->today();
+	my $date_thursday = DateTime->today();
+	if ( $date_thursday->day_of_week < $desired_day ) {
+		# show next week too if max 2 days left
+		my $numDays = 5 - $date_thursday->day_of_week;
+		$numDays += 7 if ( $numDays <= 2 );
+		$date_thursday->add( days => ($numDays) );
+	}
+	else {
+		$date_thursday->add(
+			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
+	}
+
+	$self->app->log->debug(
+		'show program from ' . $date_now . ' to ' . $date_thursday );
+	my @showlist = $self->programService->list( $date_now, $date_thursday );
+
+	my @reslist;
+	my $cur_day = '';
+	my $a_day   = {};
+	for my $show (@showlist) {
+		if ( !defined $a_day->{'day'} ) {
+			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+			$a_day->{'movies'} = [];
+			$cur_day = $show->datetime->day_name;
+		}
+		else {
+			my $movie_day = $show->datetime->day_name;
+			if ( $cur_day ne $movie_day ) {
+
+				# start a new day, save the last to our result set
+				push @reslist, $a_day;
+				$a_day = {};
+				$a_day->{'day'} =
+				  $show->datetime->day_name . " " . $show->get_day;
+				$a_day->{'movies'} = [];
+				$cur_day = $show->datetime->day_name;
+			}
+		}
+		push $a_day->{'movies'}, $show;
+	}
+
+	# and push last one
+	push @reslist, $a_day;
+
+	# Render template "program/viewCurrentWeek.html.ep" with message
+	# or program/viewCurrentWeek.json.ep program/viewCurrentWeek.rss.ep
+	$self->stash( list => \@reslist );
+	$self->render();
 }
 
 sub showMovies {
-  my $self = shift;
-  
-  # program from now to next thursday -> use friday because end is exclusive
-  my $desired_day = 5;
-  my $date_now = DateTime->today();
-  my $date_thursday = DateTime->today();
-  if ( $date_thursday->day_of_week < $desired_day ) {
-	  $date_thursday->add( days => (5 - $date_thursday->day_of_week) );
-  }
-  else {
-	  $date_thursday->add( days => (7 - ($date_thursday->day_of_week % 5)) );
-  }
-  
-  $self->app->log->debug('show movies from '.$date_now.' to '.$date_thursday ); 
-  
-  my @movieList = $self->programService->listMovies($date_now, $date_thursday);
-  
-  $self->stash( movies => \@movieList);
-  $self->render();
+	my $self = shift;
+
+	# program from now to next thursday -> use friday because end is exclusive
+	my $desired_day   = 5;
+	my $date_now      = DateTime->today();
+	my $date_thursday = DateTime->today();
+	if ( $date_thursday->day_of_week < $desired_day ) {
+		# show next week too if max 2 days left
+		my $numDays = 5 - $date_thursday->day_of_week;
+		$numDays += 7 if ( $numDays <= 2 );
+		$date_thursday->add( days => ($numDays) );
+	}
+	else {
+		$date_thursday->add(
+			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
+	}
+
+	$self->app->log->debug(
+		'show movies from ' . $date_now . ' to ' . $date_thursday );
+
+	my @movieList =
+	  $self->programService->listMovies( $date_now, $date_thursday );
+
+	$self->stash( movies => \@movieList );
+	$self->render();
 }
 
 sub edit_movie {
 	my $self = shift;
-	my $id = $self->param('id');
-	
-	my @res = $self->programService->getMovieDetails($id);
+	my $id   = $self->param('id');
+
+	my @res   = $self->programService->getMovieDetails($id);
 	my $movie = $res[0];
-	
-	$self->render(json => $movie);
+
+	$self->render( json => $movie );
 }
 
 sub save_movie {
 	my $self = shift;
-	my $id = $self->param('id');
-	
+	my $id   = $self->param('id');
+
 	my $jsondata = $self->req->json;
-	$self->programService->updateMovieDetails($id, $jsondata);
-	$self->render(json => 'ok');
+	$self->programService->updateMovieDetails( $id, $jsondata );
+	$self->render( json => 'ok' );
 }
 
 sub save_image {
@@ -110,31 +122,28 @@ sub save_image {
 
 sub view_show {
 	my $self = shift;
-	my $sid = $self->param('id');
-	
-	$self->app->log->debug('show details for show '.$sid ); 
+	my $sid  = $self->param('id');
+
+	$self->app->log->debug( 'show details for show ' . $sid );
 	my $show = $self->programService->get_show($sid);
 	$self->stash( show => $show );
 	$self->render();
 }
 
-
 sub view_movie() {
 	my $self = shift;
-	my $mid = $self->param('id');
-	
-	$self->app->log->debug('show details for movie '.$mid ); 
+	my $mid  = $self->param('id');
+
+	$self->app->log->debug( 'show details for movie ' . $mid );
 	my $movie = $self->programService->item_movie($mid);
 	$self->stash( movie => $movie );
 	$self->render();
 }
 
-
 sub get_image() {
 	my $self = shift;
-	my $mid = $self->param('id');
-	
-}
+	my $mid  = $self->param('id');
 
+}
 
 1;

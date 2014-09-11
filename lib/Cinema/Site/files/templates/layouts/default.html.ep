@@ -30,6 +30,7 @@
       <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
       <li><a href="<%== url_for('/members/pages') %>" class="small secondary button expand"> Edit Pages </a></li>
       <li><a href="<%== url_for('/members/movies') %>" class="small secondary button expand"> Edit Movie Details </a></li>
+      <li><a href="<%== url_for('/members/users') %>" class="small secondary button expand"> Edit User </a></li>
       
   	  <li><a href="<%== url_for('/members/admin') %>" class="small secondary button expand"> Admin Area </a></li>
   	  % if ( $self->is_user_authenticated ) {
