@@ -3,7 +3,7 @@ package Cinema::Domain::Movies::Show;
 use Moose; #does use strict; use warnings; for you
 use DateTime::Format::DateParse;
 use DateTime::Locale;
-use DateTime::Format::Strptime;
+use DateTime qw(strftime);
 
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
@@ -34,9 +34,9 @@ sub _build_datetime {
 sub iso8601 {
 	my $self = shift;
 	# We need to munge the timezone indicator to add a colon between the hour and minute part
-	my $tz = strftime("%z", localtime());
+	my $tz = DateTime::strftime("%z", localtime());
 	$tz =~ s/(\d{2})(\d{2})/$1:$2/;
-	return strftime("%Y-%m-%dT%H:%M:%S", $self->datetime) . $tz
+	return DateTime::strftime("%Y-%m-%dT%H:%M:%S", $self->datetime) . $tz
 }
 
 sub get_time {

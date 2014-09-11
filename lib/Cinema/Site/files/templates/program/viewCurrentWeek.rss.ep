@@ -10,8 +10,8 @@
    <title><%= $show->movie->title %></title>
     <link href="<%= url_for('/program/movie/'.$show->movie->id) %>"/>
     <id><%= $show->id %></id>
-    <updated>$show->iso8601()</updated>
-    <summary></summary>
+    <updated><%= $show->iso8601() %></updated>
+    <summary><%= $show->get_day() %>, <%= $show->get_time() %></summary>
     <content>
     	<%= $show->get_day() %>, <%= $show->get_time() %><br/>
     	Kino: <%= $show->kino %><br/>
