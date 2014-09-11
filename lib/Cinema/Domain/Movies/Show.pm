@@ -4,7 +4,7 @@ use Moose; #does use strict; use warnings; for you
 use DateTime::Format::DateParse;
 use DateTime::Locale;
 use DateTime qw(strftime);
-
+use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
 has movie_id => ( is => 'rw', isa => 'Int', required => 1 );

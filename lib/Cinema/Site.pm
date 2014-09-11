@@ -12,6 +12,7 @@ use Cinema::Service::UserService;
 use Cinema::Service::PagesService;
 use strict;
 use warnings;
+use utf8;
 
 # Every CPAN module needs a version
 our $VERSION = '0.1';
@@ -69,9 +70,12 @@ sub startup {
 		return $user->user_id if defined $user;
 		return undef; }
   });
-  
+
+  # overwrite existing json render content-type, add utf-8 charset eplicit
+  $self->types->type(json => 'application/json; charset=utf-8'); 
+     
   # Documentation browser under "/perldoc"
-#  $self->plugin('PODRenderer');
+  #$self->plugin('PODRenderer');
   $self->plugin('Notifications' => {'Humane' => {base_class => 'libnotify'}} );
   $self->plugin( 'Memorize' );
 

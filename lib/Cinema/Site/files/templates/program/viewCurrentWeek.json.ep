@@ -1,6 +1,5 @@
 % use Mojo::JSON qw(encode_json);
-{ 'title': 'program of week - sputnik',
-  'list': 
-  <%== encode_json($list) %>
-  
+% use utf8;
+{ "title": "program of week - sputnik",
+  "list": <%== encode_json($list) %>
 }

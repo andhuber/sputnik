@@ -2,6 +2,7 @@ package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use Cinema::Service::ProgramService;
+use utf8;
 
 has programService => sub {
 	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
