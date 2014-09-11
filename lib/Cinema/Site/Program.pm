@@ -99,6 +99,15 @@ sub save_movie {
 	$self->render(json => 'ok');
 }
 
+sub save_image {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my $jsondata = $self->req->json;
+	$self->programService->saveImage($id, $jsondata->{'url'});
+	$self->render(json => 'ok');
+}
+
 sub view_show {
 	my $self = shift;
 	my $sid = $self->param('id');
