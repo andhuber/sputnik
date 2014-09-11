@@ -7,6 +7,7 @@ use Cinema::Service::DbHelper;
 use Cinema::Domain::Movies::Show;
 use Cinema::Domain::Movies::Movie;
 use namespace::autoclean; 
+use TryCatch;
 
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
@@ -115,6 +116,23 @@ sub updateImage {
 	    table => 'image',
 	    where => {linkUrl => $imageUrl}
 	);
+}
+
+sub saveImage {
+	my $self = shift;
+	my $movie_id = shift;
+	my $imageUrl = shift;
+	my $last_id;
+	
+	try {
+		$self->dbi->insert({linkUrl => $imageUrl, movie_id => $movie_id}, 
+			table => 'image');
+		$last_id = $self->dbi->select('last_insert_id()')->value;
+	} 
+	catch ($err) {
+		warn "caught error: $err";
+	}
+	return $last_id;
 }
 
 sub list {

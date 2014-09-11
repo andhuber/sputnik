@@ -135,6 +135,7 @@ sub startup {
   $auth_bridge->get('/movies')->to('program#showMovies');
   $auth_bridge->get('/movies/:id')->to('program#edit_movie');
   $auth_bridge->post('/movies/:id')->to('program#save_movie');
+  $auth_bridge->post('/images/:id')->to('program#save_image');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
