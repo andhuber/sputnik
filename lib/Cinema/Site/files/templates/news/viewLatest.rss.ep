@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+% use Cinema::Service::FormatHelper qw(iso8601_time);
+<feed xmlns="http://www.w3.org/2005/Atom">
+ <author><name>Sputnik Berlin</name></author>
+ <title>News des Sputnik Kino</title>
+ <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af7</id>
+ <updated><%= iso8601_time( $current_date ) %></updated>
+% for my $news (@$list) {
+% 	if( $news->{'published'} ) {
+ <entry>
+   <title><%= $news->{'title'} %></title>
+    <link href="<%= url_for('/news/') %>"/>
+    <id><%= $news->{'id'} %></id>
+    <updated><%= iso8601_time( $news->{'created_time'} ) %></updated>
+    <summary><%= $news->{'body'} %></summary>
+    <content>
+    	Author: <%= $news->{'author'} %><br/>
+    	<%= $news->{'body'} %>
+    </content>
+  </entry>
+  % }
+% }
+</feed>

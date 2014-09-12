@@ -3,6 +3,9 @@ package Cinema::Domain::NewsEntry;
 use Moose; #does use strict; use warnings; for you
 use Time::Piece;
 use POSIX qw(mktime);
+use DateTime qw(strftime);
+use Cinema::Service::FormatHelper qw(iso8601_time);
+use utf8;
 
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
@@ -43,6 +46,11 @@ sub set_modified_db_timestamp {
 	$self->modified_time(
 		mktime( POSIX::strptime($dbTime, "%Y-%m-%d %H:%M:%s") )
 	);
+}
+
+sub iso8601 {
+	my $self = shift;
+	return iso8601_time( $self->created_time );
 }
 
 no Moose;

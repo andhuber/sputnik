@@ -5,6 +5,7 @@ use Data::Dumper;
 use Mojo::Message::Request;
 use Mojo::JSON qw(decode_json);
 use HTML::Restrict;
+use DateTime;
 
 
 has newsService => sub { 
@@ -19,6 +20,7 @@ sub viewLatest {
 	# Render template "news/viewLatest.html.ep" with message
 	$self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
 	$self->stash( list => \@newsList );
+	$self->stash( current_date => DateTime->today() );
 	$self->render();
 }
 
