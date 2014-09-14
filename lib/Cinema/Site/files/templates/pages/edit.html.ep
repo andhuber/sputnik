@@ -61,19 +61,19 @@
     >
   </div>
   
-  <div id="markdown-wrapper">
+  <div id="markdown-wrapper" class="row">
 	  <div id="wmd-button-bar"></div>
 	  <textarea class="wmd-input" id="wmd-input"></textarea>
 	  <div id="wmd-preview" class="page-contents"></div>
   </div>
   
-  <div id="html-wrapper">
+  <div id="html-wrapper" class="row">
    	  <p>Hier bitte HTML schreiben:</p>
 	  <textarea id="html-input" class="wmd-input"></textarea>
 	  <div id="html-preview" class="page-contents"></div>
   </div>
   
-  <div id="button-panel">
+  <div id="button-panel" class="row">
 	  <button class="btn" id="save-md">
 	      Speichern
 	  </button>
@@ -88,9 +88,6 @@
 	  </button>
   </div>
   
-</div>
-
-<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
 </div>
 
 %== javascript url_for('/js/pageEdit.js') 
