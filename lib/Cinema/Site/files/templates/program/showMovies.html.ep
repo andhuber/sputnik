@@ -21,7 +21,10 @@
 <div id="imageEditor">
 	<div id="preview"></div>
  	<label>Bitte Bild-URL hier eingeben:</label><input type="text" id="image"></input>
-	<button class="btn" id="save-img">
+ 	<button class="btn" id="save-img" onclick="saveImage()">
+	    Speichern
+	</button>
+	<button class="btn" id="preview-img" onclick="preview()">
 	    Bildvorschau
 	</button>
  	<button class="btn" onclick="closeEditor()">
