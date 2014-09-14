@@ -1,7 +1,7 @@
 % layout 'default';
 % title 'Adminbereich';
 
-%== javascript url_for('/js/jquery-1.9.1.min.js')
+%== javascript url_for('/f5/js/vendor/jquery.js')
 
 <div id="adminPanel">
 	<button onclick="updateDB()">Datenbank aktualisieren</button>
