@@ -31,7 +31,6 @@ my $builder = Module::Build->new(
     'File::Copy::Recursive' => 0,
     'File::Next' => 0,
     'DateTime::Format::DateParse' => 0,
-    'DateTime::Format::Strptime' => 0,
     'HTML::Restrict' => 0
   },
   configure_requires => {

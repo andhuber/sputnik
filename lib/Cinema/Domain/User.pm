@@ -44,6 +44,14 @@ sub _salt {
     return en_base64(substr( $cr, 4, 16 ));
 }
 
+sub TO_JSON {
+	my $self = shift;	
+	return {'user_id' => $self->user_id,
+		'login' => $self->login, 'fullname' => $self->fullname,
+		'is_admin'=> $self->is_admin, 'is_author' => $self->is_author};
+}
+
+
 no Moose;
 __PACKAGE__->meta->make_immutable;
 1;

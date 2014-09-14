@@ -5,6 +5,7 @@ use Data::Dumper;
 use Mojo::Message::Request;
 use Mojo::JSON qw(decode_json);
 use HTML::Restrict;
+use DateTime;
 
 
 has newsService => sub { 
@@ -19,6 +20,7 @@ sub viewLatest {
 	# Render template "news/viewLatest.html.ep" with message
 	$self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
 	$self->stash( list => \@newsList );
+	$self->stash( current_date => DateTime->today() );
 	$self->render();
 }
 
@@ -71,8 +73,8 @@ sub edit_item {
 	$self->render(text => "item not found", status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
-	if(defined $self->user) {
-		$jsondata->{"author"} = $self->user->fullname;
+	if(defined $self->current_user) {
+		$jsondata->{"author"} = $self->current_user->fullname;
 	}
 	else {
 		$jsondata->{"author"} = 'Cheffe';

@@ -56,19 +56,7 @@ sub get {
 	
 	my $row;
 	if ( $row = $result->fetch_hash ) {
-		# short version - 'cause class attributes are same as table columns
 		my $user = Cinema::Domain::User->new($row);
-		
-		# long version if renaming needed
-#		my $user = Cinema::Domain::User->new(
-#			user_id => $row->{'user_id'},
-#			login => $row->{'login'},
-#			fullname => $row->{'fullname'},
-#			password => $row->{'password'},
-#			is_author => $row->{'is_author'},
-#			is_admin => $row->{'is_admin'}
-#		);
-		
 		return $user;
 	}
 	return undef;
@@ -121,6 +109,27 @@ sub create {
 		warn "caught error: $err";
 	}
 	return $last_id;
+} 
+
+sub edit {
+	my $self = shift;
+	my $user = shift;
+	my $result = 0;
+	try {
+		$result = $self->dbi->model('users')->update(
+			{ 	login => $user->login,
+				fullname => $user->fullname,
+				is_author => $user->is_author,
+				is_admin => $user->is_admin,
+			},
+			where => {id => $user->user_id}
+		);
+	} 
+	catch ($err) {
+		# error in $_
+		warn "caught error: $err";
+	}
+	return $result;
 } 
 
 sub delete {

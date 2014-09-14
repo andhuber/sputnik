@@ -1,7 +1,7 @@
 package Cinema::Domain::Movies::Movie;
 
 use Moose; #does use strict; use warnings; for you
-
+use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
 has title => ( is => 'rw', isa => 'Str', required => 1 );

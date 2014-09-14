@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+% use Cinema::Service::FormatHelper qw(iso8601_time);
 <feed xmlns="http://www.w3.org/2005/Atom">
  <author><name>Sputnik Berlin</name></author>
  <title>Wochenprogramm Sputnik Kino</title>
  <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
- <updated>2003-12-14T10:20:09Z</updated>
+ <updated><%= iso8601_time( $current_date ) %></updated>
 % for my $day (@$list) {
  % for my $show (@{$day->{'movies'}}) {
  <entry>
    <title><%= $show->movie->title %></title>
     <link href="<%= url_for('/program/movie/'.$show->movie->id) %>"/>
     <id><%= $show->id %></id>
-    <updated>$show->iso8601()</updated>
-    <summary></summary>
+    <updated><%= $show->iso8601() %></updated>
+    <summary><%= $show->get_day() %>, <%= $show->get_time() %></summary>
     <content>
     	<%= $show->get_day() %>, <%= $show->get_time() %><br/>
     	Kino: <%= $show->kino %><br/>

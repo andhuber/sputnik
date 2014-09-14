@@ -19,29 +19,5 @@ sub impressum {
   $self->render();
 }
 
-
-# This action will render the "about cinema" page
-sub cinema {
-  my $self = shift;
-  # Render template "homepage/cinema.html.ep" with message
-  $self->render();
-}
-
-
-# This action will render the maps page
-sub maps {
-  my $self = shift;
-  # Render template "homepage/maps.html.ep" with message
-  $self->render();
-}
-
-
-# This action will render the prices page
-sub prices {
-  my $self = shift;
-  # Render template "homepage/prices.html.ep" with message
-  $self->render();
-}
-
 1;
 #

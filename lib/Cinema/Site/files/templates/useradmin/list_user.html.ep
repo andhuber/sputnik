@@ -1,0 +1,57 @@
+% layout 'default';
+% title 'Edit System User';
+
+%== javascript url_for('/js/jquery-1.9.1.min.js')
+
+<div id="addUser">
+	<button  onclick="createUser()">+++ Create User +++</button>
+</div>
+
+<div id="userList">
+% for my $user (@$list) {
+	<div id="ad<%== $user->{'user_id'} %>"><%== $user->{'login'} %> (<%== $user->{'fullname'} %>)
+	<a href="#" onclick="editUser(<%== $user->{'user_id'} %>);">Edit</a>
+	% if ($user->{'is_admin'}) {
+	<em>Admin</em> 
+	% }
+	% if ($user->{'is_author'}) {
+	<em>Author</em>
+	% }
+	<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)">Delete</a>
+	</div>
+	
+	<div id="edit<%== $user->{'user_id'} %>">
+	</div>
+	
+	<br/>
+% }
+</div>
+
+<div id="userEditor">
+  <div class="well form-inline">
+    <label class="nav-header">Login</label>
+    <input type="text" id="userlogin" 
+      placeholder="Login Name" />
+
+    <label class="nav-header">Kompletter Name</label>
+    <input type="text" id="fullname" 
+      placeholder="Full Name" />
+
+    <label class="nav-header">Admin-Nutzer</label>
+    <input type="checkbox" id="is_admin" />
+
+    <label class="nav-header">Author</label>
+    <input type="checkbox" id="is_author" />
+	<br>
+    <label class="nav-header">neues Passwort</label>
+    <input type="text" id="pwnew_1" />
+
+    <label class="nav-header">Passwort wiederholen</label>
+    <input type="text" id="pwnew_2" />
+
+  </div>
+  <button class="btn" id="save-user"> Speichern </button>
+  <button class="btn" id="cancel-user"> Abbrechen </button>
+</div>
+
+%== javascript url_for('/js/userEdit.js') 
