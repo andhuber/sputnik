@@ -15,10 +15,11 @@ sub list_user {
 sub get_user {
 	my $self = shift;
     $self->abort(401) unless $self->current_user->is_admin();
+	my $user = undef;
 	my $id = $self->param('id');
-	$self->render(json => "item not found", status => 404) unless defined ($id);
-    
-	my $user = $self->app->userService->get(user_id => $id);
+    if ( defined $id ) {
+		$user = $self->app->userService->get(user_id => $id);
+    }
 	$self->render(json => "item not found", status => 404) unless defined ($user);
 
 	$self->app->log->info("editUser called, rendering user with id " . $id);
@@ -53,6 +54,7 @@ sub create_user {
 	}
 }
 
+
 sub edit_user {
 	my $self = shift;
     $self->abort(401) unless $self->current_user->is_admin();
@@ -78,13 +80,13 @@ sub edit_user {
 		}
 	}
 	if ( defined $jsondata->{'fullname'} ) {
-		$dbUser->fullname = $jsondata->{'fullname'};
+		$dbUser->fullname( $jsondata->{'fullname'} );
 	}
 	if ( defined $jsondata->{'is_admin'} ) {
-		$dbUser->is_admin = $jsondata->{'is_admin'};
+		$dbUser->is_admin( $jsondata->{'is_admin'} );
 	}
 	if ( defined $jsondata->{'is_author'} ) {
-		$dbUser->fullname = $jsondata->{'is_author'};
+		$dbUser->is_author( $jsondata->{'is_author'} );
 	}
 	
 	my $ret = $self->app->userService->edit($dbUser);
@@ -98,6 +100,37 @@ sub edit_user {
 	}
 	
 }
+
+
+sub edit_password {
+	my $self = shift;
+    $self->abort(401) unless $self->current_user->is_admin();
+    
+    my $user = undef;
+	my $id = $self->param('id');
+	if ( defined $id ) {
+		$user = $self->app->userService->get(user_id => $id);
+	}
+	return $self->render(json => "item not found", status => 404) unless defined ($user);
+
+	my $pw = $self->param('password');
+	if ( defined $pw ) {
+		$pw = trim($pw);
+		$pw = undef if ( len($pw) == 0 );
+	}
+	return $self->render(json => "password missing or empty", status => 422) unless defined ($pw);
+	
+	$user->set_new_password( $pw );
+	my $ret = $self->app->userService->change_password( $user );
+	
+	if ( $ret ) {
+		return $self->render(json => 'password changed');
+	}
+	else {
+		return $self->render(json => 'password change failed', status => 500);
+	}
+}
+
 
 sub delete_user {
 	my $self = shift;

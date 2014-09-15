@@ -122,8 +122,9 @@ sub startup {
   $auth_bridge->get('users')->to('useradmin#list_user');
   $auth_bridge->post('users')->to('useradmin#create_user');
   $auth_bridge->get('users/:id')->to('useradmin#get_user');
-  $auth_bridge->put('users/:id')->to('useradmin#edit_user');
+  $auth_bridge->post('users/:id')->to('useradmin#edit_user');
   $auth_bridge->delete('users/:id')->to('useradmin#delete_user');
+  $auth_bridge->post('users/:id/password')->to('useradmin#edit_password');
   
   $auth_bridge->get('/pages')->to('pages#edit');
   $auth_bridge->get('/pages/:id/move/:dir')->to('pages#move');
