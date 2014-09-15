@@ -49,10 +49,10 @@
     <label>Text</label><textarea id="description" rows="10"></textarea>
   </div>
   
-  <button class="btn" id="save-md">
+  <button class="btn" id="save-md" onclick="save()">
       Speichern
   </button>
-  <button class="btn" id="cancel-md">
+  <button class="btn" id="cancel-md" onclick="cancel()">
       Abbrechen
   </button>
 

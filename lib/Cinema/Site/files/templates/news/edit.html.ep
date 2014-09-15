@@ -46,14 +46,14 @@
   <div id="wmd-button-bar"></div>
   <textarea id="wmd-input" class="wmd-input"></textarea>
   <div id="wmd-preview" class="page-contents"></div>
-  <button class="btn" id="save-md">
+  <button class="btn" id="save-md" onclick="save()">
       Speichern
   </button>
-  <button class="btn" id="cancel-md">
+  <button class="btn" id="cancel-md" onclick="cancel()">
       Abbrechen
   </button>
 </div>
-<div id="wmd-preview" class="wmd-panel wmd-preview"></div>
+
 </div>
 
 %== javascript url_for('/js/newsEdit.js') 

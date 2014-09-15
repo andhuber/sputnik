@@ -74,16 +74,16 @@
   </div>
   
   <div id="button-panel" class="row">
-	  <button class="btn" id="save-md">
+	  <button class="btn" id="save-md" onclick="save()">
 	      Speichern
 	  </button>
-	  <button class="btn" id="cancel-md">
+	  <button class="btn" id="cancel-md" onclick="cancel()">
 	      Abbrechen
 	  </button>
-	  <button class="btn" id="switch-md">
+	  <button class="btn" id="switch-md" onclick="switchEditMode()">
 		  Zum HTML-Editor 
 	  </button>
-	  <button class="btn" id="preview-md">
+	  <button class="btn" id="preview-md" onclick="showPreview()">
 		  Textvorschau 
 	  </button>
   </div>
