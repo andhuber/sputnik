@@ -99,7 +99,11 @@ sub insert {
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	}
 	catch ($err) {
-		# error in $_
+		# return error 409 on duplicate key entry
+		my $msg = $err->{'message'};
+		if (index($msg, 'Duplicate entry') != -1) {
+			return -1;
+		}
 		warn "caught error: $err";
 	}
 	  

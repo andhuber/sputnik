@@ -16,9 +16,15 @@ sub create {
 	my $jsondata = $self->req->json;
 	
 	$self->app->log->info("create called, creating new page");
-	$self->app->pagesService->insert($jsondata);
-	$self->app->memorize->expire('nav_menu');
-	$self->render(json => 'ok');
+	
+	my $last = $self->app->pagesService->insert($jsondata);
+	
+	if($last != -1) {
+		$self->app->memorize->expire('nav_menu');
+		$self->render(json => 'ok');
+	} else {
+		$self->render(text => "duplicate key entry", status => 409);
+	}
 }
 
 sub edit {
