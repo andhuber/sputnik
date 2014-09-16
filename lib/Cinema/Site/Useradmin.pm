@@ -44,13 +44,12 @@ sub create_user {
 	
 	my $user = new Cinema::Domain::User($jsondata);
 	my $ret = $self->app->userService->create($user);	
-
-	if ( defined $user) {
+	
+	if(defined $user && $ret != -1) {
 		$self->app->log->info("createUser success: " . $user->user_id . "/" . $user->login);
 		$self->render(json => $user );
-	}
-	else {
-		$self->render(json => 'error', status=> 500);
+	} else {
+		$self->render(text => "duplicate key entry", status => 409);
 	}
 }
 

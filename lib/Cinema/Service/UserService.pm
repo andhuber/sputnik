@@ -105,7 +105,11 @@ sub create {
 		$user->user_id($last_id);
 	} 
 	catch ($err) {
-		# error in $_
+		# return error 409 on duplicate key entry
+		my $msg = $err->{'message'};
+		if (index($msg, 'Duplicate entry') != -1) {
+			return -1;
+		}
 		warn "caught error: $err";
 	}
 	return $last_id;
