@@ -72,6 +72,7 @@ sub startup {
   });
 
   # overwrite existing json render content-type, add utf-8 charset eplicit
+  # needed for firefox (and other?)
   $self->types->type(json => 'application/json; charset=utf-8'); 
      
   # Documentation browser under "/perldoc"

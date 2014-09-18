@@ -1,6 +1,9 @@
 package Cinema::Domain::Movies::Show;
 
 use Moose; #does use strict; use warnings; for you
+use Mojo::JSON qw(decode_json);
+use Mojo::ByteStream 'b';
+use Encode;
 use DateTime::Format::DateParse;
 use DateTime::Locale;
 use Cinema::Service::FormatHelper qw(iso8601_time);
@@ -43,9 +46,12 @@ sub get_time {
 
 sub TO_JSON {
 	my $self = shift;	
-	return {'day' => $self->get_day, 'start_time' => $self->get_time,
-		'movie_id'=> $self->movie_id, 'kino' => $self->kino,
-		'movie' => $self->movie->TO_JSON_SHORTLIST};
+	my $data = {day => $self->get_day, 
+		start_time => $self->get_time,
+		movie_id=> $self->movie_id, 
+		kino => $self->kino,
+		movie => $self->movie->TO_JSON_SHORTLIST};
+	return $data;
 }
 
 

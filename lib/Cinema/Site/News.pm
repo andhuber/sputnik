@@ -3,7 +3,6 @@ use Mojo::Base 'Mojolicious::Controller';
 use Cinema::Service::NewsService;
 use Data::Dumper;
 use Mojo::Message::Request;
-use Mojo::JSON qw(decode_json);
 use HTML::Restrict;
 use DateTime;
 
@@ -19,9 +18,16 @@ sub viewLatest {
 	my @newsList = $self->newsService->list(10);
 	# Render template "news/viewLatest.html.ep" with message
 	$self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
-	$self->stash( list => \@newsList );
-	$self->stash( current_date => DateTime->today() );
-	$self->render();
+	
+	if ( $self->stash->{'format'} eq 'json' ) {
+		$self->render( json => {title => "latest news - sputnik",
+  								list => \@newsList} );
+	}
+	else {
+		$self->stash( list => \@newsList );
+		$self->stash( current_date => DateTime->today() );
+		$self->render();
+	}
 }
 
 

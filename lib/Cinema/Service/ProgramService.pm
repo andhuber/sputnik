@@ -8,6 +8,7 @@ use Cinema::Domain::Movies::Show;
 use Cinema::Domain::Movies::Movie;
 use namespace::autoclean; 
 use TryCatch;
+use utf8;
 
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 

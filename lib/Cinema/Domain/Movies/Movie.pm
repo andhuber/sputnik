@@ -77,21 +77,29 @@ sub set_database_hash() {
 
 sub TO_JSON {
 	my $self = shift;	
-	return {'title' => $self->title, 'director' => $self->director,
-		'cast' => $self->cast, 'country' => $self->country,
-		'longDesc' => $self->longDesc, 'shortDesc' => $self->shortDesc,
-		'year' => $self->year, 'duration' => $self->duration,
-		'genre' => $self->genre, 'trailer' => $self->trailer,
-		'website' => $self->website, 'logo' => $self->logo_url,
+	return {'title' => $self->title,
+		'director' => $self->director,
+		'cast' => $self->cast,
+		'country' => $self->country,
+		'longDesc' => $self->longDesc,
+		'shortDesc' => $self->shortDesc,
+		'year' => $self->year,
+		'duration' => $self->duration,
+		'genre' => $self->genre,
+		'trailer' => $self->trailer,
+		'website' => $self->website,
+		'logo' => $self->logo_url,
 		'images' => $self->image_url
 	};
 }
 
 sub TO_JSON_SHORTLIST {
 	my $self = shift;	
-	return {'title' => $self->title, 'director' => $self->director,
-		'cast' => $self->cast, 'country' => $self->country,
-		'year' => $self->year
+	return {title => $self->title,
+		director => $self->director,
+		cast => $self->cast,
+		country => $self->country,
+		year => $self->year
 	};
 }
 

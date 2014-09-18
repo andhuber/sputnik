@@ -60,10 +60,18 @@ sub viewCurrentWeek {
 	push @reslist, $a_day;
 
 	# Render template "program/viewCurrentWeek.html.ep" with message
-	# or program/viewCurrentWeek.json.ep program/viewCurrentWeek.rss.ep
-	$self->stash( list => \@reslist );
-	$self->stash( current_date => $date_now );
-	$self->render();
+	# program/viewCurrentWeek.rss.ep
+	# using program/viewCurrentWeek.json.ep does not work - encoding to utf-8 gets
+	# screwed up - must use render(json=>..)
+	if ( $self->stash->{'format'} eq 'json' ) {
+		$self->render( json => {title => "program of week - sputnik",
+  								list => \@reslist} );
+	}
+	else {
+		$self->stash( list => \@reslist );
+		$self->stash( current_date => $date_now );
+		$self->render()
+  	}
 }
 
 sub showMovies {
