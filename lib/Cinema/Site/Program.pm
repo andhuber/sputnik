@@ -8,29 +8,17 @@ has programService => sub {
 	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
 };
 
-# This action will render a template
+
 sub viewCurrentWeek {
 	my $self = shift;
 
-	# program from now to next thursday -> use friday because end is exclusive
-	my $desired_day   = 5;
-	my $date_now      = DateTime->today();
-	my $date_thursday = DateTime->today();
-	if ( $date_thursday->day_of_week < $desired_day ) {
-		# show next week too if max 2 days left
-		my $numDays = 5 - $date_thursday->day_of_week;
-		$numDays += 7 if ( $numDays <= 2 );
-		$date_thursday->add( days => ($numDays) );
-	}
-	else {
-		$date_thursday->add(
-			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
-	}
-
+	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
-		'show program from ' . $date_now . ' to ' . $date_thursday );
-	my @showlist = $self->programService->list( $date_now, $date_thursday );
+		'show program from ' . $date_now . ' to ' . $date_end );
+	my @showlist = $self->programService->list( $date_now, $date_end );
 
+	# reformat list to: 
+	# {day:'friday',movies:[m1, m2,...], day:'saturday', movies:[...]}
 	my @reslist;
 	my $cur_day = '';
 	my $a_day   = {};
@@ -77,30 +65,32 @@ sub viewCurrentWeek {
 sub showMovies {
 	my $self = shift;
 
-	# program from now to next thursday -> use friday because end is exclusive
-	my $desired_day   = 5;
-	my $date_now      = DateTime->today();
-	my $date_thursday = DateTime->today();
-	if ( $date_thursday->day_of_week < $desired_day ) {
-		# show next week too if max 2 days left
-		my $numDays = 5 - $date_thursday->day_of_week;
-		$numDays += 7 if ( $numDays <= 2 );
-		$date_thursday->add( days => ($numDays) );
-	}
-	else {
-		$date_thursday->add(
-			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
-	}
-
+	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
-		'show movies from ' . $date_now . ' to ' . $date_thursday );
+		'show movies from ' . $date_now . ' to ' . $date_end );
 
 	my @movieList =
-	  $self->programService->listMovies( $date_now, $date_thursday );
+	  $self->programService->listMovies( $date_now, $date_end );
 
 	$self->stash( movies => \@movieList );
 	$self->render();
 }
+
+
+sub program_of_week_long {
+	my $self = shift;
+
+	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	$self->app->log->debug(
+		'show long movie list from ' . $date_now . ' to ' . $date_end );
+
+	my @movieList =
+	  $self->programService->list_movies_long( $date_now, $date_end );
+
+	$self->render(json => {start_date => $date_now, end_date => $date_end,
+		movies => \@movieList} );
+}
+
 
 sub edit_movie {
 	my $self = shift;
@@ -140,7 +130,7 @@ sub view_show {
 	$self->render();
 }
 
-sub view_movie() {
+sub view_movie {
 	my $self = shift;
 	my $mid  = $self->param('id');
 
@@ -150,10 +140,32 @@ sub view_movie() {
 	$self->render();
 }
 
-sub get_image() {
+sub get_image {
 	my $self = shift;
 	my $mid  = $self->param('id');
+	my $image = $self->programService->item_image($mid);
+	$self->render(text => "item not found", status => 404) unless defined ($image);
+	
+	$self->res->headers->content_type( $image->{'mime'} );
+	$self->render( data => $image->{'image'} );
+}
 
+sub _get_dates_of_current_week {
+	# program from now to next thursday -> use friday because end is exclusive
+	my $desired_day   = 5;
+	my $date_now      = DateTime->today();
+	my $date_thursday = DateTime->today();
+	if ( $date_thursday->day_of_week < $desired_day ) {
+		# show next week too if max 2 days left
+		my $numDays = 5 - $date_thursday->day_of_week;
+		$numDays += 7 if ( $numDays <= 2 );
+		$date_thursday->add( days => ($numDays) );
+	}
+	else {
+		$date_thursday->add(
+			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
+	}
+	return ($date_now, $date_thursday)
 }
 
 1;

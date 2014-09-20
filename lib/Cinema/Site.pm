@@ -145,6 +145,7 @@ sub startup {
   $r->get('/program')->to('program#viewCurrentWeek');
   $r->get('/program/show/:id')->to('program#view_show');
   $r->get('/program/movie/:id')->to('program#view_movie');
+  $r->get('/program_long')->to('program#program_of_week_long');
 
 }
 

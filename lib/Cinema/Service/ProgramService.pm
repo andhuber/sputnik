@@ -52,6 +52,81 @@ sub listMovies {
 	return @movieList;
 }
 
+sub list_movies_long {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @showList;
+	
+	my $where = $self->dbi->where();
+	# the // operator test if left-hand side is defined, otherwise returns right-hand side
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->param( $param );	
+	
+	my $show_model = $self->dbi->model('show');
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $show_model->select( 
+			column => $show_model->detail_column,
+			where => $where,
+			append => ' order by show.startTime asc, auditorium.name desc' );
+	
+	# get result as an hash
+	# save all movies in an local hash to not load them multiple times
+	# (especially the images)
+	my $row;
+	my %movie_cache;
+	while ( $row = $result->fetch_hash ) {
+		
+		my $movie = $movie_cache{$row->{'show.movie_id'}};
+		if ( !defined $movie ) {
+			my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'show.movie_id'},
+				title => $row->{'movie.title'},
+			);
+			$movie->set_database_hash( $row );
+			
+			# now load image uris for this movie
+			my $rowImg;
+			my $resImg = $movie_model->select(
+				column => $movie_model->image_column,
+				where => {'movie.id' => $movie->id } );
+			while ( $rowImg = $resImg->fetch_hash ) {
+				my $url = $rowImg->{'image.linkUrl'};
+				my $mime = $rowImg->{'image.mimetype'};
+				my $logo = $rowImg->{'image.isLogo'};
+			
+				if ( defined $url && length($url) > 0 ) {
+					if ( $logo ) {
+						$movie->logo_url( $url );
+					}
+					else {
+						push $movie->image_url, $url;
+					}
+				}
+			}
+			
+			# and store in cache
+			$movie_cache{$row->{'show.movie_id'}} = $movie;
+		}
+		
+		my $show = Cinema::Domain::Movies::Show->new(
+				id => $row->{'show.id'},
+				movie_id => $row->{'show.movie_id'}, 
+				startTime => $row->{'show.starttime'},
+				version => $row->{'show.version'},
+				kino => $row->{'auditorium.name'},
+				movie => $movie
+		);
+		$show->timezone( $self->timezone );
+		push @showList, $show;
+	}
+	return @showList;
+}
+
 sub getMovieDetails {
 	my $self = shift;
 	my $id = shift;
@@ -135,6 +210,7 @@ sub saveImage {
 	}
 	return $last_id;
 }
+
 
 sub list {
 	my $self = shift;
@@ -259,6 +335,29 @@ sub item_movie {
 	}
 	return $movie;
 }
+
+sub item_image {
+	my $self = shift;
+	my $mid = shift;
+	return undef unless (defined $mid);
+		
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select(
+			column => $movie_model->image_column_binary,
+			where => {'image.id' => $mid } );
+	
+	my %image = undef;
+	my $row;
+	if ( $row = $result->fetch_hash_one ) {
+		if ( defined $row->{'image.image'} ) {
+			$image{'data'} = $row->{'image.image'};
+			$image{'mime'} = $row->{'image.mimetype'};
+			return \%image;
+		}
+	}
+	return undef;
+}
+
 
 sub shows_for_movie {
 	my $self = shift;
