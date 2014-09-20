@@ -130,11 +130,11 @@ sub list {
 		push @newsList, $row;
 	}
 	
-	@newsList = sort { fetchTimestamp($b) cmp fetchTimestamp($a) } @newsList;
+	@newsList = sort { fetch_timestamp($b) cmp fetch_timestamp($a) } @newsList;
 	return @newsList;
 } 
 
-sub fetchTimestamp {
+sub fetch_timestamp {
 	my $obj = shift;
 	my $timestamp = $obj->{'modified_time'} // $obj->{'created_time'};
 	return $timestamp; 

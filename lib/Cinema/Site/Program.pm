@@ -88,8 +88,13 @@ sub program_of_week_long {
 	my @movieList =
 	  $self->programService->list_movies_long( $date_now, $date_end );
 
-	$self->render(json => {start_date => $date_now, end_date => $date_end,
-		movies => \@movieList} );
+	# create list manually - otherwise default TO_JSON on show is called
+	my $json_data = {start_date => $date_now, end_date => $date_end,
+		movies => []};
+	foreach my $show (@movieList) {
+		push $json_data->{'movies'}, $show->TO_JSON_LONG;
+	}
+	$self->render(json => $json_data ); 
 }
 
 

@@ -54,6 +54,17 @@ sub TO_JSON {
 	return $data;
 }
 
+sub TO_JSON_LONG {
+	my $self = shift;	
+	my $data = {day => $self->get_day, 
+		start_time => $self->get_time,
+		movie_id=> $self->movie_id, 
+		kino => $self->kino,
+		movie => $self->movie->TO_JSON};
+	return $data;
+}
+
+
 
 no Moose;
 __PACKAGE__->meta->make_immutable;
