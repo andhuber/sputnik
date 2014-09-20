@@ -376,7 +376,7 @@ sub item_image {
 			column => $movie_model->image_column_binary,
 			where => {'image.id' => $mid } );
 	
-	my %image = undef;
+	my %image;
 	my $row;
 	if ( $row = $result->fetch_hash_one ) {
 		if ( defined $row->{'image.image'} ) {

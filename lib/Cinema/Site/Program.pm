@@ -167,7 +167,7 @@ sub get_image {
 	$self->render(text => "item not found", status => 404) unless defined ($image);
 	
 	$self->res->headers->content_type( $image->{'mime'} );
-	$self->render( data => $image->{'image'} );
+	$self->render( data => $image->{'data'} );
 }
 
 sub _get_dates_of_current_week {
