@@ -13,11 +13,14 @@ sub get_db_handle() {
 			dsn => $config->{'db_dsn'},
 			user => $config->{'db_user'},
 			password => $config->{'db_password'},
-			option => {mysql_enable_utf8 => 1} );
+			option => {mysql_enable_utf8 => 1},
+			connector => 1 );
 		my $dbiopt = $dbi->default_option;
 		$dbiopt->{'PrintError'} = 1;
 		$dbiopt->{'RaiseError'} = 0;
 		
+		# TODO change to fixup as default, only inserts with ping
+		$dbi->connector->mode('ping');	# possible: fixup (fastest), ping (safe+slower)
 		$dbi->dbi_option( $dbiopt );
 		$dbi->include_model('DbModel');
 		#dbi->include_model('Cinema::DbModel');
