@@ -9,6 +9,7 @@ use Cinema::Domain::Movies::Movie;
 use namespace::autoclean; 
 use TryCatch;
 use utf8;
+use Mojo::Upload;
 
 
 has dbi => ( is => 'rw', isa => 'Item', required => 0, 
@@ -177,6 +178,35 @@ sub updateMovieDetails {
 	my $imageUrl = $movie->{'image.linkUrl'};
 	$self->updateImage($id, $imageUrl);
 }
+
+sub saveImageAsBLOB {
+	my $self = shift;
+	my $movie_id = shift;
+	my $file = shift;
+	my $name = shift;
+	my $type = shift;
+	my $base_url = shift;
+	
+	my $last_id;
+	
+	try {
+		$self->dbi->insert({image => $file, movie_id => $movie_id, original_name => $name, mimetype => $type}, 
+			table => 'image');
+		$last_id = $self->dbi->select('last_insert_id()')->value;
+		
+		my $url = $base_url . '/' . $last_id;
+		
+		$self->dbi->update({linkUrl => $url},
+	    table => 'image',
+	    where => {id => $last_id}
+	);
+	} 
+	catch ($err) {
+		warn "caught error: $err";
+	}
+	return $last_id;
+}
+
 
 sub updateImage {
 	my $self = shift;

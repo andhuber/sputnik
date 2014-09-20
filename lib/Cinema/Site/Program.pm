@@ -3,6 +3,7 @@ use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use Cinema::Service::ProgramService;
 use utf8;
+use Image::Info qw(image_type);
 
 has programService => sub {
 	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
@@ -117,6 +118,25 @@ sub save_image {
 	
 	my $jsondata = $self->req->json;
 	$self->programService->saveImage($id, $jsondata->{'url'});
+	$self->render(json => 'ok');
+}
+
+sub upload_image {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my $upload = $self->req->upload('image');
+	my $file = $upload->{'asset'}->{'content'};
+	my $name = $upload->{'filename'};
+	
+	my $base = $self->req->url->to_abs->base;
+	
+	my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
+	$upload->move_to($tmpPath);
+	my $type = image_type($tmpPath)->{file_type};
+	system "rm -rf $tmpPath";
+	
+	$self->programService->saveImageAsBLOB($id, $file, $name, $type, $base . '/m-image');
 	$self->render(json => 'ok');
 }
 

@@ -40,6 +40,10 @@ sub startup {
   my $templates = $self->home->rel_dir('files/templates');
   $self->renderer->paths->[0] = -d $templates ? $templates : catdir(dist_dir('Cinema-Site'), 'templates');
       
+  # check if upload dir exists, if not make it
+  if ( !-d $self->home->rel_dir('files/upload/') ) {
+   	mkdir($self->home->rel_dir('files/upload/'))
+  }
 
   # get db handle for service use...
   my $dbi = Cinema::Service::DbHelper::get_db_handle;
@@ -139,6 +143,7 @@ sub startup {
   $auth_bridge->get('/movies/:id')->to('program#edit_movie');
   $auth_bridge->post('/movies/:id')->to('program#save_movie');
   $auth_bridge->post('/images/:id')->to('program#save_image');
+  $auth_bridge->post('/images/upload/:id')->to('program#upload_image');
   
   # program - view
   #   for admins: list-all / edit / create / delete n stuff
