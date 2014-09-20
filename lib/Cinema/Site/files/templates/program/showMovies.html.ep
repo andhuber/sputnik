@@ -20,18 +20,17 @@
 
 <div id="imageEditor">
 	<hr/>
-	<div id="preview"></div>
-	
-	<form id="uploadForm" method="post" enctype="multipart/form-data" target="upload_target">
+
+	<form id="uploadForm" method="post" onsubmit="return checkUpload()" enctype="multipart/form-data" target="upload_target">
 	  <p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p><br>
 	    <input id="uploadImage" name="image" type="file" size="255" maxlength="100000" accept="image/*">
-	    <input id="uploadSubmit" name="submitBtn" type="submit" value="Hochladen" length="30px" maxLength="30px"
-	    	onclick="checkUpload()">
+	    <button class="btn">Abschicken</button>
 	</form>
 	<iframe id="upload_target" name="upload_target" src="#" style="width:0;height:0;border:0px solid #fff;"></iframe> 
 	
 	<div>ODER </div>
- 	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image"></input>
+	<div id="preview"></div>
+ 	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
  	<button class="btn" id="save-img" onclick="saveImage()">
 	    Speichern
 	</button>
