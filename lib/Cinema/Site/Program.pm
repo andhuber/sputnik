@@ -130,7 +130,7 @@ sub upload_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	my $upload = $self->req->upload('image');
+	my $upload = $self->req->upload('files');
 	my $file = $upload->{'asset'}->{'content'};
 	my $name = $upload->{'filename'};
 	

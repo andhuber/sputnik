@@ -2,7 +2,9 @@
 % title 'Filmdetails';
 
 %== stylesheet url_for('/js/pagedown/pagedown.css')
-%== javascript url_for('/f5/js/vendor/jquery.js')
+%== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/jquery.iframe-transport.js')
+%== javascript url_for('/js/uploads/jquery.fileupload.js')
 
 <h3>Die Filme dieser Woche:</h3>
 
@@ -21,15 +23,42 @@
 <div id="imageEditor">
 	<hr/>
 	<div id="preview"></div>
-	
-	<form id="uploadForm" method="post" enctype="multipart/form-data" target="upload_target">
-	  <p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p><br>
-	    <input id="uploadImage" name="image" type="file" size="255" maxlength="100000" accept="image/*">
-	    <input id="uploadSubmit" name="submitBtn" type="submit" value="Hochladen" length="30px" maxLength="30px"
-	    	onclick="checkUpload()">
+	<form id="uploadForm" method="post" enctype="multipart/form-data">
+	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p><br>
+    <!-- input id="uploadImage" name="image" type="file" size="255" maxlength="100000" accept="image/*"-->
+    <input id="fileupload" type="file" name="files[]" multiple/>
+    <div id="uploadProgress">
+		<div class="bar" style="width: 0%;"></div>
+	</div>
+    <button id="picUploadSubmit" type="button" class="small button">Hochladen</button>
 	</form>
-	<iframe id="upload_target" name="upload_target" src="#" style="width:0;height:0;border:0px solid #fff;"></iframe> 
-	
+	<script>
+	$(function () {
+		'use strict';
+	    $('#fileupload').fileupload({
+	        dataType: 'json',
+	        add: function (e, data) {
+	            data.context = $('#picUploadSubmit');
+	            data.context.click(function () {
+	                alert('Hallo');    
+	            	data.submit();
+	                });
+	        },
+	        done: function (e, data) {
+				alert('Bild erfolgreich gespeichert');
+				$('#imageEditor').hide();
+				reloadImages();
+	        },
+	        progressall: function (e, data) {
+	            var progress = parseInt(data.loaded / data.total * 100, 10);
+	            $('#uploadProgress .bar').css(
+	                'width',
+	                progress + '%'
+	            );
+	        }
+	    });
+	});
+	</script>	
 	<div>ODER </div>
  	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image"></input>
  	<button class="btn" id="save-img" onclick="saveImage()">
