@@ -113,7 +113,7 @@ sub startup {
   $r->get('/m-image/:id')->to('program#get_image');
   
   # news system - view
-  $r->get('/news')->to('news#viewLatest');
+  $r->get('/news')->to('news#view_published');
 
   # setup all news route with auth for RESTful service
   $auth_bridge->get('/news')->to('news#edit');

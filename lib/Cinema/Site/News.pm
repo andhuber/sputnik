@@ -13,11 +13,11 @@ has newsService => sub {
 
 
 # This action will render a template
-sub viewLatest {
+sub view_published {
 	my $self = shift;
-	my @newsList = $self->newsService->list(10);
-	# Render template "news/viewLatest.html.ep" with message
-	$self->app->log->info("viewLatest called, rendering news list for /news/viewLatest");
+	my @newsList = $self->newsService->list(max=>10, published=>1);
+	# Render template "news/view_published.html.ep" with message
+	$self->app->log->debug("view_published called,");
 	
 	if ( $self->stash->{'format'} eq 'json' ) {
 		$self->render( json => {title => "latest news - sputnik",
@@ -31,7 +31,16 @@ sub viewLatest {
 }
 
 
-# render edit_list.html.ep
+sub list {
+	my $self = shift;
+	my @newsList = $self->newsService->list();
+	$self->app->log->debug("news list called");
+	
+	$self->render( json => {title => "latest news - sputnik",
+							list => \@newsList} );
+}
+
+
 sub edit {
 	my $self = shift;
 	$self->app->log->info('edit news called - listing all news');
@@ -72,7 +81,6 @@ sub get_item {
 }
 
 
-# render json data
 sub edit_item {
 	my $self = shift;
 	my $id = $self->param('id');

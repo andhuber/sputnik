@@ -104,11 +104,22 @@ sub unpublish {
 
 sub list {
 	my $self = shift;
-	my $maxCount = ~0;
-	if ( (scalar @_) == 2 ) {
-		$maxCount = $_[1] + 1;
+	my %args = @_;
+
+	my $limit = '';
+	my $where;
+	
+	if ( defined $args{'max'} ) {
+		$limit = ' limit ' . $args{'max'};
 	}
-	my $result = $self->dbi->model('news')->select();
+	if ( defined $args{'published'} ) {
+		$where = $self->dbi->where();
+		$where->clause('published = :ispub');
+		$where->param( {ispub => $args{'published'}} );
+	}
+	
+	my $news_model = $self->dbi->model('news');
+	my $result = $news_model->select( where => $where, append => $limit);
 	my @newsList;
 	
 	# get result as an array
@@ -118,23 +129,19 @@ sub list {
 	
 	# get result as an hash
 	my $row;
-	while ( (--$maxCount > 0) && ($row = $result->fetch_hash) ) {
-		#print "ID $row->{'id'}: $row->{'title'} / $row->{'author'}\n";
-		#print "  Time: $row->{'created_time'} / $row->{'modified_time'}\n";
-		#print "  $row->{'body'}\n\n";
-		
-		# nned conversion from db time <-> string
+	while ( $row = $result->fetch_hash ) {
+		# need conversion from db time <-> string
 		#my $news = new Cinema::Domain::NewsEntry($row);
 		#push @newsList, $news;
 		
 		push @newsList, $row;
 	}
 	
-	@newsList = sort { fetchTimestamp($b) cmp fetchTimestamp($a) } @newsList;
+	@newsList = sort { fetch_timestamp($b) cmp fetch_timestamp($a) } @newsList;
 	return @newsList;
 } 
 
-sub fetchTimestamp {
+sub fetch_timestamp {
 	my $obj = shift;
 	my $timestamp = $obj->{'modified_time'} // $obj->{'created_time'};
 	return $timestamp; 

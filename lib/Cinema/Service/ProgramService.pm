@@ -84,7 +84,7 @@ sub list_movies_long {
 		
 		my $movie = $movie_cache{$row->{'show.movie_id'}};
 		if ( !defined $movie ) {
-			my $movie = Cinema::Domain::Movies::Movie->new(
+			$movie = Cinema::Domain::Movies::Movie->new(
 				id => $row->{'show.movie_id'},
 				title => $row->{'movie.title'},
 			);
@@ -350,7 +350,6 @@ sub item_movie {
 				where => {'movie.id' => $mid } );
 		while ( $row = $result->fetch_hash ) {
 			my $url = $row->{'image.linkUrl'};
-			my $mime = $row->{'image.mimetype'};
 			my $logo = $row->{'image.isLogo'};
 			
 			if ( defined $url && length($url) > 0 ) {
