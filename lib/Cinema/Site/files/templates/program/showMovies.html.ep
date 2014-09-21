@@ -26,8 +26,7 @@
 	
 	<form id="uploadForm" method="post" enctype="multipart/form-data">
 		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p><br>
-	    <!-- input id="uploadImage" name="image" type="file" size="255" maxlength="100000" accept="image/*"-->
-	    <input id="fileupload" type="file" name="files[]" multiple/>
+	    <input id="fileupload" type="file" name="files" multiple/>
 	    <div id="uploadProgress">
 			<div class="bar" style="width: 0%;"></div>
 		</div>
@@ -46,6 +45,7 @@
 	        },
 	        done: function (e, data) {
 				alert('Bild erfolgreich gespeichert');
+				$('#uploadForm').html($('#uploadForm').html());
 				$('#imageEditor').hide();
 				reloadImages();
 	        },
