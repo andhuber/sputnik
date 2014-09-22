@@ -69,6 +69,11 @@
 				data.files.splice(0,1);
 				reloadImages();
 	        },
+	        fail: function(request, status) {
+	        	if(status == 406) {
+    				alert("Falscher Dateityp. Es werden nur .jpeg, .png und .gif-Dateien unterstützt.");
+    			}
+	        },
 	        progressall: function (e, data) {
 	            var progress = parseInt(data.loaded / data.total * 100, 10);
 	            $('#uploadProgress .bar').css(

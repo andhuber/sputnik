@@ -138,7 +138,19 @@ sub upload_image {
 	
 	my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 	$upload->move_to($tmpPath);
-	my $type = image_type($tmpPath)->{file_type};
+	
+	# TODO: convert type to format image/jpeg, image/gif, image/png
+	my $type = lc image_type($tmpPath)->{file_type};
+	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
+		$type = 'image/jpeg';
+	} elsif($type eq 'png') {
+		$type = 'image/png';
+	} elsif($type eq 'gif') {
+		$type = 'image/gif';
+	} else {
+		$self->render(text => 'unsupported image type', status => 406);
+		return;
+	}
 	system "rm -rf $tmpPath";
 	
 	$self->programService->saveImageAsBLOB($id, $file, $name, $type, $base . '/m-image');
