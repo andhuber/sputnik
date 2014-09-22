@@ -139,7 +139,7 @@ sub upload_image {
 	my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 	$upload->move_to($tmpPath);
 	
-	# TODO: convert type to format image/jpeg, image/gif, image/png
+	# convert type to format image/jpeg, image/gif, image/png
 	my $type = lc image_type($tmpPath)->{file_type};
 	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
 		$type = 'image/jpeg';
@@ -148,6 +148,7 @@ sub upload_image {
 	} elsif($type eq 'gif') {
 		$type = 'image/gif';
 	} else {
+		# TODO: get the *** out here and render error code
 		$self->render(text => 'unsupported image type', status => 406);
 		return;
 	}

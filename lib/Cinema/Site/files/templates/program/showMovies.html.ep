@@ -69,10 +69,16 @@
 				data.files.splice(0,1);
 				reloadImages();
 	        },
-	        fail: function(request, status) {
-	        	if(status == 406) {
-    				alert("Falscher Dateityp. Es werden nur .jpeg, .png und .gif-Dateien unterstützt.");
+	        fail: function(e, data) {
+	        	if(data.jqXHR.status == 406) {
+    				alert(data.jqXHR.responseText);
+    			} else {
+    				alert("Upload fehlgeschlagen. " + data.jqXHR.status);
     			}
+	        	var newText = $('#addedFilesWrapper').text().replace((data.files[0].name + ' '), '');
+	        	$('#addedFilesWrapper').text(newText);
+	        	
+	        	//$('#uploadForm').html($('#uploadForm').html());
 	        },
 	        progressall: function (e, data) {
 	            var progress = parseInt(data.loaded / data.total * 100, 10);
