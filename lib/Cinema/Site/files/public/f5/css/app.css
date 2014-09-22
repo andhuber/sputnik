@@ -15,4 +15,24 @@ body { background-color: #510616; }
 	margin-bottom: 20px;
 }
 
+#fileUploadWrapper {
+    overflow: hidden;
+    width: auto;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+} 
+
+#fileUploadWrapper input {
+	position: absolute;
+	height: 100%;
+	width: auto;
+	opacity: 0;
+	-moz-opacity: 0;
+	filter:progid : DXImageTransform.Microsoft.Alpha(opacity=0);
+	left:0px;top:0px;
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0px 0px 0px 0px;
+} 
 

@@ -25,14 +25,22 @@
 	<div id="preview"></div>
 	
 	<form id="uploadForm" method="post" enctype="multipart/form-data">
-		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p><br>
-		<div id="addedFilesWrapper"></div>
-	    <input id="fileupload" type="file" name="files" multiple/>
-	    
-	    <div id="uploadProgress">
-			<div class="bar" style="width: 0%;"></div>
+		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p>
+		<div class="row">
+			<div class="columns large-3">
+				<span id="fileUploadWrapper" class="button small">
+				Datei auswählen
+				<input id="fileupload" type="file" name="files" multiple/>
+				</span>
+			</div>
+			<div id="addedFilesWrapper" class="columns large-6"></div>
+			<div class="columns large-3">
+				<button id="picUploadSubmit" type="button" class="small button">Hochladen</button>
+			</div>
+	    </div>
+		<div id="uploadProgress">
+		<div class="bar" style="width: 0%;"></div>
 		</div>
-	    <button id="picUploadSubmit" type="button" class="small button">Hochladen</button>
 	</form>
 	<script>
 	$(function () {
@@ -40,12 +48,10 @@
 	    $('#fileupload').fileupload({
 	        dataType: 'json',
 	        add: function (e, data) {
-	        	
 	        	var name = data.files[0].name;
 	        	// add name to addedFilesWrapper
 	        	var oldText = $('#addedFilesWrapper').text();
 	        	$('#addedFilesWrapper').text(oldText + name + ' ');
-	        	
 	            data.context = $('#picUploadSubmit');
 	            data.context.click(function () {
 	            	data.submit();
@@ -60,6 +66,7 @@
 				alert('Bild erfolgreich gespeichert');
 				$('#uploadForm').html($('#uploadForm').html());
 				$('#imageEditor').hide();
+				data.files.splice(0,1);
 				reloadImages();
 	        },
 	        progressall: function (e, data) {
@@ -75,13 +82,13 @@
 	<div>ODER </div>
 	<div id="preview"></div>
  	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
- 	<button class="btn" id="save-img" onclick="saveImage()">
+ 	<button class="button small" id="save-img" onclick="saveImage()">
 	    Speichern
 	</button>
-	<button class="btn" id="preview-img" onclick="preview()">
+	<button class="button small" id="preview-img" onclick="preview()">
 	    Bildvorschau
 	</button>
- 	<button class="btn" onclick="closeEditor()">
+ 	<button class="button small" onclick="closeEditor()">
       	Abbrechen
  	</button>
  	<hr/>
