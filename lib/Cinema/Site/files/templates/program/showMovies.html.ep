@@ -108,7 +108,7 @@
 <div id="editor">
 
   <div class="well form-inline">
-  	<label>Logo</label><div id="images"></div>
+  	<label>Logo</label><ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
   	
     <label>Titel</label><input type="text" id="title"></input>
     <label>FSK</label><input type="text" id="rating"></input>
