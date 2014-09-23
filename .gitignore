@@ -6,3 +6,4 @@
 /perl5
 *.pyc
 /Build
+/lib/Cinema/Site/files/upload/*
