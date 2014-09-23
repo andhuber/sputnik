@@ -30,6 +30,8 @@ sub login {
   # Render template "homepage/login.html.ep" with message
   # send login flash (later)
   unless ( defined $name ) {
+  	$from = url_for('/') unless defined $from;
+  	$self->stash(from_url => $from );
   	$self->render();
   	return;
   }

@@ -5,18 +5,14 @@
 <h3>Anmeldung zum geschützten Bereich</h3>
 <form method="post">
 <div class="row">
-  <div class="small-2 columns">
-    <label for="user-lbl">Username:</label>
-  </div> 
+  <div class="small-2 columns"><label for="user-lbl">Username:</label></div> 
   <div class="small-4 columns end">
     <input id="user-lbl" autofocus="autofocus" name="name"/>
   </div>
 </div>
 <br/>
 <div class="row">
-  <div class="small-2 columns">
-    <label for="pass-lbl">Password:</label>
-  </div>
+  <div class="small-2 columns"><label for="pass-lbl">Password:</label></div>
   <div class="small-4 columns end">
     <input id="pass-lbl" name="pass"/>
   </div>
@@ -24,6 +20,7 @@
 <div class="row">&nbsp;</div>
 <div class="row">
   <div class="small-4 columns">
+    <input type="hidden" name="from" value="<%== $from_url %>"/>
     <input type="submit" class="small button" value="LOGIN" name='login'/>
   </div>
 </div>

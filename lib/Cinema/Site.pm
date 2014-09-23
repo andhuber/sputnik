@@ -75,14 +75,14 @@ sub startup {
 		return undef; }
   });
 
-  # overwrite existing json render content-type, add utf-8 charset eplicit
+  # overwrite existing json render content-type, add utf-8 charset explicit
   # needed for firefox (and other?)
   $self->types->type(json => 'application/json; charset=utf-8'); 
      
   # Documentation browser under "/perldoc"
   #$self->plugin('PODRenderer');
   $self->plugin('Notifications' => {'Humane' => {base_class => 'libnotify'}} );
-  $self->plugin( 'Memorize' );
+  $self->plugin('Memorize');
 
   # Router
   # =========================================
@@ -94,7 +94,7 @@ sub startup {
     my $self = shift;
     $self->app->log->info('protected ressource called, user has auth: ' 
     		.$self->is_user_authenticated );
-    $self->redirect_to('/login') and return 0 unless($self->is_user_authenticated);
+    $self->redirect_to('/login?from='.$self->req->url) and return 0 unless($self->is_user_authenticated);
     return 1;
   });
 
