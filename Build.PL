@@ -21,6 +21,10 @@ my $builder = Module::Build->new(
     'DBI' => 0,
     'DBD::mysql' => 0,
     'EV' => 0,
+    'IO::Socket::IP' => 0,
+    'IO::Socket::Socks' => 0,
+    # optional for ssl support
+    #'IO::Socket::SSL' => 0,
     'DBIx::Connector' => 0,
     'DBIx::Custom' => 0,
     # sql-abstract waere nett, zieht aber scheinbar viele Abhaengigkeiten rein
@@ -30,6 +34,7 @@ my $builder = Module::Build->new(
     'File::ShareDir' => 0,
     'File::Copy::Recursive' => 0,
     'File::Next' => 0,
+    'List::Util' => 0,
     'DateTime::Format::DateParse' => 0,
     'HTML::Restrict' => 0,
     'Image::Info' => 0
