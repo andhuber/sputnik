@@ -1,0 +1,4 @@
+scripts to add to the .git/hooks directory for automatic doing of things..
+
+- post-checkout: 
+       writes current git version into version template to display online

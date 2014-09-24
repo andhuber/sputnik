@@ -1,0 +1,7 @@
+#!/bin/bash
+DIR=$(dirname $0)
+# go up to base dir
+DIR=$DIR/../..
+REF=$(git log --pretty=format:"%h" -1)
+echo $REF > $DIR/lib/Cinema/Site/files/templates/version.html.ep
+
