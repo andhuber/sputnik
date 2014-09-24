@@ -5,16 +5,15 @@
 <h3>Anmeldung zum geschützten Bereich</h3>
 <form method="post">
 <div class="row">
-  <div class="small-2 columns"><label for="user-lbl">Username:</label></div> 
-  <div class="small-4 columns end">
-    <input id="user-lbl" autofocus="autofocus" name="name"/>
+  <div class="small-5 columns">
+    <label>Username 
+    <input id="user-lbl" autofocus="autofocus" name="name" type="text"/>
+    </label>
   </div>
-</div>
-<br/>
-<div class="row">
-  <div class="small-2 columns"><label for="pass-lbl">Password:</label></div>
-  <div class="small-4 columns end">
-    <input id="pass-lbl" name="pass"/>
+  <div class="small-5 columns end">
+    <label for="pass-lbl">Password
+    <input id="pass-lbl" name="pass" type="password"/>
+    </label>
   </div>
 </div>
 <div class="row">&nbsp;</div>
