@@ -252,7 +252,7 @@ CREATE TABLE `movie` (
   `rating` varchar(45) DEFAULT NULL,
   `durationMinutes` int(11) NOT NULL,
   `genre` varchar(45) DEFAULT NULL,
-  `country` varchar(45) DEFAULT NULL,
+  `country` varchar(60) DEFAULT NULL,
   `year` int(11) DEFAULT NULL,
   `producer` varchar(45) DEFAULT NULL,
   `distributor` varchar(100) DEFAULT NULL,

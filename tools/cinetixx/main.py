@@ -59,7 +59,7 @@ class Main:
 # TEST CALLS
 main = Main( )
 startDate = datetime.datetime.now( )
-days = 7
+days = 10
 if len( sys.argv ) > 1:
 	days = int( sys.argv[1] )
 main.insertAll( startDate, days )
