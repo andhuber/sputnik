@@ -9,7 +9,6 @@
 <div><pre id="updateLog"></pre></div>
  
 <script>
-
 function updateDB() {
 	alert('Datenbank Update startet ...');
 	
@@ -23,5 +22,6 @@ function updateDB() {
 		$('#updateLog').text(data); 
 	});
 }
-
 </script>
+
+<br/><p>Version: <%= include 'version' %></p>
