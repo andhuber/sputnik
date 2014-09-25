@@ -68,10 +68,10 @@ sub showMovies {
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
-		'show movies from ' . $date_now . ' to ' . $date_end );
+		'show movies from ' . $date_now );
 
 	my @movieList =
-	  $self->programService->listMovies( $date_now, $date_end );
+	  $self->programService->listMovies( $date_now );
 
 	$self->stash( movies => \@movieList );
 	$self->render();
