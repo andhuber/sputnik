@@ -17,37 +17,8 @@ sub viewCurrentWeek {
 	$self->app->log->debug(
 		'show program from ' . $date_now . ' to ' . $date_end );
 	my @showlist = $self->programService->list( $date_now, $date_end );
-
-	# reformat list to: 
-	# {day:'friday',movies:[m1, m2,...], day:'saturday', movies:[...]}
-	my @reslist;
-	my $cur_day = '';
-	my $a_day   = {};
-	for my $show (@showlist) {
-		if ( !defined $a_day->{'day'} ) {
-			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
-			$a_day->{'movies'} = [];
-			$cur_day = $show->datetime->day_name;
-		}
-		else {
-			my $movie_day = $show->datetime->day_name;
-			if ( $cur_day ne $movie_day ) {
-
-				# start a new day, save the last to our result set
-				push @reslist, $a_day;
-				$a_day = {};
-				$a_day->{'day'} =
-				  $show->datetime->day_name . " " . $show->get_day;
-				$a_day->{'movies'} = [];
-				$cur_day = $show->datetime->day_name;
-			}
-		}
-		push $a_day->{'movies'}, $show;
-	}
-
-	# and push last one
-	push @reslist, $a_day;
-
+	my @reslist = $self->_reformat_week_list(@showlist);
+	
 	# Render template "program/viewCurrentWeek.html.ep" with message
 	# program/viewCurrentWeek.rss.ep
 	# using program/viewCurrentWeek.json.ep does not work - encoding to utf-8 gets
@@ -188,6 +159,46 @@ sub get_image {
 	$self->render( data => $image->{'data'} );
 }
 
+
+sub preview_week {
+	my $self = shift;
+
+	my $date_now = DateTime->today();
+	my $date_end = DateTime->today();
+	$date_end->add( days => 12 );
+
+	$self->app->log->debug(
+		'preview program from ' . $date_now . ' to ' . $date_end );
+	my @showlist = $self->programService->list( $date_now, $date_end );
+	my @reslist = $self->_reformat_week_list(@showlist);
+	
+	$self->stash( list => \@reslist );
+	$self->render()
+}
+
+sub preview_details {
+	my $self = shift;
+
+	my $date_now = DateTime->today();
+	my $date_end = DateTime->today();
+	$date_end->add( days => 12 );
+
+	$self->app->log->debug(
+		'preview movie details from ' . $date_now . ' to ' . $date_end );
+	my @showList = $self->programService->list_movies_long( $date_now, $date_end );
+
+	# need to remove duplicates, only movies are of interest
+	my %movieList;
+	for my $show (@showList) {
+		$movieList{$show->movie_id} = $show->movie;
+	}
+	my @movieList = (values %movieList);
+	
+	$self->stash( list => \@movieList );
+	$self->render();
+}
+
+
 sub _get_dates_of_current_week {
 	# program from now to next thursday -> use friday because end is exclusive
 	my $desired_day   = 5;
@@ -205,5 +216,42 @@ sub _get_dates_of_current_week {
 	}
 	return ($date_now, $date_thursday)
 }
+
+sub _reformat_week_list {
+	my $self = shift;
+	my @showlist = @_;
+	
+	# reformat list to: 
+	# {day:'friday',movies:[m1, m2,...], day:'saturday', movies:[...]}
+	my @reslist;
+	my $cur_day = '';
+	my $a_day   = {};
+	for my $show (@showlist) {
+		if ( !defined $a_day->{'day'} ) {
+			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+			$a_day->{'movies'} = [];
+			$cur_day = $show->datetime->day_name;
+		}
+		else {
+			my $movie_day = $show->datetime->day_name;
+			if ( $cur_day ne $movie_day ) {
+
+				# start a new day, save the last to our result set
+				push @reslist, $a_day;
+				$a_day = {};
+				$a_day->{'day'} =
+				  $show->datetime->day_name . " " . $show->get_day;
+				$a_day->{'movies'} = [];
+				$cur_day = $show->datetime->day_name;
+			}
+		}
+		push $a_day->{'movies'}, $show;
+	}
+
+	# and push last one
+	push @reslist, $a_day;
+	return @reslist;	
+}
+
 
 1;

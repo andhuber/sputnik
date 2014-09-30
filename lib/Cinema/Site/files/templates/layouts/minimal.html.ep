@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><%= title %></title>
+<!-- these are for foundation 5 template -->
+<link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/f5/css/foundation.min.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/f5/css/app.css') %>" />
+<script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
+<script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
+</head>
+<body>
+  <div class="row innerbg">
+    <div class="medium-8 large-9 columns innerbg">
+<%= content %>
+    </div>
+  </div>
+  <!-- javascript modules for foundation, activate additional as needed -->
+  <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
+  <script>
+    $(document).foundation();
+  </script>
+</body>
+</html>

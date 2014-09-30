@@ -1,0 +1,6 @@
+% layout 'minimal';
+% title 'Wochenprogramm - Preview';
+
+<div id="prglist">
+%= include 'program/part_movie_list'
+</div>
