@@ -112,10 +112,14 @@ class WebserviceQuery:
 		movie["cast"] = [ ]
 		if hasattr( aMovie, 'CastList' ) and len( aMovie.CastList ) > 0:
 			for person in aMovie.CastList[0]:
-				if person.CastTypeKey == "DIR":
-					movie["director"].append(person.FirstName.strip())
-				elif person.CastTypeKey == "ACT":
-					movie["cast"].append(person.FirstName.strip())
+				# bug at cinetixx - sometimes object without FirstName attribute?!?
+				try:
+					if person.CastTypeKey == "DIR":
+						movie["director"].append(person.FirstName.strip())
+					elif person.CastTypeKey == "ACT":
+						movie["cast"].append(person.FirstName.strip())
+				except AttributeError as ae:
+					print 'Cinetixx unable to supply correct data: ' + str(ae.args)
 		
 		if hasattr( result, 'Flag3D' ):
 			movie["flag3D"] = result.Flag3D
