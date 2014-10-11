@@ -7,7 +7,9 @@ INSTALLATION FOR DEVELOPMENT
 
 First - install cpan-minus and base database packages for perl via system package management.
 
-	apt-get install cpanm libdbi-perl libdbd-mysql-perl libdatetime-perl libdatetime-timezone-perl libdatetime-timezone-systemv-perl libdatetime-timezone-tzfile-perl
+	apt-get install cpanm libdbi-perl libdbd-mysql-perl libdatetime-perl \
+		libdatetime-timezone-perl libdatetime-timezone-systemv-perl \
+		libdatetime-timezone-tzfile-perl libimager-perl
 
 Now install this module with all dependencies. These special dependencies should be installed
 into its own user-directory (e.g. ~/perl5)

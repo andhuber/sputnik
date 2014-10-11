@@ -26,7 +26,7 @@ sub __get_db_handle {
 	return $self->dbi;
 }
 
-sub listMovies {
+sub list_movies {
 	my $self = shift;
 	my $start_date = shift;
 	my $end_date = shift;
@@ -176,10 +176,10 @@ sub updateMovieDetails {
 	);
 	
 	my $imageUrl = $movie->{'image.linkUrl'};
-	$self->updateImage($id, $imageUrl);
+	$self->update_image($id, $imageUrl);
 }
 
-sub saveImageAsBLOB {
+sub save_image_as_blob {
 	my $self = shift;
 	my $movie_id = shift;
 	my $file = shift;
@@ -208,7 +208,7 @@ sub saveImageAsBLOB {
 }
 
 
-sub updateImage {
+sub update_image {
 	my $self = shift;
 	my $movie_id = shift;
 	my $imageUrl = shift;
@@ -224,7 +224,7 @@ sub updateImage {
 	);
 }
 
-sub saveImage {
+sub save_image {
 	my $self = shift;
 	my $movie_id = shift;
 	my $imageUrl = shift;
@@ -239,6 +239,39 @@ sub saveImage {
 		warn "caught error: $err";
 	}
 	return $last_id;
+}
+
+
+sub delete_image {
+	my $self = shift;
+	my $image_id = shift;
+	my $movie_id;
+	
+	try {
+		my $image_model = $self->dbi->model('movie_image');
+		my $result = $image_model->select(
+				column => $image_model->image_column_logo,
+				id => $image_id );
+		my $row = $result->fetch_hash_one;
+		
+		if ( defined $row ) {
+			$image_model->delete( id => $image_id );
+			
+			# if no logo anymore set first as logo
+			if ( $row->{'image.isLogo'} == 1 ) {
+				my $result =$image_model->select(
+					column => ['min(id)'],
+					where => { 'image.movie_id' => $row->{'image.movie_id'} } );
+				my $row2 = $result->fetch_one;
+				if ( defined $row2 ) {
+					$image_model->update( {isLogo => 1}, id => $row2->[0] );
+				}
+			}
+		}
+	} 
+	catch ($err) {
+		warn "caught error: $err";
+	}
 }
 
 
@@ -396,5 +429,6 @@ sub shows_for_movie {
 }
 
 
-$ENV{DBIX_CUSTOM_DEBUG} = 1;
+__PACKAGE__->meta->make_immutable;
+no Moose;
 1;

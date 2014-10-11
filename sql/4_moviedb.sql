@@ -38,11 +38,12 @@ DROP TABLE IF EXISTS `image`;
 CREATE TABLE `image` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `isLogo` tinyint(1) NOT NULL DEFAULT '0',
-  `image` blob,
+  `image` mediumblob,
   `linkUrl` varchar(250) DEFAULT NULL,
   `movie_id` int(11) NOT NULL,
   `external_id` int(11) DEFAULT NULL,
   `mimetype` varchar(50) DEFAULT NULL,
+  `original_name` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `url` (`linkUrl`),
   UNIQUE KEY `external` (`external_id`),

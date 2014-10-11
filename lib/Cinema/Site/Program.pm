@@ -4,6 +4,7 @@ use DateTime;
 use Cinema::Service::ProgramService;
 use utf8;
 use Image::Info qw(image_type);
+use Imager;
 
 has programService => sub {
 	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
@@ -42,7 +43,7 @@ sub showMovies {
 		'show movies from ' . $date_now );
 
 	my @movieList =
-	  $self->programService->listMovies( $date_now );
+	  $self->programService->list_movies( $date_now );
 
 	$self->stash( movies => \@movieList );
 	$self->render();
@@ -93,7 +94,7 @@ sub save_image {
 	my $id = $self->param('id');
 	
 	my $jsondata = $self->req->json;
-	$self->programService->saveImage($id, $jsondata->{'url'});
+	$self->programService->save_image($id, $jsondata->{'url'});
 	$self->render(json => 'ok');
 }
 
@@ -101,31 +102,74 @@ sub upload_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	my $upload = $self->req->upload('files');
-	my $file = $upload->{'asset'}->{'content'};
-	my $name = $upload->{'filename'};
-	
 	my $base = $self->req->url->to_abs->base;
+
+	my $upload = $self->req->upload('files');
+	my $name = $upload->{'filename'};
+	my $size = $upload->size;
+
+	# small images are served in-memory as content
+	# large ones are saved to disc
+	my $type;
+	my $file = $upload->{'asset'}->{'content'};
+	if ( ! defined $file ) {
+		$upload->{'asset'}->{'cleanup'} = 1;
+		my $file_disc = $upload->{'asset'}->{'path'};
+		$self->render( json => "upload error", status => 500) unless ( defined $file_disc );
+		
+		# now read into our $file var
+		open IMAGE, "<", $file_disc;
+		binmode IMAGE;
+		my $size_read = 0;
+		my ($buf, $data, $n); 
+		while (($n = read IMAGE, $data, 512) != 0) {
+			$file .= $data;
+			$size_read += $n;
+		}
+		close IMAGE;
+		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
+		
+		$type = $self->_get_image_type($file_disc);
+	} 
+	else {
+		# image in-memory, need file to get type
+		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
+		$upload->move_to($tmpPath);
+		$type = $self->_get_image_type($tmpPath);
+		system "rm -rf $tmpPath";
+	}	
 	
-	my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
-	$upload->move_to($tmpPath);
-	
-	# convert type to format image/jpeg, image/gif, image/png
-	my $type = lc image_type($tmpPath)->{file_type};
-	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
-		$type = 'image/jpeg';
-	} elsif($type eq 'png') {
-		$type = 'image/png';
-	} elsif($type eq 'gif') {
-		$type = 'image/gif';
-	} else {
+	if ( ! defined $type ) {
 		# TODO: get the *** out here and render error code
 		$self->render(text => 'unsupported image type', status => 406);
 		return;
 	}
-	system "rm -rf $tmpPath";
 	
-	$self->programService->saveImageAsBLOB($id, $file, $name, $type, $base . '/m-image');
+	my $image_id = $self->programService->save_image_as_blob(
+			$id, $file, $name, $type, $base . '/m-image');
+	if ( defined $image_id ) {
+		# return complex json for file_upload widget
+		$self->render(json => {'files' => [
+			{ "url" => $base . '/m-image/' . $image_id,
+			  "thumbnailUrl" => $base . '/m-thumb/' . $image_id,
+			  "name" => $name,
+			  "type" => $type,
+			  "size" => $size,
+			  "deleteUrl" => $base . '/members/images/' . $image_id,
+			  "deleteType" => "DELETE" }
+			]});
+	}
+	else {
+		$self->render(json => 'error', status => 400);
+	}
+}
+
+sub delete_image {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my $jsondata = $self->req->json;
+	$self->programService->delete_image($id);
 	$self->render(json => 'ok');
 }
 
@@ -155,6 +199,42 @@ sub get_image {
 	my $image = $self->programService->item_image($mid);
 	$self->render(text => "item not found", status => 404) unless defined ($image);
 	
+	$self->res->headers->content_type( $image->{'mime'} );
+	$self->render( data => $image->{'data'} );
+}
+
+sub get_image_thumb {
+	my $self = shift;
+	my $mid  = $self->param('id');
+	my $image = $self->programService->item_image($mid);
+	$self->render(text => "item not found", status => 404) unless defined ($image);
+	
+	# Imager needs type without "image/" part...
+	my $type = $image->{'mime'};
+	$type =~ s/.+\/(.+)/$1/;
+	my $thumb = Imager->new(data => $image->{'data'}, type => $type );
+	my $height = $thumb->getheight;
+	my $width = $thumb->getwidth;
+	my $img_altered = 0;
+	my $orient = 'P'; #default
+    if ($height < $width){
+        $orient = 'L';
+    }
+	# resize to max 200x200
+	if ( $orient eq 'P' && $height > 200 ) {
+		$thumb = $thumb->scale( ypixels=>200 );
+		$img_altered = 1;
+	}
+	elsif ( $orient eq 'L' && $width > 200 ) {
+		$thumb = $thumb->scale( xpixels=>200 );
+		$img_altered = 1;
+	}
+	# write back into image hash
+	if ( $img_altered ) {
+		$thumb->write( data => \$image->{'data'}, type => $type );
+	}
+	
+	# send to browser
 	$self->res->headers->content_type( $image->{'mime'} );
 	$self->render( data => $image->{'data'} );
 }
@@ -251,6 +331,26 @@ sub _reformat_week_list {
 	# and push last one
 	push @reslist, $a_day;
 	return @reslist;	
+}
+
+
+sub _get_image_type {
+	my $self = shift;
+	my $imgPath = shift;
+	
+	# convert type to format image/jpeg, image/gif, image/png
+	my $type = lc image_type($imgPath)->{file_type};
+	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
+		$type = 'image/jpeg';
+	} elsif($type eq 'png') {
+		$type = 'image/png';
+	} elsif($type eq 'gif') {
+		$type = 'image/gif';
+	}
+	else {
+		$type = undef;
+	}
+	return $type
 }
 
 
