@@ -147,5 +147,8 @@ sub fetch_timestamp {
 	return $timestamp; 
 }
 
-$ENV{DBIX_CUSTOM_DEBUG} = 1;
+
+__PACKAGE__->meta->make_immutable;
+no Moose;
+
 1;

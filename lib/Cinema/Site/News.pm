@@ -19,7 +19,8 @@ sub view_published {
 	# Render template "news/view_published.html.ep" with message
 	$self->app->log->debug("view_published called,");
 	
-	if ( $self->stash->{'format'} eq 'json' ) {
+	my $format = $self->stash->{'format'};
+	if ( defined $format && $format eq 'json' ) {
 		$self->render( json => {title => "latest news - sputnik",
   								list => \@newsList} );
 	}
