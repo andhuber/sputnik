@@ -1,6 +1,7 @@
 % layout 'default';
 % title 'Edit News';
 
+%== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
 %== javascript url_for('/f5/js/vendor/jquery.js')
 %== javascript url_for('/js/pagedown/Markdown.Converter.js') 
@@ -15,13 +16,15 @@
 <div id="newsList">
 % for my $news (@$list) {
 	<div id="ad<%== $news->{'id'} %>"><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
-	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');">Edit</a>
 	% if ($news->{'published'}) {
 	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)">Unpublish</a>
 	% } else {
 	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)">Publish</a>
 	% }
-	<a href="#" onclick="deleteEntry(<%== $news->{'id'} %>)">Delete</a>
+	&nbsp;
+	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');"><i class="fi-page-edit"></i></a>
+	&nbsp;
+	<a href="#" onclick="deleteEntry(<%== $news->{'id'} %>)"><i class="fi-trash"></i></a>
 	<br/>
 	<%== $news->{'body'} %> 
 	</div>

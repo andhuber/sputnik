@@ -1,6 +1,7 @@
 % layout 'default';
 % title 'Edit System User';
 
+%== stylesheet url_for('/css/foundation-icons.css')
 %== javascript url_for('/f5/js/vendor/jquery.js')
 
 <div id="addUser">
@@ -10,14 +11,15 @@
 <div id="userList">
 % for my $user (@$list) {
 <div id="ad<%== $user->{'user_id'} %>"><%== $user->{'login'} %> (<%== $user->{'fullname'} %>)
-	<a href="#" onclick="editUser(<%== $user->{'user_id'} %>);">Edit</a>
+	&nbsp;
 	% if ($user->{'is_admin'}) {
 	<em>Admin</em> 
 	% }
 	% if ($user->{'is_author'}) {
 	<em>Author</em>
 	% }
-	<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)">Delete</a>
+	&nbsp; <a href="#" onclick="editUser(<%== $user->{'user_id'} %>);"><i class="fi-pencil"></i></a>
+	&nbsp;<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)"><i class="fi-trash"></i></a>
 	<div id="edit<%== $user->{'user_id'} %>">
 	</div>
 	<br/>
