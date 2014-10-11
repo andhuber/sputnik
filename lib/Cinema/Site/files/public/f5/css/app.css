@@ -15,6 +15,8 @@ body { background-color: #510616; }
 	margin-bottom: 20px;
 }
 
+
+/* not used anymore - remove later */
 #fileUploadWrapper {
     overflow: hidden;
     width: auto;
@@ -23,6 +25,7 @@ body { background-color: #510616; }
     cursor: pointer;
 } 
 
+/* not used anymore - remove later */
 #fileUploadWrapper input {
 	position: absolute;
 	height: 100%;
