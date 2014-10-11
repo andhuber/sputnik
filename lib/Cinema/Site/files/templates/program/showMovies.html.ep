@@ -1,10 +1,20 @@
 % layout 'default';
 % title 'Filmdetails';
 
+%== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload.css')
 %== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/tmpl.min.js')
+%== javascript url_for('/js/uploads/load-image.all.min.js')
+%== javascript url_for('/js/uploads/canvas-to-blob.min.js')
 %== javascript url_for('/js/uploads/jquery.iframe-transport.js')
 %== javascript url_for('/js/uploads/jquery.fileupload.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-process.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-image.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
 <h3>Die Filme dieser Woche:</h3>
 
@@ -19,11 +29,10 @@
 <div id="movieList">
 % for my $movie (@$movies) {
 	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %> &#160&#160&#160
-	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);">Edit</a>
+	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit"></i></a>
 	
 	<div id="edit<%== $movie->{'movie.id'} %>">
 	</div>
-	
 	<br/>
 % }
 </div>
@@ -32,70 +41,39 @@
 	<hr/>
 	<div id="preview"></div>
 	
-	<form id="uploadForm" method="post" enctype="multipart/form-data">
-		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus:</p>
-		<div class="row">
-			<div class="columns large-3">
-				<span id="fileUploadWrapper" class="button small">
-				Datei auswählen
-				<input id="fileupload" type="file" name="files" multiple/>
-				</span>
-			</div>
-			<div id="addedFilesWrapper" class="columns large-6"></div>
-			<div class="columns large-3">
-				<button id="picUploadSubmit" type="button" class="small button">Hochladen</button>
-			</div>
-	    </div>
-		<div id="uploadProgress">
-		<div class="bar" style="width: 0%;"></div>
-		</div>
-	</form>
-	<script>
+	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hier her:</p>
+	<%= include '/uploads/upload-form' %>
+	<%= include '/uploads/upload-js-templates' %> 
+	<script>	
 	$(function () {
 		'use strict';
-	    $('#fileupload').fileupload({
+		$('#fileupload').fileupload({
 	        dataType: 'json',
-	        add: function (e, data) {
-	        	var name = data.files[0].name;
-	        	// add name to addedFilesWrapper
-	        	var oldText = $('#addedFilesWrapper').text();
-	        	$('#addedFilesWrapper').text(oldText + name + ' ');
-	            data.context = $('#picUploadSubmit');
-	            data.context.click(function () {
-	            	data.submit();
-	            });
-	        },
-	        done: function (e, data) {
-	        	var name = data.files[0].name;
-	        	// remove name from addedFilesWrapper
-	        	var newText = $('#addedFilesWrapper').text().replace((name + ' '), '');
-	        	$('#addedFilesWrapper').text(newText);
-	        		
-				alert('Bild erfolgreich gespeichert');
-				$('#uploadForm').html($('#uploadForm').html());
-				$('#imageEditor').hide();
-				data.files.splice(0,1);
-				reloadImages();
-	        },
-	        fail: function(e, data) {
-	        	if(data.jqXHR.status == 406) {
-    				alert(data.jqXHR.responseText);
-    			} else {
-    				alert("Upload fehlgeschlagen. " + data.jqXHR.status);
-    			}
-	        	var newText = $('#addedFilesWrapper').text().replace((data.files[0].name + ' '), '');
-	        	$('#addedFilesWrapper').text(newText);
-	        	
-	        	//$('#uploadForm').html($('#uploadForm').html());
-	        },
-	        progressall: function (e, data) {
-	            var progress = parseInt(data.loaded / data.total * 100, 10);
-	            $('#uploadProgress .bar').css(
-	                'width',
-	                progress + '%'
-	            );
-	        }
+	        maxFileSize: 5000000,
+            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
+            context: $('#fileupload')[0]
+// 	        fail: function(e, data) {
+// 	        	if(data.jqXHR.status == 406) {
+//     				alert(data.jqXHR.responseText);
+//     			} else {
+//     				alert("Upload fehlgeschlagen. " + data.jqXHR.status);
+//     			}
+// 	        	var newText = $('#addedFilesWrapper').text().replace((data.files[0].name + ' '), '');
+// 	        	$('#addedFilesWrapper').text(newText);
+// 	        },
 	    });
+        $('#fileupload').addClass('fileupload-processing');
+        $.ajax({
+            //url: $('#fileupload').fileupload('option', 'url'),
+            dataType: 'json',
+            context: $('#fileupload')[0]
+        }).always(function () {
+            $(this).removeClass('fileupload-processing');
+        }).done(function (result) {
+            $(this).fileupload('option', 'done')
+                .call(this, $.Event('done'), {result: result});
+        });
+
 	});
 	</script>	
 	<div>ODER </div>

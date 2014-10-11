@@ -3,6 +3,7 @@
 /log
 /.includepath
 /.project
+/.pydevproject
 /perl5
 *.pyc
 /Build
