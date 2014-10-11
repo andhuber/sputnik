@@ -1,1 +1,1 @@
-alter table image alter column image mediumblob;
+alter table image change column image image mediumblob default null;

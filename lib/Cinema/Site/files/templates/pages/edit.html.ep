@@ -1,6 +1,7 @@
 % layout 'default';
 % title 'Edit Pages';
 
+%== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
 %== javascript url_for('/f5/js/vendor/jquery.js')
 %== javascript url_for('/js/pagedown/Markdown.Converter.js') 
