@@ -68,39 +68,36 @@ sub update {
 	my $body_markdown = $pieceOfNews->{"body_markdown"};
 	my $timestamp = DateTime->now(time_zone=>'local');
 	
-	$self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown, modified_time => $timestamp},
+	my $count = $self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown, modified_time => $timestamp},
 	    table => 'news',
 	    where => {id => $id},
 	);
+	return $count;
 }
 
 
 sub delete {
 	my $self = shift;
 	my $id = shift;
-	$self->dbi->delete(
+	my $count = $self->dbi->delete(
     	table => 'news',
     	where => {id => $id},
-  );
+	);
+	return $count;
 }
+
 
 sub publish {
 	my $self = shift;
-	my $id = shift;
-	$self->dbi->update({published => 1},
-	    table => 'news',
-	    where => {id => $id},
-	);
+	return $self->_toggle_publish_flag(shift, 1);
 }
+
 
 sub unpublish {
 	my $self = shift;
-	my $id = shift;
-	$self->dbi->update({published => 0},
-	    table => 'news',
-	    where => {id => $id},
-	);
+	return $self->_toggle_publish_flag(shift, 0);
 }
+
 
 sub list {
 	my $self = shift;
@@ -147,6 +144,17 @@ sub fetch_timestamp {
 	return $timestamp; 
 }
 
+
+sub _toggle_publish_flag {
+	my $self = shift;
+	my $id = shift;
+	my $publish = shift;
+	my $count = $self->dbi->update({published => $publish},
+	    table => 'news',
+	    where => {id => $id},
+	);
+	return $count;
+}
 
 __PACKAGE__->meta->make_immutable;
 no Moose;

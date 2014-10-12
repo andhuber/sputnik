@@ -96,14 +96,23 @@ sub edit_item {
 	}
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
-	$self->newsService->update($id, $jsondata);
-	$self->render(json => 'ok');
+	my $count = $self->newsService->update($id, $jsondata);
+	if ( $count > 0 ) {
+		my $base = $self->req->url->to_abs->base;
+		$self->render(json => {'news' => [
+			{ "url" => $base . '/members/news/' . $id,
+			  "deleteUrl" => $base . '/members/news/' . $id,
+			  "deleteType" => "DELETE" }
+			]});
+	}
+	else {
+		$self->render(json => "save failed", status => 500);
+	}
 }
 
 
 sub create {
 	my $self = shift;
-  
 	my $jsondata = $self->req->json;
 	if(defined $self->user) {
 		$jsondata->{"author"} = $self->user->fullname;
@@ -111,9 +120,20 @@ sub create {
 	else {
 		$jsondata->{"author"} = 'Cheffe';
 	}
+	
 	$self->app->log->info("create called, creating new entry");
-	$self->newsService->insert($jsondata);
-	$self->render(json => 'ok');
+	my $newid = $self->newsService->insert($jsondata);
+	if ( $newid > 0 ) {
+		my $base = $self->req->url->to_abs->base;
+		$self->render(json => {'news' => [
+			{ "url" => $base . '/members/news/' . $newid,
+			  "deleteUrl" => $base . '/members/news/' . $newid,
+			  "deleteType" => "DELETE" }
+			]});
+	}
+	else {
+		$self->render(json => "save failed", status => 500);
+	}
 }
 
 
@@ -122,8 +142,13 @@ sub delete_item {
 	my $id = $self->param('id');
   
 	$self->app->log->info("delete called, deleting entry with id " . $id);
-	$self->newsService->delete($id);
-	$self->render(json => 'ok');
+	my $count = $self->newsService->delete($id);
+	if ( $count == 0 ) {
+		$self->render(text => "item not found", status => 404)
+	}
+	else {
+		$self->render(json => 'ok');
+	}
 }
 
 
