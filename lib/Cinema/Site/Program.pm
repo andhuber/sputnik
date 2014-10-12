@@ -155,7 +155,7 @@ sub upload_image {
 			  "name" => $name,
 			  "type" => $type,
 			  "size" => $size,
-			  "deleteUrl" => $base . '/members/images/' . $image_id,
+			  "deleteUrl" => $base . '/members/movies/images/' . $image_id,
 			  "deleteType" => "DELETE" }
 			]});
 	}
