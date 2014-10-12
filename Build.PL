@@ -37,7 +37,8 @@ my $builder = Module::Build->new(
     'List::Util' => 0,
     'DateTime::Format::DateParse' => 0,
     'HTML::Restrict' => 0,
-    'Image::Info' => 0
+    'Image::Info' => 0,
+    'Imager' => 0,
   },
   configure_requires => {
     'Module::Build' => 0.38,
