@@ -1,5 +1,5 @@
 #!/bin/bash
-# start dev server with aut reload of changed resources
+# start dev server with auto reload of changed resources
 
 DIR=$(dirname $0)
 cd $DIR
