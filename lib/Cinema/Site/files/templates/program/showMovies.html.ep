@@ -39,7 +39,6 @@
 
 <div id="imageEditor">
 	<hr/>
-	<div id="preview"></div>
 	
 	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hier her:</p>
 	<%= include '/uploads/upload-form' %>
@@ -73,7 +72,9 @@
             $(this).fileupload('option', 'done')
                 .call(this, $.Event('done'), {result: result});
         });
-
+        $('#fileupload').bind('fileuploaddone', function (e, data) {
+        	reloadImages();
+        });
 	});
 	</script>	
 	<div>ODER </div>
