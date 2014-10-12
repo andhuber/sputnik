@@ -19,6 +19,11 @@ sub updateDB {
 	$self->render( json => $output );
 }
 
+sub imageupload {
+	my $self = shift;
+	$self->render( template => 'admin/upload' );
+}
+
 # user login formular
 sub login {
 	my $self = shift;

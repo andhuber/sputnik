@@ -1,0 +1,71 @@
+% layout 'default';
+% title 'Bilderupload';
+
+%== stylesheet url_for('/css/foundation-icons.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload.css')
+%== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/tmpl.min.js')
+%== javascript url_for('/js/uploads/load-image.all.min.js')
+%== javascript url_for('/js/uploads/canvas-to-blob.min.js')
+%== javascript url_for('/js/uploads/jquery.iframe-transport.js')
+%== javascript url_for('/js/uploads/jquery.fileupload.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-process.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-image.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
+
+<div id="imageEditor">
+	<hr/>
+	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
+	<%= include '/uploads/upload-form' %>
+	<%= include '/uploads/upload-js-templates' %> 
+	<script>	
+	$(function () {
+		'use strict';
+		$('#fileupload').fileupload({
+	        dataType: 'json',
+	        maxFileSize: 5000000,
+            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
+            context: $('#fileupload')[0]
+	    });
+        $('#fileupload').addClass('fileupload-processing');
+        $.ajax({
+            //url: $('#fileupload').fileupload('option', 'url'),
+            dataType: 'json',
+            context: $('#fileupload')[0]
+        }).always(function () {
+            $(this).removeClass('fileupload-processing');
+        }).done(function (result) {
+            $(this).fileupload('option', 'done')
+                .call(this, $.Event('done'), {result: result});
+        });
+        $('#fileupload').bind('fileuploaddone', function (e, data) {
+        	reloadImages();
+        }).bind('fileuploaddestroy', function (e, data) {
+        	reloadImages();
+        });
+	});
+	</script>
+	<hr/>
+</div>
+
+<div><pre id="updateLog"></pre></div>
+ 
+<script>
+function updateDB() {
+	alert('Datenbank Update startet ...');
+	
+	var url = "/members/admin/updatedb";
+	$.ajax({
+		url: url
+		}).success(function(data) {
+			$('#updateLog').text(data);
+			alert('Datenbank Update abgeschlossen');
+	}).error(function(data) {
+		$('#updateLog').text(data); 
+	});
+}
+</script>
+
+

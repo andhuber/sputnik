@@ -2,7 +2,6 @@
 % title 'Filmdetails';
 
 %== stylesheet url_for('/css/foundation-icons.css')
-%== stylesheet url_for('/js/pagedown/pagedown.css')
 %== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
 %== stylesheet url_for('/css/uploads/jquery.fileupload.css')
 %== javascript url_for('/js/uploads/jquery.ui.widget.js')
@@ -73,6 +72,8 @@
                 .call(this, $.Event('done'), {result: result});
         });
         $('#fileupload').bind('fileuploaddone', function (e, data) {
+        	reloadImages();
+        }).bind('fileuploaddestroy', function (e, data) {
         	reloadImages();
         });
 	});
