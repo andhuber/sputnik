@@ -10,16 +10,18 @@
 
 <div id="userList">
 % for my $user (@$list) {
-<div id="ad<%== $user->{'user_id'} %>"><%== $user->{'login'} %> (<%== $user->{'fullname'} %>)
-	&nbsp;
+<div id="ad<%== $user->{'user_id'} %>">
+	<%== $user->{'login'} %> (<%== $user->{'fullname'} %>)
 	% if ($user->{'is_admin'}) {
-	<em>Admin</em> 
+	<em class="glyph-list">Admin</em> 
 	% }
 	% if ($user->{'is_author'}) {
-	<em>Author</em>
+	<em class="glyph-list">Author</em>
 	% }
-	&nbsp; <a href="#" onclick="editUser(<%== $user->{'user_id'} %>);"><i class="fi-pencil"></i></a>
-	&nbsp;<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)"><i class="fi-trash"></i></a>
+	<a href="#" onclick="editUser(<%== $user->{'user_id'} %>);">
+		<i class="glyph-list fi-pencil"></i></a>
+	<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)">
+		<i class="glyph-list fi-trash"></i></a>
 	<div id="edit<%== $user->{'user_id'} %>">
 	</div>
 	<br/>
@@ -30,24 +32,25 @@
 
 <div id="userEditor">
   <div class="well form-inline">
-    <label class="nav-header">Login</label>
+    <label>Login</label>
     <input type="text" id="userlogin" 
       placeholder="Login Name" />
 
-    <label class="nav-header">Kompletter Name</label>
+    <label>Kompletter Name</label>
     <input type="text" id="fullname" 
       placeholder="Full Name" />
 
-    <label class="nav-header">Admin-Nutzer</label>
+	<label>Nutzerberechtigungen</label>
     <input type="checkbox" id="is_admin" />
+    <label label-for="is_admin">Admin-Nutzer</label>
 
-    <label class="nav-header">Author</label>
     <input type="checkbox" id="is_author" />
-	<br>
-    <label class="nav-header">neues Passwort</label>
+    <label label-for="is_author">Author</label>
+
+    <label>neues Passwort</label>
     <input type="password" id="pwnew_1" />
 
-    <label class="nav-header">Passwort wiederholen</label>
+    <label>Passwort wiederholen</label>
     <input type="password" id="pwnew_2" />
 
   </div>

@@ -15,6 +15,10 @@ body { background-color: #510616; }
 	margin-bottom: 20px;
 }
 
+.glyph-list {
+	margin-right: 5px;	
+}
+
 
 /* not used anymore - remove later */
 #fileUploadWrapper {

@@ -137,7 +137,7 @@ sub delete_user {
 
 	my $id = $self->param('id');
 	return $self->render(json => "item not found", status => 404) unless defined ($id);
-	return $self->render(json => "cannot delete yourself", status => 400) unless ($id == $self->current_user->user_id);
+	return $self->render(json => "cannot delete yourself", status => 400) unless ($id != $self->current_user->user_id);
 	
 	my $ret = $self->app->userService->delete($id);
 	if ( $ret ) {
