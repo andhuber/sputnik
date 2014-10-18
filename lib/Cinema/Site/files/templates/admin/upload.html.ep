@@ -50,6 +50,6 @@
 	<hr/>
 </div>
 
-
+%== javascript url_for('/js/uploadEdit.js')
 
 

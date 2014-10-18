@@ -1,6 +1,8 @@
 package Cinema::Site::Pages;
 use Mojo::Base 'Mojolicious::Controller';
 use Scalar::Util qw(looks_like_number);
+use TryCatch;
+
 
 sub show {
 	my $self = shift;
@@ -113,6 +115,105 @@ sub delete_item {
 	$self->app->pagesService->delete_item($id);
 	$self->app->memorize->expire('nav_menu');
 	$self->render(json => 'ok');
+}
+
+# CMSImage
+sub get_image {
+	my $self = shift;
+	my $id  = $self->param('id');
+	my $image = $self->app->cmsImageService->get($id);
+	$self->render(text => "item not found", status => 404) unless defined ($image);
+	
+	$self->res->headers->content_type( $image->mimetype );
+	$self->render( data => $image->image );
+}
+
+# CMSImage
+sub get_image_thumb {
+	my $self = shift;
+	my $id  = $self->param('id');
+	my $image = $self->app->cmsImageService->get($id);
+	$self->render(text => "item not found", status => 404) unless defined ($image);
+	$image->scale(200, 200);
+	
+	# send to browser
+	$self->res->headers->content_type( $image->mimetype );
+	$self->render( data => $image->image );
+}
+
+#CMSImage
+sub delete {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	$self->app->cmsImageService->delete($id);
+	$self->render(json => 'ok');
+}
+
+# CMSImage
+sub save {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	my $base = $self->req->url->to_abs->base;
+
+	my $upload = $self->req->upload('files');
+	my $name = $upload->{'filename'};
+	my $size = $upload->size;
+
+	# small images are served in-memory as content
+	# large ones are saved to disc
+	my $type;
+	my $file = $upload->{'asset'}->{'content'};
+	if ( ! defined $file ) {
+		$upload->{'asset'}->{'cleanup'} = 1;
+		my $file_disc = $upload->{'asset'}->{'path'};
+		$self->render( json => "upload error", status => 500) unless ( defined $file_disc );
+		
+		# now read into our $file var
+		open IMAGE, "<", $file_disc;
+		binmode IMAGE;
+		my $size_read = 0;
+		my ($buf, $data, $n); 
+		while (($n = read IMAGE, $data, 512) != 0) {
+			$file .= $data;
+			$size_read += $n;
+		}
+		close IMAGE;
+		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
+		
+		$type = $self->_get_image_type($file_disc);
+	} 
+	else {
+		# image in-memory, need file to get type
+		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
+		$upload->move_to($tmpPath);
+		$type = $self->_get_image_type($tmpPath);
+		system "rm -rf $tmpPath";
+	}	
+	
+	if ( ! defined $type ) {
+		$self->render(text => 'unsupported image type', status => 406);
+		return;
+	}
+	
+	my $image_id = $self->app->cmsImageService->save(
+			$id, $file, $name, $type, $base . '/image');
+	if ( defined $image_id ) {
+		# return complex json for file_upload widget
+		$self->render(json => {'files' => [
+			{ "url" => $base . '/image/' . $image_id,
+			  "thumbnailUrl" => $base . '/thumb/' . $image_id,
+			  "name" => $name,
+			  "type" => $type,
+			  "size" => $size,
+			  "deleteUrl" => $base . '/members/cms/images/' . $image_id,
+			  "deleteType" => "DELETE" }
+			]});
+	}
+	else {
+		$self->render(json => 'error', status => 400);
+	}
 }
 
 1;

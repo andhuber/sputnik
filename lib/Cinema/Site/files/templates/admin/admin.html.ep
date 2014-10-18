@@ -3,7 +3,7 @@
 
 <div id="adminPanel">
 	<button onclick="updateDB()">Datenbank aktualisieren</button>
-	<a class="small secondary button expand" href="/members/admin/imageupload">Bilderupload</a>
+	<a class="small secondary button" href="/members/admin/imageupload">Bilderupload</a>
 </div>
 
 <div><pre id="updateLog"></pre></div>

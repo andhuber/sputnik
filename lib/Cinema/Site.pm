@@ -10,6 +10,7 @@ use File::ShareDir 'dist_dir';
 use Cinema::Service::DbHelper;
 use Cinema::Service::UserService;
 use Cinema::Service::PagesService;
+use Cinema::Service::CMSImageService;
 use strict;
 use warnings;
 use utf8;
@@ -22,6 +23,7 @@ our $VERSION = '0.1';
 has 'dbi';
 has 'userService';
 has 'pagesService';
+has 'cmsImageService';
 
 # This method will run once at server start
 sub startup {
@@ -50,6 +52,7 @@ sub startup {
   $self->dbi($dbi);
   
  $self->pagesService( new Cinema::Service::PagesService(dbi => $dbi));
+ $self->cmsImageService( new Cinema::Service::CMSImageService(dbi => $dbi));
 
   # Authentication - uses UserService to check/load user
   # lazy load UserService
@@ -113,6 +116,8 @@ sub startup {
   # load binary images from our db
   $r->get('/m-image/:id')->to('program#get_image');
   $r->get('/m-thumb/:id')->to('program#get_image_thumb');
+  $r->get('/image/:id')->to('pages#get_image');
+  $r->get('/thumb/:id')->to('pages#get_image_thumb');
   
   # news system - view
   $r->get('/news')->to('news#view_published');
@@ -140,6 +145,9 @@ sub startup {
   $auth_bridge->post('/pages')->to('pages#create');
   $auth_bridge->delete('/pages/:id/delete')->to('pages#delete_item');
   $auth_bridge->get('/pages/:id/publish/:publish')->to('pages#publish');
+  
+  $auth_bridge->post('/cms/images/:id')->to('pages#save');
+  $auth_bridge->delete('/cms/images/:id')->to('pages#delete');
   
   $auth_bridge->get('/movies')->to('program#showMovies');
   $auth_bridge->get('/movies/:id')->to('program#edit_movie');

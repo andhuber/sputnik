@@ -168,7 +168,6 @@ sub delete_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	my $jsondata = $self->req->json;
 	$self->programService->delete_image($id);
 	$self->render(json => 'ok');
 }
