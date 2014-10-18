@@ -1,6 +1,5 @@
 package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
-use Cinema::Service::UserService;
 
 sub updateDB {
 	my $self = shift;
@@ -42,15 +41,10 @@ sub login {
 	$self->app->log->info("login called with $name / $pass");
 
 	# now try to auth...
-	#unless ( defined $self->app->userService ) {
-	#	my $srv = new Cinema::Service::UserService( dbi => $self->app->dbi );
-	#	$self->app->userService( $srv );
-	#}
-	#my $user = $self->app->userService->auth_login( $name, $pass );
 	my $auth_ok = $self->authenticate( $name, $pass );
-	$self->app->log->info("login auth user: $auth_ok");
 
 	unless ($auth_ok) {
+		$self->app->log->warn("login auth user $name failed");
 		# send popup to notify user and return to login form
 		$self->notify( warn => 'Password or User does not match' );
 		$self->stash( from_url => $from );
@@ -59,6 +53,7 @@ sub login {
 	}
 
 	# store user in session and send back to "from" if set
+	$self->app->log->info("login auth user $name success");
 	$self->notify(success => 'Welcome ' . $self->current_user->fullname . '!');
 
 	#$self->session->{id} = $user->user_id;

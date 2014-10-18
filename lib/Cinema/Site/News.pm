@@ -1,15 +1,17 @@
 package Cinema::Site::News;
 use Mojo::Base 'Mojolicious::Controller';
-use Cinema::Service::NewsService;
 use Data::Dumper;
 use Mojo::Message::Request;
 use HTML::Restrict;
 use DateTime;
 
+use Cinema::Service::NewsService;
 
-has newsService => sub { 
-		new Cinema::Service::NewsService( dbi => shift->app->dbi )
-	};
+has newsService => sub {
+	my $self = shift;
+	new Cinema::Service::NewsService( dbi => $self->app->dbi );
+};
+
 
 
 # This action will render a template

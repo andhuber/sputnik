@@ -1,0 +1,6 @@
+{
+	"db_dsn":		"dbi:mysql:dbname=sputnik",
+	"db_user":		"sputnik",
+	"db_password":	"GGhhJJkk",
+	"db_options":	{ "mysql_enable_utf8": 1 }
+}

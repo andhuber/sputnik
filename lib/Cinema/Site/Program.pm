@@ -7,7 +7,8 @@ use Image::Info qw(image_type);
 use Imager;
 
 has programService => sub {
-	new Cinema::Service::ProgramService( dbi => shift->app->dbi );
+	my $self = shift;
+	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
 };
 
 

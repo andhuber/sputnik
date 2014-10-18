@@ -1,0 +1,23 @@
+package config_helper;
+
+use JSON qw( from_json );
+use File::Basename 'dirname';
+
+
+sub get_config {
+	my $json_cfg; 
+	my $json_file = dirname(__FILE__).'/../lib/Cinema/config.json';
+	open(my $fh, '<:encoding(UTF-8)', $json_file) or die "Could not open file '$json_file' $!";
+	while (<$fh>) { $json_cfg .= $_; }
+	close $fh;
+
+	return from_json( $json_cfg );
+} 
+
+sub get_dbi {
+	my $config = shift;
+	return Cinema::Service::DbHelper::get_db_handle( $config );
+}
+
+
+1;
