@@ -1,9 +1,12 @@
 use Test::More tests => 21;
+use config_helper;
+;
 
 use_ok( 'Cinema::Domain::User' );
 use_ok( 'Cinema::Service::UserService' );
 
-my $srv = new Cinema::Service::UserService();
+my $dbi = config_helper::get_dbi_and_config();
+my $srv = new Cinema::Service::UserService(dbi => $dbi);
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
 

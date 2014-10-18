@@ -1,10 +1,12 @@
 use Test::More tests => 13;
+use config_helper;
 
 # 1. use 
 use_ok( 'Cinema::Service::PagesService' );
 
 # 2.+ service
-my $srv = new Cinema::Service::PagesService();
+my $dbi = config_helper::get_dbi_and_config();
+my $srv = new Cinema::Service::PagesService( dbi => $dbi );
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
  

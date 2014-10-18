@@ -1,11 +1,13 @@
 use Test::More tests => 16;
+use config_helper;
 use DateTime;
 
 use_ok( 'Cinema::Service::ProgramService' );
 use_ok( 'Cinema::Domain::Movies::Movie' );
 use_ok( 'Cinema::Domain::Movies::Show' );
 
-my $srv = new Cinema::Service::ProgramService();
+my $dbi = config_helper::get_dbi_and_config();
+my $srv = new Cinema::Service::ProgramService(dbi => $dbi);
 ok( $srv, 'new program service created');
 
 # list all

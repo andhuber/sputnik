@@ -1,12 +1,14 @@
 use Test::More tests => 11;
 use Cinema::Domain::CMSImage;
+use config_helper;
 use Imager;
 
 # 1. use 
 use_ok( 'Cinema::Service::CMSImageService' );
 
 # 2.+ service
-my $srv = new Cinema::Service::CMSImageService();
+my $dbi = config_helper::get_dbi_and_config();
+my $srv = new Cinema::Service::CMSImageService(dbi => $dbi);
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
  
