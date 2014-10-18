@@ -1,10 +1,12 @@
 package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
-use Cinema::Service::ProgramService;
+use Cinema::Service::FormatHelper;
+use Cinema::Service::ProgramService qw(get_image_type);
 use utf8;
 use Image::Info qw(image_type);
 use Imager;
+
 
 has programService => sub {
 	my $self = shift;
@@ -130,13 +132,13 @@ sub upload_image {
 		close IMAGE;
 		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
 		
-		$type = $self->_get_image_type($file_disc);
+		$type = Cinema::Service::FormatHelper::get_image_type($file_disc);
 	} 
 	else {
 		# image in-memory, need file to get type
 		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 		$upload->move_to($tmpPath);
-		$type = $self->_get_image_type($tmpPath);
+		$type = Cinema::Service::FormatHelper::get_image_type($tmpPath);
 		system "rm -rf $tmpPath";
 	}	
 	
@@ -331,26 +333,6 @@ sub _reformat_week_list {
 	# and push last one
 	push @reslist, $a_day;
 	return @reslist;	
-}
-
-
-sub _get_image_type {
-	my $self = shift;
-	my $imgPath = shift;
-	
-	# convert type to format image/jpeg, image/gif, image/png
-	my $type = lc image_type($imgPath)->{file_type};
-	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
-		$type = 'image/jpeg';
-	} elsif($type eq 'png') {
-		$type = 'image/png';
-	} elsif($type eq 'gif') {
-		$type = 'image/gif';
-	}
-	else {
-		$type = undef;
-	}
-	return $type
 }
 
 

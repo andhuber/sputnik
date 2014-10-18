@@ -2,6 +2,7 @@ package Cinema::Site::Pages;
 use Mojo::Base 'Mojolicious::Controller';
 use Scalar::Util qw(looks_like_number);
 use TryCatch;
+use Cinema::Service::FormatHelper qw(get_image_type);
 
 
 sub show {
@@ -182,13 +183,13 @@ sub save {
 		close IMAGE;
 		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
 		
-		$type = $self->_get_image_type($file_disc);
+		$type = Cinema::Service::FormatHelper::get_image_type($file_disc);
 	} 
 	else {
 		# image in-memory, need file to get type
 		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 		$upload->move_to($tmpPath);
-		$type = $self->_get_image_type($tmpPath);
+		$type = Cinema::Service::FormatHelper::get_image_type($tmpPath);
 		system "rm -rf $tmpPath";
 	}	
 	
