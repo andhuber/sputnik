@@ -6,4 +6,21 @@
 	<a class="small secondary button expand" href="/members/admin/imageupload">Bilderupload</a>
 </div>
 
+<div><pre id="updateLog"></pre></div>
+ 
+<script>
+function updateDB() {
+	alert('Datenbank Update startet ...');
+	
+	var url = "/members/admin/updatedb";
+	$.ajax({
+		url: url
+		}).success(function(data) {
+			$('#updateLog').text(data);
+			alert('Datenbank Update abgeschlossen');
+	}).error(function(data) {
+		$('#updateLog').text(data); 
+	});
+}
+</script>
 <br/><p>Version: <%= include 'version' %></p>
