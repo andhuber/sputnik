@@ -13,7 +13,8 @@ sub updateDB {
 	if ( defined $config && length($config) > 0 )  {
 		$config .= " " . $self->app->config_file;
 	}
-	open( EXEC, '-|', $interpreter ." " . $self->app->home . "/" . $script )
+	open(EXEC, '-|', 
+		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10")
 	  or $output = "can't execute script: $!";
 
 	while ( my $line = <EXEC> ) {

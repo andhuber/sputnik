@@ -4,25 +4,26 @@ from suds.sax.element import Element
 from suds.sax.attribute import Attribute
 import MySQLdb
 import datetime 
-import config
 
 class WebserviceQuery:
-	def __init__( self ):
-		url = config.webservice['url']
+	def __init__( self, config,  ):
+		url = config['url']
 		self.client = Client( url )
-		login = Element( 'Login' ).setText( config.webservice['email'] )
-		pwd = Element( 'Password' ).setText( config.webservice['password'] )
+		login = Element( 'Login' ).setText( config['username'] )
+		pwd = Element( 'Password' ).setText( config['password'] )
 		reqsoapheader = Element( 'AuthenticationSoapHeader' )
 		reqsoapheader.children = [login, pwd]
-		reqsoap_attribute = Attribute( 'xmlns', config.webservice['namespace'] )
+		reqsoap_attribute = Attribute( 'xmlns', config['namespace'] )
 		reqsoapheader.append(reqsoap_attribute)
 		self.client.set_options(soapheaders=reqsoapheader)
+		self.cinema_name = config['cinema-city']
+		self.cinema_city = config['cinema-name'] 
 		
 	def getSputnikId( self ):
 		result = self.client.service.GetMandatorCinemas( )
 		sputnikId = 1237468276
 		for cinema in result.Cinemas.DTOCinemaExtended:
-			if cinema.Name == 'Sputnik' and cinema.City == 'Berlin':
+			if cinema.Name == self.cinema_name and cinema.City == self.cinema_city:
 				sputnikId = cinema._CinemaId	
 		return sputnikId
 

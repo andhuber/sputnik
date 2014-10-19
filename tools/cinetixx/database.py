@@ -1,12 +1,11 @@
 #!/usr/bin/python
 import MySQLdb
-import config
 
 class Database:
 	kmysqlduplicateentry = 1062
 
-	def __init__( self ):
-		self.db = MySQLdb.connect( config.mysql['host'], config.mysql['user'], config.mysql['password'], config.mysql['database'] )
+	def __init__( self, config ):
+		self.db = MySQLdb.connect( config['host'], config['user'], config['password'], config['database'] )
 		self.db.autocommit( True )
 		self.cur = self.db.cursor( ) 
 		
@@ -82,23 +81,22 @@ class Database:
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
-				print ( "duplicate key error inserting event " + str( event["external_id"] + ", updating instead" ) )
-				updateEvent( event )
+				print ("duplicate key error inserting event " + str(event["external_id"]) + ", updating instead")
+				self.updateEvent( event )
 			else:
 				raise
 		else:
-			row = str( self.cur.lastrowid )
-			print ( "event with id " + row + " successfully inserted" )
+			print ("event with id " + str(self.cur.lastrowid) + " successfully inserted")
 
 	# not tested, lack of data
 	def updateEvent( self, event ):
 		try:
 			self.cur.execute( "UPDATE event SET title=%s, startTime=%s, durationMinutes=%s WHERE external_id=%s", ( event["title"], event["startTime"], event["durationMinutes"], event["external_id"] ))
 		except MySQLdb.Error, message:
-			print "error: " + str( message[0] )
+			print "error: " + str(message[0])
 			raise 
 		else:
-			print ( "event with id " + str( event["external_id"] ) + " successfully updated" )
+			print ("event with id " + str(event["external_id"]) + " successfully updated")
 	
 	# tested ok
 	def insertImage( self, image, movieId, isLogo ):
@@ -115,8 +113,8 @@ class Database:
 			else:
 				raise
 		else:
-			row = str( self.cur.lastrowid )
-			print ( "image with id " + row + " successfully inserted" )
+			row = str(self.cur.lastrowid)
+			print ("image with id " + row + " successfully inserted")
 	
 	# tested ok
 	def updateImage( self, image, movieId ):

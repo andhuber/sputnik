@@ -2,32 +2,33 @@
 from webservicequery import WebserviceQuery
 from database import Database
 import datetime 
+import argparse
+import config
+import json
 import sys
 
-query = WebserviceQuery( )
-sputnikId = query.getSputnikId( )
 
 class Main:
 
 	# tested ok
 	def insertAllAuditoriums( self, database ):
-		auditoriumList = query.getAllAuditoriums( cinemaId=sputnikId )
+		auditoriumList = importer.getAllAuditoriums( cinemaId=sputnikId )
 		for auditorium in auditoriumList:
 			database.insertAuditorium( auditorium )
 
 	# tested ok
 	def insertAllShows( self, database, startDate, noDays ):
-		shows = query.getAllShows( sputnikId, startDate, noDays )
+		shows = importer.getAllShows( sputnikId, startDate, noDays )
 		for show in shows:
 			database.insertShow( show )
 
 	# tested ok
 	def insertAllMovies( self, database, startDate, noDays ):
 		# get all events for given period
-		events = query.getMoviesForPeriod( startDate, noDays )
+		events = importer.getMoviesForPeriod( startDate, noDays )
 		# get details for each
 		for event in events:
-			movies = query.getMovies( event )
+			movies = importer.getMovies( event )
 			
 			for movie in movies:
 				# insert movie details in movie table
@@ -45,21 +46,57 @@ class Main:
 
 			# if entry has more than one movie then it is an event of some sort
 			if len( movies ) > 1:
-				eventDetails = query.getEventDetails( event )
+				eventDetails = importer.getEventDetails( event )
 				database.insertEvent( eventDetails )
 
 	# tested ok
 	def insertAll( self, startDate, noDays ):
-		database = Database( )
+		database = Database(config.db)
 		self.insertAllAuditoriums( database )
 		self.insertAllMovies( database, startDate, noDays )
 		self.insertAllShows( database, startDate, noDays )
 		database.close( )
+
+	def load_config(self, config_file):
+		#print '** old config:' 
+		#print config.db
+		#print config.webservice
+		json_data = json.load(config_file)
+		#print '** json file read:'
+		#print json_data
+		if json_data.get('db'):
+			for key in json_data.get('db'):
+				config.db[key] = json_data['db'][key]
+		if json_data.get('movie-import'):
+			for key in json_data.get('movie-import'):
+				config.webservice[key] = json_data['movie-import'][key]
+		#print '** new config:' 
+		#print config.db
+		#print config.webservice
+		
 				
 # TEST CALLS
-main = Main( )
+
+parser = argparse.ArgumentParser(
+	description='query cinetixx webservice and import new program data into local database.')
+parser.add_argument('-c', '--config', dest='config_file',
+                   nargs=1, type=argparse.FileType('r'),
+                   help='json config file for connecion data (default config.py)')
+parser.add_argument('daycount', type=int, default=10,
+                   help='number of days into future to import (default 10)')
+
+main = Main()
+# let params overwrite it
+args = parser.parse_args()
+if args.config_file:
+	#print 'use config file: ' + str(args.config_file[0])
+	main.load_config(args.config_file[0])
+	
+importer = WebserviceQuery(config.webservice)
+sputnikId = importer.getSputnikId( )
 startDate = datetime.datetime.now( )
-days = 10
-if len( sys.argv ) > 1:
-	days = int( sys.argv[1] )
+days = args.daycount
+#print 'using no days: ', days
+
+# now start import
 main.insertAll( startDate, days )

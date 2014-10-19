@@ -26,10 +26,12 @@
 	"movie-import": {
 		"script": "../../../tools/cinetixx/main.py",
 		"interpreter": "python",
-		"config-param": "",
+		"config-param": "-c",
 		"username": "post@sputnik-kino.com",
 		"password": "j+3D5S=i",
 		"url": "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
-		"namespace": "https://webservice.cinetixx.de"
+		"namespace": "https://webservice.cinetixx.de",
+		"cinema-name": "Sputnik",
+		"cinema-city": "Berlin"
 	}
 }
