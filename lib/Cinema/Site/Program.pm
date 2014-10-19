@@ -282,21 +282,31 @@ sub preview_details {
 
 
 sub _get_dates_of_current_week {
-	# program from now to next thursday -> use friday because end is exclusive
-	my $desired_day   = 5;
-	my $date_now      = DateTime->today();
-	my $date_thursday = DateTime->today();
-	if ( $date_thursday->day_of_week < $desired_day ) {
-		# show next week too if max 2 days left
-		my $numDays = 5 - $date_thursday->day_of_week;
-		$numDays += 7 if ( $numDays <= 2 );
-		$date_thursday->add( days => ($numDays) );
+	my $self = shift;
+	my $date_now = DateTime->today();
+	my $date_end = DateTime->today();
+
+	if ( $self->app->config->{'program'}->{'use_fixed_week_day'} ) {
+		# program from now to next thursday -> use friday because end is exclusive
+		my $desired_day = $self->app->config->{'program'}->{'fixed_week_day_number'} + 1;
+		
+		if ( $date_end->day_of_week < $desired_day ) {
+			# show next week too if max 2 days left
+			my $numDays = 5 - $date_end->day_of_week;
+			$numDays += 7 if ( $numDays <= 2 );
+			$date_end->add( days => ($numDays) );
+		}
+		else {
+			$date_end->add(
+				days => ( 7 - ( $date_end->day_of_week % 5 ) ) );
+		}
 	}
 	else {
-		$date_thursday->add(
-			days => ( 7 - ( $date_thursday->day_of_week % 5 ) ) );
+		# use rolling week - everytime next 7 days
+		$date_end->add( days => 7 );
 	}
-	return ($date_now, $date_thursday)
+	
+	return ($date_now, $date_end)
 }
 
 sub _reformat_week_list {

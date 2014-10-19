@@ -17,7 +17,8 @@ has newsService => sub {
 # This action will render a template
 sub view_published {
 	my $self = shift;
-	my @newsList = $self->newsService->list(max=>10, published=>1);
+	my $maxCount = $self->app->config->{'news'}->{'max_published'};
+	my @newsList = $self->newsService->list(max=>$maxCount, published=>1);
 	# Render template "news/view_published.html.ep" with message
 	$self->app->log->debug("view_published called,");
 	

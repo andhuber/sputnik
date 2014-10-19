@@ -212,16 +212,7 @@ sub load_config {
 
 	$app->plugin( JSONConfig => {
 		file    => $app->config_file,
-		default => {
-			db_dsn			=> 'dbi:mysql:dbname=sputnik',
-			db_username		=> undef,
-			db_password		=> undef,
-			db_options		=> { mysql_enable_utf8 => 1 },
-
-			secrets			=> [],
-			upload_path		=> 'files/upload/',
-			extra_static_paths	=> ['static'],
-		},
+		default => $app->get_default_config(),
 	});
 
 	# add the files directories to array of static content folders
@@ -259,6 +250,23 @@ sub _to_abs {
     $dir = $self->home->rel_dir( $dir );
   }
   return $dir;
+}
+
+# get anonymous hasref with default configuration if nothing other can be found
+sub get_default_config() {
+	return {
+			db_dsn			=> 'dbi:mysql:dbname=sputnik',
+			db_username		=> undef,
+			db_password		=> undef,
+			db_options		=> { mysql_enable_utf8 => 1 },
+
+			secrets			=> [],
+			upload_path		=> 'files/upload/',
+			extra_static_paths	=> ['static'],
+			thumbs => { image_max_width => 200, image_max_heigth => 200 },
+			program => { use_fixed_week_day => 1, fix_week_day_number => 4 },
+			news => { max_published => 10 }
+		}
 }
 
 

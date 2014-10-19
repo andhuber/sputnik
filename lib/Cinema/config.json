@@ -2,5 +2,19 @@
 	"db_dsn":		"dbi:mysql:dbname=sputnik",
 	"db_user":		"sputnik",
 	"db_password":	"GGhhJJkk",
-	"db_options":	{ "mysql_enable_utf8": 1 }
+	"db_options":	{ "mysql_enable_utf8": 1 },
+	
+	"thumbs": {
+		"image_max_width": 200,
+		"image_max_heigth": 200
+	},
+	
+	"program": {
+		"use_fixed_week_day": 1,
+		"fix_week_day_number": 4
+	},
+	
+	"news": {
+		"max_published": 10
+	}
 }
