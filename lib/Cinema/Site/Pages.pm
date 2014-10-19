@@ -152,7 +152,14 @@ sub delete {
 }
 
 # CMSImage
-sub save {
+sub getAllIds {
+	my $self = shift;
+	my @ids = $self->app->cmsImageService->getAllIds();
+	$self->render( json => \@ids);
+}
+
+# CMSImage
+sub save_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
@@ -198,8 +205,7 @@ sub save {
 		return;
 	}
 	
-	my $image_id = $self->app->cmsImageService->save(
-			$id, $file, $name, $type, $base . '/image');
+	my $image_id = $self->app->cmsImageService->insert($file, $type);
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [

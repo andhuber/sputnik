@@ -1,5 +1,5 @@
 use Test::More tests => 14;
-use config_helper;
+use config_helper; 
 
 # 1+. generic service test, read db config
 use_ok( 'Cinema::Service::NewsService' );

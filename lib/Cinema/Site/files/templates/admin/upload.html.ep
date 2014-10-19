@@ -16,7 +16,6 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
 <div id="imageEditor">
-	<hr/>
 	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
 	<%= include '/uploads/upload-form' %>
 	<%= include '/uploads/upload-js-templates' %> 
@@ -42,14 +41,16 @@
                 .call(this, $.Event('done'), {result: result});
         });
         $('#fileupload').bind('fileuploaddone', function (e, data) {
-        	reloadImages();
+        	loadImages();
         }).bind('fileuploaddestroy', function (e, data) {
-        	reloadImages();
+        	loadImages();
         });
 	});
 	</script>
-	<hr/>
 </div>
+
+<div id="imageDisplay"></div>
+<button class="btn" id="delete-md" onclick="deleteSelected()">Löschen</button>
 
 %== javascript url_for('/js/uploadEdit.js')
 

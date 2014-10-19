@@ -33,6 +33,17 @@ sub get {
 	return undef;
 };
 
+sub getAllIds {
+	my $self = shift;
+	my $result = $self->dbi->model('cms_image')->select('id');
+	my $row;
+	my @list;
+	while ($row = $result->fetch_hash) {
+		push @list, $row->{'id'};
+	}
+	return @list;
+}
+
 sub insert {
 	my $self = shift;
 	my $data = shift;

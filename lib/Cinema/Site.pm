@@ -158,7 +158,8 @@ sub startup {
 	$auth_bridge->delete('/pages/:id/delete')->to('pages#delete_item');
 	$auth_bridge->get('/pages/:id/publish/:publish')->to('pages#publish');
 
-	$auth_bridge->post('/cms/images/:id')->to('pages#save');
+	$auth_bridge->get('/cms/images')->to('pages#getAllIds');
+	$auth_bridge->post('/cms/images')->to('pages#save_image');
 	$auth_bridge->delete('/cms/images/:id')->to('pages#delete');
 
 	# movie edits  

@@ -14,7 +14,6 @@ sub iso8601_time {
 }
 
 sub get_image_type {
-	my $self = shift;
 	my $imgPath = shift;
 	
 	# convert type to format image/jpeg, image/gif, image/png

@@ -1,14 +1,16 @@
-use Test::More tests => 11;
+use Test::More tests => 12;
 use Cinema::Domain::CMSImage;
 use config_helper;
 use Imager;
 
+# initially 3 images in db, for last test
 # 1. use 
 use_ok( 'Cinema::Service::CMSImageService' );
 
 # 2.+ service
 my $dbi = config_helper::get_dbi_and_config();
 my $srv = new Cinema::Service::CMSImageService(dbi => $dbi);
+
 ok( $srv, "new service object created" );
 ok( $srv->dbi, "service has dbi handle");
  
@@ -43,7 +45,7 @@ while (($n = read IMAGE, $data, 512) != 0) {
 close IMAGE;
 
 my $image2 = new Cinema::Domain::CMSImage(id=>2, mimetype=>'image/jpeg', image=>$file);
-my $cmp = Imager->new(data => $image2->image, type => 'jpeg' );
+my $cmp = Imager->new(data => $image2->image,done_testing(); type => 'jpeg' );
 my $h = $cmp->getheight();
 my $w = $cmp->getwidth();
 $image2->scale(200, 200);
@@ -63,4 +65,9 @@ is($image2->mimetype, $image1->mimetype, "returns correct mimetype");
 # delete
 $srv->delete($id);
 is($srv->get($id), undef, "id does not exist after deleting");
+
+# getAll
+my @ids = $srv->getAllIds();
+is(scalar @ids, 3, "number of images correct");
+
 done_testing();
