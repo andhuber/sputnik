@@ -11,10 +11,20 @@
 	
 	"program": {
 		"use_fixed_week_day": 1,
-		"fix_week_day_number": 4
+		"fix_week_day_number": 4,
+		"edit_preview_days": 12
 	},
 	
 	"news": {
 		"max_published": 10
+	},
+
+	"movie-import": {
+		"script": "../../../tools/cinetixx/main.py",
+		"interpreter": "python",
+		"config-param": "",
+		"username": "",
+		"password": "",
+		"url": ""
 	}
 }

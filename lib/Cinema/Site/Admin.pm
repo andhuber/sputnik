@@ -4,12 +4,16 @@ use Mojo::Base 'Mojolicious::Controller';
 sub updateDB {
 	my $self = shift;
 
-	my $output;
-
 	# call python /tools/cinetixx/main.py here
-	# todo: update path to script later on to be included in web-app
-	open( EXEC, '-|',
-		"python " . $self->app->home . "/../../../tools/cinetixx/main.py" )
+	# read path to script from config
+	my $output;
+	my $interpreter = $self->app->config->{'movie-import'}->{'interpreter'};
+	my $script = $self->app->config->{'movie-import'}->{'script'};
+	my $config = $self->app->config->{'movie-import'}->{'config-param'};
+	if ( defined $config && length($config) > 0 )  {
+		$config .= " " . $self->app->config_file;
+	}
+	open( EXEC, '-|', $interpreter ." " . $self->app->home . "/" . $script )
 	  or $output = "can't execute script: $!";
 
 	while ( my $line = <EXEC> ) {
@@ -52,14 +56,9 @@ sub login {
 		return;
 	}
 
-	# store user in session and send back to "from" if set
+	# user i stored in session and send back to "from" if set
 	$self->app->log->info("login auth user $name success");
 	$self->notify(success => 'Welcome ' . $self->current_user->fullname . '!');
-
-	#$self->session->{id} = $user->user_id;
-	#$self->session->{login} = $user->login;
-	#$self->session->{user} = $user;
-
 	$self->app->log->info("login auth ok - shall redirect? $from");
 	$from = '/' unless defined $from;
 	$self->redirect_to($from);

@@ -27,7 +27,7 @@ sub viewCurrentWeek {
 	# program/viewCurrentWeek.rss.ep
 	# using program/viewCurrentWeek.json.ep does not work - encoding to utf-8 gets
 	# screwed up - must use render(json=>..)
-	if ( $self->stash->{'format'} eq 'json' ) {
+	if ( $self->stash->{'format'} && $self->stash->{'format'} eq 'json' ) {
 		$self->render( json => {title => "program of week - sputnik",
   								list => \@reslist} );
 	}
@@ -247,7 +247,8 @@ sub preview_week {
 
 	my $date_now = DateTime->today();
 	my $date_end = DateTime->today();
-	$date_end->add( days => 12 );
+	my $preview_days = $self->app->config->{'program'}->{'edit_preview_days'};
+	$date_end->add( days => $preview_days );
 
 	$self->app->log->debug(
 		'preview program from ' . $date_now . ' to ' . $date_end );
@@ -263,7 +264,8 @@ sub preview_details {
 
 	my $date_now = DateTime->today();
 	my $date_end = DateTime->today();
-	$date_end->add( days => 12 );
+	my $preview_days = $self->app->config->{'program'}->{'edit_preview_days'};
+	$date_end->add( days => $preview_days );
 
 	$self->app->log->debug(
 		'preview movie details from ' . $date_now . ' to ' . $date_end );
@@ -288,7 +290,7 @@ sub _get_dates_of_current_week {
 
 	if ( $self->app->config->{'program'}->{'use_fixed_week_day'} ) {
 		# program from now to next thursday -> use friday because end is exclusive
-		my $desired_day = $self->app->config->{'program'}->{'fixed_week_day_number'} + 1;
+		my $desired_day = $self->app->config->{'program'}->{'fix_week_day_number'} + 1;
 		
 		if ( $date_end->day_of_week < $desired_day ) {
 			# show next week too if max 2 days left

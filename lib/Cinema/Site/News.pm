@@ -95,7 +95,7 @@ sub edit_item {
 		$jsondata->{"author"} = $self->current_user->fullname;
 	}
 	else {
-		$jsondata->{"author"} = 'Cheffe';
+		$jsondata->{"author"} = 'Admin';
 	}
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
