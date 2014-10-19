@@ -10,16 +10,7 @@ use namespace::autoclean;
 use DateTime;
 use TryCatch;
 
-has dbi => ( is => 'rw', isa => 'Item', required => 0, 
-				default => sub { shift->__get_db_handle() }, );
-
-sub __get_db_handle() {
-	my $self = shift;
-	if ( ! defined $self->dbi ) {
-		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
-	}
-	return $self->dbi;
-}
+has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 
 # do not touch - needed in pages#show / Site.pm for routing
 sub getByUrl {

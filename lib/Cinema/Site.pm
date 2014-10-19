@@ -20,9 +20,6 @@ use utf8;
 our $VERSION = '0.1';
 
 # ====== class variables =========
-has 'pagesService';
-has 'cmsImageService';
-
 # base working dir, without lib directory etc.: .../sputnik-website/
 has home_path => sub {
 	my $path = $ENV{CINEMA_HOME} || getcwd;
@@ -49,6 +46,14 @@ has userService => sub {
 	new Cinema::Service::UserService( dbi => shift->dbi );
 };
 
+has pagesService => sub {
+	new Cinema::Service::PagesService( dbi => shift->dbi );
+};
+
+has cmsImageService => sub {
+	new Cinema::Service::CMSImageService( dbi => shift->dbi );	
+};
+
 
 # This method will run once at server start
 sub startup {
@@ -56,8 +61,6 @@ sub startup {
 
 	$self->load_config;
 	$self->init_app_dirs();
-	$self->pagesService( new Cinema::Service::PagesService( dbi => $self->dbi ) );
-	$self->cmsImageService( new Cinema::Service::CMSImageService( dbi => $self->dbi ) );
 
 	# Authentication - uses UserService to check/load user
 	# lazy load UserService
@@ -72,11 +75,6 @@ sub startup {
 			},
 			'validate_user' => sub {
 				my ( $ctl, $username, $password, $extradata ) = @_;
-				unless ( $ctl->app->userService ) {
-					my $srv =
-					  new Cinema::Service::UserService( dbi => $ctl->app->dbi );
-					$ctl->app->userService($srv);
-				}
 				my $user =
 				  $ctl->app->userService->auth_login( $username, $password );
 				return $user->user_id if defined $user;
@@ -255,18 +253,21 @@ sub _to_abs {
 # get anonymous hasref with default configuration if nothing other can be found
 sub get_default_config() {
 	return {
-			db_dsn			=> 'dbi:mysql:dbname=sputnik',
-			db_username		=> undef,
-			db_password		=> undef,
-			db_options		=> { mysql_enable_utf8 => 1 },
-
-			secrets			=> [],
-			upload_path		=> 'files/upload/',
-			extra_static_paths	=> ['static'],
-			thumbs => { image_max_width => 200, image_max_heigth => 200 },
-			program => { use_fixed_week_day => 1, fix_week_day_number => 4, 
-				edit_preview_days => 12 },
-			news => { max_published => 10 }
+		db => {
+			driver		=> 'dbi:mysql',
+			host		=> 'localhost',
+			database	=> 'sputnik',
+			username	=> undef,
+			password	=> undef,
+			options		=> { mysql_enable_utf8 => 1 },
+		},
+		secrets			=> [],
+		upload_path		=> 'files/upload/',
+		extra_static_paths	=> ['static'],
+		thumbs => { image_max_width => 200, image_max_heigth => 200 },
+		program => { use_fixed_week_day => 1, fix_week_day_number => 4, 
+			edit_preview_days => 12 },
+		news => { max_published => 10 }
 	}
 }
 

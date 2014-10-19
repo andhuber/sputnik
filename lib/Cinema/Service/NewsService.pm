@@ -9,7 +9,7 @@ use namespace::autoclean;
 use DateTime;
 use TryCatch;
 
-has dbi => ( is => 'rw', isa => 'Item', required => 0 );
+has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 
 
 sub show {

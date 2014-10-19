@@ -7,11 +7,14 @@ sub get_db_handle {
 	my $dbi = shift;
 	
 	unless ( defined $dbi ) {
+		my $dsn = $config->{'db'}->{'driver'} 
+			.':database='. $config->{'db'}->{'database'}
+			.';host='. $config->{'db'}->{'host'};
 		$dbi = DBIx::Custom->connect(
-			dsn => $config->{'db_dsn'},
-			user => $config->{'db_user'},
-			password => $config->{'db_password'},
-			option => $config->{'db_options'},
+			dsn => $dsn,
+			user => $config->{'db'}->{'user'},
+			password => $config->{'db'}->{'password'},
+			option => $config->{'db'}->{'options'},
 			connector => 1 );
 		my $dbiopt = $dbi->default_option;
 		$dbiopt->{'PrintError'} = 1;

@@ -1,8 +1,12 @@
 {
-	"db_dsn":		"dbi:mysql:dbname=sputnik",
-	"db_user":		"sputnik",
-	"db_password":	"GGhhJJkk",
-	"db_options":	{ "mysql_enable_utf8": 1 },
+	"db": {
+		"driver":	"dbi:mysql",
+		"host":		"localhost",
+		"database":	"sputnik",
+		"user":		"sputnik",
+		"password":	"GGhhJJkk",
+		"options":	{ "mysql_enable_utf8": 1 }
+	},
 	
 	"thumbs": {
 		"image_max_width": 200,
@@ -23,8 +27,9 @@
 		"script": "../../../tools/cinetixx/main.py",
 		"interpreter": "python",
 		"config-param": "",
-		"username": "",
-		"password": "",
-		"url": ""
+		"username": "post@sputnik-kino.com",
+		"password": "j+3D5S=i",
+		"url": "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
+		"namespace": "https://webservice.cinetixx.de"
 	}
 }

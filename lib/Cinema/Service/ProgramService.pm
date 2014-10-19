@@ -12,19 +12,10 @@ use utf8;
 use Mojo::Upload;
 
 
-has dbi => ( is => 'rw', isa => 'Item', required => 0, 
-				default => sub { shift->__get_db_handle() } );
+has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 has timezone => ( is => 'ro', isa => 'Item', 
 				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
 
-
-sub __get_db_handle {
-	my $self = shift;
-	if ( ! defined $self->dbi ) {
-		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
-	}
-	return $self->dbi;
-}
 
 sub list_movies {
 	my $self = shift;
