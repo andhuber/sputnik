@@ -143,7 +143,6 @@ sub upload_image {
 	}	
 	
 	if ( ! defined $type ) {
-		# TODO: get the *** out here and render error code
 		$self->render(text => 'unsupported image type', status => 406);
 		return;
 	}

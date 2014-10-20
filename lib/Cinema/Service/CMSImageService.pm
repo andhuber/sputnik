@@ -8,8 +8,16 @@ use Cinema::Service::DbHelper;
 use namespace::autoclean; 
 use TryCatch;
 
-has dbi => ( is => 'rw', isa => 'Item', required => 1 );
+has dbi => ( is => 'rw', isa => 'Item', required => 0, 
+				default => sub { shift->__get_db_handle() }, );
 
+sub __get_db_handle() {
+	my $self = shift;
+	if ( ! defined $self->dbi ) {
+		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
+	}
+	return $self->dbi;
+}
 
 sub get {
 	my $self = shift;
@@ -54,30 +62,25 @@ sub insert {
 	return $last_id;
 }
 
-
 sub delete {
 	my $self = shift;
 	my $id = shift;
 	
-	my $result = $self->dbi->execute(
-		"select * from cms_image where body like :body",
-	    {body => "%/image/$id%"});
-	#my $where = $self->dbi->where(
-	#    clause => ['body{like}'],
-	#    param  => {body => "%/image/$id%"}
-    #);
-	#my $result = $self->dbi->model('cms_image')->select( 
-	#		column => 'title',
-	#		where =>  $where
-	#);
+	my $where = $self->dbi->where(
+	    clause => ['and', ':body{like}'],
+	    param  => {body => "%/image/$id%"}
+    );
+	my $result = $self->dbi->model('pages')->select( 
+			column => 'title',
+			where =>  $where
+	);
 	my @list;
 	my $row;
 	while ($row = $result->fetch_hash) {
 		push @list, $row;
 	}
-	
-	if(scalar @list > 0) {
-		# TODO !!! check if url of image in body
+	# check if url of image in body
+	if(scalar @list == 0) {
 		my $count = $self->dbi->delete(
 	    	table => 'cms_image',
 	    	where => {id => $id},

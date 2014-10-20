@@ -147,8 +147,22 @@ sub delete {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	$self->app->cmsImageService->delete($id);
-	$self->render(json => 'ok');
+	my $pages = $self->app->cmsImageService->delete($id);
+	
+	if ($pages == 1) {
+		$self->render(json => 'ok');
+	}
+	else {
+		# render titles in which image is used 
+		my $text = 'Löschen nicht erlaubt. Bild wird in folgenden Seiten genutzt: ';
+		
+		foreach(@$pages) {
+			my $elem = $_;
+			my $title = $elem->{'title'};
+		  	$text .= '"' . $title . '" ';
+		}
+		$self->render(text => $text, status => 409);
+	}
 }
 
 # CMSImage
