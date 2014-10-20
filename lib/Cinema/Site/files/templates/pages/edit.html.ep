@@ -3,7 +3,7 @@
 
 %== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
-%== javascript url_for('/f5/js/vendor/jquery.js')
+%== javascript url_for('/f5/js/foundation/foundation.reveal.js')
 %== javascript url_for('/js/pagedown/Markdown.Converter.js') 
 %== javascript url_for('/js/pagedown/Markdown.Editor.js') 
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
@@ -90,6 +90,13 @@
 	  </button>
   </div>
   
+</div>
+
+<a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
+<div id="myModal" class="reveal-modal" data-reveal>
+  <a class="close-reveal-modal">&#215;</a>
+  <div id="imageDisplay"></div>
+  <button class="btn" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>
 
 %== javascript url_for('/js/pageEdit.js') 

@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="<%== url_for('/f5/css/app.css') %>" />
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
+<!-- javascript modules for foundation, activate additional as needed -->
+<script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
 </head>
 <body>
   <div class="row innerbg">
@@ -75,8 +77,6 @@
     </div> 
   </footer>
   
-  <!-- javascript modules for foundation, activate additional as needed -->
-  <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
   <script>
     $(document).foundation();
   </script>

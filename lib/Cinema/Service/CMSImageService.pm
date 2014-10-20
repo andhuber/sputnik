@@ -58,13 +58,34 @@ sub insert {
 sub delete {
 	my $self = shift;
 	my $id = shift;
-	my $count = $self->dbi->delete(
-    	table => 'cms_image',
-    	where => {id => $id},
-	);
-	return $count;
+	
+	my $result = $self->dbi->execute(
+		"select * from cms_image where body like :body",
+	    {body => "%/image/$id%"});
+	#my $where = $self->dbi->where(
+	#    clause => ['body{like}'],
+	#    param  => {body => "%/image/$id%"}
+    #);
+	#my $result = $self->dbi->model('cms_image')->select( 
+	#		column => 'title',
+	#		where =>  $where
+	#);
+	my @list;
+	my $row;
+	while ($row = $result->fetch_hash) {
+		push @list, $row;
+	}
+	
+	if(scalar @list > 0) {
+		# TODO !!! check if url of image in body
+		my $count = $self->dbi->delete(
+	    	table => 'cms_image',
+	    	where => {id => $id},
+		);
+		return $count;
+	}
+	return \@list;
 }
-
 
 __PACKAGE__->meta->make_immutable;
 no Moose;

@@ -45,7 +45,7 @@ while (($n = read IMAGE, $data, 512) != 0) {
 close IMAGE;
 
 my $image2 = new Cinema::Domain::CMSImage(id=>2, mimetype=>'image/jpeg', image=>$file);
-my $cmp = Imager->new(data => $image2->image,done_testing(); type => 'jpeg' );
+my $cmp = Imager->new(data => $image2->image,done_testing(), type => 'jpeg' );
 my $h = $cmp->getheight();
 my $w = $cmp->getwidth();
 $image2->scale(200, 200);
