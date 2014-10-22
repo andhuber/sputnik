@@ -1,7 +1,7 @@
 package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
-use Cinema::Service::FormatHelper;
+use Cinema::Service::FormatHelper qw(reformat_week_list);
 use Cinema::Service::ProgramService qw(get_image_type);
 use utf8;
 use Image::Info qw(image_type);
@@ -21,7 +21,7 @@ sub viewCurrentWeek {
 	$self->app->log->debug(
 		'show program from ' . $date_now . ' to ' . $date_end );
 	my @showlist = $self->programService->list( $date_now, $date_end );
-	my @reslist = $self->_reformat_week_list(@showlist);
+	my @reslist = reformat_week_list(@showlist);
 	
 	# Render template "program/viewCurrentWeek.html.ep" with message
 	# program/viewCurrentWeek.rss.ep
@@ -252,7 +252,7 @@ sub preview_week {
 	$self->app->log->debug(
 		'preview program from ' . $date_now . ' to ' . $date_end );
 	my @showlist = $self->programService->list( $date_now, $date_end );
-	my @reslist = $self->_reformat_week_list(@showlist);
+	my @reslist = reformat_week_list(@showlist);
 	
 	$self->stash( list => \@reslist );
 	$self->render()
@@ -308,42 +308,6 @@ sub _get_dates_of_current_week {
 	}
 	
 	return ($date_now, $date_end)
-}
-
-sub _reformat_week_list {
-	my $self = shift;
-	my @showlist = @_;
-	
-	# reformat list to: 
-	# {day:'friday',movies:[m1, m2,...], day:'saturday', movies:[...]}
-	my @reslist;
-	my $cur_day = '';
-	my $a_day   = {};
-	for my $show (@showlist) {
-		if ( !defined $a_day->{'day'} ) {
-			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
-			$a_day->{'movies'} = [];
-			$cur_day = $show->datetime->day_name;
-		}
-		else {
-			my $movie_day = $show->datetime->day_name;
-			if ( $cur_day ne $movie_day ) {
-
-				# start a new day, save the last to our result set
-				push @reslist, $a_day;
-				$a_day = {};
-				$a_day->{'day'} =
-				  $show->datetime->day_name . " " . $show->get_day;
-				$a_day->{'movies'} = [];
-				$cur_day = $show->datetime->day_name;
-			}
-		}
-		push $a_day->{'movies'}, $show;
-	}
-
-	# and push last one
-	push @reslist, $a_day;
-	return @reslist;	
 }
 
 

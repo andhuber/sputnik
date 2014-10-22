@@ -1,0 +1,50 @@
+<html>
+<head></head>
+<body>
+<h1>Programm vom <%= $fromDate %> bis zum <%= $untilDate %>:</h1>
+  % for my $day (@$list) {
+   <h3><%= $day->{'day'} %></h3>
+   <br/>
+  
+  % for my $show (@{$day->{'movies'}}) {
+   <p>
+     <span><%= $show->get_time() %></span>
+     <span'><%= $show->kino %>: </span>
+     <span><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, 
+     		<%= $show->movie->year %></span> 
+   </p>
+  % }
+% }
+
+<hr/>
+
+<h1>Details:</h1>
+% for my $movie (@$movies) {
+	<h3><%= $movie->title %></h3>
+	<br/>
+	<p><%= $movie->longDesc %></p>
+	% if ( $movie->genre ) {
+    	<p>Genre: <%= $movie->genre %></p>
+  	% }
+  	% if ( $movie->cast ) {
+    	<p>Schauspieler: <%= $movie->cast %></p>
+  	% }
+  	% if ( $movie->director ) {
+    	<p>Regisseur: <%= $movie->director %></p>
+  	% }
+  	% if ( $movie->country ) {
+    	<p>Land: <%= $movie->country %></p>
+  	% }
+  	% if ( $movie->year ) {
+    	<p>Jahr: <%= $movie->year %></p>
+  	% }
+  	% if (  $movie->duration ) {
+    	<p>Länge: <%=  $movie->duration %></p>
+  	% }
+  	% if (  $movie->rating ) {
+    	<p>FSK: <%=  $movie->rating %></p>
+  	% }
+<hr/><br/>
+% }
+</body>
+</html>

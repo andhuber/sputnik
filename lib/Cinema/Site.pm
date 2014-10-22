@@ -121,6 +121,7 @@ sub startup {
 	$auth_bridge->get('/admin')->to('admin#admin');
 	$auth_bridge->get('/admin/updatedb')->to('admin#updateDB');
 	$auth_bridge->get('/admin/imageupload')->to('admin#imageupload');
+	$auth_bridge->get('/admin/download')->to('admin#downloadProgram');
 
 	# load binary images from our db
 	$r->get('/m-image/:id')->to('program#get_image');

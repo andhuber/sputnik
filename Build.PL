@@ -37,6 +37,7 @@ my $builder = Module::Build->new(
     'Image::Info' => 0,
     'Imager' => 0,
     'JSON' => 0,
+    'PDF::FromHTML' => 0
   },
   configure_requires => {
     'Module::Build' => 0.38,
