@@ -1,0 +1,14 @@
+Pagedown-Editor:
+
+Pfad: lib/Cinema/Site/public/js/pagedown/ 
+
+Geändert wurden diese 2 Dateien: 
+Markdown.Editor.js 
+(Änderungen gekennzeichnet mit: "CAUTION ADDED CODE")
+pagedown.css
+
+Funktionalitäten von 3 Buttons in Markdown.Editor.js implementiert (Stelle s.o.),
+Trenner zwischen den Buttons sind mit CSS realisiert: 
+es wird jeweils ein Element namens .wmd-spacer1, .wmd-spacer2 etc. hinzugefügt,
+Position wird in pagedown.css hart kodiert (jeweils + 25px verschiebt Spacer um eine "Stelle" nach rechts)
+
