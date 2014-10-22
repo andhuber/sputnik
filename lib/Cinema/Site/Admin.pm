@@ -1,5 +1,17 @@
 package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
+use DateTime;
+use PDF::FromHTML;
+use File::Basename 'dirname';
+use HTTP::Headers;
+use HTTP::Message;
+use Cinema::Service::ProgramService;
+use Cinema::Service::FormatHelper qw(reformat_week_list);
+
+has programService => sub {
+	my $self = shift;
+	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
+};
 
 sub updateDB {
 	my $self = shift;
@@ -26,6 +38,98 @@ sub updateDB {
 sub imageupload {
 	my $self = shift;
 	$self->render( template => 'admin/upload' );
+}
+
+sub downloadProgram {
+	my $self = shift;
+	
+	my @dates = _fake_dates_of_current_week();
+	my $start = $dates[0];
+	my $end = $dates[1];
+	
+	# get show list
+	my @showList = $self->programService->list($start, $end);
+	my @reslist = reformat_week_list(@showList);
+	
+	# movies
+	my @showListLong = $self->programService->list_movies_long($start, $end);
+	my %movieList;
+	for my $show (@showListLong) {
+		$movieList{$show->movie_id} = $show->movie;
+	}
+	my @movieList = (values %movieList);
+	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
+	
+	$self->stash( list => \@reslist, movies => \@sortedList, fromDate => $start->dmy(), untilDate => $end->dmy() );
+	my $html = $self->render_to_string('program/preview_week_pdf');
+	$self->render(text => "item not found", status => 404) unless defined ($html);
+	
+	# convert to PDF
+	my $data = $self->htmlToPDF($html);
+	
+	# set headers
+	$self->res->headers->content_type( 'application/pdf' );
+	my $file = 'program' . $start->dmy() . '.pdf';
+	$self->res->headers->content_disposition("attachment; filename=$file");
+	$self->res->headers->cache_control('max-age=1, no-cache');
+	
+	# render PDF data
+	$self->render( data => $data );
+}
+
+sub _dates_of_current_week {
+	my $self = shift;
+	my $date_start = DateTime->today();
+	
+	# figure out next thursday: 1 - Monday, 4 - Thursday
+	my $thursday = 4;
+	while($date_start->day_of_week() != $thursday) {
+		$date_start->add( days => 1 );
+	}
+	# set end date to value of start date and add 7 days from there
+	my $date_end = $date_start->clone();
+	$date_end->add( days => 7 );
+	
+	return ($date_start, $date_end)
+}
+
+# workaround for wednesdays where cinetixx does not reveal any future program items
+sub _fake_dates_of_current_week {
+	my $self = shift;
+	my $date_start = DateTime->today();
+	
+	# figure out next thursday: 1 - Monday, 4 - Thursday
+	my $thursday = 4;
+	while($date_start->day_of_week() != $thursday) {
+		$date_start->add( days => 1 );
+	}
+	# set end date to value of start date and add 7 days from there
+	my $date_end = $date_start->clone();
+	$date_end->add( days => -7 );
+	
+	return ($date_end, $date_start)
+}
+
+sub htmlToPDF {
+	my $self = shift;
+	# html string
+	my $input = shift;
+	
+	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
+	
+	# load from a scalar reference:
+	$pdf->load_file(\$input);
+	 
+	# Perform the actual conversion:
+	$pdf->convert(
+	    Font        => 'Arial',
+	    LineHeight  => 12,
+	    Landscape   => 0,
+	);
+	 
+	# write to a scalar reference:
+	my $output;
+	return $pdf->write_file(\$output);
 }
 
 # user login formular
