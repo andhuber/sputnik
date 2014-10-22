@@ -44,6 +44,8 @@ CREATE TABLE `image` (
   `external_id` int(11) DEFAULT NULL,
   `mimetype` varchar(50) DEFAULT NULL,
   `original_name` varchar(100) DEFAULT NULL,
+  `etag` char(16) default null,
+  `modified_time` DATETIME NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `url` (`linkUrl`),
   UNIQUE KEY `external` (`external_id`),
