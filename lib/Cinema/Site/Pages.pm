@@ -125,6 +125,8 @@ sub get_image {
 	my $image = $self->app->cmsImageService->get($id);
 	$self->render(text => "item not found", status => 404) unless defined ($image);
 	
+	my $max_age = $self->app->config->{'cms'}->{'image_cache_max_age'};
+	$self->res->headers->cache_control('max-age=' . $max_age);
 	$self->res->headers->content_type( $image->mimetype );
 	$self->render( data => $image->image );
 }
@@ -138,6 +140,8 @@ sub get_image_thumb {
 	$image->scale(200, 200);
 	
 	# send to browser
+	my $max_age = $self->app->config->{'cms'}->{'image_cache_max_age'};
+	$self->res->headers->cache_control('max-age=' . $max_age);
 	$self->res->headers->content_type( $image->mimetype );
 	$self->render( data => $image->image );
 }

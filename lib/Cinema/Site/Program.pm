@@ -200,6 +200,8 @@ sub get_image {
 	my $image = $self->programService->item_image($mid);
 	$self->render(text => "item not found", status => 404) unless defined ($image);
 	
+	my $max_age = $self->app->config->{'program'}->{'image_cache_max_age'};
+	$self->res->headers->cache_control('max-age=' . $max_age);
 	$self->res->headers->content_type( $image->{'mime'} );
 	$self->render( data => $image->{'data'} );
 }
@@ -236,6 +238,8 @@ sub get_image_thumb {
 	}
 	
 	# send to browser
+	my $max_age = $self->app->config->{'program'}->{'image_cache_max_age'};
+	$self->res->headers->cache_control('max-age=' . $max_age);
 	$self->res->headers->content_type( $image->{'mime'} );
 	$self->render( data => $image->{'data'} );
 }

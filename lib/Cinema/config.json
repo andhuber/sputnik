@@ -16,7 +16,8 @@
 	"program": {
 		"use_fixed_week_day": 1,
 		"fix_week_day_number": 4,
-		"edit_preview_days": 12
+		"edit_preview_days": 12,
+		"image_cache_max_age": 86400
 	},
 	
 	"news": {
@@ -33,5 +34,9 @@
 		"namespace": "https://webservice.cinetixx.de",
 		"cinema-name": "Sputnik",
 		"cinema-city": "Berlin"
+	},
+	
+	"cms": {
+		"image_cache_max_age": 86400
 	}
 }
