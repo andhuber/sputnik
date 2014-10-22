@@ -37,6 +37,8 @@
 	},
 	
 	"cms": {
-		"image_cache_max_age": 86400
+		"image_cache_max_age": 86400,
+		"page_start": "/news",
+		"page_impressum": "/contact"
 	}
 }

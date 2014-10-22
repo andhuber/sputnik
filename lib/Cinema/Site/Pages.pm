@@ -9,9 +9,15 @@ sub show {
 	my $self = shift;
 	my $url = $self->param('url');
 	$self->render(text => "item not found", status => 404) unless defined ($url);
-	my @data = $self->app->pagesService->getByUrl($url);
-	$self->stash( page => $data[0] );
-	$self->render();
+	my $data = $self->app->pagesService->getByUrl($url);
+	if ( $data->{'editable'} ) {
+		$self->stash( page => $data );
+		$self->render();
+	}
+	else {
+		# use url as is, nix cms - redirect
+		$self->redirect_to($data->{'url'});
+	}
 }
 
 sub create {

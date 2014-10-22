@@ -17,7 +17,8 @@ sub getByUrl {
 	my $self = shift;
 	my $url = shift;
 	my $where = $self->dbi->where;
-	$where->clause("url='/" . $url ."'");
+	$url = '/'.$url unless (index($url, '/') == 0);
+	$where->clause("url='" . $url ."'");
 	
 	my $result = $self->dbi->model('pages')->select(where => $where);
 	my $row = $result->fetch_hash_one;
