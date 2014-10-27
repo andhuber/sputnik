@@ -8,6 +8,7 @@ my $builder = Module::Build->new(
   module_name => 'Cinema::Site',
   dist_author => 'Stefan Seide',
   license => 'perl',
+  dist_abstract => 'website for cinemas',
   
   requires => {
     'perl' => '5.10.1',
@@ -37,7 +38,8 @@ my $builder = Module::Build->new(
     'Image::Info' => 0,
     'Imager' => 0,
     'JSON' => 0,
-    'PDF::FromHTML' => 0
+    'PDF::FromHTML' => 0,
+    #'PDF::WebKit' => 0
   },
   configure_requires => {
     'Module::Build' => 0.38,
