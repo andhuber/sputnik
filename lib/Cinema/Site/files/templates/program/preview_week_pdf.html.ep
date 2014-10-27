@@ -9,7 +9,7 @@
   % for my $show (@{$day->{'movies'}}) {
    <p>
      <span><%= $show->get_time() %></span>
-     <span'><%= $show->kino %>: </span>
+     <span><%= $show->kino %>: </span>
      <span><%= $show->movie->title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, 
      		<%= $show->movie->year %></span> 
    </p>
@@ -22,7 +22,8 @@
 % for my $movie (@$movies) {
 	<h3><%= $movie->title %></h3>
 	<br/>
-	<p><%= $movie->longDesc %></p>
+	<%= $movie->longDesc %>
+	<br/>	
 	% if ( $movie->genre ) {
     	<p>Genre: <%= $movie->genre %></p>
   	% }

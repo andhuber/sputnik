@@ -2,6 +2,7 @@ package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use PDF::FromHTML;
+#use PDF::WebKit;
 use File::Basename 'dirname';
 use HTTP::Headers;
 use HTTP::Message;
@@ -60,7 +61,8 @@ sub downloadProgram {
 	my @movieList = (values %movieList);
 	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
 	
-	$self->stash( list => \@reslist, movies => \@sortedList, fromDate => $start->dmy(), untilDate => $end->dmy() );
+	$self->stash( list => \@reslist, movies => \@sortedList, 
+			fromDate => $start->dmy(), untilDate => $end->dmy() );
 	my $html = $self->render_to_string('program/preview_week_pdf');
 	$self->render(text => "item not found", status => 404) unless defined ($html);
 	
@@ -114,22 +116,8 @@ sub htmlToPDF {
 	my $self = shift;
 	# html string
 	my $input = shift;
-	
-	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
-	
-	# load from a scalar reference:
-	$pdf->load_file(\$input);
-	 
-	# Perform the actual conversion:
-	$pdf->convert(
-	    Font        => 'Arial',
-	    LineHeight  => 12,
-	    Landscape   => 0,
-	);
-	 
-	# write to a scalar reference:
-	my $output;
-	return $pdf->write_file(\$output);
+	return $self->_pdf_fromhtml_module($input->to_string);
+	#return $self->_pdf_webkit_module($input->to_string);
 }
 
 # user login formular
@@ -175,6 +163,40 @@ sub logout {
 	$self->notify( success => 'Goodbye' );
 	$self->redirect_to('/');
 }
+
+
+sub _pdf_fromhtml_module {
+	my $self = shift;
+	my $input = shift;
+	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
+	
+	# load from a scalar reference:
+	$pdf->load_file(\$input);
+	# Perform the actual conversion:
+	$pdf->convert(
+		FontUnicode => 'Arial',
+	    Font        => 'Arial',
+	    PageSize    => 'A4',
+	    LineHeight  => 11,
+	    Landscape   => 0,
+	);
+	 
+	# write to a scalar reference:
+	my $output;
+	return $pdf->write_file(\$output);
+}
+
+sub _pdf_webkit_module {
+	my $self = shift;
+	my $input = shift;
+	my $pdf = PDF::WebKit->new( \$input,
+			page_size => 'A4', 
+			orientation => 'Portrait',
+			encoding => 'utf-8' );
+	my $output = $pdf->to_pdf;
+	return $output;
+}
+
 
 1;
 
