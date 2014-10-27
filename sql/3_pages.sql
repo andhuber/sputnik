@@ -22,7 +22,16 @@ ADD CONSTRAINT `page`
   ON DELETE CASCADE
   ON UPDATE CASCADE;
 
-  
+CREATE TABLE cms_image (
+id INT AUTO_INCREMENT,
+image MEDIUMBLOB,
+mimetype VARCHAR(50),
+etag CHAR(16) DEFAULT null,
+modified_time DATETIME NULL,
+PRIMARY KEY(id)
+);
+
+
 insert into pages (id,url,published,title,editable) values (1,'/program',1,'aktuelles Programm',0);
 insert into pages (id,url,published,title,editable) values (2,'/news',1,'News',0);
 insert into displayorder (page_id,displayorder) values (1,1);
