@@ -4,7 +4,9 @@ Pfad: lib/Cinema/Site/public/js/pagedown/
 
 Geändert wurden diese 2 Dateien: 
 Markdown.Editor.js 
+- bei makeButton gibt der 3.Parameter Position des Icon innerhalb der Buttongrafik an
 (Änderungen gekennzeichnet mit: "CAUTION ADDED CODE")
+
 pagedown.css
 
 Funktionalitäten von 3 Buttons in Markdown.Editor.js implementiert (Stelle s.o.),
