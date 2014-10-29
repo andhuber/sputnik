@@ -1,13 +1,11 @@
 package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
-use PDF::FromHTML;
-#use PDF::WebKit;
 use File::Basename 'dirname';
 use HTTP::Headers;
 use HTTP::Message;
 use Cinema::Service::ProgramService;
-use Cinema::Service::FormatHelper qw(reformat_week_list html_to_pdf);
+use Cinema::Utils::FormatHelper qw(reformat_week_list html_to_pdf);
 
 has programService => sub {
 	my $self = shift;
@@ -141,7 +139,7 @@ sub login {
 		return;
 	}
 
-	# user i stored in session and send back to "from" if set
+	# user stored in session and send back to "from" if set
 	$self->app->log->info("login auth user $name success");
 	$self->notify(success => 'Welcome ' . $self->current_user->fullname . '!');
 	$self->app->log->info("login auth ok - shall redirect? $from");
@@ -157,6 +155,30 @@ sub logout {
 }
 
 
+sub set_config_default_page {
+	my $self = shift;
+	my $source_page = $self->param('src_page');
+	my $dest_url = $self->param('dest_url');
+	
+	$self->render(text => "param missing", status => 400) 
+			unless (defined $source_page && defined $dest_url);
+	
+	# only accept some sources:
+	my $dest = undef;
+	if ( 'start' eq lc($source_page) ) {
+		$dest = $dest_url =~ s/^\s+|\s+$//g;
+	}
+	elsif ( 'contact' eq lc($source_page) ) {
+		$dest = $dest_url =~ s/^\s+|\s+$//g;
+	}
+	elsif ( 'impressum' eq lc($source_page) ) {
+		$dest = $dest_url =~ s/^\s+|\s+$//g;
+	}
+
+	$self->render(text => "unknown page", status => 400) unless (defined $$dest);
+	
+	$self-render( json => 'ok');
+}
 
 1;
 

@@ -3,7 +3,6 @@ package Cinema::Service::ProgramService;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
 
-use Cinema::Service::DbHelper;
 use Cinema::Domain::Movies::Show;
 use Cinema::Domain::Movies::Movie;
 use namespace::autoclean; 

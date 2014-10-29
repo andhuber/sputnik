@@ -1,4 +1,4 @@
-package Cinema::Service::DbHelper;
+package Cinema::Utils::DbHelper;
 
 use DBIx::Custom;
 
@@ -28,5 +28,6 @@ sub get_db_handle {
 	}
 	return $dbi;
 }
+
 
 1;

@@ -1,8 +1,10 @@
-package Cinema::Service::FormatHelper;
+package Cinema::Utils::FormatHelper;
 
 use DateTime qw(strftime);
 use parent ("Exporter");
 use Image::Info qw(image_type);
+use PDF::FromHTML;
+#use PDF::WebKit;
 our @EXPORT_OK = ("iso8601_time", "get_image_type", "reformat_week_list", "html_to_pdf");
 
 sub iso8601_time {

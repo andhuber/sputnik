@@ -6,7 +6,7 @@ use Mojo::ByteStream 'b';
 use Encode;
 use DateTime::Format::DateParse;
 use DateTime::Locale;
-use Cinema::Service::FormatHelper qw(iso8601_time);
+use Cinema::Utils::FormatHelper qw(iso8601_time);
 use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );

@@ -4,20 +4,11 @@ use DBIx::Custom;
 use Moose; #does use strict; use warnings; for you
 
 use Cinema::Domain::CMSImage;
-use Cinema::Service::DbHelper;
+use Cinema::Utils::DbHelper;
 use namespace::autoclean; 
 use TryCatch;
 
-has dbi => ( is => 'rw', isa => 'Item', required => 0, 
-				default => sub { shift->__get_db_handle() }, );
-
-sub __get_db_handle() {
-	my $self = shift;
-	if ( ! defined $self->dbi ) {
-		$self->dbi( Cinema::Service::DbHelper::get_db_handle() );
-	}
-	return $self->dbi;
-}
+has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 
 sub get {
 	my $self = shift;

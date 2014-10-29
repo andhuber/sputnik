@@ -2,7 +2,7 @@ package Cinema::Site::Pages;
 use Mojo::Base 'Mojolicious::Controller';
 use Scalar::Util qw(looks_like_number);
 use TryCatch;
-use Cinema::Service::FormatHelper qw(get_image_type);
+use Cinema::Utils::FormatHelper qw(get_image_type);
 
 
 sub show {

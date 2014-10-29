@@ -16,7 +16,7 @@ sub get_config() {
 
 sub get_dbi {
 	my $config = shift;
-	return Cinema::Service::DbHelper::get_db_handle( $config );
+	return Cinema::Utils::DbHelper::get_db_handle( $config );
 }
 
 sub get_dbi_and_config() {

@@ -3,7 +3,6 @@ package Cinema::Service::NewsService;
 use DBIx::Custom;
 use Moose; #does use strict; use warnings; for you
 
-use Cinema::Service::DbHelper;
 use Cinema::Domain::NewsEntry;
 use namespace::autoclean; 
 use DateTime;

@@ -4,7 +4,6 @@ use TryCatch;
 use Moose; #does use strict; use warnings; for you
 use DBIx::Custom;
 
-use Cinema::Service::DbHelper;
 use Cinema::Domain::User;
 use namespace::autoclean; 
 

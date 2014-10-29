@@ -4,7 +4,7 @@ use Moose; #does use strict; use warnings; for you
 use Time::Piece;
 use POSIX qw(mktime);
 use DateTime qw(strftime);
-use Cinema::Service::FormatHelper qw(iso8601_time);
+use Cinema::Utils::FormatHelper qw(iso8601_time);
 use utf8;
 
 

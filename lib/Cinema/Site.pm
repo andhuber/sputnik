@@ -8,7 +8,8 @@ use File::Spec::Functions qw'catdir rel2abs';
 use File::ShareDir 'dist_dir';
 use Cwd;
 
-use Cinema::Service::DbHelper;
+use Cinema::Utils::DbHelper;
+use Cinema::Utils::ConfigHelper;
 use Cinema::Service::UserService;
 use Cinema::Service::PagesService;
 use Cinema::Service::CMSImageService;
@@ -39,7 +40,7 @@ has config_file => sub {
 # database handle - initialized on startup
 has dbi => sub {
 	my $self = shift;
-	Cinema::Service::DbHelper::get_db_handle( $self->config );
+	Cinema::Utils::DbHelper::get_db_handle( $self->config );
 };
 
 has userService => sub {
@@ -211,7 +212,7 @@ sub load_config {
 
 	$app->plugin( JSONConfig => {
 		file    => $app->config_file,
-		default => $app->get_default_config(),
+		default => Cinema::Utils::ConfigHelper::get_default_config(),
 	});
 
 	# add the files directories to array of static content folders
@@ -249,27 +250,6 @@ sub _to_abs {
     $dir = $self->home->rel_dir( $dir );
   }
   return $dir;
-}
-
-# get anonymous hasref with default configuration if nothing other can be found
-sub get_default_config() {
-	return {
-		db => {
-			driver		=> 'dbi:mysql',
-			host		=> 'localhost',
-			database	=> 'sputnik',
-			username	=> undef,
-			password	=> undef,
-			options		=> { mysql_enable_utf8 => 1 },
-		},
-		secrets			=> [],
-		upload_path		=> 'files/upload/',
-		extra_static_paths	=> ['static'],
-		thumbs => { image_max_width => 200, image_max_heigth => 200 },
-		program => { use_fixed_week_day => 1, fix_week_day_number => 4, 
-			edit_preview_days => 12 },
-		news => { max_published => 10 }
-	}
 }
 
 
