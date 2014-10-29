@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-% use Cinema::Service::FormatHelper qw(iso8601_time);
+% use Cinema::Utils::FormatHelper qw(iso8601_time);
 <feed xmlns="http://www.w3.org/2005/Atom">
  <author><name>Sputnik Berlin</name></author>
  <title>Wochenprogramm Sputnik Kino</title>

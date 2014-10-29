@@ -214,13 +214,13 @@ sub save_image {
 		close IMAGE;
 		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
 		
-		$type = Cinema::Service::FormatHelper::get_image_type($file_disc);
+		$type = get_image_type($file_disc);
 	} 
 	else {
 		# image in-memory, need file to get type
 		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 		$upload->move_to($tmpPath);
-		$type = Cinema::Service::FormatHelper::get_image_type($tmpPath);
+		$type = get_image_type($tmpPath);
 		system "rm -rf $tmpPath";
 	}	
 	
