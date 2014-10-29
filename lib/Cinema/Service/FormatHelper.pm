@@ -3,7 +3,7 @@ package Cinema::Service::FormatHelper;
 use DateTime qw(strftime);
 use parent ("Exporter");
 use Image::Info qw(image_type);
-our @EXPORT_OK = ("iso8601_time", "get_image_type", "reformat_week_list");
+our @EXPORT_OK = ("iso8601_time", "get_image_type", "reformat_week_list", "html_to_pdf");
 
 sub iso8601_time {
 	my $date = shift;
@@ -32,7 +32,6 @@ sub get_image_type {
 }
 
 sub reformat_week_list {
-	my $self = shift;
 	my @showlist = @_;
 	
 	# reformat list to: 
@@ -66,5 +65,46 @@ sub reformat_week_list {
 	push @reslist, $a_day;
 	return @reslist;	
 }
+
+sub html_to_pdf {
+	my $html = shift;
+	return html_to_pdf_module_fromhtml($html);
+	#return html_to_pdf_module_webkit($html);
+}
+
+
+sub html_to_pdf_module_fromhtml {
+	# simple pdf converter with basic features (no ccs support)
+	my $input = shift;
+	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
+	
+	# load from a scalar reference:
+	$pdf->load_file(\$input);
+	# Perform the actual conversion:
+	$pdf->convert(
+		FontUnicode => 'Arial',
+	    Font        => 'Arial',
+	    PageSize    => 'A4',
+	    LineHeight  => 11,
+	    Landscape   => 0,
+	);
+	 
+	# write to a scalar reference:
+	my $output;
+	return $pdf->write_file(\$output);
+}
+
+sub html_to_pdf_module_webkit {
+	# web does look much better than fromHtml, supports css, but needs
+	# native executable with dependencies to QT5 libs and XServer
+	my $input = shift;
+	my $pdf = PDF::WebKit->new( \$input,
+			page_size => 'A4', 
+			orientation => 'Portrait',
+			encoding => 'utf-8' );
+	my $output = $pdf->to_pdf;
+	return $output;
+}
+
 
 1;

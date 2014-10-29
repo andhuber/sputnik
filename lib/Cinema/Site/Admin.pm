@@ -7,7 +7,7 @@ use File::Basename 'dirname';
 use HTTP::Headers;
 use HTTP::Message;
 use Cinema::Service::ProgramService;
-use Cinema::Service::FormatHelper qw(reformat_week_list);
+use Cinema::Service::FormatHelper qw(reformat_week_list html_to_pdf);
 
 has programService => sub {
 	my $self = shift;
@@ -41,7 +41,7 @@ sub imageupload {
 	$self->render( template => 'admin/upload' );
 }
 
-sub downloadProgram {
+sub download_program {
 	my $self = shift;
 	
 	my @dates = _fake_dates_of_current_week();
@@ -67,7 +67,7 @@ sub downloadProgram {
 	$self->render(text => "item not found", status => 404) unless defined ($html);
 	
 	# convert to PDF
-	my $data = $self->htmlToPDF($html);
+	my $data = html_to_pdf($html->to_string);
 	
 	# set headers
 	$self->res->headers->content_type( 'application/pdf' );
@@ -110,14 +110,6 @@ sub _fake_dates_of_current_week {
 	$date_end->add( days => -7 );
 	
 	return ($date_end, $date_start)
-}
-
-sub htmlToPDF {
-	my $self = shift;
-	# html string
-	my $input = shift;
-	return $self->_pdf_fromhtml_module($input->to_string);
-	#return $self->_pdf_webkit_module($input->to_string);
 }
 
 # user login formular
@@ -164,38 +156,6 @@ sub logout {
 	$self->redirect_to('/');
 }
 
-
-sub _pdf_fromhtml_module {
-	my $self = shift;
-	my $input = shift;
-	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
-	
-	# load from a scalar reference:
-	$pdf->load_file(\$input);
-	# Perform the actual conversion:
-	$pdf->convert(
-		FontUnicode => 'Arial',
-	    Font        => 'Arial',
-	    PageSize    => 'A4',
-	    LineHeight  => 11,
-	    Landscape   => 0,
-	);
-	 
-	# write to a scalar reference:
-	my $output;
-	return $pdf->write_file(\$output);
-}
-
-sub _pdf_webkit_module {
-	my $self = shift;
-	my $input = shift;
-	my $pdf = PDF::WebKit->new( \$input,
-			page_size => 'A4', 
-			orientation => 'Portrait',
-			encoding => 'utf-8' );
-	my $output = $pdf->to_pdf;
-	return $output;
-}
 
 
 1;
