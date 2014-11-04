@@ -176,7 +176,10 @@ sub set_config_default_page {
 	}
 
 	$self->render(text => "unknown page", status => 400) unless (defined $$dest);
-	
+
+	$self->app->config->{'cms'}->{'page_'.$source_page} = $dest;
+	Cinema::Utils::ConfigHelper::write_config_file($self->app);
+		
 	$self-render( json => 'ok');
 }
 

@@ -22,12 +22,13 @@ sub get_default_config() {
 }
 
 
-sub read_config_file {
-	
-}
-
 sub write_config_file {
+	my $app = shift;
 	
+	my $cfg_file = '';
+	open my $fh, ">", $cfg_file;
+	print $fh encode_json($app->config);
+	close $fh;	
 }
 
 
