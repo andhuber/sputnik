@@ -1,0 +1,189 @@
+/* style defintions for classes */
+.header {
+    height: 9em
+}
+.border-black {
+    border: 1px solid black;
+}
+.link-small {
+    border: 1px solid black;
+    padding: 1px;
+    min-width: 60px;
+    margin-right:1px;
+    /* temp style */
+    text-align: center;
+    font-size: small;
+}
+.link-verysmall {
+    border: 1px solid black;
+    padding: 0px 3px 0px 3px;
+    margin-right:1px;
+    /* temp style */
+    text-align: center;
+    font-size: small;
+}
+.link-big {
+    border: 0;
+    padding: 3px;
+    min-width: 150px;
+    margin: 0px;
+}
+.main-content-right-movielist {
+    width: 100%;
+    border:0;
+    padding:0px;
+    margin-top: 0.625em;
+}
+.main-content-right-movielist td {
+    font-size: 1.250em;
+    padding: 0px 15px 15px 0px;
+    vertical-align: top;
+}
+.main-content-right-movielist tr:nth-of-type(2n) {
+    background: none;
+}
+.main-content-right-movielist-header {
+    padding-right: 20px;
+    font-weight: bold;
+    font-size: 1.250em;
+}
+.main-content-right-movielist-header-active {
+    text-decoration: underline;
+}
+
+.footer-link {
+    margin: 0;
+}
+.nav-main-element {
+    font-family: 'Roboto Condensed', Arial;
+    font-weight: bold;
+    font-size: 2.250em;
+    color: black;
+}
+
+.main-content-left-contentarea-content {
+    padding-left: 0px;
+    border-bottom: 1px solid black;
+}
+
+.main-content-left-contentarea-content:last-child {
+    border: none;
+}
+
+.main-content-left-contentarea-content p {
+    margin: 0;   
+}
+
+.main-content-left-contentarea-content-title {
+    font-size: 2em;
+    line-height: 2;
+    font-weight: bold;
+    padding-top: 0.4em; 
+}
+
+.main-content-left-contentarea-content-subtitle {
+    font-size: 1.000em;
+    line-height: 3;
+    font-weight: bold;
+}
+
+.main-content-left-contentarea-content-text {
+    font-size: 1.000em;
+    line-height: 1.8;
+    font-family: 'Roboto Condensed', Arial;
+    font-weight: 300;
+    padding-bottom: 1.5em; 
+}
+
+.main-content-left-contentarea-content-text-logo {
+    margin-right: 2em;
+}
+
+
+.main-content-left-contentarea-movie-title {
+    font-size: 1.263em;
+    font-weight: bold;
+}
+
+.main-content-left-contentarea-movie-subtitle {
+    font-size: 0.875em;
+    line-height: 3;
+    font-weight: 300;
+}
+
+.main-content-left-contentarea-movie-text {
+    font-size: 0.875em;
+    line-height: 1.188em;
+    font-family: 'Roboto Condensed', Arial;
+    font-weight: 300;
+    padding-bottom: 1.5em; 
+}
+
+.main-content-left-contentarea-movie-text a{ 
+    color: black;
+}
+
+.main-content-left-contentarea-details-info {
+    margin-bottom: 1em;
+    font-size: 0.750em;
+    font-weight: 300;
+}
+.main-content-left-contentarea-details-gallery {
+    margin-bottom: 1em;
+}
+
+.main-content-left-contentarea-details-ticket {
+    font-weight: 300;
+    font-size: 0.750em;
+}
+.main-content-left-contentarea-details-ticket-box {
+    float:left;
+    margin-right: 3px;
+}
+.main-content-left-contentarea-details-ticket-box-date {
+    border: 1px solid black;
+    border-bottom: 0px;
+    text-align: center;
+    padding: 2px;
+}
+.main-content-left-contentarea-details-ticket-box-buy {
+    border: 1px solid black;
+    padding: 2px;
+}
+.main-content-left-contentarea-details-ticket-box-buy a {
+    color:black;
+}
+
+
+/* style defintions for ids */
+
+#main-content-left-contentarea {
+    margin-bottom: 6em;
+}
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background-color:white;
+    opacity:0.8;
+}
+
+
+/* styles for testing */
+    .saturate {
+        opacity: 0.7; 
+        -moz-opacity: 0.7;
+        filter:chroma(color=#DDBB99);
+        
+    }
+    .grayscale {-webkit-filter: grayscale(100%);}
+    .contrast {-webkit-filter: contrast(160%);}
+    .brightness {-webkit-filter: brightness(0.25);}
+    .blur {-webkit-filter: blur(3px);}
+    .invert {-webkit-filter: invert(100%);}
+    .sepia {-webkit-filter: sepia(70%);}
+    .huerotate {-webkit-filter: hue-rotate(180deg);}
+    .rss.opacity {-webkit-filter: opacity(50%);}
+    .border-no-left { border-left: 0px;}

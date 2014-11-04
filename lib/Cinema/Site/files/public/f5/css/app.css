@@ -1,11 +1,13 @@
 /* this file is for user defined settings. 
 foundation.css must not be modified */
 
+/*
 body { background-color: #510616; }
 
 .innerbg { background-color: #870a24; }
 
 #prglist h3 { background-color: #896f74; }
+*/
 
 #html-preview img,
 #wmd-preview img,
@@ -18,28 +20,3 @@ body { background-color: #510616; }
 .glyph-list {
 	margin-right: 5px;	
 }
-
-
-/* not used anymore - remove later */
-#fileUploadWrapper {
-    overflow: hidden;
-    width: auto;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-} 
-
-/* not used anymore - remove later */
-#fileUploadWrapper input {
-	position: absolute;
-	height: 100%;
-	width: auto;
-	opacity: 0;
-	-moz-opacity: 0;
-	filter:progid : DXImageTransform.Microsoft.Alpha(opacity=0);
-	left:0px;top:0px;
-	display: inline-block;
-	vertical-align: middle;
-	margin: 0px 0px 0px 0px;
-} 
-
