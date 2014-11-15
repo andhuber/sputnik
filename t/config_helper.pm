@@ -1,8 +1,8 @@
 package config_helper;
 
 use JSON qw( from_json ); 
-use File::Basename 'dirname';
-
+use File::Basename qw( dirname );
+use Cinema::Utils::DbHelper;
 
 sub get_config() {
 	my $json_cfg; 
