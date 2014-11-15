@@ -86,7 +86,8 @@ sub move {
 	} elsif(looks_like_number($mode)) {
 		$self->app->pagesService->moveToPos($id, $mode);
 	}
-	$self->app->memorize->expire('nav_menu');
+	$self->app->memorize->expire('nav_menu_main');
+	$self->app->memorize->expire('nav_footer');
 	$self->render(json => 'ok');
 }
 

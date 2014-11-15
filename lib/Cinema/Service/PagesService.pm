@@ -7,7 +7,18 @@ use namespace::autoclean;
 use DateTime;
 use TryCatch;
 
+
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
+
+# constant to request the main menu for order/sorted list, default if nothing set 
+has menu_main => ( is => 'ro', isa => 'Int', default => 1 );
+
+# constant to request the footer menu for order/sorted list
+has menu_footer => ( is => 'ro', isa => 'Int', default => 2 );
+
+# constant to request all pages for order/sorted list
+has menu_all => ( is => 'ro', isa => 'Int', default => 0 );
+
 
 # do not touch - needed in pages#show / Site.pm for routing
 sub getByUrl {
@@ -30,31 +41,78 @@ sub getById {
 	return $result->fetch_hash_one;
 }
 
+# find the id of an page within the menu of the given type for an given position
+# param 1: class
+# param 2: page id
+# param 3: type of menu (menu_main, menu_footer)
 sub findIdByOrder {
 	my $self = shift;
 	my $order = shift;
-	my $result = $self->dbi->model('displayorder')->select(where => {displayorder => $order});
+	my $menu_type = shift;
+	
+	my $where = $self->dbi->where;
+	if ( $menu_type eq $self->menu_footer ) {
+		$where->clause( 'order_footer = :order' );
+	}
+	else {
+		$where->clause( 'order_main = :order' );
+	}
+	$where->params( {order => $order} );
+
+	my $result = $self->dbi->model('displayorder')->select(where => $where);
 	return $result->fetch_hash_one->{"page_id"};
 }
 
+# find the position of an page id within the menu of the given type
+# param 1: class
+# param 2: page id
+# param 3: type of menu (menu_main, menu_footer)
 sub findOrderById {
 	my $self = shift;
 	my $id = shift;
+	my $menu_type = shift;
+
 	my $result = $self->dbi->model('displayorder')->select(where => {page_id => $id});
-	return $result->fetch_hash_one->{"displayorder"};
+
+	if ( $menu_type eq $self->menu_footer ) {
+		return $result->fetch_hash_one->{"order_footer"};
+	}
+	else {
+		return $result->fetch_hash_one->{'order_main'};
+	}
 }
 
+# get the sorted list of all pages for an given menu
+# param 1: class
+# param 2: type of menu (menu_main, menu_footer)
+# param 3: (optional) max number of entries in result list
 sub sortedList {
 	my $self = shift;
+	my $menu_type = shift;
 	my $maxCount = ~0;
-	if ( (scalar @_) == 2 ) {
-		$maxCount = $_[1] + 1;
+	if ( (scalar @_) == 3 ) {
+		$maxCount = $_[2] + 1;
 	}
-	my $result = $self->dbi->model('displayorder')->select(append => ' order by displayorder asc' );
+
+	my $append;
+	my $where = $self->dbi->where;
+	if ( $menu_type eq $self->menu_all ) {
+		$append = ' order by order_main asc';
+	}
+	elsif ( $menu_type eq $self->menu_footer ) {
+		$append = ' order by order_footer asc';
+		$where->clause( 'order_footer > 0' );
+	}
+	else {
+		$append = ' order by order_main asc';
+		$where->clause( 'order_main > 0' );
+	}
+	my $result = $self->dbi->model('displayorder')->select(
+			append => $append, where => $where );
 	
-	my @pagesList;
 	
 	# get result as a hash
+	my @pagesList;
 	my $row;
 	while ( (--$maxCount > 0) && ($row = $result->fetch_hash) ) {
 		
@@ -66,8 +124,18 @@ sub sortedList {
 sub updateOrder {
 	my $self = shift;
 	my $id = shift;
+	my $menu_type = shift;
 	my $order = shift;
-	$self->dbi->update({displayorder => $order},
+	
+	my $upd_columns;
+	if ( $menu_type eq $self->menu_footer ) {
+		$upd_columns = {order_footer => $order}
+	}
+	else {
+		$upd_columns = {order_main => $order}
+	}
+	
+	$self->dbi->update( $upd_columns,
 	    table => 'displayorder',
 	    where => {page_id => $id}
 	);
@@ -76,14 +144,18 @@ sub updateOrder {
 sub insert {
 	my $self = shift;
 	my $page = shift;
-	my $title = $page->{"title"};
-	my $url = $page->{"url"};
-	my $body = $page->{"body"};
-	my $body_markdown = $page->{"body_markdown"};
+#	my $title = $page->{"title"};
+#	my $url = $page->{"url"};
+#	my $body = $page->{"body"};
+#	my $body_markdown = $page->{"body_markdown"};
+#	my $menu_main = $page->{'menu_main'};
+	
 	my $last_id = 0;
 
 	try {
-		$self->dbi->insert({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+		$self->dbi->insert(
+			{ title => $page->{"title"}, url => $page->{"url"}, body => $page->{"body"},
+			  body_markdown => $page->{"body_markdown"} },
 		    table => 'pages');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	}
@@ -96,8 +168,13 @@ sub insert {
 		warn "caught error: $err";
 	}
 	  
-	# insert entry in displayorder table, default: at end of list   
-	$self->assignOrder($last_id);
+	# insert entry in displayorder table, default: at end of list  
+	if ( defined $page->{'menu_main'} && $page->{'menu_main'} > 0 ) {
+		$self->assignOrder($last_id, $self->menu_main);
+	} 
+	if ( defined $page->{'menu_footer'} && $page->{'menu_footer'} > 0 ) {
+		$self->assignOrder($last_id, $self->menu_footer);
+	} 
 	
 	return $last_id; 
 }
@@ -105,10 +182,29 @@ sub insert {
 sub assignOrder {
 	my $self = shift;
 	my $id = shift;
-	my $entries = scalar $self->sortedList();
+	my $menu_type = shift;
+	my $entries = scalar $self->sortedList( $menu_type );
+
+	my $table = $self->dbi->model('displayorder');
+	my $result = $table->select(where => {page_id => $id});
+	my $row = $result->fetch_hash_one;
 	
-	$self->dbi->insert({displayorder => ++$entries, page_id => $id},
-	    table => 'displayorder');
+	if ( defined $row ) {
+		if ( $menu_type eq $self->menu_footer ) {
+			$table->update({order_footer => ++$entries}, where => {page_id => $id});
+		}
+		else {
+			$table->update({order_main => ++$entries}, where => {page_id => $id});
+		}
+	}
+	else {
+		if ( $menu_type eq $self->menu_footer ) {
+			$table->insert({order_footer => ++$entries, page_id => $id});
+		}
+		else {
+			$table->insert({order_main => ++$entries, page_id => $id});
+		}
+	}
 }
 
 sub update {
@@ -131,8 +227,7 @@ sub delete_item {
 	my $id = shift;
 	
 	# update order before deleting a page
-	my $order = $self->findOrderById($id);
-	$self->updateOrderForAllItems($order);
+	$self->delete_item_from_menu_order($id);
 	
 	# delete page
 	$self->dbi->delete(
@@ -159,28 +254,24 @@ sub unpublish {
 	);
 }
 
-sub updateOrderForAllItems {
+sub delete_item_from_menu_order {
 	my $self = shift;
-	my $order = shift;
-	
-	my $entries = scalar $self->sortedList();
-	# move each item one up, starting with one below to-be-deleted item, ending with last item
-	for(my $i = $order + 1; $i <= $entries; $i++) {
-		my $loopId = $self->findIdByOrder($i);
-		my $newOrder = $i;
-		$newOrder--;
-		$self->updateOrder($loopId, $newOrder);
-	}
+	my $page_id = shift;
+
+	my $table = $self->dbi->model('displayorder');
+	$table->delete(where => {page_id => $page_id});
+	$self->dbi->execute('call reorder_all_pages');
 }
 
 sub moveDown {
 	my $self = shift;
 	my $id = shift;
+	my $menu_type = shift;
 	
 	# find out current position
-	my $order = $self->findOrderById($id);
+	my $order = $self->findOrderById($id, $menu_type);
 	
-	my $entries = scalar $self->sortedList();
+	my $entries = scalar $self->sortedList($menu_type);
 	my $newOrder = $order;
 	
 	# if item is not on last position
@@ -188,25 +279,23 @@ sub moveDown {
 		$newOrder++;
 		
 		# find item on position to be occupied
-		my $otherId = $self->findIdByOrder($newOrder);
+		my $otherId = $self->findIdByOrder($newOrder, $menu_type);
 		
 		# move item one down
-		$self->updateOrder($id, $newOrder);
+		$self->updateOrder($id, $menu_type, $newOrder);
 		
 		# move other item one up
-		$self->updateOrder($otherId, $order);
-	} 
-	else {
-		# whatever needs doing here. error alert? aber so doof sind unsere user doch nicht :-)
+		$self->updateOrder($otherId, $menu_type, $order);
 	}
 }
 	
 sub moveUp {
 	my $self = shift;
 	my $id = shift;
+	my $menu_type = shift;
 	
 	# find out current position
-	my $order = $self->findOrderById($id);
+	my $order = $self->findOrderById($id, $menu_type);
 	my $newOrder = $order;
 	
 	# if item is not on first position
@@ -214,48 +303,46 @@ sub moveUp {
 		$newOrder--;
 		
 		# find item on position to be occupied
-		my $otherId = $self->findIdByOrder($newOrder);
+		my $otherId = $self->findIdByOrder($newOrder, $menu_type);
 		
 		# move item one down
-		$self->updateOrder($id, $newOrder);
+		$self->updateOrder($id, $menu_type, $newOrder);
 		
 		# move other item one up
-		$self->updateOrder($otherId, $order);
+		$self->updateOrder($otherId, $menu_type, $order);
 	} 
-	else {
-		# whatever needs doing here. error alert? aber so doof sind unsere user doch nicht :-)
-	}
 }
 	
 # for possible drag & drop implementation, tested and works
 sub moveToPos {
 	my $self = shift;
 	my $id = shift;
+	my $menu_type;
 	my $pos = shift;
-	my $order = $self->findOrderById($id);
+	my $order = $self->findOrderById($id, $menu_type);
 	
 	# case item goes up
 	if($order > $pos) {
 		# move each item one DOWN, starting with current position -1, ending with desired position
 		for(my $i = $order - 1; $i >= $pos; $i--) {
-			my $loopId = $self->findIdByOrder($i);
+			my $loopId = $self->findIdByOrder($i, $menu_type);
 			my $newOrder = $i;
 			$newOrder++;
-			$self->updateOrder($loopId, $newOrder);
+			$self->updateOrder($loopId, $menu_type, $newOrder);
 		}
 	}
 	# case item goes down
 	elsif($order < $pos) {
 		# move each item one UP, starting with desired position, ending with current position + 1
 		for(my $i = $pos; $i > $order; $i--) {
-			my $loopId = $self->findIdByOrder($i);
+			my $loopId = $self->findIdByOrder($i, $menu_type);
 			my $newOrder = $i;
 			$newOrder--;
-			$self->updateOrder($loopId, $newOrder);
+			$self->updateOrder($loopId, $menu_type, $newOrder);
 		}
 	}
 	# item goes to given position
-	$self->updateOrder($id, $pos);
+	$self->updateOrder($id, $menu_type, $pos);
 }
 
 
@@ -263,3 +350,36 @@ __PACKAGE__->meta->make_immutable;
 no Moose;
 
 1;
+
+=encoding utf8
+
+=head1 NAME
+
+PagesService - Data service to store / retrieve the diffrent CMS pages
+
+=head1 SYNOPSIS
+
+package MyApp;
+use Cinema::Service::PagesService;
+# Create - needs database object (DBIx::Custom)
+my $pages = 
+# Read
+my $page1 = $pages->getByUrl('/start');
+my $page2 = $pages->findOrderById(10);
+# Update
+$pages->update();
+# Delete
+$pages->delete_item(10);
+
+=head1 DESCRIPTION
+
+This service class stores the pages from the CMS and gives some methods
+to modify or delete them. Pages contains the Name, URL to display at, 
+texts in either Markdown or HTML syntax. Associated with the page informations
+are their position within the menu structure in the site for ordering.
+
+The page service is a Moose class.
+
+=head1 ATTRIBUTES
+
+=cut

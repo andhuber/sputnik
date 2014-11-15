@@ -1,0 +1,64 @@
+<!-- main content right title -->
+<div class="main-content-right-movielist" style="margin-top: 20px;">
+	<div class="main-content-right-movielist-header">Programm</div>
+</div>
+<!-- main content right date list -->
+<div class="main-content-right-movielist">
+	<div
+		class="main-content-right-movielist-header main-content-right-movielist-header-active left">
+		<u>25.10.</u>
+	</div>
+	<div class="main-content-right-movielist-header left">26.10.</div>
+	<div class="main-content-right-movielist-header left">27.10.</div>
+	<div class="main-content-right-movielist-header left">28.10.</div>
+	<div class="main-content-right-movielist-header">></div>
+</div>
+<!-- main content right timetable -->
+<div class="lmain-content-right-movielist">
+	<table class="main-content-right-movielist">
+		<tr>
+			<td>21:30</td>
+			<td>Gone Girl</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>BOYHOOD (OmU)</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>Gone Girl</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>
+		</tr>
+		<tr>
+			<td>20:30</td>
+			<td>THOU WAST MILD AND LOVELY (OmU)</td>
+		</tr>
+		<tr>
+			<td>21:00</td>
+			<td>SEARCHING FOR SUGAR MAN (OmU)</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>BOYHOOD (OmU)</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>Gone Girl</td>
+		</tr>
+		<tr>
+			<td>21:30</td>
+			<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>
+		</tr>
+		<tr>
+			<td>20:30</td>
+			<td>THOU WAST MILD AND LOVELY (OmU)</td>
+		</tr>
+		<tr>
+			<td>21:00</td>
+			<td>SEARCHING FOR SUGAR MAN (OmU)</td>
+		</tr>
+	</table>
+</div>

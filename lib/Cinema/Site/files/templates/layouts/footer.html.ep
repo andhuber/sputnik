@@ -1,0 +1,52 @@
+%= memorize nav_footer => begin 
+% my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_footer);
+<!-- footer -->
+<div id="footer">
+	<footer class="row border-black" style="height: 50px;">
+		<div class="large-12 columns" style="padding-left: 0px;">
+			<!-- footer row top -->
+			<div class="row">
+				<!-- footer icons left-->
+				<div class="large-4 columns">
+					<ul class="button-group left" style="margin-top: -1px; margin-left: 0px">
+						<li class="border-black link-verysmall" style="margin: 0;">F</li>
+						<li class="border-black link-verysmall" style="margin: 0;">flickr</li>
+						<li class="border-black link-verysmall" style="margin: 0;">g+</li>
+					</ul>
+				</div>
+				<!-- footer icons right -->
+				<div class="large-8 columns" style="padding-right: 0px;">
+					<ul class="button-group right" style="margin-top: -1px; margin-left: 0px">
+					% for my $page (@pages) {
+					% 	if( $page->{'published'} ) {
+						<li class="border-black link-small" style="margin: 0;">
+						<a href="<%== url_for('/show'.$page->{'url'}) %>"><%= $page->{'title'} %></a>
+						</li>
+					% 	}
+					% }
+					</ul>
+				</div>
+			</div>
+			<!-- footer row bottom -->
+			<div class="row">
+				<div class="large-8 columns left">
+					<span style="margin-right: 25px; font-size: 1.1em;">Hasenheide 54 | 10967 Berlin</span> <span
+						style="margin-right: 25px; font-size: 1.1em;">Tel: 030 694 11 47</span>
+					<span style="margin-right: 25px; font-size: 1.1em;">post@sputnik-kino.com</span>
+				</div>
+				<div class="large-4 columns right">
+					<span style="margin-right: 25px;">
+					<img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="EC Media" width="50">
+					</span> 
+					<span style="margin-right: 25px;">
+					<img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="AG Kino" width="50">
+					</span>
+					<span>
+					<img src="<%== url_for('/images/logo_indiekinoberlin.jpg') %>" alt="Indie Kino Berlin" width="100">
+					</span>
+				</div>
+			</div>
+		</div>
+	</footer>
+</div>
+% end

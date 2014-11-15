@@ -15,71 +15,47 @@
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
 </head>
 <body>
-  <div class="row innerbg">
-    <div class="small-12 columns">
-      <ul class="medium-block-grid-4 small-block-grid-2 small-centered">
-      <li class="text-center"><img src="http://placehold.it/200x100&text=Foto"/></li>
-      <li class="text-center"><img src="http://placehold.it/200x100&text=Foto"/></li>
-      <li class="text-center"><img src="http://placehold.it/200x100&text=Foto"/></li>
-      <li class="text-center"><img src="http://placehold.it/200x100&text=Foto"/></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="row innerbg">
-    <div class="medium-4 large-3 columns innerbg">
-    <div class="row">
-    <ul class="side-nav small-offset-1 small-9">  
-      <li><a href="<%== url_for('/') %>" class="small secondary button expand"> Startseite </a></li>
-      <li><a href="<%== url_for('/program') %>" class="small secondary button expand"> aktuelles Program </a></li>
-      <li><a href="<%== url_for('/news') %>" class="small secondary button expand"> Neuigkeiten </a></li>
-    </ul>
-  
-    <%= include 'layouts/nav_menu' %>
-      
-    <ul class="side-nav small-offset-1 small-9">  
-      <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
-      <li><a href="<%== url_for('/members/pages') %>" class="small secondary button expand"> Edit Pages </a></li>
-      <li><a href="<%== url_for('/members/movies') %>" class="small secondary button expand"> Edit Movie Details </a></li>
-      <li><a href="<%== url_for('/members/users') %>" class="small secondary button expand"> Edit User </a></li>
-      
-  	  <li><a href="<%== url_for('/members/admin') %>" class="small secondary button expand"> Admin Area </a></li>
-  	  % if ( $self->is_user_authenticated ) {
-  	  <li><a href="<%== url_for('/logout') %>" class="small secondary button expand"> Logout </a></li>
-      % }
-    </ul>
-  	
+	<p/>
+    <!-- header -->
+    <div class="row header">
+    <%= include 'layouts/header' %>
     </div>  
-    </div>
-    
-    <div class="medium-8 large-9 columns innerbg">
-<%= content %>
-    </div>
-  
-    
-  </div>
-    
 
-  <footer class="row">
-    <div class="large-12 columns innerbg">
-      <hr/>
-      <div class="row">
-        <div class="large-8 columns">
-          <p>© 2014, Sputnik Kino, Höfe am Südstern, Programm Kino aus Berlin Kreuzberg
-          </p>
-        </div>
-        <div class="large-4 columns">
-          <ul class="inline-list right">
-            <li><a href="<%== url_for('/contact') %>">Impressum</a></li>
-            <li><a href="<%== url_for('/contact') %>">Kontakt</a></li>
-          </ul>
-        </div>
-      </div>
-    </div> 
-  </footer>
+    <!-- main content -->
+    <div class="row" style="margin-top:20px;">
+        <!-- main content left -->
+        <div class="large-8 columns" style="padding-left:0px;">
+		    <%= include 'layouts/nav_menu_main' %>
+	  
+	   % if ( $self->is_user_authenticated ) {
+		    <ul class="side-nav small-offset-1 small-9">  
+		      <li><a href="<%== url_for('/members/news') %>" class="small secondary button expand"> Edit News </a></li>
+		      <li><a href="<%== url_for('/members/pages') %>" class="small secondary button expand"> Edit Pages </a></li>
+		      <li><a href="<%== url_for('/members/movies') %>" class="small secondary button expand"> Edit Movie Details </a></li>
+		      <li><a href="<%== url_for('/members/users') %>" class="small secondary button expand"> Edit User </a></li>
+		      
+		  	  <li><a href="<%== url_for('/members/admin') %>" class="small secondary button expand"> Admin Area </a></li>
+		  	  <li><a href="<%== url_for('/logout') %>" class="small secondary button expand"> Logout </a></li>
+		    </ul>
+	   % }
+		
+		    <div style="margin-top:100px;">&nbsp;</div>
+		    <!-- main content left contentarea -->
+		    <div class="large-8 columns" id="main-content-left-contentarea">
+			<%= content %>
+		    </div>
+		</div>
+
+		<!-- main content right -->
+		<div id="main-content-right-movielist" class="large-4 columns">
+	    <%= include 'layouts/nav_program' %>
+		</div>
+	</div><!-- END main content -->
+    
+	<%= include 'layouts/footer' %>
   
-  <script>
-    $(document).foundation();
-  </script>
+	<script>
+		$(document).foundation();
+	</script>
 </body>
 </html>
