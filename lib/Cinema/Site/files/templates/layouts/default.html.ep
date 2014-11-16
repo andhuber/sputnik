@@ -13,7 +13,6 @@
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
 <!-- javascript modules for foundation, activate additional as needed -->
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
-<script src="<%== url_for('/f5/js/foundation/foundation.tab.js') %>"></script>
 </head>
 <body>
 	<p/>
@@ -37,12 +36,12 @@
 		    <div id="main-content-left-contentarea">
 			<%= content %>
 		    </div>
-		</div>
+		</div><!-- END left content -->
 
 		<!-- main content right -->
 		<div id="main-content-right-movielist" class="large-4 columns">
 	    <%= include 'layouts/nav_program' %>
-		</div>
+		</div><!-- END right content -->
 	</div><!-- END main content -->
     
 	<%= include 'layouts/footer' %>

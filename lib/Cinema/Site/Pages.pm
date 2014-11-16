@@ -29,7 +29,8 @@ sub create {
 	my $last = $self->app->pagesService->insert($jsondata);
 	
 	if($last != -1) {
-		$self->app->memorize->expire('nav_menu');
+		$self->app->memorize->expire('nav_menu_main');
+		$self->app->memorize->expire('nav_footer');
 		$self->render(json => 'ok');
 	} else {
 		$self->render(text => "duplicate key entry", status => 409);
@@ -38,7 +39,7 @@ sub create {
 
 sub edit {
 	my $self = shift;
-	my @list = $self->app->pagesService->sortedList();
+	my @list = $self->app->pagesService->sortedList($self->app->pagesService->menu_all);
 	$self->app->log->info("pages/edit called, rendering pages list for /pages/edit");
 	$self->stash( list => \@list );
 	$self->render();
@@ -66,7 +67,8 @@ sub edit_item {
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
 	$self->app->pagesService->update($id, $jsondata);
-	$self->app->memorize->expire('nav_menu');
+	$self->app->memorize->expire('nav_menu_main');
+	$self->app->memorize->expire('nav_footer');
 	$self->render(json => 'ok');
 }
 
@@ -80,11 +82,11 @@ sub move {
 	$self->app->log->info("pages/move called, id: " + $id + ", mode: " + $mode);
 	
 	if($mode eq 'down') {
-		$self->app->pagesService->moveDown($id);
+		$self->app->pagesService->moveDown($id, $self->app->pagesService->menu_main);
 	} elsif($mode eq 'up') {
-		$self->app->pagesService->moveUp($id);
+		$self->app->pagesService->moveUp($id, $self->app->pagesService->menu_main);
 	} elsif(looks_like_number($mode)) {
-		$self->app->pagesService->moveToPos($id, $mode);
+		$self->app->pagesService->moveToPos($id, $self->app->pagesService->menu_main, $mode);
 	}
 	$self->app->memorize->expire('nav_menu_main');
 	$self->app->memorize->expire('nav_footer');
@@ -111,7 +113,8 @@ sub publish {
 		$self->app->log->info("unpubishing page with id " . $id);
 		$self->app->pagesService->unpublish($id);
 	}
-  	$self->app->memorize->expire('nav_menu');
+  	$self->app->memorize->expire('nav_menu_main');
+	$self->app->memorize->expire('nav_footer');
 	$self->render(json => 'ok');
 }
 
@@ -121,7 +124,8 @@ sub delete_item {
   
 	$self->app->log->info("delete called, deleting page with id " . $id);
 	$self->app->pagesService->delete_item($id);
-	$self->app->memorize->expire('nav_menu');
+	$self->app->memorize->expire('nav_menu_main');
+	$self->app->memorize->expire('nav_footer');
 	$self->render(json => 'ok');
 }
 

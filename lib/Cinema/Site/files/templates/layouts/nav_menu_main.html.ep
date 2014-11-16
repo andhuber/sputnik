@@ -1,4 +1,4 @@
-%= memorize nav_menu => begin 
+%= memorize nav_menu_main => begin 
 % my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_main);
 <div class="nav-bar left">
     <ul class="button-group">

@@ -30,9 +30,9 @@
 	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %> &#160&#160&#160
 	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit"></i></a>
 	
-	<div id="edit<%== $movie->{'movie.id'} %>">
-	</div>
+	<div id="edit<%== $movie->{'movie.id'} %>"></div>
 	<br/>
+	</div>
 % }
 </div>
 

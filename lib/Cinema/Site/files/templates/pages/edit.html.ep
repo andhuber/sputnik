@@ -50,17 +50,9 @@
 
   <div class="well form-inline">
     <label class="nav-header">Titel</label>
-    <input 
-      type="text" 
-      id="page-title" 
-      placeholder="Titel" 
-    >
+    <input type="text" id="page-title" placeholder="Titel" >
     <label class="nav-header">URL</label>
-    <input 
-      type="text" 
-      id="page-url" 
-      placeholder="URL mit /, z.B. '/home'" 
-    >
+    <input type="text" id="page-url" placeholder="URL mit /, z.B. '/home'" >
   </div>
   
   <div id="markdown-wrapper" class="row">
@@ -91,6 +83,7 @@
   </div>
   
 </div>
+</div>
 
 <a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
 <div id="myModal" class="reveal-modal" data-reveal>
@@ -98,5 +91,4 @@
   <div id="imageDisplay"></div>
   <button class="btn" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>
-
 %== javascript url_for('/js/pageEdit.js') 

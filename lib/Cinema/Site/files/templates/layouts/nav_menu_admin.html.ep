@@ -1,4 +1,5 @@
 %= memorize nav_menu_admin => begin 
+<script src="<%== url_for('/f5/js/foundation/foundation.topbar.js') %>"></script>
 <div class="fixed">
 <nav class="top-bar" data-topbar role="navigation">
   <ul class="title-area">
