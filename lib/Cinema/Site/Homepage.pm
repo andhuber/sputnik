@@ -17,7 +17,7 @@ sub index {
 	}
 	
 	# Fallback - Render template "homepage/index.html.ep" with message
-	$self->stash( msg => 'Willkommen im Sputnik!<p>Zur ersten Konfiguration bitte als Admin einloggen und die Seiten konfigurieren' );
+	$self->stash( msg => '<h2>Willkommen im Sputnik!</h2><p>Zur ersten Konfiguration bitte als <a href="/members">Admin einloggen</a> und die Seiten konfigurieren' );
 	return $self->render();
 }
 

@@ -20,6 +20,7 @@
 <div class="panel">
 	<h4>CMS</h4>
 	<hr/>
+	<a class="small button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
 	<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
 	<a class="small button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
 	<br/>

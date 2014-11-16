@@ -82,6 +82,24 @@ sub findOrderById {
 	}
 }
 
+
+sub main_menu() {
+	my $self = shift;
+	my @pages = $self->sortedList( $self->menu_main );
+	my @list;
+	
+	for my $page (@pages) {
+		if ($page->{'published'}) {
+			if ($page->{'editable'}) {
+				$page->{'url'} = '/show' . $page->{'url'};
+			}
+			push @list, $page;
+		}
+	}
+	return @list;
+	
+}
+
 # get the sorted list of all pages for an given menu
 # param 1: class
 # param 2: type of menu (menu_main, menu_footer)

@@ -1,5 +1,9 @@
 package Cinema::Utils::ConfigHelper;
 
+use File::Copy;
+use JSON;
+use Mojo::Util qw(decode encode slurp spurt);
+
 # get anonymous hasref with default configuration if nothing other can be found
 sub get_default_config() {
 	return {
@@ -25,10 +29,14 @@ sub get_default_config() {
 sub write_config_file {
 	my $app = shift;
 	
-	my $cfg_file = '';
+	my $cfg_file = $app->config_file.'.tmp$';
+	my $json_str = JSON->new->utf8(1)->pretty(1)->encode($app->config);
 	open my $fh, ">", $cfg_file;
-	print $fh encode_json($app->config);
-	close $fh;	
+	print $fh $json_str;
+	close $fh;
+	
+	move($cfg_file, $app->config_file) or return 0;
+	return 1;
 }
 
 

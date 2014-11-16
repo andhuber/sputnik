@@ -1,11 +1,9 @@
 %= memorize nav_menu_main => begin 
-% my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_main);
+% my @pages = $self->app->pagesService->main_menu();
 <div class="nav-bar left">
     <ul class="button-group">
 		% for my $page (@pages) {
-		% 	if( $page->{'published'} ) {
-        <li class="link-big"><a href="<%== url_for('/show'.$page->{'url'}) %>"><span class="nav-main-element"><%= $page->{'title'} %></span></a></li>
-		% 	}
+        <li class="link-big"><a href="<%== url_for($page->{'url'}) %>"><span class="nav-main-element"><%= $page->{'title'} %></span></a></li>
 		% }
     </ul>
 </div>

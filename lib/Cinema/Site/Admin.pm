@@ -67,7 +67,9 @@ sub download_program {
 	$self->stash( list => \@reslist, movies => \@sortedList, 
 			fromDate => $start->dmy(), untilDate => $end->dmy() );
 	my $html = $self->render_to_string('program/preview_week_pdf');
-	$self->render(text => "item not found", status => 404) unless defined ($html);
+
+	return $self->render(text => "item not found", status => 404)
+		unless defined ($html);
 	
 	# convert to PDF
 	my $data = html_to_pdf($html->to_string);
@@ -159,33 +161,74 @@ sub logout {
 	$self->redirect_to('/');
 }
 
-
-sub set_config_default_page {
+# get url for current pages (start/impressum) and an array with all available (published)
+# pages from cms to let the user select the new start/impressum page
+sub list_default_pages {
 	my $self = shift;
-	my $source_page = $self->param('src_page');
-	my $dest_url = $self->param('dest_url');
+	my @list = $self->app->pagesService->sortedList($self->app->pagesService->menu_all);
+	$self->app->log->info("admin/default_page called, rendering pages list");
 	
-	$self->render(text => "param missing", status => 400) 
-			unless (defined $source_page && defined $dest_url);
+	my @filteredList;
+	for my $page (@list) {
+		if ( $page->{'published'} ) {
+			push @filteredList, $page;
+		}
+	}
+	$self->stash( pages => \@filteredList );
+	$self->stash( current_start => $self->app->config->{'cms'}->{'page_start'} );
+	$self->stash( current_impressum => $self->app->config->{'cms'}->{'page_impressum'} );
+	$self->render( template => 'admin/default_pages' );
+}	
+
+
+sub edit_default_page {
+	my $self = shift;
+	my $jsondata = $self->req->json;
+	
+	return $self->render(text => "param missing", status => 400) 
+			unless (defined $jsondata);
 	
 	# only accept some sources:
-	my $dest = undef;
-	if ( 'start' eq lc($source_page) ) {
-		$dest = $dest_url =~ s/^\s+|\s+$//g;
+	my $changed = 0;
+	if ( defined $jsondata->{'page_start'} ) {
+		$jsondata->{'page_start'} =~ s/^\s+|\s+$//g;
+		if ( $jsondata->{'page_start'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
+			if ( $jsondata->{'page_start'} ne $self->app->config->{'cms'}->{'page_start'} ) {
+				$self->app->log->debug("set new start page to: " . $jsondata->{'page_start'});
+				$self->app->config->{'cms'}->{'page_start'} = $jsondata->{'page_start'};
+				$changed = 1;
+			}
+		}
+		else {
+			return $self->render( status => 400, text => 'illegal url for start page' );
+		}
 	}
-	elsif ( 'contact' eq lc($source_page) ) {
-		$dest = $dest_url =~ s/^\s+|\s+$//g;
-	}
-	elsif ( 'impressum' eq lc($source_page) ) {
-		$dest = $dest_url =~ s/^\s+|\s+$//g;
+	if ( defined $jsondata->{'page_impressum'} ) {
+		$jsondata->{'page_impressum'} =~ s/^\s+|\s+$//g;
+		if ( $jsondata->{'page_impressum'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
+			if ( $jsondata->{'page_impressum'} ne $self->app->config->{'cms'}->{'page_impressum'} ) {
+				$self->app->log->debug("set new impressum page to: " . $jsondata->{'page_impressum'});
+				$self->app->config->{'cms'}->{'page_impressum'} = $jsondata->{'page_impressum'};
+				$changed = 1;
+			}
+		}
+		else {
+			return $self->render( status => 400, json => 'illegal url for impressum page' );
+		}
 	}
 
-	$self->render(text => "unknown page", status => 400) unless (defined $$dest);
+	return $self->render(json => 'ok') unless ($changed);
 
-	$self->app->config->{'cms'}->{'page_'.$source_page} = $dest;
-	Cinema::Utils::ConfigHelper::write_config_file($self->app);
-		
-	$self-render( json => 'ok');
+	$self->app->memorize->expire('nav_menu_main');
+	$self->app->memorize->expire('nav_footer');
+	$self->app->log->info('save new config file - cms params: ' . $self->app->config->{'cms'});
+	
+	if( Cinema::Utils::ConfigHelper::write_config_file($self->app) ) {
+		$self->render( json => 'ok');
+	}
+	else {
+		$self->render( json => 'save failed', status => 500);
+	}
 }
 
 1;
