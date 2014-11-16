@@ -123,6 +123,7 @@ sub startup {
 	$auth_bridge->get('/admin/updatedb')->to('admin#updateDB');
 	$auth_bridge->get('/admin/imageupload')->to('admin#imageupload');
 	$auth_bridge->get('/admin/download')->to('admin#download_program');
+	$auth_bridge->get('/admin/im-export')->to('admin#im_export');
 
 	# load binary images from our db
 	$r->get('/m-image/:id')->to('program#get_image');

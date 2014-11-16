@@ -44,6 +44,7 @@ sub reformat_week_list {
 	for my $show (@showlist) {
 		if ( !defined $a_day->{'day'} ) {
 			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+			$a_day->{'date'} = $show->get_day;
 			$a_day->{'movies'} = [];
 			$cur_day = $show->datetime->day_name;
 		}

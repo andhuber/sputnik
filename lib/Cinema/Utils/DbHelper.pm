@@ -2,6 +2,8 @@ package Cinema::Utils::DbHelper;
 
 use DBIx::Custom;
 
+our @EXPORT_OK = ( "get_db_handle" );
+
 sub get_db_handle {
 	my $config = shift;
 	my $dbi = shift;

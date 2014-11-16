@@ -39,6 +39,11 @@ sub imageupload {
 	$self->render( template => 'admin/upload' );
 }
 
+sub im_export {
+	my $self = shift;
+	$self->render( template => 'admin/im-export' );
+}
+
 sub download_program {
 	my $self = shift;
 	
