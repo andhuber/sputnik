@@ -119,6 +119,7 @@ sub startup {
 
 	$r->get('/show/:url')->to('pages#show');
 
+	$r->get('/members')->to( cb => sub { shift->redirect_to('/members/admin') });
 	$auth_bridge->get('/admin')->to('admin#admin');
 	$auth_bridge->get('/admin/updatedb')->to('admin#updateDB');
 	$auth_bridge->get('/admin/imageupload')->to('admin#imageupload');
