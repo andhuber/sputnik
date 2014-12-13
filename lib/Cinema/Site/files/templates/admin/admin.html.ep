@@ -1,54 +1,38 @@
 % layout 'default';
 % title 'Adminbereich';
+%== javascript url_for('/js/import.js') 
 
 <div id="adminPanel">
-
-<div class="panel">
-	<h4>Filmdaten bearbeiten</h4>
-	<hr/>
-	<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
-	<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
-	<a class="small button" href="<%== url_for('/members/admin/download') %>">Programm als PDF herunterladen</a>
-</div>
-
-<div class="panel">
-	<h4>News verwalten</h4>
-	<hr/>
-	<a class="small button" href="<%== url_for('/members/news') %>">Newsmeldungen editieren</a>
-</div>
-
-<div class="panel">
-	<h4>CMS</h4>
-	<hr/>
-	<a class="small button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
-	<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
-	<a class="small button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
-	<br/>
-</div>
-
-<div class="panel">
-	<h4>Nutzerverwaltung</h4>
-	<hr/>
-	<a class="small button" href="<%== url_for('/members/users') %>">Nutzer editieren</a>
-</div>
-
+	<div class="panel">
+		<h4>Filmdaten bearbeiten</h4>
+		<hr/>
+		<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
+		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
+		<a class="small button" href="<%== url_for('/members/admin/download') %>">Programm als PDF herunterladen</a>
+	</div>
+	
+	<div class="panel">
+		<h4>News verwalten</h4>
+		<hr/>
+		<a class="small button" href="<%== url_for('/members/news') %>">Newsmeldungen editieren</a>
+	</div>
+	
+	<div class="panel">
+		<h4>CMS</h4>
+		<hr/>
+		<a class="small button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
+		<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
+		<a class="small button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
+		<br/>
+	</div>
+	
+	<div class="panel">
+		<h4>Nutzerverwaltung</h4>
+		<hr/>
+		<a class="small button" href="<%== url_for('/members/users') %>">Nutzer editieren</a>
+	</div>
 </div>
 
 <div><pre id="updateLog"></pre></div>
- 
-<script>
-function updateDB() {
-	alert('Datenbank Update startet ...');
-	
-	var url = "/members/admin/updatedb";
-	$.ajax({
-		url: url
-		}).success(function(data) {
-			$('#updateLog').text(data);
-			alert('Datenbank Update abgeschlossen');
-	}).error(function(data) {
-		$('#updateLog').text(data); 
-	});
-}
-</script>
+
 <br/><p>Version: <%= include 'version' %></p>
