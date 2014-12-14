@@ -46,3 +46,11 @@ dd.active {
 .glyph-list {
 	margin-right: 5px;	
 }
+
+.drag-drop-menu ul {
+	list-style: outside none none;
+}
+
+.nav-header {
+	text-transform: uppercase;
+}

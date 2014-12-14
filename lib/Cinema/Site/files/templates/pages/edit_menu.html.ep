@@ -1,0 +1,35 @@
+% layout 'default';
+% title 'Edit Pages';
+%== stylesheet url_for('/js/jquery-ui/jquery-ui.min.css')
+%== javascript url_for('/js/jquery-ui/jquery-ui.min.js')
+%== javascript url_for('/js/menuEdit.js')
+
+<h3>Menüstruktur des Footer</h3>
+
+<div class="row drag-drop-menu">
+  <div class="medium-5 columns">
+  <div class="panel">
+    <ul id="foot-active-pages" class="nav connectedSortable">
+      <li id="header-active" class="nav-header">Aktive Seiten</li>
+      % for my $page (@$footer_active_pages) {
+      <li id="pages-<%== $page->{'id'} %>"><span class="label"><%= $page->{'title'} %></span></li>
+      % }
+    </ul>
+  </div>
+  </div>
+  <div class="medium-5 columns">
+  <div class="panel">
+    <ul id="foot-inactive-pages" class="nav connectedSortable">
+      <li id="header-inactive" class="nav-header">Inaktive Seiten</li>
+      % for my $page (@$footer_inactive_pages) {
+      <li id="pages-<%== $page->{'id'} %>"><span class="label"><%= $page->{'title'} %></span></li>
+      % }
+    </ul>
+  </div>
+  </div>
+  <div class="medium-2 columns">&nbsp;</div>
+</div>
+<button class="small button" id="save-footer" onclick="saveFooter()">
+  Footer speichern
+</button>
+

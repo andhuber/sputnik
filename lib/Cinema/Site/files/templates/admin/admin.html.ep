@@ -1,6 +1,6 @@
 % layout 'default';
 % title 'Adminbereich';
-%== javascript url_for('/js/import.js') 
+%== javascript url_for('/js/importData.js') 
 
 <div id="adminPanel">
 	<div class="panel">
@@ -23,6 +23,7 @@
 		<a class="small button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
 		<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
 		<a class="small button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
+		<a class="small button" href="<%== url_for('/members/menu/order') %>">Menüstruktur editieren</a>
 		<br/>
 	</div>
 	

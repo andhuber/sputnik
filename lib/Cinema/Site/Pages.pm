@@ -72,6 +72,31 @@ sub edit_item {
 	$self->render(json => 'ok');
 }
 
+
+sub edit_menu {
+	my $self = shift;
+	
+	# get booth lists
+	my $pSvc = $self->app->pagesService;
+	my @footer_active_pages = $pSvc->sortedList( $pSvc->menu_footer );
+	my @all_pages = $pSvc->sortedList( $pSvc->menu_all );
+	my @footer_inactive_pages;
+	
+	# and now add all to inactive list when not active
+	for my $page (@all_pages) {
+		if ($page->{'published'}) {
+			if ($page->{'order_footer'} == 0) {
+				push @footer_inactive_pages, $page;
+			}
+		}
+	}
+	
+	$self->stash(footer_active_pages => \@footer_active_pages, 
+				 footer_inactive_pages => \@footer_inactive_pages);
+	$self->render();
+}
+
+
 sub move {
 	my $self = shift;
 	my $id = $self->param('id');
@@ -128,6 +153,31 @@ sub delete_item {
 	$self->app->memorize->expire('nav_footer');
 	$self->render(json => 'ok');
 }
+
+# store the structure of the different menues
+sub save_menu_footer {
+	my $self = shift;
+	my $jsondata = $self->req->json;
+	# empty footer not allowed
+	$self->render(text => "nothing to save", status => 400) 
+		unless defined ($jsondata && $jsondata->{'list'});
+	
+	# this is an array - extract all ids and their position
+	my @new_ids;
+	for my $page_id (@{$jsondata->{'list'}}) {
+		$page_id =~ s/\D+//;
+		push @new_ids, $page_id;
+	}
+	
+	$self->app->memorize->expire('nav_footer');
+	if ($self->app->pagesService->set_menu_footer(@new_ids)) {
+		$self->render(json => 'ok');
+	}
+	else {
+		$self->render(json => 'save failed', status => 500);
+	}
+}
+
 
 # CMSImage
 sub get_image {

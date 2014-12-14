@@ -112,10 +112,13 @@ sub sortedList {
 		$maxCount = $_[2] + 1;
 	}
 
+	my $table = $self->dbi->model('displayorder');
 	my $append;
 	my $where = $self->dbi->where;
+	my $join = $table->join;
 	if ( $menu_type eq $self->menu_all ) {
 		$append = ' order by order_main asc';
+		$join = $table->all_join
 	}
 	elsif ( $menu_type eq $self->menu_footer ) {
 		$append = ' order by order_footer asc';
@@ -125,8 +128,7 @@ sub sortedList {
 		$append = ' order by order_main asc';
 		$where->clause( 'order_main > 0' );
 	}
-	my $result = $self->dbi->model('displayorder')->select(
-			append => $append, where => $where );
+	my $result = $table->select( join => $join, append => $append, where => $where );
 	
 	
 	# get result as a hash
@@ -361,6 +363,27 @@ sub moveToPos {
 	}
 	# item goes to given position
 	$self->updateOrder($id, $menu_type, $pos);
+}
+
+# completly overwrite the entire menu order of the footer menu withe give page_id array
+sub set_menu_footer {
+	my $self = shift;
+	my @new_list = @_;
+	
+	$self->dbi->update_all({order_footer => 0}, table => 'displayorder');
+	
+	my $table = $self->dbi->model('displayorder');
+	my $count;
+	my $i = 0;
+	while ( $i < @new_list ) {
+		$count = $table->update({order_footer => $i+1}, where => {page_id => $new_list[$i]});
+			
+		if ($count == 0) {
+			$count = $table->insert({order_footer => $i+1, page_id => $new_list[$i]});
+		}
+		$i = $i + 1;
+	}
+	return $count;
 }
 
 

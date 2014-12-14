@@ -2,8 +2,6 @@
 <html>
 <head>
 <title><%= title %></title>
-<script src="<%== url_for('/js/humane.min.js') %>" type="text/javascript"></script>
-<link rel="stylesheet" href="<%== url_for('/css/themes/libnotify.css') %>" />
 <!-- these are for foundation 5 template -->
 <link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/f5/css/foundation.css') %>" />
@@ -47,6 +45,7 @@
 	<%= include 'layouts/footer' %>
   
 	<script>
+		$.appBaseUrl = "<%== url_for('/') %>";
 		$(document).foundation();
 	</script>
 </body>

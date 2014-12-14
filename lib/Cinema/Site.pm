@@ -91,7 +91,7 @@ sub startup {
 	# Documentation browser under "/perldoc"
 	#$self->plugin('PODRenderer');
 	$self->plugin(
-		'Notifications' => { 'Humane' => { base_class => 'libnotify' } } );
+		'Notifications' => { 'Humane' => { base_class => 'jackedup' } } );
 	$self->plugin('Memorize');
 
 	# Router
@@ -154,6 +154,10 @@ sub startup {
 	$auth_bridge->post('users/:id/password')->to('useradmin#edit_password');
 
 	# cms - pages and images
+	$auth_bridge->get('/menu/order')->to('pages#edit_menu');
+	$auth_bridge->put('/menu/main')->to('pages#save_menu_main');
+	$auth_bridge->put('/menu/footer')->to('pages#save_menu_footer');
+
 	$auth_bridge->get('/pages')->to('pages#edit');
 	$auth_bridge->get('/pages/:id/move/:dir')->to('pages#move');
 	$auth_bridge->get('/pages/:id')->to('pages#get_item');
