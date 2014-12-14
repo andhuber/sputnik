@@ -54,3 +54,7 @@ dd.active {
 .nav-header {
 	text-transform: uppercase;
 }
+
+.ui-sortable-handle {
+	cursor: move;
+}
