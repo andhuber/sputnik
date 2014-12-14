@@ -36,4 +36,4 @@
 
 <div><pre id="updateLog"></pre></div>
 
-<br/><p>Version: <%= include 'version' %></p>
+<br/><p>Version: <%== include 'version' %></p>

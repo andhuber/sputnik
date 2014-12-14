@@ -33,6 +33,7 @@ my $builder = Module::Build->new(
     'File::Copy::Recursive' => 0,
     'File::Next' => 0,
     'List::Util' => 0,
+    'String::Util' => 0, 
     'DateTime::Format::DateParse' => 0,
     'HTML::Restrict' => 0,
     'Image::Info' => 0,

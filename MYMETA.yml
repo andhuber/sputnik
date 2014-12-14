@@ -17,15 +17,61 @@ no_index:
     - README.pod
     - README
 provides:
+  Cinema::Domain::CMSImage:
+    file: lib/Cinema/Domain/CMSImage.pm
+  Cinema::Domain::Movies::Movie:
+    file: lib/Cinema/Domain/Movies/Movie.pm
+  Cinema::Domain::Movies::Show:
+    file: lib/Cinema/Domain/Movies/Show.pm
+  Cinema::Domain::NewsEntry:
+    file: lib/Cinema/Domain/NewsEntry.pm
+  Cinema::Domain::User:
+    file: lib/Cinema/Domain/User.pm
+  Cinema::Service::CMSImageService:
+    file: lib/Cinema/Service/CMSImageService.pm
+  Cinema::Service::NewsService:
+    file: lib/Cinema/Service/NewsService.pm
+  Cinema::Service::PagesService:
+    file: lib/Cinema/Service/PagesService.pm
+  Cinema::Service::ProgramService:
+    file: lib/Cinema/Service/ProgramService.pm
+  Cinema::Service::UserService:
+    file: lib/Cinema/Service/UserService.pm
   Cinema::Site:
     file: lib/Cinema/Site.pm
     version: 0.1
+  Cinema::Site::Admin:
+    file: lib/Cinema/Site/Admin.pm
   Cinema::Site::Homepage:
     file: lib/Cinema/Site/Homepage.pm
   Cinema::Site::News:
     file: lib/Cinema/Site/News.pm
+  Cinema::Site::Pages:
+    file: lib/Cinema/Site/Pages.pm
   Cinema::Site::Program:
     file: lib/Cinema/Site/Program.pm
+  Cinema::Site::Useradmin:
+    file: lib/Cinema/Site/Useradmin.pm
+  DbModel:
+    file: lib/DbModel.pm
+  DbModel::cms_image:
+    file: lib/DbModel/cms_image.pm
+  DbModel::dbix_versions:
+    file: lib/DbModel/dbix_versions.pm
+  DbModel::displayorder:
+    file: lib/DbModel/displayorder.pm
+  DbModel::movie:
+    file: lib/DbModel/movie.pm
+  DbModel::movie_image:
+    file: lib/DbModel/movie_image.pm
+  DbModel::news:
+    file: lib/DbModel/news.pm
+  DbModel::pages:
+    file: lib/DbModel/pages.pm
+  DbModel::show:
+    file: lib/DbModel/show.pm
+  DbModel::users:
+    file: lib/DbModel/users.pm
 requires:
   Crypt::Eksblowfish::Bcrypt: 0
   DBD::mysql: 0
@@ -50,6 +96,7 @@ requires:
   Mojolicious::Plugin::Notifications::Humane: 0.07
   Moose: 0
   PDF::FromHTML: 0
+  String::Util: 0
   Term::Prompt: 0
   TryCatch: 0
   perl: v5.10.1

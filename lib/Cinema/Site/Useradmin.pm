@@ -1,6 +1,8 @@
 package Cinema::Site::Useradmin;
 use Mojo::Base 'Mojolicious::Controller';
 use Cinema::Service::UserService;
+use String::Util qw(trim);
+
 
 sub list_user {
 	my $self = shift;
@@ -42,7 +44,10 @@ sub create_user {
 		return $self->render(json => "duplicate entry, login already exists", status => 409);
 	}
 	
+	# this constructor does not encrypt the new password set from client
+	# do it manually 
 	my $user = new Cinema::Domain::User($jsondata);
+	$user->set_new_password($user->password);
 	my $ret = $self->app->userService->create($user);	
 	
 	if(defined $user && $ret != -1) {
@@ -112,11 +117,8 @@ sub edit_password {
 	}
 	return $self->render(json => "item not found", status => 404) unless defined ($user);
 
-	my $pw = $self->param('password');
-	if ( defined $pw ) {
-		$pw = trim($pw);
-		$pw = undef if ( len($pw) == 0 );
-	}
+	my $pw = trim($self->param('password'));
+	$pw = undef if ( !defined $pw || length($pw) == 0 );
 	return $self->render(json => "password missing or empty", status => 422) unless defined ($pw);
 	
 	$user->set_new_password( $pw );
