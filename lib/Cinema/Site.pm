@@ -110,6 +110,25 @@ sub startup {
 			return 1;
 		}
 	);
+	# private routes - auth needed
+	my $admin_bridge = $r->bridge('/members')->to(
+		cb => sub {
+			my $self = shift;
+			$self->app->log->info( 'protected admin ressource called, user has auth: '
+				  . $self->current_user->is_admin() );
+			if ( $self->is_user_authenticated ) {
+				if (!$self->current_user->is_admin()) {
+					$self->render(template => 'error403', status => 403);
+					return 0;
+				}
+			}
+			else {
+				$self->redirect_to( '/login?from=' . $self->req->url );
+				return 0;
+			}
+			return 1;
+		}
+	);
 
 	# Normal route to controller
 	$r->get('/')->to('homepage#index');
@@ -146,11 +165,11 @@ sub startup {
 	$auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
 
 	# user management
-	$auth_bridge->get('users')->to('useradmin#list_user');
-	$auth_bridge->post('users')->to('useradmin#create_user');
-	$auth_bridge->get('users/:id')->to('useradmin#get_user');
-	$auth_bridge->post('users/:id')->to('useradmin#edit_user');
-	$auth_bridge->delete('users/:id')->to('useradmin#delete_user');
+	$admin_bridge->get('users')->to('useradmin#list_user');
+	$admin_bridge->post('users')->to('useradmin#create_user');
+	$admin_bridge->get('users/:id')->to('useradmin#get_user');
+	$admin_bridge->post('users/:id')->to('useradmin#edit_user');
+	$admin_bridge->delete('users/:id')->to('useradmin#delete_user');
 	$auth_bridge->post('users/:id/password')->to('useradmin#edit_password');
 
 	# cms - pages and images
@@ -188,6 +207,7 @@ sub startup {
 	$r->get('/program/movie/:id')->to('program#view_movie');
 	$r->get('/program_long')->to('program#program_of_week_long');
 
+	$r->get('/error-403')->to('error-403')
 }
 
 sub init_app_dirs {

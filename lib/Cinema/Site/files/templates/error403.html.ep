@@ -1,0 +1,6 @@
+% layout 'default';
+% title 'Administrationsbereich';
+%= notifications 'humane' => [qw/warn success/];
+
+<h3>Unzureichende Rechte</h3>
+<div>Sie haben keine ausreichenden Rechte, um die gewünschte Funktion aufzurufen.</div>
