@@ -1,6 +1,6 @@
 % layout 'default';
 % title 'Import und Export von Filmdaten';
-%== javascript url_for('/js/import.js') 
+%== javascript url_for('/js/importData.js') 
 
 <div id="adminPanel">
 
