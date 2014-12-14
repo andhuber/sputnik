@@ -29,6 +29,7 @@
 	      <li><a href="<%== url_for('/members/pages') %>"> Edit Pages </a></li>
 		  <li><a href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a></li>
 		  <li><a href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a></li>
+		  <li><a href="<%== url_for('/members/menu/order') %>">Menüstruktur anpassen</a></li>
         </ul>
       </li>
     </ul>
