@@ -1,0 +1,144 @@
+% layout 'default';
+% title 'Admin - Filme - Filmvorschau ';
+%== stylesheet url_for('/css/foundation-icons.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload.css')
+%== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/tmpl.min.js')
+%== javascript url_for('/js/uploads/load-image.all.min.js')
+%== javascript url_for('/js/uploads/canvas-to-blob.min.js')
+%== javascript url_for('/js/uploads/jquery.iframe-transport.js')
+%== javascript url_for('/js/uploads/jquery.fileupload.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-process.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-image.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
+
+<script>
+function showPreviewEdit() {
+	$('#preview_new').slideDown(200);
+	$('#new-movie-preview').slideUp(100);
+}
+
+function hidePreviewEdit() {
+	$('#preview_new').slideUp(200);
+	$('#new-movie-preview').slideDown(100);
+}
+
+function publishEntry(id) {
+	var pubIcon = $('#ad' + id.toString() + ' i')[0];
+	var linkTitle = $('#ad' + id.toString() + ' a')[0];
+	if ( pubIcon.getAttribute('class') === 'fi-check') {
+		pubIcon.setAttribute('class', 'fi-x-circle');
+		linkTitle.setAttribute('title', 'Versteckt');
+	}
+	else {
+		pubIcon.setAttribute('class', 'fi-check');
+		linkTitle.setAttribute('title', 'Veröffentlicht');
+	}
+}
+
+function showImage() {	
+}
+
+function deleteEntry() {
+}
+
+function editEntry() {
+}
+</script>
+<button class="small button" id="new-movie-preview" onclick="showPreviewEdit()">
+	<i class="fi-plus glyph-list"></i> Neue Vorschau
+</button>
+<div id="preview_new" hidden="hidden">
+	<h3>Neue  Filmpreview</h3>
+	<label> Title <input type="text" name="title" placeholder="Filmtitel"/> </label>
+	<label> Sprachfassung<input type="text" name="lang" placeholder="demnächst in deutsch, oder englisch..."/> </label>
+	<label> Kurzbeschreibung <textarea name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
+	<input type="hidden" name="imageId" value=""/>
+	
+	<div id="imageEditor">
+		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
+		<%= include '/uploads/upload-form' %>
+		<%= include '/uploads/upload-js-templates' %> 
+		<script>	
+		$(function () {
+			'use strict';
+			$('#fileupload').fileupload({
+		        dataType: 'json',
+		        maxFileSize: 5000000,
+	            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
+	            url: '/members/cms/images',
+	            context: $('#fileupload')[0]
+		    });
+	        $('#fileupload').addClass('fileupload-processing');
+	        $.ajax({
+	            //url: $('#fileupload').fileupload('option', 'url'),
+	            dataType: 'json',
+	            context: $('#fileupload')[0]
+	        }).always(function () {
+	            $(this).removeClass('fileupload-processing');
+	        }).done(function (result) {
+	            $(this).fileupload('option', 'done')
+	                .call(this, $.Event('done'), {result: result});
+	        });
+	        $('#fileupload').bind('fileuploaddone', function (e, data) {
+	        	showImage();
+	        }).bind('fileuploaddestroy', function (e, data) {
+	        	showImage();
+	        });
+		});
+		</script>
+	</div>
+	
+	<form id="imageDisplay"></form>
+	
+	<button class="small button" id="new-movie-preview" onclick="hidePreviewEdit()">
+		<i class="fi-check glyph-list"></i> Speichern
+	</button>
+	<button class="small button" id="new-movie-preview" onclick="hidePreviewEdit()">
+		<i class="fi-x-circle glyph-list"></i> Abbrechen
+	</button>
+</div>
+
+
+<h2>Liste aller aktuellen Filmpreviews</h2>
+
+<div id="preview_list">
+	<div id="ad398">
+	<a href="#" onclick="publishEntry(398);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	5 ZIMMER KÜCHE SARG
+	<a href="#" onclick="editEntry(398);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(398);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit398"></div>
+	<br/>
+	</div>
+	<div id="ad399">
+	<a href="#" onclick="publishEntry(399);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	7 ZIMMER KÜCHE SARG
+	<a href="#" onclick="editEntry(399);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(399);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit399"></div>
+	<br/>
+	</div>
+	<div id="ad466">
+	<a href="#" onclick="publishEntry(466);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	ANINA
+	<a href="#" onclick="editEntry(466);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(466);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit466"></div>
+	<br/>
+	</div>
+	<div id="ad434">
+	<a href="#" onclick="publishEntry(434);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	BLUE RUIN
+	<a href="#" onclick="editEntry(434);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(434);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit434"></div>
+	<br/>
+	</div>
+</div>

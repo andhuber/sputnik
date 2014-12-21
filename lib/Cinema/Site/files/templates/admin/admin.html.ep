@@ -9,6 +9,7 @@
 		<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
 		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
 		<a class="small button" href="<%== url_for('/members/admin/download') %>">Programm als PDF herunterladen</a>
+		<a class="small button" href="<%== url_for('/members/program/coming-soon') %>">Demnächst im Programm</a>
 	</div>
 	
 	<div class="panel">

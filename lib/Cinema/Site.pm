@@ -197,9 +197,13 @@ sub startup {
 	$auth_bridge->delete('/movies/images/:id')->to('program#delete_image');
 	$auth_bridge->post('/movies/images/upload/:id')->to('program#upload_image');
 	$auth_bridge->get('/program/preview/list')->to('program#preview_week');
-	$auth_bridge->get('/program/preview/details')
-	  ->to('program#preview_details');
+	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 
+	# movie preview edit
+	$auth_bridge->get('/program/coming-soon')->to('program#movie_comingsoon_list');
+	$auth_bridge->post('/program/coming-soon')->to('program#movie_comingsoon_add');
+	$auth_bridge->put('/program/coming-soon/:id')->to('program#movie_comingsoon_edit');
+	
 	# program - view
 	#   for admins: list-all / edit / create / delete n stuff
 	$r->get('/program')->to('program#viewCurrentWeek');
