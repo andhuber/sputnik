@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Edit Pages';
+% title 'Admin - CMS - Webseiten bearbeiten';
 
 %== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
@@ -12,30 +12,28 @@
 %== javascript url_for('/js/to-markdown.js') 
 
 <div id="addPage">
-	<button  onclick="create()">+++ Create new Page +++</button>
+	<button id="page-create" class="small" onclick="create()"><i class="fi-plus glyph-list"></i> Neue Seite erstellen</button>
 </div>
 
 <div id="pageList">
 % for my $page (@$list) {
-	<div id="page<%== $page->{'id'} %>"><%== $page->{'title'} %> &#160&#160&#160
-		&nbsp;<a href="#" onclick="move(<%== $page->{'id'} %>, 'up')"><i class="fi-arrow-up"></i></a>
-		&nbsp;<a href="#" onclick="move(<%== $page->{'id'} %>, 'down')"><i class="fi-arrow-down"></i></a>
-		&nbsp;
+	<div id="page<%== $page->{'id'} %>">
 		% if ($page->{'editable'}) {
 			% if ($page->{'published'}) {
-			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)"> Unpublish </a>
+			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)" title="Veröffentlicht" class="gylph-list"><i class="fi-check"></i></a>
 			% } else {
-			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)"> Publish </a>
+			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)" title="Versteckt" class="gylph-list"><i class="fi-x-circle"></i></a>
 			% }
-			&nbsp;<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>', '<%== $page->{'url'} %>');"><i class="fi-page-edit"></i></a>
-			&nbsp;<a href="#" onclick="deletePage(<%== $page->{'id'} %>)"><i class="fi-trash"></i></a>
 		% } else {
-			Seite nicht editierbar 
+			<i class="fi-check glyph-list"></i> 
 		% }
-		
-		<!-- test items for possible drag & drop -->
-		<!-- a href="#" onclick="move(<%== $page->{'id'} %>, 1)">| Move to front</a-->
-		<!--a href="#" onclick="move(<%== $page->{'id'} %>, 4)">| Move to end</a-->
+		<%== $page->{'title'} %>
+		% if ($page->{'editable'}) {
+			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>', '<%== $page->{'url'} %>');"><i class="fi-page-edit glyph-list-right"></i></a>
+			<a href="#" onclick="deletePage(<%== $page->{'id'} %>)"><i class="fi-trash glyph-list-right"></i></a>
+		% } else {
+			<span class="glyph-list-right"><i>(Seite nicht editierbar)</i></span> 
+		% }
 	</div>
 	
 	<div id="edit<%== $page->{'id'} %>">
@@ -68,16 +66,16 @@
   </div>
   
   <div id="button-panel" class="row">
-	  <button class="btn" id="save-md" onclick="save()">
+	  <button class="small" id="save-md" onclick="save()">
 	      Speichern
 	  </button>
-	  <button class="btn" id="cancel-md" onclick="cancel()">
+	  <button class="small" id="cancel-md" onclick="cancel()">
 	      Abbrechen
 	  </button>
-	  <button class="btn" id="switch-md" onclick="switchEditMode()">
+	  <button class="small" id="switch-md" onclick="switchEditMode()">
 		  Zum HTML-Editor 
 	  </button>
-	  <button class="btn" id="preview-md" onclick="showPreview()">
+	  <button class="small" id="preview-md" onclick="showPreview()">
 		  Textvorschau 
 	  </button>
   </div>
@@ -89,6 +87,6 @@
 <div id="myModal" class="reveal-modal" data-reveal>
   <a class="close-reveal-modal">&#215;</a>
   <div id="imageDisplay"></div>
-  <button class="btn" id="img-md" onclick="includeImage()">Übernehmen</button>
+  <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>
 %== javascript url_for('/js/pageEdit.js') 

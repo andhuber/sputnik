@@ -6,15 +6,15 @@
 		    <span>Add files...</span>
 		    <input type="file" name="files" multiple>
 		</span>
-		<button type="submit" class="button primary start">
+		<button type="submit" class="button small primary start">
 		    <i class="fi-upload"></i>
 		    <span>Start upload</span>
 		</button>
-		<button type="reset" class="button alert cancel">
+		<button type="reset" class="button small alert cancel">
 		    <i class="fi-x"></i>
 		    <span>Cancel upload</span>
 		</button>
-		<button type="button" class="button alert delete">
+		<button type="button" class="button small alert delete">
 		    <i class="fi-trash"></i>
 		    <span>Delete</span>
 		</button>

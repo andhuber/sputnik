@@ -1,10 +1,10 @@
 % layout 'default';
-% title 'Edit System User';
+% title 'Admin - Nutzer - Nutzerverwaltung';
 
 %== stylesheet url_for('/css/foundation-icons.css')
 
 <div id="addUser">
-	<button  onclick="createUser()">+++ Create User +++</button>
+	<button id="create-user" class="small" onclick="createUser()"><i class="fi-plus glyph-list"></i>Neuer Nutzer</button>
 </div>
 
 <div id="userList">
@@ -53,8 +53,10 @@
     <input type="password" id="pwnew_2" />
 
   </div>
-  <button class="btn" id="save-user" onclick="javascript:saveUser()"> Speichern </button>
-  <button class="btn" id="cancel-user" onclick="javascript:cancelUser()"> Abbrechen </button>
+  <button class="small" id="save-user" onclick="javascript:saveUser()"> 
+  	<i class="fi-check glyph-list"></i> Speichern </button>
+  <button class="small" id="cancel-user" onclick="javascript:cancelUser()"> 
+  	<i class="fi-x glyph-list"></i> Abbrechen </button>
 </div>
 
 %== javascript url_for('/js/userEdit.js') 

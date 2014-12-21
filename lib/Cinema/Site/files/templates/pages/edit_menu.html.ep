@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Edit Pages';
+% title 'Admin - CMS - Menüstruktur';
 %== stylesheet url_for('/js/jquery-ui/jquery-ui.min.css')
 %== javascript url_for('/js/jquery-ui/jquery-ui.min.js')
 %== javascript url_for('/js/menuEdit.js')

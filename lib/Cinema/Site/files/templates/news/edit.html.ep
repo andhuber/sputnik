@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Edit News';
+% title 'Admin - News - Nachrichten bearbeiten';
 
 %== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
@@ -9,17 +9,18 @@
 %== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
 
 <div id="addNews">
-	<button  onclick="create()">+++ Create News +++</button>
+	<button id="news-create" class="small" onclick="create()"><i class="fi-plus glyph-list"></i>Neue Nachricht</button>
 </div>
 
 <div id="newsList">
 % for my $news (@$list) {
-	<div id="ad<%== $news->{'id'} %>"><%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
+	<div id="ad<%== $news->{'id'} %>">
 	% if ($news->{'published'}) {
-	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)">Unpublish</a>
+	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)" title="Veröffentlicht" class="glyph-list"><i class="fi-check"></i></a>
 	% } else {
-	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)">Publish</a>
+	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)" title="Versteckt" class="glyph-list"><i class="fi-x-circle"></i></a>
 	% }
+	<%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	&nbsp;
 	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');"><i class="fi-page-edit"></i></a>
 	&nbsp;
@@ -48,11 +49,11 @@
   <div id="wmd-button-bar"></div>
   <textarea id="wmd-input" class="wmd-input"></textarea>
   <div id="wmd-preview" class="page-contents"></div>
-  <button class="btn" id="save-md" onclick="save()">
-      Speichern
+  <button class="small" id="save-md" onclick="save()">
+      <i class="fi-check glyph-list"></i> Speichern
   </button>
-  <button class="btn" id="cancel-md" onclick="cancel()">
-      Abbrechen
+  <button class="small" id="cancel-md" onclick="cancel()">
+      <i class="fi-x glyph-list"></i> Abbrechen
   </button>
 </div>
 

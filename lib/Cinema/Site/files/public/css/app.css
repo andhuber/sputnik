@@ -47,6 +47,10 @@ dd.active {
 	margin-right: 5px;	
 }
 
+.glyph-list-right {
+	margin-left: 10px;	
+}
+
 .drag-drop-menu ul {
 	list-style: outside none none;
 }

@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Filmdetails';
+% title 'Admin - Filme - Filmdetails bearbeiten';
 
 %== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
@@ -27,8 +27,8 @@
 </div>
 <div id="movieList">
 % for my $movie (@$movies) {
-	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %> &#160&#160&#160
-	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit"></i></a>
+	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %>
+	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	
 	<div id="edit<%== $movie->{'movie.id'} %>"></div>
 	<br/>
@@ -110,10 +110,10 @@
     <label>Text</label><textarea id="description" rows="10"></textarea>
   </div>
   
-  <button class="btn" id="save-md" onclick="save()">
+  <button class="small" id="save-md" onclick="save()">
       Speichern
   </button>
-  <button class="btn" id="cancel-md" onclick="cancel()">
+  <button class="small" id="cancel-md" onclick="cancel()">
       Abbrechen
   </button>
 
