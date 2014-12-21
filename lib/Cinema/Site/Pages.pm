@@ -85,7 +85,7 @@ sub edit_menu {
 	# and now add all to inactive list when not active
 	for my $page (@all_pages) {
 		if ($page->{'published'}) {
-			if ($page->{'order_footer'} == 0) {
+			if (!defined $page->{'order_footer'} || $page->{'order_footer'} == 0) {
 				push @footer_inactive_pages, $page;
 			}
 		}
