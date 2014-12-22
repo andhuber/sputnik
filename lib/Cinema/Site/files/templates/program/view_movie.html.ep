@@ -1,8 +1,6 @@
 % layout 'default';
 % title 'Filmdetails - '.$movie->title;
 
-<div class="row"><div class="column-12"><h2>Das Programm dieser Woche</h2></div></div>
-
-<a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a>
+<!-- a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a-->
 %= include 'program/part_movie_detail'
-<a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a>
+<!-- a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a-->
