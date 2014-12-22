@@ -109,5 +109,11 @@ sub html_to_pdf_module_webkit {
 	return $output;
 }
 
-
+sub create_url {
+	my ($url, $placeholder) = @_;
+	for my $name (keys %$placeholder) {
+		$url =~ s/\{$name\}/$placeholder->{$name}/g;
+	}
+	return $url;
+}
 1;

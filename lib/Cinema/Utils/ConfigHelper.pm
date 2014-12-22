@@ -28,7 +28,8 @@ sub get_default_config() {
 			edit_preview_days => 12,
 			tickets_in_movie_detail => 1 
 		},
-		news => { max_published => 10 }
+		news => { max_published => 10 },
+		tickets => { shopUrl => 'https://www.kinoheld.de//Kino-Berlin/Sputnik Kino/?showId={showId}' }
 	}
 }
 

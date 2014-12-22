@@ -195,8 +195,9 @@ sub view_movie {
 	
 	my $show_events = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
 	if ( $show_events == 1 ) {
-		my $shows = $self->programService->shows_for_movie($mid);
-		$self->stash( shows => $shows );
+		my @shows = $self->programService->shows_for_movie($mid);
+		$self->stash( shows => \@shows );
+		$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	}
 	$self->render();
 }

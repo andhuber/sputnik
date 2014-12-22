@@ -41,5 +41,7 @@
 		"image_cache_max_age": 86400,
 		"page_start": "/",
 		"page_impressum": "/contact"
-	}
+	},
+	
+	"tickets": { "shopUrl": "https://www.kinoheld.de//Kino-Berlin/Sputnik Kino/?showId={showId}"}
 }

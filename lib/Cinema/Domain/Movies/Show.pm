@@ -46,6 +46,11 @@ sub get_time {
 	return sprintf("%02d:%02d", $self->datetime->hour, $self->datetime->minute);
 }
 
+sub get_date_short {
+	my $self = shift;
+	return sprintf("%2d:%2d", $self->datetime->day, $self->datetime->month);
+}
+
 sub TO_JSON {
 	my $self = shift;	
 	my $data = {day => $self->get_day, 
