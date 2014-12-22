@@ -415,7 +415,29 @@ sub shows_for_movie {
 	my $self = shift;
 	my $mid = shift;
 	
-	return undef;
+	my $where = $self->dbi->where();
+	my $param = { 
+		movieId => $mid
+    };
+	$where->clause( ['and', 'show.movie_id = :movieId', 'show.cancelled is null',
+			'show.startTime > current_timestamp'] );
+	$where->param( $param );	
+	
+	my $show_model = $self->dbi->model('show');
+	my $result = $show_model->select( 
+			column => $show_model->ticket_column,
+			where => $where,
+			append => ' order by show.startTime asc, show.auditorium_id asc' );
+	
+	# get result as an hash
+	my @show_list;
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+		my $show = Cinema::Domain::Movies::Show->new($row);
+		$show->timezone( $self->timezone );
+		push @show_list, $show;
+	}
+	return @show_list;
 }
 
 

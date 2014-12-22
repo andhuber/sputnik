@@ -12,12 +12,14 @@ use utf8;
 has id => ( is => 'rw', isa => 'Int', required => 1 );
 has movie_id => ( is => 'rw', isa => 'Int', required => 1 );
 has start_time => ( is => 'rw', isa =>'Item', required => 1, init_arg => 'startTime' );
-has movie => ( is => 'rw', isa => 'Item', required => 1 );
+has movie => ( is => 'rw', isa => 'Item' );
 has version => ( is => 'rw', isa => 'Str', required => 1 );
 has kino => ( is => 'rw', isa => 'Str' );
 has datetime => (is => 'ro', isa=>'Item', lazy => 1, 
 				builder => '_build_datetime', init_arg => undef );
 has timezone => ( is => 'rw', isa => 'Item', required => 0 );
+has bookable => ( is => 'rw', isa => 'Maybe[Int]' );
+has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 
 
 

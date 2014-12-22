@@ -23,4 +23,7 @@ has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'starttime', 'versio
 		{movie => [ 'title', 'originalTitle', 'director', 'cast', 'country', 'year', 'descriptionShort', 
 			'descriptionLong', 'rating', 'durationMinutes', 'genre', 'producer', 'distributor', 
 			'trailerLink', 'website' ]} ] };
+
+has ticket_column => sub {[ 'id', 'movie_id', 'startTime', 'version', 'bookable', 'external_id']};
+	
 1;

@@ -18,9 +18,16 @@ sub get_default_config() {
 		secrets			=> [],
 		upload_path		=> 'files/upload/',
 		extra_static_paths	=> ['static'],
-		thumbs => { image_max_width => 200, image_max_heigth => 200 },
-		program => { use_fixed_week_day => 1, fix_week_day_number => 4, 
-			edit_preview_days => 12 },
+		thumbs => { 
+			image_max_width => 200, 
+			image_max_heigth => 200 
+		},
+		program => { 
+			use_fixed_week_day => 1, 
+			fix_week_day_number => 4, 
+			edit_preview_days => 12,
+			tickets_in_movie_detail => 1 
+		},
 		news => { max_published => 10 }
 	}
 }
