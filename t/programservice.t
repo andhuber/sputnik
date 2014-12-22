@@ -1,4 +1,4 @@
-use Test::More tests => 16;
+use Test::More tests => 17;
 use config_helper;
 use DateTime;
 
@@ -31,3 +31,8 @@ isnt( $show->start_time, undef, 'get show start time ok');
 isnt( $show->movie->title, undef, 'get show title ok');
 isnt( $show->movie->duration, undef, 'get show duration ok');
 isnt( $show->kino, undef, 'get kino name ok');
+
+my @show_list = $srv->shows_for_movie(447);
+ok( @show_list, 'get all shows for an movie');
+
+done_testing();
