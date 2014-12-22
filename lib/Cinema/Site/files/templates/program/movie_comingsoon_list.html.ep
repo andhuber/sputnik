@@ -15,13 +15,29 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
 <script>
+var editPanel;
+
+$( document ).ready(function() {
+	editPanel = $('#editor');
+});
+
+function showPreviewNew() {
+	var previewPanel = $('#preview-new');
+	editPanel.appendTo( previewPanel );
+	editPanel.show();
+	previewPanel.slideDown(200);
+	$('#new-movie-preview').slideUp(100);
+}
+
 function showPreviewEdit() {
-	$('#preview_new').slideDown(200);
+	var previewPanel = $('#preview-new');
+	editPanel.appendTo( previewPanel );
+	previewPanel.slideDown(200);
 	$('#new-movie-preview').slideUp(100);
 }
 
 function hidePreviewEdit() {
-	$('#preview_new').slideUp(200);
+	$('#preview-new').slideUp(200);
 	$('#new-movie-preview').slideDown(100);
 }
 
@@ -47,14 +63,74 @@ function deleteEntry() {
 function editEntry() {
 }
 </script>
-<button class="small button" id="new-movie-preview" onclick="showPreviewEdit()">
+<button class="small button" id="new-movie-preview" onclick="showPreviewNew();">
 	<i class="fi-plus glyph-list"></i> Neue Vorschau
 </button>
-<div id="preview_new" hidden="hidden">
+<div id="preview-new" hidden="hidden">
 	<h3>Neue  Filmpreview</h3>
-	<label> Title <input type="text" name="title" placeholder="Filmtitel"/> </label>
-	<label> Sprachfassung<input type="text" name="lang" placeholder="demnächst in deutsch, oder englisch..."/> </label>
-	<label> Kurzbeschreibung <textarea name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
+</div>
+
+
+<h2>Liste der aktuellen Filmpreviews</h2>
+
+<div id="preview-list">
+	<div id="ad398">
+	<a href="#" onclick="publishEntry(398);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	5 ZIMMER KÜCHE SARG <i class="fi-calendar glyph-list-right"></i> demnächst
+	<a href="#" onclick="editEntry(398);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(398);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit398"></div>
+	<br/>
+	</div>
+	<div id="ad399">
+	<a href="#" onclick="publishEntry(399);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	7 ZIMMER KÜCHE SARG <i class="fi-arrow-right glyph-list-right"></i> ab 7.1
+	<a href="#" onclick="editEntry(399);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(399);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit399"></div>
+	<br/>
+	</div>
+	<div id="ad466">
+	<a href="#" onclick="publishEntry(466);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	ANINA  <i class="fi-clock glyph-list-right"> bald </i>
+	<a href="#" onclick="editEntry(466);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(466);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit466"></div>
+	<br/>
+	</div>
+	<div id="ad434">
+	<a href="#" onclick="publishEntry(434);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	BLUE RUIN  <i class="fi-play-video glyph-list-right"> irgendwann ... doch ... ja </i>
+	<a href="#" onclick="editEntry(434);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(434);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	
+	<div id="edit434"></div>
+	<br/>
+	</div>
+</div>
+
+<div id="editor" hidden="hidden">
+	<div class="row">
+		<div class="medium-12 columns">
+		<label> Title <input type="text" name="title" placeholder="Filmtitel"/> </label>
+		</div>
+	</div>
+	<div class="row">
+		<div class="medium-6 columns">
+		<label> Datum <input type="text" name="date" placeholder="demnächst, bald, am..."/> </label>
+		</div>
+		<div class="medium-6 columns">
+		<label> Sprachfassung <input type="text" name="lang" placeholder="in deutsch, oder englisch..."/> </label>
+		</div>
+	</div>
+	<div class="row">
+		<div class="medium-12 columns">
+		<label> Kurzbeschreibung <textarea name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
+		</div>
+	</div>
 	<input type="hidden" name="imageId" value=""/>
 	
 	<div id="imageEditor">
@@ -99,46 +175,4 @@ function editEntry() {
 	<button class="small button" id="new-movie-preview" onclick="hidePreviewEdit()">
 		<i class="fi-x-circle glyph-list"></i> Abbrechen
 	</button>
-</div>
-
-
-<h2>Liste aller aktuellen Filmpreviews</h2>
-
-<div id="preview_list">
-	<div id="ad398">
-	<a href="#" onclick="publishEntry(398);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
-	5 ZIMMER KÜCHE SARG
-	<a href="#" onclick="editEntry(398);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(398);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit398"></div>
-	<br/>
-	</div>
-	<div id="ad399">
-	<a href="#" onclick="publishEntry(399);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
-	7 ZIMMER KÜCHE SARG
-	<a href="#" onclick="editEntry(399);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(399);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit399"></div>
-	<br/>
-	</div>
-	<div id="ad466">
-	<a href="#" onclick="publishEntry(466);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
-	ANINA
-	<a href="#" onclick="editEntry(466);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(466);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit466"></div>
-	<br/>
-	</div>
-	<div id="ad434">
-	<a href="#" onclick="publishEntry(434);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
-	BLUE RUIN
-	<a href="#" onclick="editEntry(434);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(434);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit434"></div>
-	<br/>
-	</div>
 </div>
