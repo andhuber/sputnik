@@ -1,3 +1,14 @@
+/*
+    
+    mcr = main-content-right
+    mcl = main-content-left
+*/
+
+
+a, a:hover, a:focus {
+    color: black;
+}
+
 /* style defintions for classes */
 .header {
     height: 9em
@@ -5,18 +16,50 @@
 .border-black {
     border: 1px solid black;
 }
+
+.border-black li {
+    border-left: 0px;   
+}
+.border-black li:nth-child(1) {
+    border-left: 1px solid black;
+    margin-left: -1px;
+}
+
+.button-group { 
+    margin-top:-1px;
+    margin-left:0px;
+    margin-bottom:2px;
+}
+
 .link-small {
     border: 1px solid black;
-    padding: 1px;
+    padding: 1px 5px 1px 10px;
     min-width: 60px;
     margin-right:1px;
     /* temp style */
     text-align: center;
     font-size: small;
 }
+
+.footer-right {
+    padding-right: 1px;
+}
+
+.footer-text {
+    margin-left:25px;
+}
+.footer-text:nth-child(1) {
+    margin-left:5px;
+}
+
+.footer-image-line {
+    text-align:right;
+    padding-right:5px  
+}
+
 .link-verysmall {
     border: 1px solid black;
-    padding: 0px 3px 0px 3px;
+    padding: 1px 5px 1px 10px;
     margin-right:1px;
     /* temp style */
     text-align: center;
@@ -28,26 +71,26 @@
     min-width: 150px;
     margin: 0px;
 }
-.main-content-right-movielist {
+.mcr-movielist {
     width: 100%;
     border:0;
     padding:0px;
     margin-top: 0.625em;
 }
-.main-content-right-movielist td {
-    font-size: 1.250em;
+.mcr-movielist td {
+    /* font-size: 1.250em; */
     padding: 0px 15px 15px 0px;
     vertical-align: top;
 }
-.main-content-right-movielist tr:nth-of-type(2n) {
+.mcr-movielist tr:nth-of-type(2n) {
     background: none;
 }
-.main-content-right-movielist-header {
+.mcr-movielist-header {
     padding-right: 20px;
     font-weight: bold;
-    font-size: 1.250em;
+    font-size: 1.5em;
 }
-.main-content-right-movielist-header-active {
+.mcr-movielist-header-active {
     text-decoration: underline;
 }
 
@@ -61,104 +104,131 @@
     color: black;
 }
 
-.main-content-left-contentarea-content {
+.mcl-contentarea-content {
     padding-left: 0px;
     border-bottom: 1px solid black;
 }
 
-.main-content-left-contentarea-content:last-child {
+.mcl-contentarea-content:last-child {
     border: none;
 }
 
-.main-content-left-contentarea-content p {
+.mcl-contentarea-content p {
     margin: 0;   
 }
 
-.main-content-left-contentarea-content-title {
+.mcl-contentarea-content-title {
     font-size: 2em;
     line-height: 2;
     font-weight: bold;
     padding-top: 0.4em; 
 }
 
-.main-content-left-contentarea-content-subtitle {
-    font-size: 1.000em;
+.mcl-contentarea-content-subtitle {
+    font-size: 1.25em;
     line-height: 3;
     font-weight: bold;
 }
 
-.main-content-left-contentarea-content-text {
-    font-size: 1.000em;
+.mcl-contentarea-content-text {
+    font-size: 1.25em;
     line-height: 1.8;
     font-family: 'Roboto Condensed', Arial;
     font-weight: 300;
     padding-bottom: 1.5em; 
 }
 
-.main-content-left-contentarea-content-text-logo {
+.mcl-contentarea-content-text-logo {
     margin-right: 2em;
 }
 
 
-.main-content-left-contentarea-movie-title {
-    font-size: 1.263em;
+.mcl-contentarea-movie-title {
+    font-size: 2em;
     font-weight: bold;
 }
 
-.main-content-left-contentarea-movie-subtitle {
-    font-size: 0.875em;
-    line-height: 3;
+.mcl-contentarea-movie-subtitle {
+    font-size: 1em;
+    line-height: 2;
     font-weight: 300;
 }
 
-.main-content-left-contentarea-movie-text {
-    font-size: 0.875em;
+.mcl-contentarea-movie-text {
+    font-size: 1.25em;
     line-height: 1.188em;
     font-family: 'Roboto Condensed', Arial;
     font-weight: 300;
     padding-bottom: 1.5em; 
 }
 
-.main-content-left-contentarea-movie-text a{ 
+.mcl-contentarea-movie-text a{ 
     color: black;
 }
 
-.main-content-left-contentarea-details-info {
+.mcl-contentarea-details-info {
     margin-bottom: 1em;
-    font-size: 0.750em;
+    font-size: 1em;
     font-weight: 300;
 }
-.main-content-left-contentarea-details-gallery {
+.mcl-contentarea-details-gallery {
     margin-bottom: 1em;
+    /* margin-top:0.7rem; */
 }
 
-.main-content-left-contentarea-details-ticket {
+.mcl-contentarea-details-ticket {
     font-weight: 300;
-    font-size: 0.750em;
+    font-size: 1em;
 }
-.main-content-left-contentarea-details-ticket-box {
+.mcl-contentarea-details-ticket-box {
     float:left;
+    width: 3em;
     margin-right: 3px;
+    margin-bottom:5px;
 }
-.main-content-left-contentarea-details-ticket-box-date {
+.mcl-contentarea-details-ticket-box-date {
     border: 1px solid black;
     border-bottom: 0px;
     text-align: center;
     padding: 2px;
 }
-.main-content-left-contentarea-details-ticket-box-buy {
+.mcl-contentarea-details-ticket-box-buy {
     border: 1px solid black;
     padding: 2px;
+    text-align: center;
 }
-.main-content-left-contentarea-details-ticket-box-buy a {
+.mcl-contentarea-details-ticket-box-buy a {
     color:black;
 }
 
+.mcl-image-list {
+    margin-top:12px;
+    width: 100%;
+    z-index: 500;
+    position: relative;
+}
+
+
+.mcl-contentarea-main-gallery {
+    width: 100%;
+    height: 16em;
+}
 
 /* style defintions for ids */
 
-#main-content-left-contentarea {
+#mcl-contentarea {
     margin-bottom: 6em;
+}
+
+input#header-form-field-search {
+    height: 21px;
+    padding:0px;
+    border: 0px;
+    background-image: url(../_img/icon_magnifyingglass.png);
+    background-repeat: no-repeat;
+    background-size: 17px;
+    background-position:left center;
+    text-indent: 25px;
 }
 
 #footer {
@@ -168,22 +238,108 @@
     height: 50px;
     background-color:white;
     opacity:0.8;
+    z-index: 1000;
 }
 
 
 /* styles for testing */
-    .saturate {
-        opacity: 0.7; 
-        -moz-opacity: 0.7;
-        filter:chroma(color=#DDBB99);
-        
-    }
-    .grayscale {-webkit-filter: grayscale(100%);}
-    .contrast {-webkit-filter: contrast(160%);}
-    .brightness {-webkit-filter: brightness(0.25);}
-    .blur {-webkit-filter: blur(3px);}
-    .invert {-webkit-filter: invert(100%);}
-    .sepia {-webkit-filter: sepia(70%);}
-    .huerotate {-webkit-filter: hue-rotate(180deg);}
-    .rss.opacity {-webkit-filter: opacity(50%);}
-    .border-no-left { border-left: 0px;}
+.saturate { opacity: 0.7; -moz-opacity: 0.7; filter:chroma(color=#DDBB99); }
+.grayscale {-webkit-filter: grayscale(100%);}
+.contrast {-webkit-filter: contrast(160%);}
+.brightness {-webkit-filter: brightness(0.25);}
+.blur {-webkit-filter: blur(3px);}
+.invert {-webkit-filter: invert(100%);}
+.sepia {-webkit-filter: sepia(70%);}
+.huerotate {-webkit-filter: hue-rotate(180deg);}
+.rss.opacity {-webkit-filter: opacity(50%);}
+.border-no-left { border-left: 0px;}
+    
+::-webkit-input-placeholder { /* WebKit browsers */
+    color:    black;
+}
+:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+   color:    black;
+   opacity:  1;
+}
+::-moz-placeholder { /* Mozilla Firefox 19+ */
+   color:    black;
+   opacity:  1;
+}
+:-ms-input-placeholder { /* Internet Explorer 10+ */
+   color:    black;
+}
+
+
+
+/* main site flip */
+.back-title { font-size: 2.5em; text-align: center; }
+.back-subtitle { font-size: 1.5em; text-align: center; }
+
+.panel {
+    width: 100%;
+    height: 16em; 
+    position: relative;
+    padding-left: 0;
+}
+/* -- make sure to declare a default for every property that you want animated -- */
+/* -- general styles, including Y axis rotation -- */
+.panel .front {
+    background: none;
+    position: absolute;
+    top: 0;
+    z-index: 900;
+    width: inherit;
+    height: inherit;
+    text-align: center;
+    -webkit-transform: rotateX(0deg) rotateY(0deg);
+    -webkit-transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    -moz-transform: rotateX(0deg) rotateY(0deg);
+    -moz-transform-style: preserve-3d;
+    -moz-backface-visibility: hidden;
+    /* -- transition is the magic sauce for animation -- */
+    -o-transition: all .4s ease-in-out;
+    -ms-transition: all .4s ease-in-out;
+    -moz-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+}
+.panel.flip .front {
+    z-index: 900;
+    -webkit-transform: rotateY(180deg);
+    -moz-transform: rotateY(180deg);
+}
+.panel .back {
+    position: absolute;
+    top: 0;
+    z-index: 800;
+    width: 99%;
+    min-height: 15.8em;
+    height: inherit;
+    border: 1px solid black;
+    -webkit-transform: rotateY(-180deg);
+    -webkit-transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+
+    -moz-transform: rotateY(-180deg);
+    -moz-transform-style: preserve-3d;
+    -moz-backface-visibility: hidden;
+    /* -- transition is the magic sauce for animation -- */
+    -o-transition: all .4s ease-in-out;
+    -ms-transition: all .4s ease-in-out;
+    -moz-transition: all .4s ease-in-out;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+}
+.panel.flip .back {
+    z-index: 1000;
+    -webkit-transform: rotateX(0deg) rotateY(0deg);
+    -moz-transform: rotateX(0deg) rotateY(0deg);
+    vertical-align: center;
+}
+
+.back {
+    display: table-cell;
+    vertical-align: middle;
+    padding: auto auto;
+}
