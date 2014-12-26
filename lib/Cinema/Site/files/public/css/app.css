@@ -1,35 +1,11 @@
 /* this file is for user defined settings. 
 foundation.css must not be modified */
 
-#header-search {
-	margin-top:18px;
-	margin-left:-1px;
-	padding-left:0px;
-	width:105%;
-}
-
-.header-search {
-	margin-top:18px;
-	margin-left:-1px;
-	padding-left:0px;
-	width: 105%;
-}
-
-.footer {
-	position: fixed;
-	bottom: 0;
-	width: 100%;
-	height: 50px;
-	background-color: white;
-	opacity: 0.8;	
-}
-
-.nav-programlist dd a {
-	padding-right: 20px;
-	padding-bottom: 10px;
-	padding-left: 2px;
-	padding-top: 10px;
-	font-weight: bold;
+.mcr-movielist dd > a {
+	padding-left: 0px;
+	padding-right: 10px;
+	padding-top: 0px;
+	padding-bottom: 0px;	
 }
 
 dd.active {

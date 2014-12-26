@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title><%= title %></title>
-<!-- these are for foundation 5 template -->
+<link rel='stylesheet' href="<%== url_for('/css/roboto-condensed.css') %>" type='text/css'>
 <link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/f5/css/foundation.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/app.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" />
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
-<!-- javascript modules for foundation, activate additional as needed -->
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
 </head>
 <body>
-	<p/>
+	<p>&nbsp;</p>
     <!-- header -->
     <div class="row header">
     <%= include 'layouts/header' %>
@@ -22,22 +24,22 @@
     <!-- main content -->
     <div class="row" style="margin-top:20px;">
         <!-- main content left -->
-        <div class="large-8 columns" style="padding-left:0px;">
+        <div class="large-8 columns no-padding-left">
 		    <%= include 'layouts/nav_menu_main' %>
 	  
 		   % if ( $self->is_user_authenticated ) {
 		    <%= include 'layouts/nav_menu_admin' %>
 		   % }
 		
-		    <div style="margin-top:100px;">&nbsp;</div>
+		    <div style="margin-top:5em;">&nbsp;</div>
 		    <!-- main content left contentarea -->
-		    <div id="main-content-left-contentarea">
+		    <div id="mcl-contentarea">
 			<%= content %>
 		    </div>
 		</div><!-- END left content -->
 
 		<!-- main content right -->
-		<div id="main-content-right-movielist" class="large-4 columns">
+		<div id="mcr-movielist" class="large-4 columns">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
 	</div><!-- END main content -->

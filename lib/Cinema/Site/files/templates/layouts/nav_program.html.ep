@@ -1,102 +1,106 @@
-<!-- main content right title -->
-<div class="main-content-right-movielist" style="margin-top: 20px;">
-	<div class="main-content-right-movielist-header">Programm</div>
-</div>
 <!-- main content right date list -->
-<dl class="tabs nav-programlist" data-tab>
-  <dd class="active" id="nav-panel1"><a href="#panel1">15.11.</a></dd>
-  <dd><a href="#panel2">16.11.</a></dd>
-  <dd><a href="#panel3">17.11.</a></dd>
-  <dd><a href="#panel4">18.11.</a></dd>
+<dl class="mcr-movielist tabs" data-tab>
+  <dd class="active mcr-movielist-header" id="nav-panel1"><a href="#panel1">15.11.</a></dd>
+  <dd class="mcr-movielist-header"><a href="#panel2">16.11.</a></dd>
+  <dd class="mcr-movielist-header"><a href="#panel3">17.11.</a></dd>
+  <dd class="mcr-movielist-header"><a href="#panel4">18.11.</a></dd>
 </dl>
 <!-- main content right timetable -->
 <div class="tabs-content">
   <div class="content active" id="panel1">
-  	<div class="row">
-		<div class="columns-3">21:30</div>
-		<div class="columns-9">Gone Girl</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">21:30</div>
-		<div class="columns-9">BOYHOOD (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">21:30</div>
-		<div class="columns-9">GONE GIRL - DAS PERFEKTE OPFER (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">21:30</div>
-		<div class="columns-9">THOU WAST MILD AND LOVELY (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">21:30</div>
-		<div class="columns-9">SEARCHING FOR SUGAR MAN (OmU)</div>  	
-  	</div>
+  	<table class="mcr-movielist">
+  		<tr>
+		<td>21:30</td>
+		<td>Gone Girl</td>  	
+  		</tr>
+  		<tr>
+		<td>21:30</td>
+		<td>BOYHOOD (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>21:30</td>
+		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>21:30</td>
+		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>21:30</td>
+		<td>SEARCHING FOR SUGAR MAN (OmU)</td>
+		</tr>  	
+  	</table>
   </div>
   <div class="content active" id="panel2">
-  	<div class="row">
-		<div class="columns-3">20:30</div>
-		<div class="columns-9">Gone Girl</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">20:30</div>
-		<div class="columns-9">BOYHOOD (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">20:30</div>
-		<div class="columns-9">GONE GIRL - DAS PERFEKTE OPFER (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">20:30</div>
-		<div class="columns-9">THOU WAST MILD AND LOVELY (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">20:30</div>
-		<div class="columns-9">SEARCHING FOR SUGAR MAN (OmU)</div>  	
-  	</div>
+  	<table class="mcr-movielist">
+  		<tr>
+		<td>20:30</td>
+		<td>Gone Girl</td>  	
+  		</tr>
+  		<tr>
+		<td>20:30</td>
+		<td>BOYHOOD (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>20:30</td>
+		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>20:30</td>
+		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>20:30</td>
+		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
+  		</tr>
+  	</table>
   </div>
   <div class="content active" id="panel3">
-  	<div class="row">
-		<div class="columns-3">19:30</div>
-		<div class="columns-9">Gone Girl</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">19:30</div>
-		<div class="columns-9">BOYHOOD (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">19:30</div>
-		<div class="columns-9">GONE GIRL - DAS PERFEKTE OPFER (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">19:30</div>
-		<div class="columns-9">THOU WAST MILD AND LOVELY (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">19:30</div>
-		<div class="columns-9">SEARCHING FOR SUGAR MAN (OmU)</div>  	
-  	</div>
+  	<table class="mcr-movielist">
+  		<tr>
+		<td>19:30</td>
+		<td>Gone Girl</td>  	
+  		</tr>
+  		<tr>
+		<td>19:30</td>
+		<td>BOYHOOD (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>19:30</td>
+		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>19:30</td>
+		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>19:30</td>
+		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
+  		</tr>
+  	</table>
   </div>
   <div class="content active" id="panel4">
-  	<div class="row">
-		<div class="columns-3">15:30</div>
-		<div class="columns-9">Gone Girl</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">16:30</div>
-		<div class="columns-9">BOYHOOD (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">15:30</div>
-		<div class="columns-9">GONE GIRL - DAS PERFEKTE OPFER (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">16:30</div>
-		<div class="columns-9">THOU WAST MILD AND LOVELY (OmU)</div>  	
-  	</div>
-  	<div class="row">
-		<div class="columns-3">16:30</div>
-		<div class="columns-9">SEARCHING FOR SUGAR MAN (OmU)</div>  	
-  	</div>
+  	<table class="mcr-movielist">
+  		<tr>
+		<td>15:30</td>
+		<td>Gone Girl</td>  	
+  		</tr>
+  		<tr>
+		<td>16:30</td>
+		<td>BOYHOOD (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>15:30</td>
+		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>16:30</td>
+		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
+  		</tr>
+  		<tr>
+		<td>16:30</td>
+		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
+  		</tr>
+	</table>
   </div>
 </div>
