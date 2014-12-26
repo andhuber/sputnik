@@ -16,29 +16,35 @@
 
 <script>
 var editPanel;
+var previewPanel;
+var currentId = 0;
 
 $( document ).ready(function() {
 	editPanel = $('#editor');
+	previewPanel = null;
 });
 
 function showPreviewNew() {
-	var previewPanel = $('#preview-new');
+	if (previewPanel != null) {
+		alert('Bitte aktuellen Eintrag erst speichern oder abbrechen');
+		return;
+	}
+	clearPreview();
+	previewPanel = $('#preview-new');
 	editPanel.appendTo( previewPanel );
 	editPanel.show();
-	previewPanel.slideDown(200);
+	previewPanel.show();
+	editPanel.slideDown(300);
 	$('#new-movie-preview').slideUp(100);
-}
-
-function showPreviewEdit() {
-	var previewPanel = $('#preview-new');
-	editPanel.appendTo( previewPanel );
-	previewPanel.slideDown(200);
-	$('#new-movie-preview').slideUp(100);
+	currentId = 0;
 }
 
 function hidePreviewEdit() {
-	$('#preview-new').slideUp(200);
+	editPanel.slideUp(300);
 	$('#new-movie-preview').slideDown(100);
+	$('#preview-new').slideUp(300);
+	previewPanel = null;
+	currentId = 0;
 }
 
 function publishEntry(id) {
@@ -54,16 +60,117 @@ function publishEntry(id) {
 	}
 }
 
-function showImage() {	
+function clearPreview() {
+	var inputs = $('#editor input');
+	for (var i = 0; i < inputs.length; ++i) {
+		inputs[i].value = '';
+	}
+	$('#editor textarea').val('');
 }
 
-function deleteEntry() {
+function getEntryData(id) {
+	$.ajax({
+		url: $.appBaseUrl + 'members/program/coming-soon/' + id.toString(), 
+		method: 'GET',
+		dataType: 'json'
+		}).success(function(data) {
+			$('#e-title').val(data['title']);
+			$('#e-date').val(data['date']);
+			$('#e-lang').val(data['lang']);
+			$('#e-desc').val(data['description']);
+			// TODO images
+			
+		}).fail(function(jqXHR) {
+			console.log('function save, error callback');
+			alert("Fehler beim Laden des Eintrages \n"
+					+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+		});
 }
 
-function editEntry() {
+function saveEntry() {
+	var item = {};
+    item['title'] = $('#e-title').val();
+    item['date'] = $('#e-date').val();
+    item['lang'] = $('#e-lang').val();
+    item['description'] = $('#e-desc').val();
+    item['image'] = $('#e-image').val();
+    
+    if(validateInputFields(item)) {
+    	var method = 'POST';
+    	var url = $.appBaseUrl + 'members/program/coming-soon';
+    	if (currentId != 0) {
+    		url += '/' + currentId;
+    		merthod = 'PUT';
+    	}
+		
+		$.ajax({
+			url: url,
+			type: method,
+			data: JSON.stringify(item),
+			dataType: 'json'
+			}).success(function(jqXHR) {
+				console.log('function save, success callback');
+				alert('Eintrag erfolgreich gespeichert');
+				editPanel.slideUp(400);
+		    	$('#news-create').slideDown(100);
+				// unlink div, remove data and click handlers
+				editPanel.remove();
+				location.reload();
+			}).fail(function(jqXHR) {
+				console.log('function save, error callback');
+				alert("Fehler beim Speichern des Eintrages \n"
+						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+		});
+    }
+}
+
+
+function showImage(id) {	
+	alert('todo showImage');
+}
+
+function deleteEntry(id) {
+	if ( id == currentId ) {
+		// dont delete while this is open
+		alert('Bitte aktuellen Eintrag erst speichern oder abbrechen');
+		return;
+	}
+	var entry = $('#ad' + id.toString() );
+	if ( ! entry[0] ) return;
+	var text = entry.text().trim();
+	
+	if ( confirm("Diesen Eintrag wirklich löschen?\n\n" + text) ) {
+		
+		$.ajax({
+			url: $.appBaseUrl + 'members/program/coming-soon/' + id, 
+			method: 'DELETE',
+			dataType: 'json'
+			}).success(function(data) {
+				alert('Eintrag erfolgreich gelöscht');
+				entry.remove();
+			}).fail(function(jqXHR) {
+				console.log('function save, error callback');
+				alert("Fehler beim Löschen des Eintrages \n"
+						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			});
+	}
+}
+
+function editEntry(id) {
+	if (previewPanel != null) {
+		alert('Bitte aktuellen Eintrag erst speichern oder abbrechen');
+		return;
+	}
+	clearPreview();
+	currentId = id;
+	getEntryData(id);
+	
+	previewPanel = $('#edit' + id.toString());
+	editPanel.appendTo( previewPanel );
+	editPanel.slideDown(300);
 }
 </script>
-<button class="small button" id="new-movie-preview" onclick="showPreviewNew();">
+<button class="small button" id="new-movie-preview" onclick="javascript:showPreviewNew();">
 	<i class="fi-plus glyph-list"></i> Neue Vorschau
 </button>
 <div id="preview-new" hidden="hidden">
@@ -112,44 +219,44 @@ function editEntry() {
 	</div>
 </div>
 
-<div id="editor" hidden="hidden">
+<div id="editor" class="hidden">
 	<div class="row">
 		<div class="medium-12 columns">
-		<label> Title <input type="text" name="title" placeholder="Filmtitel"/> </label>
+		<label> Title <input id="e-title" type="text" name="title" placeholder="Filmtitel"/> </label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="medium-6 columns">
-		<label> Datum <input type="text" name="date" placeholder="demnächst, bald, am..."/> </label>
+		<label> Datum <input id="e-date" type="text" name="date" placeholder="demnächst, bald, am..."/> </label>
 		</div>
 		<div class="medium-6 columns">
-		<label> Sprachfassung <input type="text" name="lang" placeholder="in deutsch, oder englisch..."/> </label>
+		<label> Sprachfassung <input id="e-lang" type="text" name="lang" placeholder="in deutsch, oder englisch..."/> </label>
 		</div>
 	</div>
 	<div class="row">
 		<div class="medium-12 columns">
-		<label> Kurzbeschreibung <textarea name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
+		<label> Kurzbeschreibung <textarea id="e-desc" name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
 		</div>
 	</div>
-	<input type="hidden" name="imageId" value=""/>
+	<input id="e-image" type="hidden" name="imageId" value=""/>
 	
 	<div id="imageEditor">
 		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
-		<%= include '/uploads/upload-form' %>
-		<%= include '/uploads/upload-js-templates' %> 
+		%= include '/uploads/upload-form'
+		%= include '/uploads/upload-js-templates'
 		<script>	
 		$(function () {
 			'use strict';
+			var fupUrl = $.appBaseUrl + 'members/cms/images';
 			$('#fileupload').fileupload({
 		        dataType: 'json',
 		        maxFileSize: 5000000,
 	            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
-	            url: $.appBaseUrl + 'members/cms/images',
+	            url: fupUrl,
 	            context: $('#fileupload')[0]
 		    });
 	        $('#fileupload').addClass('fileupload-processing');
 	        $.ajax({
-	            //url: $('#fileupload').fileupload('option', 'url'),
 	            dataType: 'json',
 	            context: $('#fileupload')[0]
 	        }).always(function () {

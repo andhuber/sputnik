@@ -32,6 +32,20 @@ PRIMARY KEY(id)
 );
 
 
+DROP TABLE IF EXISTS `movie_previews`;
+CREATE TABLE `movie_previews` (
+  id int NOT NULL AUTO_INCREMENT,
+  enabled tinyint DEFAULT 0,
+  image_id int(11),
+  title varchar(150) NOT NULL,
+  lang varchar(20) NOT NULL DEFAULT '',
+  date_from varchar(50) NOT NULL DEFAULT '',
+  description varchar(300) NOT NULL DEFAULT '',
+  PRIMARY KEY(id),
+  FOREIGN KEY fk_preview_image (image_id) REFERENCES cms_image (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
 insert into pages (id,url,published,title,editable) values (1,'/program',1,'Aktuell',0);
 insert into pages (id,url,published,title,editable) values (2,'/news',1,'News',0);
 insert into pages (id,url,published,title,editable) values (3,'/program/coming-soon',1,'Demnächst',0);

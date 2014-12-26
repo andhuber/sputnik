@@ -2,6 +2,7 @@ package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use Cinema::Service::ProgramService;
+use Cinema::Service::MoviePreviewService;
 use Cinema::Utils::FormatHelper qw(reformat_week_list get_image_type);
 use utf8;
 use Image::Info qw(image_type);
@@ -11,6 +12,10 @@ use Imager;
 has programService => sub {
 	my $self = shift;
 	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
+};
+
+has moviePreviewService => sub {
+	new Cinema::Service::MoviePreviewService( dbi => shift->app->dbi );
 };
 
 
@@ -72,6 +77,41 @@ sub program_of_week_long {
 	$self->render(json => $json_data ); 
 }
 
+
+# page with all movies coming soon in the cinema
+# this page just shows an image with title and some short infos about
+# the movie
+sub view_coming_soon {
+	my $self = shift;
+	my @list = $self->moviePreviewService->list_published;
+	$self->stash( list => \@list );
+	$self->render();
+}
+
+
+sub movie_comingsoon_get {
+	my $self = shift;
+	$self->render( json => {id=>1, title=>'Der Title', date=>'Bald', 
+		lang=>'deutsch', description=>'Beschreibungs-blah-blah'})
+}
+
+sub movie_comingsoon_edit {
+	my $self = shift;
+	$self->render( json => 'ok' );
+}
+
+sub movie_comingsoon_create {
+	my $self = shift;
+	my $id = 10;
+	my $url = $self->url_for('/members/program/coming-soon/' + $id);
+	$self->render( json => { status => 'success', id => $id,
+		url => $url } );
+}
+
+sub movie_comingsoon_delete {
+	my $self = shift;
+	$self->render( json => 'ok' )
+}
 
 sub edit_movie {
 	my $self = shift;
