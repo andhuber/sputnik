@@ -22,33 +22,34 @@ ADD CONSTRAINT `page`
   ON DELETE CASCADE
   ON UPDATE CASCADE;
 
-CREATE TABLE cms_image (
-id INT AUTO_INCREMENT,
-image MEDIUMBLOB,
-mimetype VARCHAR(50),
-etag CHAR(16) DEFAULT null,
-modified_time DATETIME NULL,
-PRIMARY KEY(id)
+DROP TABLE IF EXISTS `cms_image`;
+CREATE TABLE `cms_image` (
+  id BIGINT AUTO_INCREMENT,
+  image MEDIUMBLOB,
+  mimetype VARCHAR(50),
+  etag CHAR(16) DEFAULT null,
+  modified_time DATETIME NULL,
+  PRIMARY KEY(id)
 );
 
 
 DROP TABLE IF EXISTS `movie_previews`;
 CREATE TABLE `movie_previews` (
-  id int NOT NULL AUTO_INCREMENT,
-  enabled tinyint DEFAULT 0,
-  image_id int(11),
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  enabled TINYINT NOT NULL DEFAULT 0,
+  image_id BIGINT NOT NULL DEFAULT 0,
   title varchar(150) NOT NULL,
   lang varchar(20) NOT NULL DEFAULT '',
   date_from varchar(50) NOT NULL DEFAULT '',
   description varchar(300) NOT NULL DEFAULT '',
   PRIMARY KEY(id),
-  FOREIGN KEY fk_preview_image (image_id) REFERENCES cms_image (id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  FOREIGN KEY fk_preview_image (image_id) REFERENCES cms_image (id) ON DELETE CASCADE ON UPDATE CASCADE
+);
 
 
 insert into pages (id,url,published,title,editable) values (1,'/program',1,'Aktuell',0);
 insert into pages (id,url,published,title,editable) values (2,'/news',1,'News',0);
 insert into pages (id,url,published,title,editable) values (3,'/program/coming-soon',1,'Demnächst',0);
-insert into displayorder (page_id,displayorder) values (1,1);
-insert into displayorder (page_id,displayorder) values (2,2);
-insert into displayorder (page_id,displayorder) values (3,3);
+insert into displayorder (page_id,order_main) values (1,1);
+insert into displayorder (page_id,order_main) values (2,2);
+insert into displayorder (page_id,order_main) values (3,3);
