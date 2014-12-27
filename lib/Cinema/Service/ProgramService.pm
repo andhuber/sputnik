@@ -32,13 +32,53 @@ sub list_movies {
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('movie');
 	my $result = $movie_model->select( 
-			column => $movie_model->moviesShort_column,
+			column => $movie_model->columns_movies_title,
 			where => $where,
 			append => ' group by movie.id order by movie.title asc' );
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
 		push @movieList, $row;
+	}
+	return @movieList;
+}
+
+sub list_movies_short {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @movieList;
+	
+	my $where = $self->dbi->where();
+	
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->param( $param );
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select( 
+			column => $movie_model->columns_show_list_short,
+			where => $where,
+			append => ' order by show.startTime asc' );
+			
+	# get result as an hash
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+		my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'show.movie_id'},
+				title => $row->{'movie.title'}
+		);
+		my $show = Cinema::Domain::Movies::Show->new(
+				id => $row->{'show.id'},
+				movie_id => $row->{'show.movie_id'}, 
+				startTime => $row->{'show.starttime'},
+				version => $row->{'show.version'},
+				movie => $movie
+		);
+		$show->timezone( $self->timezone );
+		push @movieList, $show;
 	}
 	return @movieList;
 }
@@ -83,7 +123,7 @@ sub list_movies_long {
 			# now load image uris for this movie
 			my $rowImg;
 			my $resImg = $movie_model->select(
-				column => $movie_model->image_column,
+				column => $movie_model->columns_image,
 				where => {'movie.id' => $movie->id } );
 			while ( $rowImg = $resImg->fetch_hash ) {
 				my $url = $rowImg->{'image.linkUrl'};
@@ -124,14 +164,14 @@ sub getMovieDetails {
 	
 	my $movie_model = $self->dbi->model('movie');
 	my $result = $movie_model->select( 
-			column => $movie_model->movieList_column,
+			column => $movie_model->columns_movie_list,
 			where => {'movie.id' => $id});
 			
 	my $movie = $result->fetch_hash_one;
 	$movie->{'images'} = [];
 			
 	my $images = $movie_model->select( 
-			column => $movie_model->image_column,
+			column => $movie_model->columns_image,
 			where => {'movie.id' => $id});
 	
 	my $row;		
@@ -240,7 +280,7 @@ sub delete_image {
 	try {
 		my $image_model = $self->dbi->model('movie_image');
 		my $result = $image_model->select(
-				column => $image_model->image_column_logo,
+				column => $image_model->columns_image_logo,
 				id => $image_id );
 		my $row = $result->fetch_hash_one;
 		
@@ -369,7 +409,7 @@ sub item_movie {
 	$result = undef;
 	if ( defined $movie ) {
 		$result = $movie_model->select(
-				column => $movie_model->image_column,
+				column => $movie_model->columns_image,
 				where => {'movie.id' => $mid } );
 		while ( $row = $result->fetch_hash ) {
 			my $url = $row->{'image.linkUrl'};
@@ -395,7 +435,7 @@ sub item_image {
 		
 	my $movie_model = $self->dbi->model('movie');
 	my $result = $movie_model->select(
-			column => $movie_model->image_column_binary,
+			column => $movie_model->columns_image_binary,
 			where => {'image.id' => $mid } );
 	
 	my %image;

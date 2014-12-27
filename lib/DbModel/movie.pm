@@ -12,17 +12,20 @@ has join => sub { [ 'left outer join image on movie.id = image.movie_id',
 	'left outer join auditorium on show.auditorium_id = auditorium.id',
 	 ] };
 
-has image_column =>  sub { [ {image => [ 'movie_id', 'isLogo', 'linkUrl', 'mimetype' ]} ]};
+has columns_image =>  sub { [ {image => [ 'movie_id', 'isLogo', 'linkUrl', 'mimetype' ]} ]};
 
-has image_column_binary =>  sub { [ {image => [ 'movie_id', 'image', 'mimetype' ]} ]};
+has columns_image_binary =>  sub { [ {image => [ 'movie_id', 'image', 'mimetype' ]} ]};
 
-has show_list_column => sub { [ {movie => [ 'id' ]},
+has columns_show_list => sub { [ {movie => [ 'id' ]},
 		{auditorium => [ 'name' ]},
 		{show => [ 'id', 'movie_id', 'starttime', 'version']} ]};
 		
-has movieList_column => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 'rating', 'durationMinutes', 
+has columns_show_list_short => sub { [ {movie => [ 'id', 'title' ]},
+		{show => [ 'id', 'movie_id', 'starttime', 'version']} ]};
+	
+has columns_movie_list => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 'rating', 'durationMinutes', 
 	'genre', 'country', 'year', 'director', 'cast' ]} ]};
 	
-has moviesShort_column => sub { [ {movie => [ 'id', 'title' ]} ]};
+has columns_movies_title => sub { [ {movie => [ 'id', 'title' ]} ]};
 
 1;

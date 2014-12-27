@@ -7,7 +7,7 @@ use DbModel -base;
 has table => 'cms_image';
 has primary_key => 'id';
 
-has image_column =>  sub { [ {cms_image => [ 'id', 'mimetype', 'image' ]} ]};
+has columns_image =>  sub { [ {cms_image => [ 'id', 'mimetype', 'image' ]} ]};
 
 
 1;

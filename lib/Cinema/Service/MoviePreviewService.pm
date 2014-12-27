@@ -16,7 +16,7 @@ sub list {
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
-		push @list, Cinema::Domain::Movies::MoviePreview->new($row); 
+		push @list, new Cinema::Domain::Movies::MoviePreview($row); 
 	}
 	return @list;
 }
@@ -27,7 +27,7 @@ sub list_published {
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
-		push @list, Cinema::Domain::Movies::MoviePreview->new($row); 
+		push @list, new Cinema::Domain::Movies::MoviePreview($row); 
 	}
 	return @list;
 }
@@ -35,13 +35,15 @@ sub list_published {
 sub get {
 	my $self = shift;
 	my $id = shift;
+	return undef unless defined $id;
+	
 	my $where = $self->dbi->where;
 	$where->clause("id=$id");
 	
-	my $result = $self->dbi->model('cms_image')->select(where => $where);
+	my $result = $self->dbi->model('movie_previews')->select(where => $where);
 	my $row = $result->fetch_hash_one;
 	if (defined $row) {
-		return new Cinema::Domain::CMSImage($row);
+		return new Cinema::Domain::Movies::MoviePreview($row);
 	}
 	return undef;
 };
@@ -49,13 +51,10 @@ sub get {
 sub insert {
 	my $self = shift;
 	my $data = shift;
-	my $type = shift;
-	
 	my $last_id;
 	
 	try {
-		$self->dbi->insert({image => $data, mimetype => $type}, 
-			table => 'cms_image');
+		$self->dbi->insert($data, table => 'movie_previews');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
 	catch ($err) {
@@ -68,29 +67,35 @@ sub delete {
 	my $self = shift;
 	my $id = shift;
 	
-	my $where = $self->dbi->where(
-	    clause => ['and', ':body{like}'],
-	    param  => {body => "%/image/$id%"}
-    );
-	my $result = $self->dbi->model('pages')->select( 
-			column => 'title',
-			where =>  $where
+	my $count = $self->dbi->delete(
+    	table => 'movie_previews',
+    	where => {id => $id},
 	);
-	my @list;
-	my $row;
-	while ($row = $result->fetch_hash) {
-		push @list, $row;
-	}
-	# check if url of image in body
-	if(scalar @list == 0) {
-		my $count = $self->dbi->delete(
-	    	table => 'cms_image',
-	    	where => {id => $id},
-		);
-		return $count;
-	}
-	return \@list;
+	return $count;
 }
+
+sub publish {
+	my $self = shift;
+	return $self->_toggle_publish_flag(shift, 1);
+}
+
+
+sub unpublish {
+	my $self = shift;
+	return $self->_toggle_publish_flag(shift, 0);
+}
+
+sub _toggle_publish_flag {
+	my $self = shift;
+	my $id = shift;
+	my $publish = shift;
+	my $count = $self->dbi->update({enabled => $publish},
+	    table => 'movie_previews',
+	    where => {id => $id},
+	);
+	return $count;
+}
+
 
 __PACKAGE__->meta->make_immutable;
 no Moose;
