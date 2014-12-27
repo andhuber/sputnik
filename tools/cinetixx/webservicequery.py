@@ -63,7 +63,8 @@ class WebserviceQuery:
 		movie["external_id"] = result._MovieId
 		aMovie = result.MovieDetails.DTORMovie[0]
 		
-		if hasattr( aMovie, 'Name' ):
+		# sometime the movie does not have the attributes, sometimes they exists but are None
+		if hasattr( aMovie, 'Name' ) and aMovie.Name:
 			movie["title"] = aMovie.Name.strip()
 		else:
 			movie["title"] = ""	
@@ -75,12 +76,12 @@ class WebserviceQuery:
 		else:
 			movie["durationMinutes"] = ""
 		
-		if hasattr( aMovie, 'Rating' ):
+		if hasattr( aMovie, 'Rating' ) and aMovie.Rating:
 			movie["rating"] = aMovie.Rating.strip()
 		else:
 			movie["rating"] = ""
 		
-		if hasattr( aMovie, 'Country' ):
+		if hasattr( aMovie, 'Country' ) and aMovie.Country:
 			movie["country"] =  aMovie.Country.strip()
 		else:
 			movie["country"] = ""
@@ -104,7 +105,7 @@ class WebserviceQuery:
 				movie["descriptionLong"]  = movie["descriptionLong"] + " " + text.Text.strip()
 
 		# movie["producer"] = ?
-		if hasattr( aMovie, 'Distributor' ):
+		if hasattr( aMovie, 'Distributor' ) and aMovie.Distributor:
 			movie["distributor"] = aMovie.Distributor.strip()
 		else:
 			movie["distributor"] = ""
