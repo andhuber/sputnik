@@ -38,3 +38,8 @@ dd.active {
 .ui-sortable-handle {
 	cursor: move;
 }
+
+/* reset link colors for admin area */
+#preview-list a {
+	color: #0078A0;
+}

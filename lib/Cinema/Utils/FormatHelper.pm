@@ -55,8 +55,8 @@ sub reformat_week_list {
 				# start a new day, save the last to our result set
 				push @reslist, $a_day;
 				$a_day = {};
-				$a_day->{'day'} =
-				  $show->datetime->day_name . " " . $show->get_day;
+				$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
+				$a_day->{'date'} = $show->get_day;
 				$a_day->{'movies'} = [];
 				$cur_day = $show->datetime->day_name;
 			}

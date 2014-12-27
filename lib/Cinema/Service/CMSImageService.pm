@@ -13,6 +13,8 @@ has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 sub get {
 	my $self = shift;
 	my $id = shift;
+	return undef unless defined $id;
+	
 	my $where = $self->dbi->where;
 	$where->clause("id=$id");
 	
@@ -82,6 +84,5 @@ sub delete {
 }
 
 __PACKAGE__->meta->make_immutable;
-no Moose;
 
 1;
