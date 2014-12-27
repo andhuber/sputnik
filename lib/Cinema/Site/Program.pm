@@ -14,7 +14,7 @@ has programService => sub {
 	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
 };
 
-has moviePreviewService => sub {
+has previewService => sub {
 	new Cinema::Service::MoviePreviewService( dbi => shift->app->dbi );
 };
 
@@ -47,8 +47,7 @@ sub showMovies {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
-	$self->app->log->debug(
-		'show movies from ' . $date_now );
+	$self->app->log->debug('show movies from ' . $date_now );
 
 	my @movieList =
 	  $self->programService->list_movies( $date_now );
@@ -77,13 +76,44 @@ sub program_of_week_long {
 	$self->render(json => $json_data ); 
 }
 
+sub program_of_week_short {
+	my $self = shift;
+	my $days = $self->param('days');
+	# days can be undef - ok for method call
+	my ($date_now, $date_end) = $self->_get_dates_of_current_week($days);
+	$self->app->log->debug(
+		'show short movie list from ' . $date_now . ' to ' . $date_end );
+
+	my @movieList = $self->programService->list_movies_short( 
+			$date_now->truncate( to => 'day' ),
+			$date_end->truncate( to => 'day' ) );
+	my @reslist = reformat_week_list(@movieList);
+
+	$self->render(json => {title => "program of week - sputnik", list => \@reslist} ); 
+}
+
 
 # page with all movies coming soon in the cinema
 # this page just shows an image with title and some short infos about
 # the movie
 sub view_coming_soon {
 	my $self = shift;
-	my @list = $self->moviePreviewService->list_published;
+	my @list = $self->previewService->list_published;
+	for my $p (@list) {
+		$self->_add_preview_image_urls($p);
+	}
+	$self->stash( list => \@list );
+	$self->render();
+}
+
+
+# page to list all coming movies for editing
+sub movie_comingsoon_list {
+	my $self = shift;
+	my @list = $self->previewService->list;
+	for my $p (@list) {
+		$self->_add_preview_image_urls($p);
+	}
 	$self->stash( list => \@list );
 	$self->render();
 }
@@ -91,26 +121,67 @@ sub view_coming_soon {
 
 sub movie_comingsoon_get {
 	my $self = shift;
-	$self->render( json => {id=>1, title=>'Der Title', date=>'Bald', 
-		lang=>'deutsch', description=>'Beschreibungs-blah-blah'})
+	my $id = $self->param('id');
+	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
+	
+	my $preview = $self->previewService->get($id);
+	if (defined $preview) {
+		$self->_add_preview_image_urls($preview);
+		$self->render(json => $preview);
+	}
+	else {
+		$self->render(json => {text=>'not found'}, status => 404);
+	}
 }
 
 sub movie_comingsoon_edit {
 	my $self = shift;
-	$self->render( json => 'ok' );
+	my $id = shift;
+	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
+	
+	my $count = $self->previewService->delete($id);
+	$self->render( json => {text=>'ok'} );
 }
 
 sub movie_comingsoon_create {
 	my $self = shift;
 	my $id = 10;
 	my $url = $self->url_for('/members/program/coming-soon/' + $id);
-	$self->render( json => { status => 'success', id => $id,
+	$self->render( json => {text=>'success', id => $id,
 		url => $url } );
 }
 
 sub movie_comingsoon_delete {
 	my $self = shift;
-	$self->render( json => 'ok' )
+	my $id = shift;
+	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
+	
+	my $count = $self->previewService->delete($id);
+	$self->render( json => {text=>'ok'} )
+}
+
+
+sub movie_comingsoon_publish {
+	my $self = shift;
+	my $id = $self->param('id');
+	my $doPublish = 0;
+    if ( defined $self->param('publish') ) {
+    	$doPublish = 1 if ( lc($self->param('publish')) == 1 );
+    }
+    else {
+		my $jsondata = $self->req->json;
+		$doPublish = $jsondata-> {'publish'};
+    }
+  
+	if($doPublish == 1) {
+  		$self->app->log->info("publishing entry with id " . $id);
+  		$self->previewService->publish($id);
+	} else {
+		$self->app->log->info("unpublishing entry with id " . $id);
+		$self->previewService->unpublish($id);
+	}
+  
+	$self->render(json => {text=>'ok'});
 }
 
 sub edit_movie {
@@ -129,7 +200,7 @@ sub save_movie {
 
 	my $jsondata = $self->req->json;
 	$self->programService->updateMovieDetails( $id, $jsondata );
-	$self->render( json => 'ok' );
+	$self->render( json => {text=>'ok'} );
 }
 
 sub save_image {
@@ -138,7 +209,7 @@ sub save_image {
 	
 	my $jsondata = $self->req->json;
 	$self->programService->save_image($id, $jsondata->{'url'});
-	$self->render(json => 'ok');
+	$self->render(json => {text=>'ok'});
 }
 
 sub upload_image {
@@ -158,7 +229,7 @@ sub upload_image {
 	if ( ! defined $file ) {
 		$upload->{'asset'}->{'cleanup'} = 1;
 		my $file_disc = $upload->{'asset'}->{'path'};
-		$self->render( json => "upload error", status => 500) unless ( defined $file_disc );
+		$self->render( json => {text=>"upload error"}, status => 500) unless ( defined $file_disc );
 		
 		# now read into our $file var
 		open IMAGE, "<", $file_disc;
@@ -183,7 +254,7 @@ sub upload_image {
 	}	
 	
 	if ( ! defined $type ) {
-		$self->render(text => 'unsupported image type', status => 406);
+		$self->render(json => {text=>'unsupported image type'}, status => 406);
 		return;
 	}
 	
@@ -202,7 +273,7 @@ sub upload_image {
 			]});
 	}
 	else {
-		$self->render(json => 'error', status => 400);
+		$self->render(json => {text=>'error'}, status => 400);
 	}
 }
 
@@ -211,7 +282,7 @@ sub delete_image {
 	my $id = $self->param('id');
 	
 	$self->programService->delete_image($id);
-	$self->render(json => 'ok');
+	$self->render(json => {text=>'ok'});
 }
 
 sub view_show {
@@ -336,16 +407,20 @@ sub preview_details {
 
 sub _get_dates_of_current_week {
 	my $self = shift;
+	my $numDays = shift;
 	my $date_now = DateTime->today();
 	my $date_end = DateTime->today();
 
-	if ( $self->app->config->{'program'}->{'use_fixed_week_day'} ) {
+	if ( defined $numDays ) {
+		$date_end->add( days => $numDays );
+	}
+	elsif ( $self->app->config->{'program'}->{'use_fixed_week_day'} ) {
 		# program from now to next thursday -> use friday because end is exclusive
 		my $desired_day = $self->app->config->{'program'}->{'fix_week_day_number'} + 1;
 		
 		if ( $date_end->day_of_week < $desired_day ) {
 			# show next week too if max 2 days left
-			my $numDays = 5 - $date_end->day_of_week;
+			$numDays = 5 - $date_end->day_of_week;
 			$numDays += 7 if ( $numDays <= 2 );
 			$date_end->add( days => ($numDays) );
 		}
@@ -359,8 +434,20 @@ sub _get_dates_of_current_week {
 		$date_end->add( days => 7 );
 	}
 	
-	return ($date_now, $date_end)
+	return ($date_now, $date_end->truncate( to => 'day'))
+}
+
+
+sub _add_preview_image_urls {
+	my $self    = shift;
+	my $preview = shift;
+
+	if ( $preview->image_id > 0 ) {
+		$preview->image_url(  $self->url_for('/image/' . $preview->image_id)->to_string );
+		$preview->image_thumb( $self->url_for('/thumb/' . $preview->image_id)->to_string );
+	}
 }
 
 
 1;
+

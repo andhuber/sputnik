@@ -1,0 +1,49 @@
+<!-- main content right date list -->
+<script>
+function loadProgram() {
+	var mainDiv = $('#mcr-movielist');
+	var url = $.appBaseUrl + 'program/short?days=4';
+	$.ajax({
+		url: url, 
+		method: 'GET',
+		dataType: 'json'
+		}).success(function(data) {
+			var dl = $('<dl class="tabs mcr-movielist" data-tab>');
+			var content = $(document.createElement('div')).addClass("tabs-content");
+			
+			for ( var i = 0; i < data['list'].length; ++i ) {
+				var day = data['list'][i];
+				var dateStr = day['date'];
+				dateStr = dateStr.substr(0, dateStr.lastIndexOf('.') + 1);
+				var contentData = $(document.createElement('div')).addClass('content').attr('id','panel' + i);
+				var ddData = $('<dd class="mcr-movielist-header"><a href="#panel' + i + '">'
+						+ dateStr + '</a></dd>');
+				if ( i == 0 ) {
+					contentData.addClass('active');
+					ddData.addClass('active');
+				}
+				var table = $(document.createElement('table')).addClass("mcr-movielist");
+				for ( var k = 0; k < day['movies'].length; ++k ) {
+					var movie = day['movies'][k];
+					table.append( '<tr><td>' + movie['start_time'] + '</td><td>' + movie['title'] + '</td></tr>');
+				}
+				contentData.append(table);
+				content.append(contentData);
+				dl.append(ddData);
+			}
+			
+			mainDiv.append(dl);
+			mainDiv.append(content);
+			$(document).foundation();
+			
+		}).fail(function(jqXHR) {
+			console.log('function loadProgram, error callback');
+			mainDiv.append('<span>Leider aktuell keine Programminformationen verfügbar.</span>');
+		});
+}
+
+$( document ).ready(function() {
+	loadProgram();
+});
+
+</script>

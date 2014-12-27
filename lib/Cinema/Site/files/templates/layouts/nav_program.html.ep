@@ -1,6 +1,6 @@
 <!-- main content right date list -->
 <dl class="mcr-movielist tabs" data-tab>
-  <dd class="active mcr-movielist-header" id="nav-panel1"><a href="#panel1">15.11.</a></dd>
+  <dd class="active mcr-movielist-header"><a href="#panel1">15.11.</a></dd>
   <dd class="mcr-movielist-header"><a href="#panel2">16.11.</a></dd>
   <dd class="mcr-movielist-header"><a href="#panel3">17.11.</a></dd>
   <dd class="mcr-movielist-header"><a href="#panel4">18.11.</a></dd>
@@ -31,7 +31,7 @@
 		</tr>  	
   	</table>
   </div>
-  <div class="content active" id="panel2">
+  <div class="content" id="panel2">
   	<table class="mcr-movielist">
   		<tr>
 		<td>20:30</td>
@@ -55,7 +55,7 @@
   		</tr>
   	</table>
   </div>
-  <div class="content active" id="panel3">
+  <div class="content" id="panel3">
   	<table class="mcr-movielist">
   		<tr>
 		<td>19:30</td>
@@ -79,7 +79,7 @@
   		</tr>
   	</table>
   </div>
-  <div class="content active" id="panel4">
+  <div class="content" id="panel4">
   	<table class="mcr-movielist">
   		<tr>
 		<td>15:30</td>

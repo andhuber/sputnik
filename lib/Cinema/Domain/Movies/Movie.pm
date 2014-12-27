@@ -1,6 +1,7 @@
 package Cinema::Domain::Movies::Movie;
 
 use Moose; #does use strict; use warnings; for you
+use namespace::autoclean;
 use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
@@ -95,14 +96,23 @@ sub TO_JSON {
 
 sub TO_JSON_SHORTLIST {
 	my $self = shift;	
-	return {title => $self->title,
-		director => $self->director,
-		cast => $self->cast,
-		country => $self->country,
-		year => $self->year
-	};
+	my $data = { title => $self->title };
+	if ( $self->director ) {
+		$self->{director} = $self->director;
+	}
+	if ( $self->cast ) {
+		$self->{cast} = $self->cast;
+	}
+	if ( $self->country ) {
+		$self->{country} = $self->country;
+	}
+	if ( $self->year ) {
+		$self->{year} = $self->year;
+	}
+	return $data;
 }
 
-no Moose;
+
 __PACKAGE__->meta->make_immutable;
+
 1;

@@ -48,16 +48,31 @@ function hidePreviewEdit() {
 }
 
 function publishEntry(id) {
+	var doPublish = 1;
 	var pubIcon = $('#ad' + id.toString() + ' i')[0];
-	var linkTitle = $('#ad' + id.toString() + ' a')[0];
 	if ( pubIcon.getAttribute('class') === 'fi-check') {
-		pubIcon.setAttribute('class', 'fi-x-circle');
-		linkTitle.setAttribute('title', 'Versteckt');
+		doPublish = 0;
 	}
-	else {
-		pubIcon.setAttribute('class', 'fi-check');
-		linkTitle.setAttribute('title', 'Veröffentlicht');
-	}
+	var url = $.appBaseUrl + 'members/program/coming-soon/' + id.toString() + '/publish/' + doPublish;
+	$.ajax({
+		url: url, 
+		method: 'PUT',
+		dataType: 'json'
+		}).success(function(data) {
+			var linkTitle = $('#ad' + id.toString() + ' a')[0];
+			if ( doPublish === 0 ) {
+				pubIcon.setAttribute('class', 'fi-x-circle');
+				linkTitle.setAttribute('title', 'Versteckt');
+			}
+			else {
+				pubIcon.setAttribute('class', 'fi-check');
+				linkTitle.setAttribute('title', 'Veröffentlicht');
+			}
+		}).fail(function(jqXHR) {
+			console.log('function publish, error callback');
+			alert("Fehler beim Ändern der Sichtbarkeit des Eintrages \n"
+					+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+		});
 }
 
 function clearPreview() {
@@ -181,45 +196,24 @@ function editEntry(id) {
 <h2>Liste der aktuellen Filmpreviews</h2>
 
 <div id="preview-list">
-	<div id="ad398">
-	<a href="#" onclick="publishEntry(398);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
-	5 ZIMMER KÜCHE SARG <i class="fi-calendar glyph-list-right"></i> demnächst
-	<a href="#" onclick="editEntry(398);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(398);" class="glyph-list-right"><i class="fi-trash"></i></a>
+	% for my $p (@$list) {
+	<div id="ad<%== $p->id %>">
+	%   if ( $p->enabled ) {
+	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	%   } else {
+	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	%   }
+	<%== $p->title %> <i class="fi-calendar glyph-list-right"> <%== $p->date_from %> </i> 
+	<a href="#" onclick="editEntry(<%== $p->id %>);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="#" onclick="deleteEntry(<%== $p->id %>);" class="glyph-list-right"><i class="fi-trash"></i></a>
 	
-	<div id="edit398"></div>
+	<div id="edit<%== $p->id %>"></div>
 	<br/>
 	</div>
-	<div id="ad399">
-	<a href="#" onclick="publishEntry(399);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
-	7 ZIMMER KÜCHE SARG <i class="fi-arrow-right glyph-list-right"></i> ab 7.1
-	<a href="#" onclick="editEntry(399);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(399);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit399"></div>
-	<br/>
-	</div>
-	<div id="ad466">
-	<a href="#" onclick="publishEntry(466);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
-	ANINA  <i class="fi-clock glyph-list-right"> bald </i>
-	<a href="#" onclick="editEntry(466);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(466);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit466"></div>
-	<br/>
-	</div>
-	<div id="ad434">
-	<a href="#" onclick="publishEntry(434);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
-	BLUE RUIN  <i class="fi-play-video glyph-list-right"> irgendwann ... doch ... ja </i>
-	<a href="#" onclick="editEntry(434);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(434);" class="glyph-list-right"><i class="fi-trash"></i></a>
-	
-	<div id="edit434"></div>
-	<br/>
-	</div>
+	% }
 </div>
 
-<div id="editor" class="hidden">
+<div id="editor" style="display: none;">
 	<div class="row">
 		<div class="medium-12 columns">
 		<label> Title <input id="e-title" type="text" name="title" placeholder="Filmtitel"/> </label>

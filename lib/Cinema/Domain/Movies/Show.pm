@@ -1,6 +1,7 @@
 package Cinema::Domain::Movies::Show;
 
 use Moose; #does use strict; use warnings; for you
+use namespace::autoclean;
 use Mojo::JSON qw(decode_json);
 use Mojo::ByteStream 'b';
 use Encode;
@@ -53,12 +54,14 @@ sub get_date_short {
 
 sub TO_JSON {
 	my $self = shift;	
-	my $data = {day => $self->get_day, 
+	my %data = (day => $self->get_day, 
 		start_time => $self->get_time,
-		movie_id=> $self->movie_id, 
-		kino => $self->kino,
-		movie => $self->movie->TO_JSON_SHORTLIST};
-	return $data;
+		movie_id=> $self->movie_id);
+	if ( $self->kino ) {
+		$data{kino} = $self->kino;
+	}
+	%data = ( %data, %{$self->movie->TO_JSON_SHORTLIST} );
+	return \%data;
 }
 
 sub TO_JSON_LONG {
@@ -72,8 +75,6 @@ sub TO_JSON_LONG {
 }
 
 
-
-no Moose;
 __PACKAGE__->meta->make_immutable;
 
 1;

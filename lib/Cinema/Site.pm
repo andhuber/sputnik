@@ -205,7 +205,7 @@ sub startup {
 	$auth_bridge->get('/program/coming-soon/:id')->to('program#movie_comingsoon_get');
 	$auth_bridge->put('/program/coming-soon/:id')->to('program#movie_comingsoon_edit');
 	$auth_bridge->delete('/program/coming-soon/:id')->to('program#movie_comingsoon_delete');
-	$auth_bridge->get('/program/coming-soon/:id/publish/:publish')->to('program#movie_comingsoon_publish');
+	$auth_bridge->put('/program/coming-soon/:id/publish/:publish')->to('program#movie_comingsoon_publish');
 	
 	# program - view
 	#   for admins: list-all / edit / create / delete n stuff
@@ -213,6 +213,7 @@ sub startup {
 	$r->get('/program/show/:id')->to('program#view_show');
 	$r->get('/program/movie/:id')->to('program#view_movie');
 	$r->get('/program/long')->to('program#program_of_week_long');
+	$r->get('/program/short')->to('program#program_of_week_short');
 	$r->get('/program/coming-soon')->to('program#view_coming_soon');
 
 	$r->get('/error-403')->to('error-403')
