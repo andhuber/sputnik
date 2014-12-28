@@ -162,10 +162,10 @@ sub startup {
 	$r->get('/news')->to('news#view_published');
 
 	# setup all news route with auth for RESTful service
-	$auth_bridge->get('/news')->to('news#edit');
-	$auth_bridge->get('/news/:id')->to('news#get_item');
-	$auth_bridge->post('/news/:id')->to('news#edit_item');
-	$auth_bridge->delete('/news/:id')->to('news#delete_item');
+	$auth_bridge->get('/news')->to('news#list_shortened');
+	$auth_bridge->get('/news/:id')->to('news#get');
+	$auth_bridge->post('/news/:id')->to('news#edit');
+	$auth_bridge->delete('/news/:id')->to('news#delete');
 	$auth_bridge->post('/news')->to('news#create');
 	$auth_bridge->get('/news/:id/publish/:publish')->to('news#publish');
 
@@ -195,7 +195,7 @@ sub startup {
 	$auth_bridge->delete('/cms/images/:id')->to('pages#delete');
 
 	# movie edits  
-	$auth_bridge->get('/movies')->to('program#showMovies');
+	$auth_bridge->get('/movies')->to('program#list_movies');
 	$auth_bridge->get('/movies/:id')->to('program#edit_movie');
 	$auth_bridge->post('/movies/:id')->to('program#save_movie');
 	$auth_bridge->post('/movies/images/:id')->to('program#save_image');
@@ -205,16 +205,17 @@ sub startup {
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 
 	# movie preview edit
-	$auth_bridge->get('/program/coming-soon')->to('program#movie_comingsoon_list');
-	$auth_bridge->post('/program/coming-soon')->to('program#movie_comingsoon_create');
-	$auth_bridge->get('/program/coming-soon/:id')->to('program#movie_comingsoon_get');
-	$auth_bridge->put('/program/coming-soon/:id')->to('program#movie_comingsoon_edit');
-	$auth_bridge->delete('/program/coming-soon/:id')->to('program#movie_comingsoon_delete');
-	$auth_bridge->put('/program/coming-soon/:id/publish/:publish')->to('program#movie_comingsoon_publish');
+	$auth_bridge->get('/program/coming-soon')->to('program#list_movie_comingsoon');
+	$auth_bridge->post('/program/coming-soon')->to('program#create_movie_comingsoon');
+	$auth_bridge->get('/program/coming-soon/:id')->to('program#get_movie_comingsoon');
+	$auth_bridge->put('/program/coming-soon/:id')->to('program#edit_movie_comingsoon');
+	$auth_bridge->delete('/program/coming-soon/:id')->to('program#delete_movie_comingsoon');
+	$auth_bridge->put('/program/coming-soon/:id/publish/:publish')->to('program#publish_movie_comingsoon');
 	
 	# program - view
 	#   for admins: list-all / edit / create / delete n stuff
-	$r->get('/program')->to('program#viewCurrentWeek');
+	$r->get('/program')->to('program#view_current_week');
+	$r->get('/program/movies')->to('program#view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');
 	$r->get('/program/movie/:id')->to('program#view_movie');
 	$r->get('/program/long')->to('program#program_of_week_long');

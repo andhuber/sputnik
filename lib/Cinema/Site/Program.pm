@@ -19,7 +19,7 @@ has previewService => sub {
 };
 
 
-sub viewCurrentWeek {
+sub view_current_week {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
@@ -28,9 +28,9 @@ sub viewCurrentWeek {
 	my @showlist = $self->programService->list( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
 	
-	# Render template "program/viewCurrentWeek.html.ep" with message
-	# program/viewCurrentWeek.rss.ep
-	# using program/viewCurrentWeek.json.ep does not work - encoding to utf-8 gets
+	# Render template "program/view_current_week.html.ep" with message
+	# program/view_current_week.rss.ep
+	# using program/view_current_week.json.ep does not work - encoding to utf-8 gets
 	# screwed up - must use render(json=>..)
 	if ( $self->stash->{'format'} && $self->stash->{'format'} eq 'json' ) {
 		$self->render( json => {title => "program of week - sputnik",
@@ -43,7 +43,7 @@ sub viewCurrentWeek {
   	}
 }
 
-sub showMovies {
+sub list_movies {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
@@ -108,7 +108,7 @@ sub view_coming_soon {
 
 
 # page to list all coming movies for editing
-sub movie_comingsoon_list {
+sub list_movie_comingsoon {
 	my $self = shift;
 	my @list = $self->previewService->list;
 	for my $p (@list) {
@@ -119,7 +119,7 @@ sub movie_comingsoon_list {
 }
 
 
-sub movie_comingsoon_get {
+sub get_movie_comingsoon {
 	my $self = shift;
 	my $id = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
@@ -134,7 +134,7 @@ sub movie_comingsoon_get {
 	}
 }
 
-sub movie_comingsoon_edit {
+sub edit_movie_comingsoon {
 	my $self = shift;
 	my $id = shift;
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
@@ -143,7 +143,7 @@ sub movie_comingsoon_edit {
 	$self->render( json => {text=>'ok'} );
 }
 
-sub movie_comingsoon_create {
+sub create_movie_comingsoon {
 	my $self = shift;
 	my $id = 10;
 	my $url = $self->url_for('/members/program/coming-soon/' + $id);
@@ -151,7 +151,7 @@ sub movie_comingsoon_create {
 		url => $url } );
 }
 
-sub movie_comingsoon_delete {
+sub delete_movie_comingsoon {
 	my $self = shift;
 	my $id = shift;
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
@@ -161,7 +161,7 @@ sub movie_comingsoon_delete {
 }
 
 
-sub movie_comingsoon_publish {
+sub publish_movie_comingsoon {
 	my $self = shift;
 	my $id = $self->param('id');
 	my $doPublish = 0;

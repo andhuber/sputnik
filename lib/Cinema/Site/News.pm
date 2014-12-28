@@ -35,20 +35,19 @@ sub view_published {
 }
 
 
-sub list {
+sub list_json {
 	my $self = shift;
-	my @newsList = $self->newsService->list();
 	$self->app->log->debug("news list called");
+	my @newsList = $self->newsService->list();
 	
 	$self->render( json => {title => "latest news - sputnik",
 							list => \@newsList} );
 }
 
 
-sub edit {
+sub list_shortened {
 	my $self = shift;
 	$self->app->log->info('edit news called - listing all news');
-	
 	my @newsList = $self->newsService->list();
 	
 	# iterate over list and shorten entries
@@ -72,7 +71,7 @@ sub edit {
 }
 
 # render json data
-sub get_item {
+sub get {
 	my $self = shift;
 	my $id = $self->param('id');
 	$self->render(text => "item not found", status => 404) unless defined ($id);
@@ -85,7 +84,7 @@ sub get_item {
 }
 
 
-sub edit_item {
+sub edit {
 	my $self = shift;
 	my $id = $self->param('id');
 	$self->render(text => "item not found", status => 404) unless defined ($id);
@@ -140,7 +139,7 @@ sub create {
 }
 
 
-sub delete_item {
+sub delete {
 	my $self = shift;
 	my $id = $self->param('id');
   
