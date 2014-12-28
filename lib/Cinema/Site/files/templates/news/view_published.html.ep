@@ -1,6 +1,6 @@
 % layout 'default';
 % title 'News';
-%== stylesheet url_for('/css/webicons.css')
+%== stylesheet url_for('/css/foundation-icons.css')
 
 <h3>Die letzten neuesten und aktuellsten News wo gibt!</h3>
 
@@ -18,5 +18,4 @@
 % }
 </div>
 
-<br/><hr/>Die aktuellen News als RSS Feed 
-<a class="webicon rss small" href="<%== url_for('/news.rss') %>">RSS</a>
+<br/><hr/>Die aktuellen News als <a href="<%== url_for('/news.rss') %>"> RSS Feed <i class="fi-rss"></i></a>

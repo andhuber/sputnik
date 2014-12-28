@@ -1,6 +1,6 @@
 % layout 'default';
 % title 'Wochenprogramm';
-%== stylesheet url_for('/css/webicons.css')
+%== stylesheet url_for('/css/foundation-icons.css')
 
 <div class="row"><div class="column-12"><h2>Das Programm dieser Woche</h2></div></div>
 
@@ -8,6 +8,6 @@
 <%= include 'program/part_movie_list' %>
 </div>
 
-<div class="row"><div class="column-12"><br/>Das aktuelle Programm als RSS Feed 
-<a class="webicon rss small" href="<%== url_for('/program.rss') %>">RSS</a>
+<div class="row"><div class="column-12"><br/>Das aktuelle Programm als 
+<a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
 </div></div>
