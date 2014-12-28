@@ -13,6 +13,7 @@ use Cinema::Utils::ConfigHelper;
 use Cinema::Service::UserService;
 use Cinema::Service::PagesService;
 use Cinema::Service::CMSImageService;
+use Cinema::Service::ProgramService;
 use strict;
 use warnings;
 use utf8;
