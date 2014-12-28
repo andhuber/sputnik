@@ -8,6 +8,8 @@
 		"options":	{ "mysql_enable_utf8": 1 }
 	},
 	
+	"secrets": [ "sdDRg5454ER45tbV34cv3iya34ff43li34" ],
+	
 	"thumbs": {
 		"image_max_width": 200,
 		"image_max_heigth": 200
@@ -16,6 +18,7 @@
 	"program": {
 		"use_fixed_week_day": 1,
 		"fix_week_day_number": 4,
+		"nav_program_days": 4,
 		"edit_preview_days": 12,
 		"image_cache_max_age": 86400,
 		"tickets_in_movie_detail": 1

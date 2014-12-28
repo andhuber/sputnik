@@ -55,6 +55,10 @@ has cmsImageService => sub {
 	new Cinema::Service::CMSImageService( dbi => shift->dbi );	
 };
 
+has programService => sub {
+	new Cinema::Service::ProgramService( dbi => shift->dbi );
+};
+
 
 # This method will run once at server start
 sub startup {

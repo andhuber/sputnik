@@ -1,106 +1,30 @@
+% my $numDays = $self->app->config->{'program'}->{'nav_program_days'} || 4;
+% my @movies = $self->app->programService->list_movies_short( 
+%		DateTime->now()->truncate( to => 'day' ), 
+%		DateTime->now()->add( days => $numDays )->truncate( to => 'day' ));
+% my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
+
 <!-- main content right date list -->
 <dl class="mcr-movielist tabs" data-tab>
-  <dd class="active mcr-movielist-header"><a href="#panel1">15.11.</a></dd>
-  <dd class="mcr-movielist-header"><a href="#panel2">16.11.</a></dd>
-  <dd class="mcr-movielist-header"><a href="#panel3">17.11.</a></dd>
-  <dd class="mcr-movielist-header"><a href="#panel4">18.11.</a></dd>
+% for (my $i = 0; $i < scalar @reslist; $i++) {
+%   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
+  <dd class="mcr-movielist-header <%== 'active' if ($i == 0) %>">
+  <a href="#panel<%== $i %>"><%== $reslist[$i]->{'movies'}->[0]->get_date_short %></a></dd>
+%   }
+% }
 </dl>
 <!-- main content right timetable -->
 <div class="tabs-content">
-  <div class="content active" id="panel1">
-  	<table class="mcr-movielist">
-  		<tr>
-		<td>21:30</td>
-		<td>Gone Girl</td>  	
-  		</tr>
-  		<tr>
-		<td>21:30</td>
-		<td>BOYHOOD (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>21:30</td>
-		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>21:30</td>
-		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>21:30</td>
-		<td>SEARCHING FOR SUGAR MAN (OmU)</td>
-		</tr>  	
-  	</table>
-  </div>
-  <div class="content" id="panel2">
-  	<table class="mcr-movielist">
-  		<tr>
-		<td>20:30</td>
-		<td>Gone Girl</td>  	
-  		</tr>
-  		<tr>
-		<td>20:30</td>
-		<td>BOYHOOD (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>20:30</td>
-		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>20:30</td>
-		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>20:30</td>
-		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
-  		</tr>
-  	</table>
-  </div>
-  <div class="content" id="panel3">
-  	<table class="mcr-movielist">
-  		<tr>
-		<td>19:30</td>
-		<td>Gone Girl</td>  	
-  		</tr>
-  		<tr>
-		<td>19:30</td>
-		<td>BOYHOOD (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>19:30</td>
-		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>19:30</td>
-		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>19:30</td>
-		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
-  		</tr>
-  	</table>
-  </div>
-  <div class="content" id="panel4">
-  	<table class="mcr-movielist">
-  		<tr>
-		<td>15:30</td>
-		<td>Gone Girl</td>  	
-  		</tr>
-  		<tr>
-		<td>16:30</td>
-		<td>BOYHOOD (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>15:30</td>
-		<td>GONE GIRL - DAS PERFEKTE OPFER (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>16:30</td>
-		<td>THOU WAST MILD AND LOVELY (OmU)</td>  	
-  		</tr>
-  		<tr>
-		<td>16:30</td>
-		<td>SEARCHING FOR SUGAR MAN (OmU)</td>  	
-  		</tr>
+% for (my $i = 0; $i < scalar @reslist; $i++) {
+  <div class="content <%== 'active' if ($i == 0) %>" id="panel<%== $i %>">
+	<table class="mcr-movielist">
+%   for my $show (@{$reslist[$i]->{'movies'}}) {
+		<tr><td><%== $show->get_time %></td><td>
+		%= $show->movie->title
+		%= '(' . $show->version . ')' unless ($show->version eq 'D')
+		</td></tr>
+%   }
 	</table>
   </div>
+% }
 </div>

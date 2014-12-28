@@ -1,8 +1,9 @@
+% my $numDays = $self->app->config->{'program'}->{'nav_program_days'} || 4;
 <!-- main content right date list -->
 <script>
 function loadProgram() {
 	var mainDiv = $('#mcr-movielist');
-	var url = $.appBaseUrl + 'program/short?days=4';
+	var url = $.appBaseUrl + 'program/short?days=<%== $numDays %>';
 	$.ajax({
 		url: url, 
 		method: 'GET',
@@ -25,7 +26,12 @@ function loadProgram() {
 				var table = $(document.createElement('table')).addClass("mcr-movielist");
 				for ( var k = 0; k < day['movies'].length; ++k ) {
 					var movie = day['movies'][k];
-					table.append( '<tr><td>' + movie['start_time'] + '</td><td>' + movie['title'] + '</td></tr>');
+					var r = '<tr><td>' + movie['start_time'] + '</td><td>' + movie['title'];
+					if ( movie['version'].length > 0 && movie['version'] != 'D' ) {
+						r+= ' (' + movie['version'] + ')'; 
+					}
+					r += '</td></tr>';
+					table.append( r );
 				}
 				contentData.append(table);
 				content.append(contentData);

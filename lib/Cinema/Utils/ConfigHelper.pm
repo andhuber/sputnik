@@ -24,12 +24,19 @@ sub get_default_config() {
 		},
 		program => { 
 			use_fixed_week_day => 1, 
-			fix_week_day_number => 4, 
+			fix_week_day_number => 4,
+			nav_program_days => 4, 
 			edit_preview_days => 12,
+			image_cache_max_age => 86400,
 			tickets_in_movie_detail => 1 
 		},
 		news => { max_published => 10 },
-		tickets => { shopUrl => 'https://www.kinoheld.de//Kino-Berlin/Sputnik Kino/?showId={showId}' }
+		cms => { 
+			image_cache_max_age => 86400, 
+			page_start => '/', 
+			page_impressum => '/contact'
+		},
+		tickets => { shopUrl => 'https://www.kinoheld.de/Kino-Berlin/Sputnik Kino/?showId={showId}' }
 	}
 }
 

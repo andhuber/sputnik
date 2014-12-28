@@ -60,6 +60,9 @@ sub TO_JSON {
 	if ( $self->kino ) {
 		$data{kino} = $self->kino;
 	}
+	if ( $self->version ) {
+		$data{version} = $self->version;
+	}
 	%data = ( %data, %{$self->movie->TO_JSON_SHORTLIST} );
 	return \%data;
 }
