@@ -50,6 +50,9 @@ CREATE TABLE `movie_previews` (
 insert into pages (id,url,published,title,editable) values (1,'/program',1,'Aktuell',0);
 insert into pages (id,url,published,title,editable) values (2,'/news',1,'News',0);
 insert into pages (id,url,published,title,editable) values (3,'/program/coming-soon',1,'Demnächst',0);
-insert into displayorder (page_id,order_main) values (1,1);
+insert into pages (id,url,published,title,editable) values (4,'/program/movies',1,'Filme',0);
+-- insert into displayorder (page_id,order_main) values (1,1);
 insert into displayorder (page_id,order_main) values (2,2);
 insert into displayorder (page_id,order_main) values (3,3);
+insert into displayorder (page_id,order_main) values (4,1);
+

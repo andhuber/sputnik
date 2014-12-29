@@ -22,7 +22,7 @@ has producer  => ( is => 'rw', isa => 'Maybe[Str]' );
 has distributor  => ( is => 'rw', isa => 'Maybe[Str]' );
 has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
-
+has language => ( is => 'rw', isa => 'Maybe[Str]' );
 
 # the parameter is an hash-ref from database select where the keys are 'table.column'
 # due to "select .. join ..." queries

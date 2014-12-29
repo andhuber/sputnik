@@ -119,27 +119,8 @@ sub list_movies_long {
 				title => $row->{'movie.title'},
 			);
 			$movie->set_database_hash( $row );
-			
-			# now load image uris for this movie
-			my $rowImg;
-			my $resImg = $movie_model->select(
-				column => $movie_model->columns_image,
-				where => {'movie.id' => $movie->id } );
-			while ( $rowImg = $resImg->fetch_hash ) {
-				my $url = $rowImg->{'image.linkUrl'};
-				my $mime = $rowImg->{'image.mimetype'};
-				my $logo = $rowImg->{'image.isLogo'};
-			
-				if ( defined $url && length($url) > 0 ) {
-					if ( $logo ) {
-						$movie->logo_url( $url );
-					}
-					else {
-						push $movie->image_url, $url;
-					}
-				}
-			}
-			
+			$self->_load_images_for_movie($movie);			
+
 			# and store in cache
 			$movie_cache{$row->{'show.movie_id'}} = $movie;
 		}
@@ -156,6 +137,45 @@ sub list_movies_long {
 		push @showList, $show;
 	}
 	return @showList;
+}
+
+sub list_distinct_movies_long {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @movieList;
+	
+	my $where = $self->dbi->where();
+	# the // operator test if left-hand side is defined, otherwise returns right-hand side
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->param( $param );	
+	
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $movie_model->select( 
+			column => $movie_model->columns_distinct_movie_list,
+			where => $where,
+			append => ' group by movie.id, show.version order by movie.title asc' );
+	
+	# get result as an hash
+	# save all movies in an local hash to not load them multiple times
+	# (especially the images)
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+			my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'show.movie_id'},
+				title => $row->{'movie.title'},
+				language => $row->{'show.version'}
+			);
+			$movie->set_database_hash( $row );
+			$self->_load_images_for_movie($movie);			
+
+			push @movieList, $movie;
+	}
+	return @movieList;
 }
 
 sub getMovieDetails {
@@ -405,26 +425,7 @@ sub item_movie {
 		$movie = Cinema::Domain::Movies::Movie->new($row);
 	}
 	
-	$row = undef;
-	$result = undef;
-	if ( defined $movie ) {
-		$result = $movie_model->select(
-				column => $movie_model->columns_image,
-				where => {'movie.id' => $mid } );
-		while ( $row = $result->fetch_hash ) {
-			my $url = $row->{'image.linkUrl'};
-			my $logo = $row->{'image.isLogo'};
-			
-			if ( defined $url && length($url) > 0 ) {
-				if ( $logo ) {
-					$movie->logo_url( $url );
-				}
-				else {
-					push $movie->image_url, $url;
-				}
-			}
-		}
-	}
+	$self->_load_images_for_movie( $movie ) if ( defined $movie );
 	return $movie;
 }
 
@@ -478,6 +479,32 @@ sub shows_for_movie {
 		push @show_list, $show;
 	}
 	return @show_list;
+}
+
+
+sub _load_images_for_movie {
+	my $self = shift;
+	my $movie = shift;
+
+	my $rowImg;
+	my $movie_model = $self->dbi->model('movie');
+	my $resImg = $movie_model->select(
+		column => $movie_model->columns_image,
+		where => {'movie.id' => $movie->id } );
+	
+	while ( $rowImg = $resImg->fetch_hash ) {
+		my $url = $rowImg->{'image.linkUrl'};
+		my $logo = $rowImg->{'image.isLogo'};
+	
+		if ( defined $url && length($url) > 0 ) {
+			if ( $logo ) {
+				$movie->logo_url( $url );
+			}
+			else {
+				push $movie->image_url, $url;
+			}
+		}
+	}
 }
 
 

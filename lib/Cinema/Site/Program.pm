@@ -19,6 +19,10 @@ has previewService => sub {
 };
 
 
+# this method lists all movies of the current week with their time, name and some
+# other meta-infos either as json or as html listing. Every Time a movie is shown
+# has its own entry.
+# There are no images or description texts of these movies. 
 sub view_current_week {
 	my $self = shift;
 
@@ -41,6 +45,23 @@ sub view_current_week {
 		$self->stash( current_date => $date_now );
 		$self->render()
   	}
+}
+
+
+# This methods lists all movies coming in the next days with some short meta informations
+# and an image as well as a teaser to the description text. There is one entry per movie
+# - it does not matter if the movie is shown one or multiple times. 
+sub view_current_movies {
+	my $self = shift;
+
+	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end );
+	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
+	
+	# Render template "program/view_current_week.html.ep" with message
+	# program/view_current_week.rss.ep
+	$self->stash( list => \@movielist );
+	$self->render()
 }
 
 sub list_movies {
@@ -364,7 +385,23 @@ sub get_image_thumb {
 }
 
 
-sub preview_week {
+sub preview_week_movies {
+	my $self = shift;
+
+	my $date_now = DateTime->today();
+	my $date_end = DateTime->today();
+	my $preview_days = $self->app->config->{'program'}->{'edit_preview_days'};
+	$date_end->add( days => $preview_days );
+
+	$self->app->log->debug(
+		'preview program from ' . $date_now . ' to ' . $date_end );
+	my @showlist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
+	
+	$self->stash( list => \@showlist );
+	$self->render()
+}
+
+sub preview_week_shows {
 	my $self = shift;
 
 	my $date_now = DateTime->today();

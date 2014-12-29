@@ -19,7 +19,7 @@
 
 <div class="row">
 	<div class="columns small-6">
-		<a class="button secondary small" href="<%== url_for('/members/program/preview/list') %>" target="listpreview">Vorschau Wochenliste</a>
+		<a class="button secondary small" href="<%== url_for('/members/program/preview/list-movies') %>" target="listpreview">Vorschau Wochenliste</a>
 	</div>
 	<div class="columns small-6">
 		<a class="button secondary small" href="<%== url_for('/members/program/preview/details') %>" target="detailpreview">Vorschau Filmdetails</a>

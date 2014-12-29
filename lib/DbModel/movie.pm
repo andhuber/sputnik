@@ -28,4 +28,7 @@ has columns_movie_list => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 
 	
 has columns_movies_title => sub { [ {movie => [ 'id', 'title' ]} ]};
 
+has columns_distinct_movie_list => sub { [ {movie => [ 'id', 'descriptionLong', 'title', 'rating', 'durationMinutes', 
+	'genre', 'country', 'year', 'director']},
+		{show => [ 'id', 'movie_id', 'version']} ]};
 1;
