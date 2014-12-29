@@ -1,4 +1,4 @@
-<form id="fileupload" method="post" enctype="multipart/form-data">
+<form id="fileupload" name="fileupload" method="post" enctype="multipart/form-data">
 	<div class="row fileupload-buttonbar">
 		<!-- The fileinput-button span is used to style the file input field as button -->
 		<span class="button success fileinput-button">
@@ -6,15 +6,15 @@
 		    <span>Add files...</span>
 		    <input type="file" name="files" multiple>
 		</span>
-		<button type="submit" class="button small primary start">
+		<button type="submit" class="small primary start">
 		    <i class="fi-upload"></i>
 		    <span>Start upload</span>
 		</button>
-		<button type="reset" class="button small alert cancel">
+		<button type="reset" class="small warning cancel">
 		    <i class="fi-x"></i>
 		    <span>Cancel upload</span>
 		</button>
-		<button type="button" class="button small alert delete">
+		<button type="button" class="small warning delete">
 		    <i class="fi-trash"></i>
 		    <span>Delete</span>
 		</button>
