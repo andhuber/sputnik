@@ -203,7 +203,10 @@ function editEntry(id) {
 	%   } else {
 	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
 	%   }
-	<%== $p->title %> <i class="fi-calendar glyph-list-right"> <%== $p->date_from %> </i> 
+	<%== $p->title %> <i class="fi-calendar glyph-list-right">
+		<i class="fi-clock glyph-list-right"></i>
+			<i class="fi-play-video glyph-list-right"></i>
+		 <%== $p->date_from %> </i> 
 	<a href="#" onclick="editEntry(<%== $p->id %>);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
 	<a href="#" onclick="deleteEntry(<%== $p->id %>);" class="glyph-list-right"><i class="fi-trash"></i></a>
 	

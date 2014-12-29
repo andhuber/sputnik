@@ -2,11 +2,7 @@
 % title 'Wochenprogramm';
 %== stylesheet url_for('/css/foundation-icons.css')
 
-<div class="row"><div class="column-12"><h2>Das Programm dieser Woche</h2></div></div>
-
-<div id="prglist">
-<%= include 'program/part_movie_list' %>
-</div>
+<%= include 'program/part_show_list' %>
 
 <div class="row"><div class="column-12"><br/>Das aktuelle Programm als 
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
