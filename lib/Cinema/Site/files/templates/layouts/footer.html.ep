@@ -34,7 +34,7 @@
 					</ul>
 				</div>
 			</div>
-            <div class="large-5 columns" style="padding-top:4px; padding-left: 0px;">
+            <div class="large-5 columns" style="padding-top:4px; padding-left: 0px; padding-right: 0px;">
                 <span class="footer-image">
                     <img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
                 </span>

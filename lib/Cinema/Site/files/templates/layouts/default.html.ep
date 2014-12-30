@@ -16,7 +16,6 @@
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
 </head>
 <body>
-	<p>&nbsp;</p>
     <!-- header -->
     <div class="row header">
     <%= include 'layouts/header' %>

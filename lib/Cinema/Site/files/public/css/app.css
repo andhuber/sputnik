@@ -1,6 +1,13 @@
-/* this file is for user defined settings. 
-foundation.css must not be modified */
+/* this file is for user defined settings. foundation.css must not be modified */
+/* overwrite foundation stuff */
+body, html {
+    font-size: 0.9em;
+}
+.row {
+	max-width: 70rem;
+}
 
+/* our stuff */
 .mcr-movielist dd > a {
 	padding-left: 0px;
 	padding-right: 10px;
@@ -12,6 +19,7 @@ foundation.css must not be modified */
 dd.active {
 	text-decoration:underline;
 }
+
 #html-preview img,
 #wmd-preview img,
 #showPage img {
