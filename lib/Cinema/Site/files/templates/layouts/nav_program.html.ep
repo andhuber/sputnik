@@ -14,10 +14,9 @@
 % }
 </dl>
 <!-- main content right timetable -->
-<div class="tabs-content">
+<div class="tabs-content lmcr-movielist">
 % for (my $i = 0; $i < scalar @reslist; $i++) {
-  <div class="content <%== 'active' if ($i == 0) %>" id="panel<%== $i %>">
-	<table class="mcr-movielist">
+	<table class="mcr-movielist content <%== 'active' if ($i == 0) %>" id="panel<%== $i %>">
 %   for my $show (@{$reslist[$i]->{'movies'}}) {
 		<tr><td><%== $show->get_time %></td><td>
 		%= $show->movie->title
@@ -25,6 +24,5 @@
 		</td></tr>
 %   }
 	</table>
-  </div>
 % }
 </div>

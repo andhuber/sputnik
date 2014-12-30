@@ -2,29 +2,28 @@
 % my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_footer);
 <!-- footer -->
 <div id="footer">
-	<footer class="row border-black" style="height: 50px;">
-        <div class="large-12 columns" style="padding-left:0px;">
-            <div class="large-7 columns" style="padding-left:0px;">
+	<footer class="row border-black" style="height: 48px;">
+            <div class="large-7 columns" style="padding-left: 0px;">
                 <!-- footer icons left-->
                 <div style="clear:both;overflow:hidden;height:23px;">
                     <ul class="button-group left">
                         <li class="border-black">
-                            <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon_facebook" 
+                            <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
                                 style="height:20px;padding-top:2px;margin:0;vertical-align:top;"></li>
                         <li class="border-black">
-                            <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon_facebook" 
+                            <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr" 
                                 style="height:20px;padding:2px 3px 0px 8px;margin:0;vertical-align:top;"></li>
                         <li class="border-black">
-                            <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon_facebook" 
+                            <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus" 
                                 style="height:20px;margin:0;vertical-align:top;padding:4px 0px 0px 5px;"></li>
-                    </ul>
-                    <span class="footer-text">Hasenheide 54 | 10967 Berlin</span>
-                    <span class="footer-text">Tel: 030 694 11 47</span>
-                    <span class="footer-text">post@sputnik-kino.com</span>
-                </div>
+					</ul>
+						<span class="footer-text">Hasenheide 54 | 10967 Berlin</span>
+						<span class="footer-text">Tel: 030 694 11 47</span>
+						<span class="footer-text">post@sputnik-kino.com</span>
+				</div>
                 <!-- footer icons right -->
-                <div class="footer-left">
-                  <ul class="button-group left">
+				<div class="footer-left">
+					<ul class="button-group left">
 					% for my $page (@pages) {
 					% 	if( $page->{'published'} ) {
 						<li class="border-black link-small">
@@ -35,18 +34,17 @@
 					</ul>
 				</div>
 			</div>
-            <div class="right" style="padding-top:4px;padding-right: 20px;">
+            <div class="large-5 columns" style="padding-top:4px; padding-left: 0px;">
                 <span class="footer-image">
-                    <img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="logo_ECmedia-en-black" width="90">
+                    <img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
                 </span>
                 <span class="footer-image">
-                    <img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="logo_AgKino" width="90">
+                    <img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="Logo Arbeitsgemeinschaft Kino" width="90">
                 </span>
                 <span class="footer-image">
-                    <img src="<%== url_for('/images/logo_indiekino_sw.png') %>" alt="logo_indiekinoberlin" width="120">
+                    <img src="<%== url_for('/images/logo_indiekino_sw.png') %>" alt="Logo Indiekino Berlin" width="120">
                 </span>
             </div>
-        </div>
     </footer>
 </div>
 % end
