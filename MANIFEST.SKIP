@@ -1,4 +1,3 @@
-
 #!start included /usr/share/perl/5.18/ExtUtils/MANIFEST.SKIP
 # Avoid version control files.
 \bRCS\b
@@ -10,6 +9,12 @@
 \B\.gitignore\b
 \b_darcs\b
 \B\.cvsignore$
+
+# Avoid IDE project files
+\B\.includepath$
+\B\.project$
+\B\.pydevproject$
+\B\.settings$
 
 # Avoid VMS specific MakeMaker generated files
 \bDescrip.MMS$
@@ -58,7 +63,7 @@
 #!end included /usr/share/perl/5.18/ExtUtils/MANIFEST.SKIP
 
 # Avoid configuration metadata file
-\b\.settings/
+\b\.settings\b
 \b\.project$
 \b\.includepath$
 \b\.pydevproject$
@@ -69,6 +74,8 @@
 
 # avoid log files
 \blog/
+\Bdaemon.log$
+\Bdaemon.pid$
 
 # Avoid local perllib directory
 \bperl5/

@@ -9,6 +9,7 @@ _build/
 perl5/
 blib/
 inc/
+.includepath
 .lwpcookies
 .last_cover_stats
 nytprof.out
