@@ -4,6 +4,6 @@
 
 <%= include 'program/part_show_list' %>
 
-<div class="row"><div class="column-12"><br/>Das aktuelle Programm als 
+<div class="row"><div class="column-12 columns">Das aktuelle Programm als 
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
 </div></div>
