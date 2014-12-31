@@ -46,11 +46,15 @@ sub impressum {
 
 sub send_contact {
 	my $self = shift;
-	my $body_params = $self->req->body_params;
-	my $name = $body_params->param('c_name');
-	my $firstname = $body_params->param('c_fname');
-	my $email = $body_params->param('c_email');
-	my $msg = $body_params->param('c_message');
+	# params needed: c_name, c_fname, c_email, c_message - either form-encoded or json
+	my $form_params;
+	
+	if ( index($self->req->headers->content_type, 'application/json') != -1 ) {
+		$form_params = $self->req->json;
+	}
+	else {
+		$form_params = $self->req->body_params->to_hash;
+	}
 	
 	# data validation
 	$self->app->log->info( 'request from contact form received' );
@@ -71,7 +75,7 @@ sub send_contact {
 		['not_blank' => 'Nachricht ist leer'],
 	    [{length => [1, 1000]} => 'Nachricht ist zu lang (<1000 Zeichen)']
 	);
-	my $vresult = $vc->validate($self->req->body_params->to_hash, $rules);
+	my $vresult = $vc->validate($form_params, $rules);
 	
 	if ( $vresult->is_ok ) {
 		$self->stash( message => $vresult->data->{c_message} );
