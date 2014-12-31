@@ -2,6 +2,7 @@ package Cinema::Site;
 use Mojo::Base 'Mojolicious';
 use Mojolicious::Plugin::Authentication;
 use Mojolicious::Plugin::Notifications::Humane;
+use Mojolicious::Plugin::Mail;
 
 use File::Basename 'dirname';
 use File::Spec::Functions qw'catdir rel2abs';
@@ -98,7 +99,13 @@ sub startup {
 	$self->plugin(
 		'Notifications' => { 'Humane' => { base_class => 'jackedup' } } );
 	$self->plugin('Memorize');
-
+	# email sending via templates
+	$self->plugin('mail' => { 
+		from => $self->config->{'contact'}->{'mail_from'},
+		type => 'text/plain',
+		charset => 'utf-8',
+		encoding => 'quoted-printable' });
+	
 	# Router
 	# =========================================
 	# public routes
@@ -138,6 +145,7 @@ sub startup {
 	# Normal route to controller
 	$r->get('/')->to('homepage#index');
 	$r->get('/contact')->to('homepage#impressum');
+	$r->post('/contact')->to('homepage#send_contact');
 	$r->get('/logout')->to('admin#logout');
 	$r->route('/login')->via( 'GET', 'POST' )->to('admin#login');
 

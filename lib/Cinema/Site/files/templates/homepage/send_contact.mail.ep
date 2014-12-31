@@ -1,0 +1,8 @@
+Auf der Webseite wurde ein Nachricht hinterlassen:
+
+Von: <%== $fullname %>
+Email: <%== $email %>
+============================================
+
+Nachricht:
+<%== $message %>

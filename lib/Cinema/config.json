@@ -46,5 +46,19 @@
 		"page_impressum": "/contact"
 	},
 	
+	"contact": {
+		"mail_from": "test_u@test.seide.st",
+		"mail_to": "test-kino@seide.st",
+		"mail_subject": "Kontaktanfrage über Webseite",
+		"set_reply_to": 1
+	},
+
+	"mail": {
+		"mailer": "smtp",
+		"smtp-server": "mail.trilobyte-se.de",
+		"smtp-user": "test_u@test.seide.st",
+		"smtp-pass": "a"
+	},
+	
 	"tickets": { "shopUrl": "https://www.kinoheld.de//Kino-Berlin/Sputnik Kino/?showId={showId}"}
 }
