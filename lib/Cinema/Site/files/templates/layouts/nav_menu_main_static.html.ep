@@ -1,0 +1,42 @@
+%= memorize nav_menu_main => begin 
+            <div class="no-padding pl2em" style="width:100%;">
+                <ul id="navi" class="large-12 columns">
+                    <div style="margin: 0 4em 0 0;float:left;padding:0;">
+                        <li>
+                            <a href="<%== url_for('/') %>">Home</a>
+                        </li>
+                    </div>
+                    <div style="margin: 0 3em 0 0;float:left;padding:0;">
+                        <li>
+                            <a href="<%== url_for('/program/movies') %>" style="width:115px">Filme</a>
+                            <ul>
+                                <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
+                                <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
+                            </ul>
+                        </li>
+                    </div>
+                    <div style="float:left;padding:0;margin:0 1em 0 0;">
+                        <li>
+                             <a href="<%== url_for('/news') %>" style="width:155px">Events</a>
+                             <ul>
+                                 <li><a href="#">Festivals</a></li>
+                                 <li><a href="#">Open Screening</a></li>
+                                 <li><a href="#">Lesungen</a></li>
+                                 <li><a href="#">Konzerte</a></li>
+                             </ul>
+                        </li>
+                    </div>
+                    <div style="margin-right: 0;float:left;padding:0;margin:0;">
+                        <li>
+                            <a href="<%== url_for('/pages/sputnik') %>" class="nav-show-sputnik">Sputnik</a>
+                            <ul>
+                                <li><a href="<%== url_for('/pages/history') %>" class="nav-show-sputnik">Geschichte</a></li>
+                                <li><a href="<%== url_for('/pages/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
+                                <li><a href="<%== url_for('/pages/contact') %>" class="nav-show-sputnik">Kontakt + Preise</a></li>
+                            </ul>
+                        </li>
+                    </div>
+                </ul>
+            </div>
+
+% end

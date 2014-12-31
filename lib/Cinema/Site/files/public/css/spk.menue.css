@@ -1,5 +1,5 @@
 .nav-show-sputnik:hover {
-    cursor: url(../_img/icon_sputnik_small.png), auto;
+    cursor: url(/images/icon_sputnik_small.png), auto;
 }
 
 .pl1em {
@@ -46,7 +46,7 @@
 }
 #navi li:hover {
     border: 1px solid #000; 
-    background-color: rgba(255, 255, 255, 0.5);   
+    background-color: rgba(255, 255, 255, 0.9);   
 }
 #navi ul li:hover {
     border: none;
@@ -74,6 +74,6 @@
 #navi a:hover {
     text-decoration: underline;
 }
-.menu-active {
-    border: 1px solid #000; 
+.menuactive {
+    border: 1px solid black;
 }
