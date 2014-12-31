@@ -47,6 +47,7 @@
             "List::Util" : "0",
             "Mojolicious" : "5.14",
             "Mojolicious::Plugin::Authentication" : "1.26",
+            "Mojolicious::Plugin::Mail" : "1.3",
             "Mojolicious::Plugin::Memorize" : "0",
             "Mojolicious::Plugin::Notifications" : "0.6",
             "Moose" : "0",

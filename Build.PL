@@ -18,6 +18,7 @@ my $builder = Module::Build->new(
     'Mojolicious::Plugin::Memorize' => 0,
     'Mojolicious::Plugin::Notifications' => '0.6',
     'Mojolicious::Plugin::Authentication' => '1.26',
+    'Mojolicious::Plugin::Mail' => '1.3',
     'Validator::Custom' => '0.24',
     'DBI' => 0,
     'DBD::mysql' => 0,
