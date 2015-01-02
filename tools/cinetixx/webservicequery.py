@@ -2,11 +2,10 @@
 from suds.client import Client
 from suds.sax.element import Element
 from suds.sax.attribute import Attribute
-import MySQLdb
 import datetime 
 
 class WebserviceQuery:
-	def __init__( self, config,  ):
+	def __init__( self, config ):
 		url = config['url']
 		self.client = Client( url )
 		login = Element( 'Login' ).setText( config['username'] )
@@ -16,26 +15,33 @@ class WebserviceQuery:
 		reqsoap_attribute = Attribute( 'xmlns', config['namespace'] )
 		reqsoapheader.append(reqsoap_attribute)
 		self.client.set_options(soapheaders=reqsoapheader)
-		self.cinema_name = config['cinema-city']
-		self.cinema_city = config['cinema-name'] 
+		self.cinema_name = config['cinema-name']
+		self.cinema_city = config['cinema-city']
+		self.sputnikId = None
+		self.debug = config.get('debug')
 		
 	def getSputnikId( self ):
-		result = self.client.service.GetMandatorCinemas( )
-		sputnikId = 1237468276
-		for cinema in result.Cinemas.DTOCinemaExtended:
-			if cinema.Name == self.cinema_name and cinema.City == self.cinema_city:
-				sputnikId = cinema._CinemaId	
-		return sputnikId
+		if self.sputnikId is None:
+			result = self.client.service.GetMandatorCinemas( )
+			self.dumpXmlToFile('GetMandatorCinemas.txt', result)
+			for cinema in result.Cinemas.DTOCinemaExtended:
+				if 'City' in cinema and cinema.City == self.cinema_city:
+					if self.cinema_name in cinema.Name:
+						self.sputnikId = cinema._CinemaId
+						break	
+		return self.sputnikId
 
 	def auditoriumsForCinema( self, sputnikId ):
 		auditoriums = [ ]
 		result = self.client.service.GetAuditoriumsForCinema( cinemaId=sputnikId )
+		self.dumpXmlToFile('GetAuditoriumsForCinema_' + sputnikId + '.txt', result)
 		for auditorium in result.AuditoriumInformationList.DTOAuditoriumInformation:
 			auditoriums.append(auditorium._AuditoriumId)
 		return auditoriums
 			
 	def auditoriumInformation( self, auditorium ):
 		result = self.client.service.GetAuditoriumInformation( auditoriumId=auditorium )
+		self.dumpXmlToFile('GetAuditoriumInformation_' + str(auditorium) + '.txt', result)
 		auditoriumInformation = { }
 		auditoriumInformation["id"] = result._AuditoriumId
 		auditoriumInformation["name"] = result.Name
@@ -59,6 +65,7 @@ class WebserviceQuery:
 	
 	def getMovieInformation( self, mid ):
 		result = self.client.service.GetMovieInformation( movieId=mid )
+		self.dumpXmlToFile('GetMovieInformation' + str(mid) + '.txt', result)
 		movie = { }
 		movie["external_id"] = result._MovieId
 		aMovie = result.MovieDetails.DTORMovie[0]
@@ -152,6 +159,7 @@ class WebserviceQuery:
 	# tested ok
 	def getMovies( self, eventId ):
 		eventInfo = self.client.service.GetEventInformation( eventId=eventId )
+		self.dumpXmlToFile('GetEventInformation' + str(eventId) + '.txt', eventInfo)
 		movieIds = eventInfo.MovieIds[0]
 		movies = [ ]
 		for mid in movieIds:
@@ -162,7 +170,8 @@ class WebserviceQuery:
 	# tested ok	
 	def getMoviesForPeriod( self, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
-		result = self.client.service.GetEventsForCinema( cinemaId=self.getSputnikId( ), dateFrom=startDate, dateUntil=endDate )
+		result = self.client.service.GetEventsForCinema( cinemaId=self.getSputnikId(), dateFrom=startDate, dateUntil=endDate )
+		self.dumpXmlToFile('GetEventsForCinema_' + self.getSputnikId() + '.txt', result)
 				
 		events = [ ]	
 		
@@ -172,9 +181,10 @@ class WebserviceQuery:
 		return events		
 
 	# tested ok
-	def getShowsForEvent( self, event, startDate, noDays ):
+	def getShowsForEvent( self, eventId, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
-		result = self.client.service.GetShowsForEvent( eventId=event, dateFrom=startDate, dateUntil=endDate )
+		result = self.client.service.GetShowsForEvent( eventId=eventId, dateFrom=startDate, dateUntil=endDate )
+		self.dumpXmlToFile('GetShowsForEvent_' + str(eventId) + '.txt', result)
 		shows = [ ]
 		
 		if result.Shows != "":	
@@ -186,6 +196,7 @@ class WebserviceQuery:
 	def getAllShows( self, sputnik, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
 		result = self.client.service.GetShowsForCinema( cinemaId=sputnik, dateFrom=startDate, dateUntil=endDate )
+		self.dumpXmlToFile('GetShowsForCinema_' + sputnik + '.txt', result)
 		shows = [ ]
 		if result.ShowInfoList != "":
 			for entry in result.ShowInfoList[0]:
@@ -216,13 +227,20 @@ class WebserviceQuery:
 	# tested ok
 	def getEventDetails( self, eventId ):
 		result = self.client.service.GetEventInformation( eventId=eventId )
+		self.dumpXmlToFile('GetEventInformation' + str(eventId) + '.txt', result)
 		event = { }
 		event["external_id"] = result._EventId
  		event["title"] = result.Name
 		event["startTime"] = result.DateFrom
 		event["durationMinutes"] = result.Duration
 		return event
-	
+
+	def dumpXmlToFile(self, filename, xml_str):
+		if self.debug:
+			f = open(filename, 'w')
+			f.write( str(xml_str) )
+			f.close()
+		
 # Testing Section
 #query = WebserviceQuery( )
 #sputnikId = query.getSputnikId( )
