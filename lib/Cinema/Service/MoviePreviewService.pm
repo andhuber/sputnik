@@ -23,7 +23,7 @@ sub list {
 
 sub list_published {
 	my $ self = shift;
-	my $result = $self->dbi->model('movie_previews')->select(where => "enabled=1");
+	my $result = $self->dbi->model('movie_previews')->select(where => "published=1");
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
@@ -54,13 +54,29 @@ sub insert {
 	my $last_id;
 	
 	try {
-		$self->dbi->insert($data, table => 'movie_previews');
+		$self->dbi->insert($data->_to_db_hash, table => 'movie_previews');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
 	catch ($err) {
 		warn "caught error: $err";
 	}
 	return $last_id;
+}
+
+sub edit {
+	my $self = shift;
+	my $data = shift;
+	my $count = 0;
+	
+	try {
+		$count = $self->dbi->update( $data->_to_db_hash, 
+			table => 'movie_previews', 
+			where => { id => $data->id });
+	} 
+	catch ($err) {
+		warn "caught error: $err";
+	}
+	return $count;
 }
 
 sub delete {
@@ -89,7 +105,7 @@ sub _toggle_publish_flag {
 	my $self = shift;
 	my $id = shift;
 	my $publish = shift;
-	my $count = $self->dbi->update({enabled => $publish},
+	my $count = $self->dbi->update({published => $publish},
 	    table => 'movie_previews',
 	    where => {id => $id},
 	);

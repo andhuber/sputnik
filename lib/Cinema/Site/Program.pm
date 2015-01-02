@@ -1,9 +1,11 @@
 package Cinema::Site::Program;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
+use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Service::ProgramService;
 use Cinema::Service::MoviePreviewService;
 use Cinema::Utils::FormatHelper qw(reformat_week_list get_image_type);
+use Validator::Custom;
 use utf8;
 use Image::Info qw(image_type);
 use Imager;
@@ -157,19 +159,59 @@ sub get_movie_comingsoon {
 
 sub edit_movie_comingsoon {
 	my $self = shift;
-	my $id = shift;
+	my $id   = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
 	
-	my $count = $self->previewService->delete($id);
-	$self->render( json => {text=>'ok'} );
+	my $count = -1;
+	my $data = $self->req->json;
+	if ( defined $data ) {
+		my ($vresult, $newData) = $self->_validate_coming_soon_data($data);
+		if ( $vresult->is_ok ) {
+
+			$newData->id($id);
+			
+			# check if image url is really modified
+			my $oldData = $self->previewService->get($id);
+			if ( $oldData->image_id > 0 ) {
+				$self->_add_preview_image_urls($oldData);
+				if ( $oldData->image_url eq $newData ) {
+					$newData->image_id( $oldData->image_id );
+					$newData->image_url('');				
+				}
+			}
+			$count = $self->previewService->edit($newData);
+			$self->render( json => {text=>'ok'} );
+		}
+		else {
+			$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+			$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
+		}
+	}
+	else {
+		$self->render(json => {text=>'param missing'}, status => 400);
+	}
 }
 
 sub create_movie_comingsoon {
 	my $self = shift;
-	my $id = 10;
-	my $url = $self->url_for('/members/program/coming-soon/' + $id);
-	$self->render( json => {text=>'success', id => $id,
-		url => $url } );
+	my $data = $self->req->json;
+	my ($vresult, $newData) = $self->_validate_coming_soon_data($data);
+
+	if ( $vresult->is_ok ) {
+		my $id = $self->previewService->insert($newData);
+		if ( $id > 0 ) {
+			my $url = $self->url_for('/members/program/coming-soon/' . $id);
+			$self->render( json => {text=>'success', id => $id,
+				url => $url } );
+		}
+		else {
+			$self->render( json => {text=>'error saving new data'}, status => 500 );
+		}
+	}
+	else {
+		$self->app->log->debug( 'create movie preview request validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
+	}
 }
 
 sub delete_movie_comingsoon {
@@ -482,6 +524,44 @@ sub _add_preview_image_urls {
 	if ( $preview->image_id > 0 ) {
 		$preview->image_url(  $self->url_for('/image/' . $preview->image_id)->to_string );
 		$preview->image_thumb( $self->url_for('/thumb/' . $preview->image_id)->to_string );
+	}
+}
+
+
+sub _validate_coming_soon_data {
+	my $self = shift;
+	my $data = shift;
+	# validate input - return error for display
+	my $vc = Validator::Custom->new;
+	my $rules = $vc->create_rule;
+	$rules->require('title')->check(
+		'trim_uni_collapse',
+		['not_blank' => 'Titel ist leer'],
+	    [{length => [1, 150]} => 'Titel ist zu lang (<150 Zeichen)']
+	);
+	$rules->optional('date')->check(
+		'trim_uni_collapse',
+		[{length => [1, 50]} => 'Datumsangabe ist zu lang (<50 Zeichen)']
+		)->default('');
+	$rules->optional('lang')->check(
+		'trim_uni_collapse',
+		[{length => [1, 20]} => 'Sprache ist zu lang (<20 Zeichen)']
+		)->default('');
+	$rules->optional('description')->check(
+		'trim_uni_collapse',
+		[{length => [1, 20]} => 'Beschreibung ist zu lang (<300 Zeichen)']
+		)->default('');
+	$rules->require('image_url')->check(
+		'trim_uni_collapse',
+		['not_blank' => 'Bild-URL ist leer'],
+	    [{length => [1, 1000]} => 'Bild-URL ist zu lang (<250 Zeichen)']
+	);
+	my $res = $vc->validate($data, $rules);
+	if ( $res->is_ok) {
+		return ( $res, new Cinema::Domain::Movies::MoviePreview($res->data));
+	}
+	else {
+		return $res;
 	}
 }
 

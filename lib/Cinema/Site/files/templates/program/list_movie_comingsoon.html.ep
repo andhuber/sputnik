@@ -56,8 +56,9 @@ function publishEntry(id) {
 	var url = $.appBaseUrl + 'members/program/coming-soon/' + id.toString() + '/publish/' + doPublish;
 	$.ajax({
 		url: url, 
-		method: 'PUT',
-		dataType: 'json'
+		type: 'PUT',
+		dataType: 'json',
+		contentType: 'application/json'
 		}).success(function(data) {
 			var linkTitle = $('#ad' + id.toString() + ' a')[0];
 			if ( doPublish === 0 ) {
@@ -76,27 +77,26 @@ function publishEntry(id) {
 }
 
 function clearPreview() {
-	var inputs = $('#editor input');
-	for (var i = 0; i < inputs.length; ++i) {
-		inputs[i].value = '';
-	}
+	$('#editor input').val('');
 	$('#editor textarea').val('');
+	$('.adm-error-input, .adm-error').empty();
+	$('#imageEditor').hide();
+	removeImagePreview();
 }
 
 function getEntryData(id) {
 	$.ajax({
 		url: $.appBaseUrl + 'members/program/coming-soon/' + id.toString(), 
-		method: 'GET',
 		dataType: 'json'
 		}).success(function(data) {
 			$('#e-title').val(data['title']);
 			$('#e-date').val(data['date']);
 			$('#e-lang').val(data['lang']);
 			$('#e-desc').val(data['description']);
-			// TODO images
+			addImagePreview(data['image_url']);
 			
 		}).fail(function(jqXHR) {
-			console.log('function save, error callback');
+			console.log('function get data, error callback');
 			alert("Fehler beim Laden des Eintrages \n"
 					+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
 		});
@@ -108,40 +108,67 @@ function saveEntry() {
     item['date'] = $('#e-date').val();
     item['lang'] = $('#e-lang').val();
     item['description'] = $('#e-desc').val();
-    item['image'] = $('#e-image').val();
+    item['image_url'] = $('#e-image').val();
     
-    if(validateInputFields(item)) {
-    	var method = 'POST';
-    	var url = $.appBaseUrl + 'members/program/coming-soon';
-    	if (currentId != 0) {
-    		url += '/' + currentId;
-    		merthod = 'PUT';
-    	}
-		
-		$.ajax({
-			url: url,
-			type: method,
-			data: JSON.stringify(item),
-			dataType: 'json'
-			}).success(function(jqXHR) {
-				console.log('function save, success callback');
-				alert('Eintrag erfolgreich gespeichert');
-				editPanel.slideUp(400);
-		    	$('#news-create').slideDown(100);
-				// unlink div, remove data and click handlers
-				editPanel.remove();
-				location.reload();
-			}).fail(function(jqXHR) {
-				console.log('function save, error callback');
+	var method = 'POST';
+	var url = $.appBaseUrl + 'members/program/coming-soon';
+	if (currentId != 0) {
+		url += '/' + currentId;
+		method = 'PUT';
+	}
+	
+	$.ajax({
+		url: url,
+		type: method,
+		data: JSON.stringify(item),
+		dataType: 'json',
+		contentType: 'application/json'
+		}).success(function(jqXHR) {
+			console.log('function save, success callback');
+			alert('Eintrag erfolgreich gespeichert');
+			editPanel.slideUp(400);
+	    	$('#new-movie-preview').slideDown(100);
+			// unlink div, remove data and click handlers
+			editPanel.remove();
+			location.reload();
+		}).fail(function(jqXHR) {
+			console.log('function save, error callback');
+			if (jqXHR.status == 400) {
+				var errmsg = jqXHR.responseJSON['messages'];
+				$('.adm-error-input, .adm-error').empty();
+				for (var key in errmsg) {
+					if (errmsg.hasOwnProperty(key)) {
+						$('#error_' + key).text(errmsg[key]);
+					}
+				}
+			}
+			else {
 				alert("Fehler beim Speichern des Eintrages \n"
 						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
-		});
-    }
+			}
+	});
 }
 
 
-function showImage(id) {	
-	alert('todo showImage');
+function addImagePreview(url, thumbUrl) {
+	if(typeof url != 'undefined' && url != null) {
+		$('#e-image').val(url);
+		// set new image preview
+		var target = $('#imagePreview').empty();
+		var newImg = document.createElement('img');
+		if ( typeof thumbUrl !== 'undefined' ) {
+			newImg.src = thumbUrl;
+		}
+		else {
+			newImg.src = url;
+		}
+		target.append( newImg );
+	}
+}
+
+function removeImagePreview(url) {	
+	$('#e-image').val('');
+	$('#imagePreview').empty().append('<p class="text-center"><br/><i>Kein Bild vorhanden</i></p>');
 }
 
 function deleteEntry(id) {
@@ -158,7 +185,7 @@ function deleteEntry(id) {
 		
 		$.ajax({
 			url: $.appBaseUrl + 'members/program/coming-soon/' + id, 
-			method: 'DELETE',
+			type: 'DELETE',
 			dataType: 'json'
 			}).success(function(data) {
 				alert('Eintrag erfolgreich gelöscht');
@@ -184,6 +211,74 @@ function editEntry(id) {
 	editPanel.appendTo( previewPanel );
 	editPanel.slideDown(300);
 }
+
+function loadImagesFromDb() {
+	$.ajax({
+		url: $.appBaseUrl + 'members/cms/images',
+		dataType: 'json'
+		}).success(function(data) {
+			$('#imageDisplay').empty();
+			if(data.length > 0) {
+				$('#img-md').css('display', 'block');
+				$.each(data, function(key, value) {
+					var src = '/thumb/' + value;
+		  	  		var img = $('<img />').attr({ 
+		  	            'src': src
+		  	        });
+		  	  		var radio = $('<input>').attr({ 
+		  	            'type': 'radio',
+		  	            'value': value,
+		  	            'name': 'imgSelection'
+		  	        });
+		  	        var li = $('<li>').append( radio, img );
+		  	  		$('#imageDisplay').prepend(li);
+				});
+			} 
+			else {
+				// hide button, show infotext only
+				$('#img-md').css('display', 'none');
+				var paragraph = $('<p>');
+				paragraph.text('Momentan sind keine Bilder auf dem Server. Bitte laden Sie Bilder hoch!');
+				$('#imageDisplay').prepend(paragraph);
+			}
+		});
+}
+
+function includeDbImage() {
+	var selected = $('#imageDisplay input[name=imgSelection]:checked');
+	if(selected.length == 0) {
+		alert('Bitte wählen Sie ein Bild aus!');
+	}
+	else {
+		var img = selected.val();
+		if (!window.location.origin) {
+			 window.location.origin = window.location.protocol + '//' + window.location.host;
+		}
+		var url = window.location.origin + '/image/' + img;
+		$('#imageDbModal').foundation('reveal', 'close');
+		addImagePreview(url, window.location.origin + '/thumb/' + img);
+	}
+}
+
+function includeExternImage() {
+	var url = $('#imageExternUrl').val();
+	if ( url.length > 5 ) {
+		if (! url.indexOf('http') == 0 ) {
+			url = 'http://' + url;
+		}
+		$('#imageExternModal').foundation('reveal', 'close');
+		addImagePreview(url);
+	}
+}
+
+function clearExternImageModal() {
+	$('#imageExternUrl').val('');
+}
+
+function showImageUpload() {
+	$('#imageEditor').slideDown(200);
+}
+
 </script>
 <button class="small button" id="new-movie-preview" onclick="javascript:showPreviewNew();">
 	<i class="fi-plus glyph-list"></i> Neue Vorschau
@@ -198,15 +293,12 @@ function editEntry(id) {
 <div id="preview-list">
 	% for my $p (@$list) {
 	<div id="ad<%== $p->id %>">
-	%   if ( $p->enabled ) {
+	%   if ( $p->published ) {
 	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
 	%   } else {
 	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
 	%   }
-	<%== $p->title %> <i class="fi-calendar glyph-list-right">
-		<i class="fi-clock glyph-list-right"></i>
-			<i class="fi-play-video glyph-list-right"></i>
-		 <%== $p->date_from %> </i> 
+	<%= $p->title %> <i class="fi-play-video glyph-list-right"> <%= $p->date_from %> </i> 
 	<a href="#" onclick="editEntry(<%== $p->id %>);"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
 	<a href="#" onclick="deleteEntry(<%== $p->id %>);" class="glyph-list-right"><i class="fi-trash"></i></a>
 	
@@ -220,34 +312,52 @@ function editEntry(id) {
 	<div class="row">
 		<div class="medium-12 columns">
 		<label> Title <input id="e-title" type="text" name="title" placeholder="Filmtitel"/> </label>
+		<div id="error_title" class="adm-error-input"></div>
 		</div>
 	</div>
 	<div class="row">
 		<div class="medium-6 columns">
 		<label> Datum <input id="e-date" type="text" name="date" placeholder="demnächst, bald, am..."/> </label>
+		<div id="error_date" class="adm-error-input"></div>
 		</div>
 		<div class="medium-6 columns">
 		<label> Sprachfassung <input id="e-lang" type="text" name="lang" placeholder="in deutsch, oder englisch..."/> </label>
+		<div id="error_lang" class="adm-error-input"></div>
 		</div>
 	</div>
 	<div class="row">
 		<div class="medium-12 columns">
 		<label> Kurzbeschreibung <textarea id="e-desc" name="description" placeholder="kurze Filmbeschreibung"></textarea> </label>
+		<div id="error_description" class="adm-error-input"></div>
 		</div>
 	</div>
-	<input id="e-image" type="hidden" name="imageId" value=""/>
+	<input id="e-image" type="hidden" name="imageUrl" value=""/>
+
+	<div class="row">
+		<div class="large-4 columns">
+			<form id="imagePreview" class="border-black"><i>Kein Bild vorhanden</i></form>
+			<div id="error_image_url" class="adm-error"></div>
+		</div>
+		<div class="large-8 columns">
+			<button id="btnImageDb" class="small" data-reveal-id="imageDbModal" onclick="loadImagesFromDb()">Bild aus DB</button>
+			<button class="small" data-reveal-id="imageExternModal" onclick="clearExternImageModal()">externes Bild</button>
+			<button class="small" onclick="showImageUpload()">Neues Bild</button>
+		</div>
+	</div>
 	
-	<div id="imageEditor">
-		<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
+	<div id="imageEditor" style="display: none;">
+		<p> W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher: </p>
 		%= include '/uploads/upload-form'
 		%= include '/uploads/upload-js-templates'
-		<script>	
+		<script type="text/javascript">	
 		$(function () {
 			'use strict';
 			var fupUrl = $.appBaseUrl + 'members/cms/images';
+			document.fileupload.action = fupUrl;
 			$('#fileupload').fileupload({
 		        dataType: 'json',
 		        maxFileSize: 5000000,
+		        maxNumberOfFiles: 1,
 	            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
 	            url: fupUrl,
 	            context: $('#fileupload')[0]
@@ -263,20 +373,44 @@ function editEntry(id) {
 	                .call(this, $.Event('done'), {result: result});
 	        });
 	        $('#fileupload').bind('fileuploaddone', function (e, data) {
-	        	showImage();
-	        }).bind('fileuploaddestroy', function (e, data) {
-	        	showImage();
+	        	try {
+	        		var files = data.result.files;
+		        	addImagePreview(files[0].url, files[0].thumbnailUrl);
+			    } catch (e) {
+			    	alert('Problem beim Upload: neue URL konnte nicht gefunden werden. Bitte jetzt das Bild aus der Datenbank auswählen.');
+			    }
+	        }).bind('fileuploaddestroyed', function (e, data) {
+	        	removeImagePreview(data.url);
 	        });
 		});
 		</script>
 	</div>
 	
-	<form id="imageDisplay"></form>
-	
-	<button class="small button" id="new-movie-preview" onclick="hidePreviewEdit()">
-		<i class="fi-check glyph-list"></i> Speichern
-	</button>
-	<button class="small button" id="new-movie-preview" onclick="hidePreviewEdit()">
-		<i class="fi-x-circle glyph-list"></i> Abbrechen
-	</button>
+	<div class="row" style="margin-top: 15px;">
+		<div class="large-12 columns">
+		<button class="small button" id="save-movie-preview" onclick="saveEntry()">
+			<i class="fi-check glyph-list"></i> Speichern
+		</button>
+		<button class="small button" id="cancel-movie-preview" onclick="hidePreviewEdit()">
+			<i class="fi-x-circle glyph-list"></i> Abbrechen
+		</button>
+		</div>
+	</div>
+</div>
+
+<div id="imageDbModal" class="reveal-modal" data-reveal>
+  <a class="close-reveal-modal">&#215;</a>
+  <ul id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ul>
+  <button class="small" id="img-md" onclick="includeDbImage()">Übernehmen</button>
+</div>
+
+<div id="imageExternModal" class="reveal-modal" data-reveal>
+  <a class="close-reveal-modal">&#215;</a>
+  <p>Bild auswählen oder von anderem Browser-Fenster per Drag-And-Drop reinziehen. <br/>
+  	 z.B. http://example.com/images/diagram.jpg
+  </p><p>
+  	<input type="text" name="imageExternUrl" id="imageExternUrl" value=""/>
+  </p><p>
+	  <button class="small" id="img-md-ext" onclick="includeExternImage()">Übernehmen</button>
+  </p>
 </div>
