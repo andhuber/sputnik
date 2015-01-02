@@ -35,15 +35,15 @@
 				</div>
 			</div>
             <div class="large-5 columns" style="padding-top:4px; padding-left: 0px; padding-right: 0px;">
-                <span class="footer-image">
-                    <img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
-                </span>
-                <span class="footer-image">
+                <span class="footer-image"><a href="http://www.europa-cinemas.org/en/">
+                	<img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
+                </a></span>
+                <span class="footer-image"><a href="http://www.agkino.de/">
                     <img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="Logo Arbeitsgemeinschaft Kino" width="90">
-                </span>
-                <span class="footer-image">
+                </a></span>
+                <span class="footer-image"><a href="http://www.indiekino.de">
                     <img src="<%== url_for('/images/logo_indiekino_sw.png') %>" alt="Logo Indiekino Berlin" width="120">
-                </span>
+                </a></span>
             </div>
     </footer>
 </div>
