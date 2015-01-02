@@ -9,4 +9,5 @@ webservice = {'url': 'http://service.cinetixx.de/CinemaWebService.asmx?WSDL',
          	'password': 'j+3D5S=i',
          	'namespace': 'https://webservice.cinetixx.de',
             'cinema-name': 'Sputnik',
-            'cinema-city': 'Berlin' }
+            'cinema-city': 'Berlin',
+            'debug': False }

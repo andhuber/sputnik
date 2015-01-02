@@ -1,4 +1,5 @@
 #!/usr/bin/python
+import config
 from suds.client import Client
 from suds.sax.element import Element
 from suds.sax.attribute import Attribute
@@ -34,7 +35,7 @@ class WebserviceQuery:
 	def auditoriumsForCinema( self, sputnikId ):
 		auditoriums = [ ]
 		result = self.client.service.GetAuditoriumsForCinema( cinemaId=sputnikId )
-		self.dumpXmlToFile('GetAuditoriumsForCinema_' + sputnikId + '.txt', result)
+		self.dumpXmlToFile('GetAuditoriumsForCinema_' + str(sputnikId) + '.txt', result)
 		for auditorium in result.AuditoriumInformationList.DTOAuditoriumInformation:
 			auditoriums.append(auditorium._AuditoriumId)
 		return auditoriums
@@ -171,7 +172,7 @@ class WebserviceQuery:
 	def getMoviesForPeriod( self, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
 		result = self.client.service.GetEventsForCinema( cinemaId=self.getSputnikId(), dateFrom=startDate, dateUntil=endDate )
-		self.dumpXmlToFile('GetEventsForCinema_' + self.getSputnikId() + '.txt', result)
+		self.dumpXmlToFile('GetEventsForCinema_' + str(self.getSputnikId()) + '.txt', result)
 				
 		events = [ ]	
 		
@@ -196,7 +197,7 @@ class WebserviceQuery:
 	def getAllShows( self, sputnik, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
 		result = self.client.service.GetShowsForCinema( cinemaId=sputnik, dateFrom=startDate, dateUntil=endDate )
-		self.dumpXmlToFile('GetShowsForCinema_' + sputnik + '.txt', result)
+		self.dumpXmlToFile('GetShowsForCinema_' + str(sputnik) + '.txt', result)
 		shows = [ ]
 		if result.ShowInfoList != "":
 			for entry in result.ShowInfoList[0]:
@@ -235,25 +236,33 @@ class WebserviceQuery:
 		event["durationMinutes"] = result.Duration
 		return event
 
+	def getShowInformation( self, showId ):
+		result = self.client.service.GetShowInformation( showId=showId )
+		self.dumpXmlToFile('GetShowInformation_' + str(showId) + '.txt', result)
+		return result
+	
 	def dumpXmlToFile(self, filename, xml_str):
 		if self.debug:
-			f = open(filename, 'w')
+			f = open('xx_' + filename, 'w')
 			f.write( str(xml_str) )
 			f.close()
 		
 # Testing Section
-#query = WebserviceQuery( )
+#query = WebserviceQuery( config.webservice )
 #sputnikId = query.getSputnikId( )
 #query.getAllAuditoriums( cinemaId=sputnikId )
 
+#startDate = datetime.datetime.now( )
 #startDate = datetime.datetime.now( ) + datetime.timedelta( days=-7 )
 #query.getMoviesForPeriod( startDate, 7 )
 
-#event=1245102673
+#event=1317722342
 #query.getMovieInformation( event )
-#query.getShowsForEvent( event, startDate, 3 )
+#query.getShowsForEvent( event, startDate, 20 )
 # query.getAllShows( sputnikId, startDate, 7)
 
+#show = 1326929195
+#query.getShowInformation(show)
 
 
 
