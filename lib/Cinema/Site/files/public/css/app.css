@@ -7,7 +7,6 @@ body, html {
 	max-width: 70rem;
 }
 
-/* our stuff - front page*/
 .mcr-movielist dd > a {
 	padding-left: 0px;
 	padding-right: 10px;
@@ -19,38 +18,4 @@ body, html {
 
 dd.active {
 	text-decoration:underline;
-}
-
-/* internal admin pages */
-#html-preview img,
-#wmd-preview img,
-#showPage img {
-	float: left;
-	margin-right: 20px;
-	margin-bottom: 20px;
-}
-
-.glyph-list {
-	margin-right: 5px;	
-}
-
-.glyph-list-right {
-	margin-left: 10px;	
-}
-
-.drag-drop-menu ul {
-	list-style: outside none none;
-}
-
-.nav-header {
-	text-transform: uppercase;
-}
-
-.ui-sortable-handle {
-	cursor: move;
-}
-
-/* reset link colors for admin area */
-#preview-list a {
-	color: #0078A0;
 }

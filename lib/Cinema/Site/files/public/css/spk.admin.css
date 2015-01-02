@@ -1,0 +1,48 @@
+.adm-error {
+    clear:both;
+    overflow: hidden;
+    width: 100%;
+    color: red;
+}
+
+.adm-error-input {
+    clear:both;
+    overflow: hidden;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    width: 100%;
+    color: red;
+}
+
+#html-preview img,
+#wmd-preview img,
+#showPage img {
+	float: left;
+	margin-right: 20px;
+	margin-bottom: 20px;
+}
+
+.glyph-list {
+	margin-right: 5px;	
+}
+
+.glyph-list-right {
+	margin-left: 10px;	
+}
+
+.drag-drop-menu ul {
+	list-style: outside none none;
+}
+
+.nav-header {
+	text-transform: uppercase;
+}
+
+.ui-sortable-handle {
+	cursor: move;
+}
+
+/* reset link colors for admin area */
+#preview-list a {
+	color: #0078A0;
+}

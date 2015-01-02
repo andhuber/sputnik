@@ -1,7 +1,7 @@
 % layout 'default';
 % title  $page->{"title"};
 %= notifications 'humane' => [qw/warn success/];
-
+<link rel="stylesheet" href="<%== url_for('/css/spk.form.css') %>" />
 <div id="showPage">
 <%== $page->{"body"} %>
 </div>
