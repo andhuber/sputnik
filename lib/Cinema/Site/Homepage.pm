@@ -1,6 +1,5 @@
 package Cinema::Site::Homepage;
 use Mojo::Base 'Mojolicious::Controller';
-use Validator::Custom;
 use Cinema::Utils::Validators;
 
 # This action will render the main index page
@@ -49,7 +48,7 @@ sub send_contact {
 	# params needed: c_name, c_fname, c_email, c_message - either form-encoded or json
 	my $form_params;
 	
-	if ( index($self->req->headers->content_type, 'application/json') != -1 ) {
+	if ( CORE::index($self->req->headers->content_type, 'application/json') != -1 ) {
 		$form_params = $self->req->json;
 	}
 	else {

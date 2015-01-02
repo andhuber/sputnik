@@ -247,8 +247,10 @@ sub configure_mail_plugin {
 		$mail_conf->{howargs} = [ $self->config->{'mail'}->{'smtp-server'},
 				AuthUser => $self->config->{'mail'}->{'smtp-user'},
 				AuthPass => $self->config->{'mail'}->{'smtp-pass'} ];
-		pop @{$mail_conf->{'howargs'}}, 
-			$self->config->{'mail'}->{'smtp-port'} if (defined $self->config->{'mail'}->{'smtp-port'});
+		if ($self->config->{'mail'}->{'smtp-port'}) {
+			push $mail_conf->{howargs}, 'Port';
+			push $mail_conf->{howargs}, $self->config->{'mail'}->{'smtp-port'};
+		}
 	}
 	# email sending via templates
 	$self->plugin('mail' => $mail_conf);
