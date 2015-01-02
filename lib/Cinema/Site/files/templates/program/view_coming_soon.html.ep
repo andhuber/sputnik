@@ -2,91 +2,39 @@
 % title 'Sputnik Kino - Demnächst im Programm';
 %== stylesheet url_for('/css/foundation-icons.css')
 
-<!-- example landing page -->
 <div class="row" style="padding-bottom: 0.975rem;">
+% my $i = 0;
+% for my $page (@{$list}) {
 	<div class="large-6 columns" style="padding-right: 0;">
 		<div class="large-6 columns hover panel">
 			<div class="flip flip-mouseover">
 				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
+					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
 				</div>
 				<div id="line_3_back" class="back">
-					<p class="back-title">CINESPAÑOL 4: DER SOMMER DER FLIEGENDEN FISCHE</p>
-					<p class="back-subtitle">El Verano de los peces voladores (OmU)</p>
+					<p class="back-title"><%= $page->title %></p>
+					<p class="back-subtitle">
+						% if ( $page->date_from ) {
+						<%= $page->date_from %> / 
+						% }
+						% if ( $page->lang ) {
+						<%= $page->lang %> /
+						% }
+						% if ( $page->description ) {
+						<%= $page->description %> /
+						% }
+					</p>
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel">
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<p class="back-title">CINESPAÑOL 4: MERCEDES SOSA (OmU)</p>
-					<p class="back-subtitle">die Stimme Lateinamericas</p>
-				</div>
-			</div>
-		</div>
-	</div>
+%   if ( ($i > 0) && $i % 2 == 1 ) {
 </div>
-
 <div class="row" style="padding-bottom: 0.975rem;">
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel">
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<p class="back-title">MOVIETITLE</p>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel ">
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<p class="back-title">MOVIETITLE</p>
-				</div>
-			</div>
-		</div>
-	</div>
+%   }
+%   $i++;
+% }
 </div>
-
-<div class="row" style="padding-bottom: 0.975rem;">
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel ">
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<p class="back-title">MOVIETITLE</p>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel ">
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="/images/preview_still_3.png" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<p class="back-title">MOVIETITLE</p>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-
 
 <div class="row"><div class="columns large-12"><br/>Das aktuelle Programm als 
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
