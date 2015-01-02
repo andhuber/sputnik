@@ -93,22 +93,10 @@ sub send_contact {
 			$mail_conf->{reply_to} = $vresult->data->{c_email};
 		}
 		
-		# default mailer is local sendmail - reconfigure if config sets "smtp"
-		if ( $app_conf->{'mail'}->{'mailer'} eq 'smtp' ) {
+		$self->app->log->info( 'contact request successful validated - sending mail with ' 
+			. $app_conf->{'mail'}->{'mailer'} . '[from=' . $mail_conf->{reply_to} . ", name=" 
+			. $self->stash('fullname') );
 
-			$self->app->log->info( 'contact request successful validated - sending mail with smtp[from='
-					. $mail_conf->{reply_to} . ", name=" . $self->stash('fullname') );
-
-			$mail_conf->{how} = 'smtp';
-			$mail_conf->{howargs} = [ $app_conf->{'mail'}->{'smtp-server'},
-					AuthUser => $app_conf->{'mail'}->{'smtp-user'},
-					AuthPass => $app_conf->{'mail'}->{'smtp-pass'} ];
-			pop @{$mail_conf->{'howargs'}}, $app_conf->{'mail'}->{'smtp-port'} if (defined $app_conf->{'mail'}->{'smtp-port'});
-		}
-		else {
-			$self->app->log->info( 'contact request successful validated - sending mail with local[from='
-					. $mail_conf->{reply_to} . ", name=" . $self->stash('fullname') );
-		}
 		my $mail = $self->mail( %{$mail_conf} );
 		
 		$self->render( json => 'ok' );

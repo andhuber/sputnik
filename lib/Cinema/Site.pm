@@ -99,12 +99,7 @@ sub startup {
 	$self->plugin(
 		'Notifications' => { 'Humane' => { base_class => 'jackedup' } } );
 	$self->plugin('Memorize');
-	# email sending via templates
-	$self->plugin('mail' => { 
-		from => $self->config->{'contact'}->{'mail_from'},
-		type => 'text/plain',
-		charset => 'utf-8',
-		encoding => 'quoted-printable' });
+	$self->configure_mail_plugin();
 	
 	# Router
 	# =========================================
@@ -233,6 +228,32 @@ sub startup {
 
 	$r->get('/error-403')->to('error-403')
 }
+
+
+sub configure_mail_plugin {
+	my $self = shift;
+	my $mail_conf = { 
+		from => $self->config->{'contact'}->{'mail_from'},
+		type => 'text/plain',
+		charset => 'utf-8',
+		encoding => 'quoted-printable' 
+	};
+	
+	# default mailer is local sendmail - reconfigure if config sets "smtp"
+	if ( $self->config->{'mail'}->{'mailer'} eq 'smtp' ) {
+
+		$self->log->info( 'configure external smtp server' );
+		$mail_conf->{how} = 'smtp';
+		$mail_conf->{howargs} = [ $self->config->{'mail'}->{'smtp-server'},
+				AuthUser => $self->config->{'mail'}->{'smtp-user'},
+				AuthPass => $self->config->{'mail'}->{'smtp-pass'} ];
+		pop @{$mail_conf->{'howargs'}}, 
+			$self->config->{'mail'}->{'smtp-port'} if (defined $self->config->{'mail'}->{'smtp-port'});
+	}
+	# email sending via templates
+	$self->plugin('mail' => $mail_conf);
+}
+
 
 sub init_app_dirs {
 	my $self = shift;

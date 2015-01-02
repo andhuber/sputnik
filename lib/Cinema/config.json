@@ -54,7 +54,7 @@
 	},
 
 	"mail": {
-		"mailer": "smtp",
+		"mailer": "local",
 		"smtp-server": "mail.trilobyte-se.de",
 		"smtp-user": "test_u@test.seide.st",
 		"smtp-pass": "a"
