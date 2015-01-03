@@ -33,12 +33,16 @@
             "DBIx::Connector" : "0.53",
             "DBIx::Custom" : "0.30",
             "DateTime::Format::DateParse" : "0.05",
+            "DateTime::Timezone" : "0",
+            "DateTime::Timezone::SystemV" : "0",
+            "DateTime::Timezone::Tzfile" : "0",
             "EV" : "0",
-            "Email::Valid" : "1.192",
+            "Email::Valid" : "0.190",
             "File::Copy::Recursive" : "0",
             "File::Next" : "0",
             "File::ShareDir" : "1.00",
             "HTML::Restrict" : "v2.2.2",
+            "HTML::Tidy" : "0",
             "IO::Socket::IP" : "0",
             "IO::Socket::Socks" : "0",
             "Image::Info" : "1.36",
@@ -57,6 +61,7 @@
             "Term::Prompt" : "0",
             "TryCatch" : "0",
             "Validator::Custom" : "0.24",
+            "XML::Parser" : "0",
             "perl" : "v5.10.1"
          }
       }
