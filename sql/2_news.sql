@@ -1,4 +1,5 @@
-CREATE TABLE `sputnik`.`news` (
+DROP TABLE IF EXISTS `news`;
+CREATE TABLE `news` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
   `created_time` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
   `modified_time` DATETIME NULL,
@@ -7,4 +8,5 @@ CREATE TABLE `sputnik`.`news` (
   `author` VARCHAR(45) NOT NULL,
   `body` TEXT NOT NULL,
   `body_markdown` TEXT NOT NULL,
-  PRIMARY KEY (`id`));
+  PRIMARY KEY (`id`)
+) DEFAULT CHARSET=utf8;

@@ -1,4 +1,4 @@
-DROP PROCEDURE IF EXISTS reorder_all_pages;
+-- DROP PROCEDURE IF EXISTS reorder_all_pages;
 
 DELIMITER $$
 
