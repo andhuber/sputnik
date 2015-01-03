@@ -93,6 +93,7 @@ function getEntryData(id) {
 			$('#e-date').val(data['date']);
 			$('#e-lang').val(data['lang']);
 			$('#e-desc').val(data['description']);
+			$('#e-link').val(data['link_url']);
 			addImagePreview(data['image_url']);
 			
 		}).fail(function(jqXHR) {
@@ -109,6 +110,7 @@ function saveEntry() {
     item['lang'] = $('#e-lang').val();
     item['description'] = $('#e-desc').val();
     item['image_url'] = $('#e-image').val();
+    item['link_url'] = $('#e-link').val();
     
 	var method = 'POST';
 	var url = $.appBaseUrl + 'members/program/coming-soon';
@@ -323,6 +325,12 @@ function showImageUpload() {
 		<div class="medium-6 columns">
 		<label> Sprachfassung <input id="e-lang" type="text" name="lang" placeholder="in deutsch, oder englisch..."/> </label>
 		<div id="error_lang" class="adm-error-input"></div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="medium-12 columns">
+		<label> Link-URL (optional) <input id="e-link" type="text" name="link_url" placeholder="URL zu Seite mit weiteren Infos"/> </label>
+		<div id="error_link_url" class="adm-error-input"></div>
 		</div>
 	</div>
 	<div class="row">

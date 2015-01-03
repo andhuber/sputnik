@@ -6,7 +6,10 @@
 % my $i = 0;
 % for my $page (@{$list}) {
 	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover panel">
+		<div class="large-6 columns hover img-panel">
+		% if ( $page->link_url ) {
+			<a href="<%== $page->link_url %>">
+		% }
 			<div class="flip flip-mouseover">
 				<div id="line_3_front" class="front">
 					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
@@ -14,18 +17,18 @@
 				<div id="line_3_back" class="back">
 					<p class="back-title"><%= $page->title %></p>
 					<p class="back-subtitle">
-						% if ( $page->date_from ) {
-						<%= $page->date_from %> / 
-						% }
 						% if ( $page->lang ) {
 						<%= $page->lang %> /
 						% }
-						% if ( $page->description ) {
-						<%= $page->description %> /
+						% if ( $page->date_from ) {
+						<%= $page->date_from %> 
 						% }
 					</p>
 				</div>
 			</div>
+		% if ( $page->link_url ) {
+			</a>
+		% }
 		</div>
 	</div>
 %   if ( ($i > 0) && $i % 2 == 1 ) {

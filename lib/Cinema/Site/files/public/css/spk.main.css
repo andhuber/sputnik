@@ -286,16 +286,16 @@ input#header-form-field-search {
 .back-title { font-size: 2.5em; line-height: 1.2em; text-align: center; }
 .back-subtitle { font-size: 1.5em; line-height: 1.3em; text-align: center; }
 
-.front, .back, .panel, .mcl-contentarea-main-gallery {
+.front, .back, .img-panel, .mcl-contentarea-main-gallery {
     width: 25.5em;
     height: 16em;
 }
-.panel {
+.img-panel {
     width: 100%;
     position: relative;
     padding-left: 0;
 }
-.panel .front {
+.img-panel .front {
     background: none;
     position: absolute;
     top: 0;
@@ -315,12 +315,12 @@ input#header-form-field-search {
     -webkit-transition: all .0s ease-in-out;
     transition: all .0s ease-in-out;
 }
-.panel.flip .front {
+.img-panel.flip .front {
     z-index: 900;
     -webkit-transform: rotateY(180deg);
     -moz-transform: rotateY(180deg);
 }
-.panel .back {
+.img-panel .back {
     position: absolute;
     top: 0;
     z-index: 2100;
@@ -339,7 +339,7 @@ input#header-form-field-search {
     -webkit-transition: all .0s ease-in-out;
     transition: all .0s ease-in-out;
 }
-.panel.flip .back {
+.img-panel.flip .back {
     z-index: 1000;
     -webkit-transform: rotateX(0deg) rotateY(0deg);
     -moz-transform: rotateX(0deg) rotateY(0deg);
@@ -370,4 +370,4 @@ input#header-form-field-search {
     width: 25.5em;
 }
 
-.panel h1, .panel h2, .panel h3, .panel h4, .panel h5, .panel h6, .panel p, .panel li, .panel dl { color: black; }
+.img-panel h1, .img-panel h2, .img-panel h3, .img-panel h4, .img-panel h5, .img-panel h6, .img-panel p, .img-panel li, .img-panel dl { color: black; }

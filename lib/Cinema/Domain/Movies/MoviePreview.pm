@@ -11,6 +11,7 @@ has date_from  => ( is => 'rw', isa => 'Str', required => 0 );
 has lang => ( is => 'rw', isa => 'Str', required => 0 );
 has description => ( is => 'rw', isa => 'Str', required => 0 );
 has published => ( is => 'rw', isa => 'Bool', default => 0 );
+has link_url => ( is => 'rw', isa => 'Str', required => 0 );
 
 # helper for clients - not stored in db
 has image_thumb => ( is => 'rw', isa => 'Str', required => 0, default => '' );
@@ -34,7 +35,8 @@ sub TO_JSON {
 	my $json = {'id' => $self->id, 'image_id' => $self->image_id,
 		'title' => $self->title, 'date' => $self->date_from,
 		'lang'=> $self->lang, 'description' => $self->description,
-		'image_url' => $self->image_url, 'published'=> $self->published};
+		'image_url' => $self->image_url, 'link_url' => $self->link_url, 
+		'published'=> $self->published};
 	$json->{image_thumb} = $self->image_thumb if ( $self->image_thumb );
 	return $json;
 }
@@ -45,7 +47,8 @@ sub _to_db_hash {
 	return {'image_id' => $self->image_id,
 		'title' => $self->title, 'date_from' => $self->date_from,
 		'lang'=> $self->lang, 'description' => $self->description,
-		'image_url' => $self->image_url, 'published'=> $self->published};
+		'image_url' => $self->image_url, 'link_url' => $self->link_url, 
+		'published'=> $self->published};
 }
 
 
