@@ -15,6 +15,7 @@
 					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
 				</div>
 				<div id="line_3_back" class="back">
+					<div class="img-back-text">
 					<p class="back-title"><%= $page->title %></p>
 					<p class="back-subtitle">
 						% if ( $page->lang ) {
@@ -24,6 +25,7 @@
 						<%= $page->date_from %> 
 						% }
 					</p>
+					</div>
 				</div>
 			</div>
 		% if ( $page->link_url ) {

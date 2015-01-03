@@ -285,6 +285,7 @@ input#header-form-field-search {
 /* main site flip */
 .back-title { font-size: 2.5em; line-height: 1.2em; text-align: center; }
 .back-subtitle { font-size: 1.5em; line-height: 1.3em; text-align: center; }
+.img-back-text { vertical-align: middle; display: table-cell; }
 
 .front, .back, .img-panel, .mcl-contentarea-main-gallery {
     width: 25.5em;
@@ -325,7 +326,7 @@ input#header-form-field-search {
     top: 0;
     z-index: 2100;
     background-color: #fff;
-    height: inherit;
+    display: table;
     border: 1px solid black;
     -webkit-transform: rotateY(-180deg);
     -webkit-transform-style: preserve-3d;
