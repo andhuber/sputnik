@@ -338,6 +338,22 @@ CREATE TABLE `auditorium` (
   CONSTRAINT `fk_auditorium_cinema1` FOREIGN KEY (`cinema_id`) REFERENCES `cinema` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB AUTO_INCREMENT=114 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+
+DROP TABLE IF EXISTS `movie_previews`;
+CREATE TABLE `movie_previews` (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  published TINYINT NOT NULL DEFAULT 0,
+  image_id BIGINT NOT NULL DEFAULT 0,
+  image_url varchar(250) NOT NULL DEFAULT '',
+  title varchar(150) NOT NULL,
+  lang varchar(20) NOT NULL DEFAULT '',
+  date_from varchar(50) NOT NULL DEFAULT '',
+  description varchar(300) NOT NULL DEFAULT '',
+  PRIMARY KEY(id)
+);
+
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
