@@ -36,11 +36,11 @@ DROP TABLE IF EXISTS `image`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `image` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `isLogo` tinyint(1) NOT NULL DEFAULT '0',
   `image` mediumblob,
   `linkUrl` varchar(250) DEFAULT NULL,
-  `movie_id` int(11) NOT NULL,
+  `movie_id` bigint NOT NULL,
   `external_id` int(11) DEFAULT NULL,
   `mimetype` varchar(50) DEFAULT NULL,
   `original_name` varchar(100) DEFAULT NULL,
@@ -96,7 +96,7 @@ DROP TABLE IF EXISTS `reservationforseat`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reservationforseat` (
-  `reservation_id` int(11) NOT NULL,
+  `reservation_id` bigint NOT NULL,
   `seat_id` int(11) NOT NULL,
   KEY `fk_reservationForSeat_reservation1` (`reservation_id`),
   KEY `fk_reservationForSeat_seat1` (`seat_id`),
@@ -132,9 +132,9 @@ DROP TABLE IF EXISTS `event`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `event` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(45) NOT NULL,
-  `description` varchar(100) DEFAULT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `title` varchar(150) NOT NULL,
+  `description` varchar(300) DEFAULT NULL,
   `startTime` datetime NOT NULL,
   `durationMinutes` int(11) NOT NULL,
   `public` tinyint(1) NOT NULL DEFAULT '1',
@@ -155,7 +155,7 @@ DROP TABLE IF EXISTS `ticketsale`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `ticketsale` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `discount_id` int(11) DEFAULT NULL,
   `extraCharge_id` int(11) DEFAULT NULL,
   `price_id` int(11) NOT NULL,
@@ -192,16 +192,16 @@ DROP TABLE IF EXISTS `show`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `show` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `startTime` datetime NOT NULL,
   `visitors` int(11) DEFAULT NULL,
-  `movie_id` int(11) NOT NULL,
+  `movie_id` bigint NOT NULL,
   `auditorium_id` int(11) DEFAULT NULL,
   `freeVisitors` int(11) DEFAULT NULL,
   `extraTimeMinutes` int(11) DEFAULT NULL,
   `bookable` tinyint(1) DEFAULT NULL,
   `cancelled` tinyint(1) DEFAULT NULL,
-  `event_id` int(11) DEFAULT NULL,
+  `event_id` bigint DEFAULT NULL,
   `price_id` int(11) DEFAULT NULL,
   `version` varchar(30) DEFAULT NULL,
   `external_id` int(11) NOT NULL,
@@ -226,13 +226,13 @@ DROP TABLE IF EXISTS `reservation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reservation` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `name` varchar(45) NOT NULL,
   `email` varchar(45) NOT NULL,
   `phone` varchar(45) DEFAULT NULL,
   `ticketCount` int(11) NOT NULL,
   `collected` tinyint(1) DEFAULT NULL,
-  `show_id` int(11) NOT NULL,
+  `show_id` bigint NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_reservation_show1` (`show_id`),
   CONSTRAINT `fk_reservation_show1` FOREIGN KEY (`show_id`) REFERENCES `show` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
@@ -247,7 +247,7 @@ DROP TABLE IF EXISTS `movie`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `movie` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `originalTitle` varchar(100) NOT NULL DEFAULT '',
   `descriptionShort` varchar(100) DEFAULT NULL,
   `descriptionLong` varchar(3000) DEFAULT NULL,
@@ -297,7 +297,7 @@ DROP TABLE IF EXISTS `booking`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `booking` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint NOT NULL AUTO_INCREMENT,
   `dateTime` datetime NOT NULL,
   `title` varchar(45) NOT NULL,
   `durationMinutes` int(11) NOT NULL,
@@ -305,7 +305,7 @@ CREATE TABLE `booking` (
   `cancelled` tinyint(1) DEFAULT NULL,
   `visitors` varchar(45) DEFAULT NULL,
   `auditorium_id` int(11) NOT NULL,
-  `event_id` int(11) DEFAULT NULL,
+  `event_id` bigint DEFAULT NULL,
   `price_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_booking_auditorium1` (`auditorium_id`),
@@ -342,16 +342,28 @@ CREATE TABLE `auditorium` (
 
 DROP TABLE IF EXISTS `movie_previews`;
 CREATE TABLE `movie_previews` (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  published TINYINT NOT NULL DEFAULT 0,
-  image_id BIGINT NOT NULL DEFAULT 0,
+  id bigint NOT NULL AUTO_INCREMENT,
+  published tinyint NOT NULL DEFAULT 0,
+  image_id bigint NOT NULL DEFAULT 0,
   image_url varchar(250) NOT NULL DEFAULT '',
+  link_url varchar(250) DEFAULT '',
   title varchar(150) NOT NULL,
   lang varchar(20) NOT NULL DEFAULT '',
   date_from varchar(50) NOT NULL DEFAULT '',
   description varchar(300) NOT NULL DEFAULT '',
   PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+DROP TABLE IF EXISTS `movies_for_event`;
+CREATE TABLE `movies_for_event` (
+  movie_id bigint NOT NULL,
+  event_id bigint NOT NULL,
+  PRIMARY KEY(event_id, movie_id),
+  FOREIGN KEY fk_mfe_to_movie (movie_id) REFERENCES `movie` (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY fk_mfe_to_event (event_id) REFERENCES `event` (id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 
 
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
