@@ -542,19 +542,19 @@ sub _validate_coming_soon_data {
 	$rules->optional('date')->check(
 		'trim_uni_collapse',
 		[{length => [1, 50]} => 'Datumsangabe ist zu lang (<50 Zeichen)']
-		)->default('');
+		);
 	$rules->optional('lang')->check(
 		'trim_uni_collapse',
 		[{length => [1, 20]} => 'Sprache ist zu lang (<20 Zeichen)']
-		)->default('');
+		);
 	$rules->optional('description')->check(
 		'trim_uni_collapse',
-		[{length => [1, 20]} => 'Beschreibung ist zu lang (<300 Zeichen)']
-		)->default('');
+		[{length => [1, 300]} => 'Beschreibung ist zu lang (<300 Zeichen)']
+		);
 	$rules->require('image_url')->check(
 		'trim_uni_collapse',
 		['not_blank' => 'Bild-URL ist leer'],
-	    [{length => [1, 1000]} => 'Bild-URL ist zu lang (<250 Zeichen)']
+	    [{length => [1, 250]} => 'Bild-URL ist zu lang (<250 Zeichen)']
 	);
 	my $res = $vc->validate($data, $rules);
 	if ( $res->is_ok) {

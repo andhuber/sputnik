@@ -7,9 +7,9 @@ has id => ( is => 'rw', isa => 'Int', required => 0 );
 has image_id => ( is => 'rw', isa => 'Int', required => 0, default => 0 );
 has image_url => ( is => 'rw', isa => 'Maybe[Str]', required => 0 );
 has title => ( is => 'rw', isa => 'Str', required => 1 );
-has date_from  => ( is => 'rw', isa => 'Str' );
-has lang => ( is => 'rw', isa => 'Str' );
-has description => ( is => 'rw', isa => 'Str' );
+has date_from  => ( is => 'rw', isa => 'Str', required => 0 );
+has lang => ( is => 'rw', isa => 'Str', required => 0 );
+has description => ( is => 'rw', isa => 'Str', required => 0 );
 has published => ( is => 'rw', isa => 'Bool', default => 0 );
 
 # helper for clients - not stored in db
