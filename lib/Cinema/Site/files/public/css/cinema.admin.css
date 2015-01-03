@@ -46,3 +46,26 @@
 #preview-list a {
 	color: #0078A0;
 }
+
+/* reset placeholder */
+::-webkit-input-placeholder {
+   color: #888;
+}
+
+:-moz-placeholder { /* Firefox 18- */
+   color: #888;  
+}
+
+::-moz-placeholder {  /* Firefox 19+ */
+   color: #888;  
+}
+
+:-ms-input-placeholder {  
+   color: #888;  
+}
+
+/* reset margins/paddings */ 
+.panel {
+	padding: 1.25rem;
+	height: auto;
+}

@@ -1,11 +1,16 @@
 % layout 'default';
 % title 'Admin - CMS - Menüstruktur';
+%== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/jquery-ui/jquery-ui.min.css')
 %== javascript url_for('/js/jquery-ui/jquery-ui.min.js')
 %== javascript url_for('/js/menuEdit.js')
 
 <h3>Menüstruktur des Footer</h3>
 
+<p>Bitte beachten - Es werden nur veröffentlichte Seiten (<i class="fi-check"></i>) angezeigt. Gesperrte Seiten
+(<i class="fi-x-circle"></i>) müssen erst in der <a href="<%== url_for('/members/pages') %>"> Seitenverwaltung</a>
+aktiviert werden.</p>
+ 
 <div class="row drag-drop-menu">
   <div class="medium-5 columns">
   <div class="panel">

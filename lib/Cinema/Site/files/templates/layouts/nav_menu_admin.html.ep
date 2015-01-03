@@ -1,6 +1,6 @@
 %= memorize nav_menu_admin => begin 
 <script src="<%== url_for('/f5/js/foundation/foundation.topbar.js') %>"></script>
-<link rel="stylesheet" href="<%== url_for('/css/spk.admin.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/css/cinema.admin.css') %>" />
 <div class="fixed">
 <nav class="top-bar" data-topbar role="navigation">
   <ul class="title-area">
@@ -14,26 +14,26 @@
   <section class="top-bar-section">
     <!-- Right Nav Section -->
     <ul class="right">
-  	  <li><a href="<%== url_for('/members/admin') %>"> Admin Area </a></li>
-      <li><a href="<%== url_for('/members/news') %>">Edit News</a></li>
+  	  <li><a href="<%== url_for('/members/admin') %>"> Admin-Bereich </a></li>
+      <li><a href="<%== url_for('/members/news') %>">News verwalten</a></li>
       <li class="has-dropdown">
-        <a href="#">Edit Movies</a>
+        <a href="#">Filme</a>
         <ul class="dropdown">
-          <li><a href="<%== url_for('/members/movies') %>"> Edit Movie Details </a></li>
+          <li><a href="<%== url_for('/members/movies') %>"> Filmdetails bearbeiten</a></li>
           <li><a href="<%== url_for('/members/admin/im-export') %>"> Film Import/Export </a></li>
           <li><a href="<%== url_for('/members/program/coming-soon') %>"> Demnächst im Programm </a></li>
         </ul>
       </li>
-      <li><a href="<%== url_for('/members/users') %>"> Edit User </a></li>
       <li class="has-dropdown">
         <a href="#">CMS Editor</a>
         <ul class="dropdown">
-	      <li><a href="<%== url_for('/members/pages') %>"> Edit Pages </a></li>
-		  <li><a href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a></li>
+	      <li><a href="<%== url_for('/members/pages') %>"> Webseiten editieren </a></li>
 		  <li><a href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a></li>
+		  <li><a href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a></li>
 		  <li><a href="<%== url_for('/members/menu/order') %>">Menüstruktur anpassen</a></li>
         </ul>
       </li>
+      <li><a href="<%== url_for('/members/users') %>"> Nutzerverwaltung </a></li>
     </ul>
 
     <!-- Left Nav Section -->

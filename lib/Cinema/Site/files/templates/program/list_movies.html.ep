@@ -94,19 +94,51 @@
 
 <div id="editor">
 
-  <div class="well form-inline">
+  <div class="row">
+  	<div class="medium-12 columns">
   	<label>Logo</label><ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
-  	
-    <label>Titel</label><input type="text" id="title"></input>
-    <label>FSK</label><input type="text" id="rating"></input>
-    <label>Dauer in Minuten</label><input type="text" id="duration"></input>
-    <label>Genre</label><input type="text" id="genre"></input>
-    <label>Land</label><input type="text" id="country"></input>
-    <label>Jahr</label><input type="text" id="year"></input>
-    <label>Regisseur</label><input type="text" id="director"></input>
-    <label>Darsteller</label><input type="text" id="cast"></input>
-    
+  	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Titel<input type="text" id="title" /></label>
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-6 columns">
+    <label>Dauer in Minuten</label><input type="text" id="duration" />
+	</div>
+  	<div class="medium-6 columns">
+    <label>FSK</label><input type="text" id="rating" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-6 columns">
+    <label>Land</label><input type="text" id="country" />
+	</div>
+  	<div class="medium-6 columns">
+    <label>Jahr</label><input type="text" id="year" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Genre</label><input type="text" id="genre" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Regisseur</label><input type="text" id="director" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Darsteller</label><input type="text" id="cast" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
     <label>Text</label><textarea id="description" rows="10"></textarea>
+	</div>
   </div>
   
   <button class="small" id="save-md" onclick="save()">
