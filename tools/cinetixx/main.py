@@ -20,6 +20,9 @@ class Main:
 	def insertAllShows( self, database, startDate, noDays ):
 		shows = importer.getAllShows( sputnikId, startDate, noDays )
 		for show in shows:
+			# check if event id is needed or not
+			if show.get('event'):
+				show['event_id'] = database.getEventId( show['event'] )
 			database.insertShow( show )
 
 	# tested ok
@@ -47,7 +50,8 @@ class Main:
 			# if entry has more than one movie then it is an event of some sort
 			if len( movies ) > 1:
 				eventDetails = importer.getEventDetails( event )
-				database.insertEvent( eventDetails )
+				ev_id = database.insertEvent( eventDetails )
+				database.insertEventMovies(ev_id, movies)
 
 	# tested ok
 	def insertAll( self, startDate, noDays ):
@@ -99,4 +103,5 @@ days = args.daycount
 #print 'using no days: ', days
 
 # now start import
+#startDate = startDate + datetime.timedelta( days=10 )
 main.insertAll( startDate, days )

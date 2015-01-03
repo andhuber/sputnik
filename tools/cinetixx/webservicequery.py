@@ -160,12 +160,13 @@ class WebserviceQuery:
 	# tested ok
 	def getMovies( self, eventId ):
 		eventInfo = self.client.service.GetEventInformation( eventId=eventId )
-		self.dumpXmlToFile('GetEventInformation' + str(eventId) + '.txt', eventInfo)
+		self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', eventInfo)
 		movieIds = eventInfo.MovieIds[0]
 		movies = [ ]
 		for mid in movieIds:
 			movie = self.getMovieInformation( mid )
-			movies.append( movie )
+			if not (movie.get('title') == 'DUMMY' and movie.get('country') == ''):
+				movies.append( movie )
 		return movies
 	
 	# tested ok	
@@ -220,20 +221,35 @@ class WebserviceQuery:
 				else:
 					show["version"] = 'OV'
 
-				# call self.client.service.GetShowInformation( showId=show["external_id"] ) for extra information
-
+				# call self.client.service.GetShowInformation( showId=entry.ShowId ) for extra information, 
+				# needed to get associated event id 
+				resultInfo = self.getShowInformation( entry.ShowId )
+				if resultInfo:
+					show['event'] = resultInfo.EventId
+					# skip rest of data, not needed
+					
 				shows.append( show )
 		return shows
 
 	# tested ok
 	def getEventDetails( self, eventId ):
 		result = self.client.service.GetEventInformation( eventId=eventId )
-		self.dumpXmlToFile('GetEventInformation' + str(eventId) + '.txt', result)
+		self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', result)
 		event = { }
 		event["external_id"] = result._EventId
  		event["title"] = result.Name
 		event["startTime"] = result.DateFrom
+		event["endTime"] = result.DateUntil
 		event["durationMinutes"] = result.Duration
+		for text_tuple in result.TextList:
+			for DTOText in text_tuple[1]:
+				if 'Text' in DTOText:
+					if event.get("description"):
+						event["description"] += "\n\n" + DTOText.Text
+					else:
+						event["description"] = DTOText.Text
+		if result.MovieIds and result.MovieIds.long:
+			event["movies"] = result.MovieIds.long
 		return event
 
 	def getShowInformation( self, showId ):
@@ -248,8 +264,8 @@ class WebserviceQuery:
 			f.close()
 		
 # Testing Section
-#query = WebserviceQuery( config.webservice )
-#sputnikId = query.getSputnikId( )
+query = WebserviceQuery( config.webservice )
+sputnikId = query.getSputnikId( )
 #query.getAllAuditoriums( cinemaId=sputnikId )
 
 #startDate = datetime.datetime.now( )
@@ -259,10 +275,10 @@ class WebserviceQuery:
 #event=1317722342
 #query.getMovieInformation( event )
 #query.getShowsForEvent( event, startDate, 20 )
-# query.getAllShows( sputnikId, startDate, 7)
+#query.getAllShows( sputnikId, startDate, 7)
 
 #show = 1326929195
 #query.getShowInformation(show)
-
+query.getEventDetails(1317722342) # 1329080969
 
 

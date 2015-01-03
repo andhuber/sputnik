@@ -77,27 +77,66 @@ class Database:
 	# tested ok
 	def insertEvent( self, event ):
 		try:
-			self.cur.execute( "INSERT INTO event (external_id, title, startTime, durationMinutes) VALUES(%s, %s, %s, %s)", ( event["external_id"], event["title"], event["startTime"], event["durationMinutes"] ))
+			self.cur.execute( 
+				"INSERT INTO `event` (external_id, title, startTime, endTime, durationMinutes, description) VALUES(%s, %s, %s, %s, %s, %s)", 
+				( event["external_id"], event["title"], event["startTime"], event["endTime"], event["durationMinutes"],
+				  event["description"] ))
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
 				print ("duplicate key error inserting event " + str(event["external_id"]) + ", updating instead")
-				self.updateEvent( event )
+				return self.updateEvent( event )
 			else:
 				raise
 		else:
-			print ("event with id " + str(self.cur.lastrowid) + " successfully inserted")
+			new_id = self.cur.lastrowid
+			print ("event with id " + str(new_id) + " successfully inserted")
+			return new_id
 
 	# not tested, lack of data
 	def updateEvent( self, event ):
 		try:
-			self.cur.execute( "UPDATE event SET title=%s, startTime=%s, durationMinutes=%s WHERE external_id=%s", ( event["title"], event["startTime"], event["durationMinutes"], event["external_id"] ))
+			is_upd = 1
+			self.cur.execute( "SELECT updatable FROM `event` WHERE external_id=%s", event["external_id"])
+			row = self.cur.fetchone()
+			if self.cur.rowcount > 0:
+				is_upd = row[0]
+			
+			# allowed to overwrite the title'n'stuff?
+			if is_upd > 0:
+				self.cur.execute( "UPDATE `event` SET title=%s, startTime=%s, endTime=%s, durationMinutes=%s, description=%s WHERE external_id=%s", 
+							( event["title"], event["startTime"], event["endTime"], event["durationMinutes"], event["description"],
+							event["external_id"] ))
+			else:
+				self.cur.execute( "UPDATE `event` SET startTime=%s, endTime=%s, durationMinutes=%s WHERE external_id=%s", 
+							( event["startTime"], event["endTime"], event["durationMinutes"], event["external_id"] ))
 		except MySQLdb.Error, message:
 			print "error: " + str(message[0])
 			raise 
 		else:
 			print ("event with id " + str(event["external_id"]) + " successfully updated")
+			return self.getEventId( event["external_id"] )
 	
+	def getEventId( self, external_id ):
+		self.cur.execute( "SELECT id FROM `event` WHERE external_id = %s", external_id )
+		row = self.cur.fetchone()
+		if self.cur.rowcount > 0:
+			return row[0]
+		else:
+			return None
+		
+	def insertEventMovies(self, event_id, movies):
+		self.cur.execute("DELETE from movies_for_event WHERE event_id=%s", (event_id));
+		for movie in movies:
+			try:
+				self.cur.execute( "INSERT INTO movies_for_event (event_id, movie_id) VALUES (%s, (SELECT id FROM movie WHERE external_id=%s))",
+								 (event_id, movie['external_id']))
+			except MySQLdb.Error, message:
+				print "error: adding movie %s to event %s: %s" % (str(movie['external_id']), str(event_id), str(message[0]))
+			else:
+				print "event with id %s added new movie: %s" % (str(event_id), str(movie['external_id']))
+
+			
 	# tested ok
 	def insertImage( self, image, movieId, isLogo ):
 		try:
@@ -136,7 +175,8 @@ class Database:
 			raise Exception( "movie id not in database" )
 		auditoriumId = self.getAuditoriumIdForAuditoriumName( show["auditorium"] )
 		try:
-			self.cur.execute( "INSERT INTO sputnik.show (external_id, movie_id, startTime, auditorium_id, version ) VALUES(%s, %s, %s, %s, %s)", ( show["external_id"], movieId, show["startTime"], auditoriumId, show["version"] ) )
+			self.cur.execute( "INSERT INTO sputnik.show (external_id, movie_id, event_id, startTime, auditorium_id, version ) VALUES(%s, %s, %s, %s, %s, %s)", 
+							( show["external_id"], movieId, show.get("event_id"), show["startTime"], auditoriumId, show["version"] ) )
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
@@ -152,7 +192,8 @@ class Database:
 	def updateShow( self, show, movieId, auditoriumId ):
 		# TODO: calculate extra time -> subtract movie's duration from show's duration
 		try:
-			self.cur.execute( "UPDATE sputnik.show SET movie_id=%s, startTime=%s, auditorium_id=%s, version=%s WHERE external_id=%s", ( movieId, show["startTime"], auditoriumId, show["version"], show["external_id"] ) )
+			self.cur.execute( "UPDATE sputnik.show SET movie_id=%s, event_id=%s, startTime=%s, auditorium_id=%s, version=%s WHERE external_id=%s", 
+							( movieId, show.get("event_id"), show["startTime"], auditoriumId, show["version"], show["external_id"] ) )
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 
