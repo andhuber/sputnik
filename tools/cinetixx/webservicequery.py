@@ -237,17 +237,17 @@ class WebserviceQuery:
 		self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', result)
 		event = { }
 		event["external_id"] = result._EventId
- 		event["title"] = result.Name
+ 		event["title"] = result.Name.strip()
 		event["startTime"] = result.DateFrom
 		event["endTime"] = result.DateUntil
 		event["durationMinutes"] = result.Duration
 		for text_tuple in result.TextList:
 			for DTOText in text_tuple[1]:
-				if 'Text' in DTOText:
+				if 'Text' in DTOText and not DTOText.Text == 'Dummy':
 					if event.get("description"):
-						event["description"] += "\n\n" + DTOText.Text
+						event["description"] += "\n\n" + DTOText.Text.strip()
 					else:
-						event["description"] = DTOText.Text
+						event["description"] = DTOText.Text.strip()
 		if result.MovieIds and result.MovieIds.long:
 			event["movies"] = result.MovieIds.long
 		return event
@@ -279,6 +279,6 @@ sputnikId = query.getSputnikId( )
 
 #show = 1326929195
 #query.getShowInformation(show)
-query.getEventDetails(1317722342) # 1329080969
+#query.getEventDetails(1317722342) # 1329080969
 
 
