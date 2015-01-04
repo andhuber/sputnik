@@ -1,0 +1,5 @@
+ALTER TABLE `event` 
+CHANGE COLUMN `description` `description` VARCHAR(1000) NULL DEFAULT NULL ;
+
+ALTER TABLE `movie` 
+CHANGE COLUMN `title` `title` VARCHAR(100) NOT NULL DEFAULT '' ;
