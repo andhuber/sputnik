@@ -12,6 +12,7 @@ use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
 has movie_id => ( is => 'rw', isa => 'Int', required => 1 );
+has event_id => ( is => 'rw', isa => 'Maybe[Int]', required => 0 );
 has start_time => ( is => 'rw', isa =>'Item', required => 1, init_arg => 'startTime' );
 has movie => ( is => 'rw', isa => 'Item' );
 has version => ( is => 'rw', isa => 'Str', required => 1 );

@@ -225,6 +225,8 @@ sub startup {
 	$r->get('/program/long')->to('program#program_of_week_long');
 	$r->get('/program/short')->to('program#program_of_week_short');
 	$r->get('/program/coming-soon')->to('program#view_coming_soon');
+	$r->get('/program/events')->to(controller => 'program_event', action => 'view_coming_events');
+	$r->get('/program/event/:id')->to(controller => 'program_event', action => 'view_event');
 
 	$r->get('/error-403')->to('error-403')
 }

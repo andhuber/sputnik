@@ -378,7 +378,7 @@ sub item_show {
 	my $param = { 
 		showid => $sid
     };
-	$where->clause( ['and', 'show.id >= :showid', 'show.cancelled is null'] );
+	$where->clause( ['and', 'show.id = :showid', 'show.cancelled is null'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -399,6 +399,7 @@ sub item_show {
 		$show = Cinema::Domain::Movies::Show->new(
 				id => $row->{'show.id'},
 				movie_id => $row->{'show.movie_id'}, 
+				event_id => $row->{'show.event_id'}, 
 				startTime => $row->{'show.starttime'},
 				version => $row->{'show.version'},
 				kino => $row->{'auditorium.name'},
@@ -479,6 +480,73 @@ sub shows_for_movie {
 		push @show_list, $show;
 	}
 	return @show_list;
+}
+
+sub shows_for_event {
+	my $self = shift;
+	my $eid = shift;
+	return undef unless (defined $eid);
+
+	my @showList;
+	my $where = $self->dbi->where();
+	my $param = { 
+		eventid => $eid
+    };
+	$where->clause( ['and', 'show.event_id = :eventid', 'show.cancelled is null'] );
+	$where->param( $param );	
+	
+	my $show_model = $self->dbi->model('show');
+	my $result = $show_model->select( 
+			column => $show_model->detail_column,
+			where => $where );
+	
+	# get result as a hash
+	my $show;
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+		my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'show.movie_id'},
+				title => $row->{'movie.title'}
+		);
+		$movie->set_database_hash( $row );
+		
+		$show = Cinema::Domain::Movies::Show->new(
+				id => $row->{'show.id'},
+				movie_id => $row->{'show.movie_id'}, 
+				event_id => $row->{'show.event_id'}, 
+				startTime => $row->{'show.starttime'},
+				version => $row->{'show.version'},
+				kino => $row->{'auditorium.name'},
+				movie => $movie
+		);
+		$show->timezone( $self->timezone );
+		push @showList, $show
+	}
+	return @showList;
+}
+
+
+sub movies_for_event {
+	my $self = shift;
+	my $eid = shift;
+	return undef unless (defined $eid);
+		
+	my $movie_model = $self->dbi->model('movie');
+	my $result = $self->dbi->select(
+			column => $movie_model->columns_movie_list,
+			table => 'movies_for_event',
+			join => 'join movie on movie.id=movies_for_event.movie_id',
+			where => {'movies_for_event.event_id' => $eid } );
+	
+	my @movieList;
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+		my $movie = Cinema::Domain::Movies::Movie->new($row);
+		$self->_load_images_for_movie( $movie ) if ( defined $movie );
+		push @movieList, $movie;
+	}
+	
+	return @movieList;
 }
 
 

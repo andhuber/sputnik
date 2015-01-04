@@ -14,16 +14,16 @@ has join => sub { [ 'left outer join auditorium on show.auditorium_id = auditori
 
 # this array-hashref lists all columns needed for a show listing
 # this can be used with $model->select( column => $model->list_column )
-has list_column => sub { [ { show => [ 'id', 'movie_id', 'starttime', 'version']},
+has list_column => sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version']},
 		{auditorium => [ 'name' ]},
 		{movie => [ 'title', 'director', 'cast', 'country', 'year']} ] };
 
-has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'starttime', 'version']},
+has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version']},
 		{auditorium => [ 'name' ]},
 		{movie => [ 'title', 'originalTitle', 'director', 'cast', 'country', 'year', 'descriptionShort', 
 			'descriptionLong', 'rating', 'durationMinutes', 'genre', 'producer', 'distributor', 
 			'trailerLink', 'website' ]} ] };
 
-has ticket_column => sub {[ 'id', 'movie_id', 'startTime', 'version', 'bookable', 'external_id']};
+has ticket_column => sub {[ 'id', 'movie_id', 'event_id', 'startTime', 'version', 'bookable', 'external_id']};
 	
 1;

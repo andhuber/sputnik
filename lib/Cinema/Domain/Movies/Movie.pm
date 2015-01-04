@@ -24,9 +24,33 @@ has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
 has language => ( is => 'rw', isa => 'Maybe[Str]' );
 
+
+around BUILDARGS => sub {
+	my $orig  = shift;
+	my $class = shift;
+	my $args = $class->$orig(@_);
+	
+	if ( my $testkey = each $args ) {
+		# either all are from db or nothing - no need to loop here
+		if ( CORE::index($testkey, '.') < 0 ) {
+			return $args;
+		}		
+	}
+	# allow database hash with table name as prefix	
+	for my $key (keys $args) {
+		if ( $key =~ /^movie\./ ) {
+			my $val = delete $args->{$key};
+			$key =~ s/^movie\.//;
+			$args->{$key} = $val;
+		}
+	}
+	return $args;
+};
+
 # the parameter is an hash-ref from database select where the keys are 'table.column'
 # due to "select .. join ..." queries
-sub set_database_hash() {
+
+sub set_database_hash {
 	my $self = shift;
 	my $row = shift;
 	foreach (keys $row) {

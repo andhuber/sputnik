@@ -1,0 +1,98 @@
+package Cinema::Domain::Movies::Event;
+
+use Moose; #does use strict; use warnings; for you
+use namespace::autoclean;
+use DateTime::Format::DateParse;
+use DateTime::Locale;
+use Cinema::Utils::FormatHelper qw(iso8601_time);
+use utf8;
+
+has id => ( is => 'rw', isa => 'Int', required => 0 );
+has title => ( is => 'rw', isa => 'Str', required => 1 );
+has description => ( is => 'rw', isa => 'Str', required => 0 );
+has start_time => ( is => 'rw', isa =>'Item', required => 0 );
+has datetime => (is => 'ro', isa=>'Item', lazy => 1, 
+				builder => '_build_datetime', init_arg => undef );
+has duration_minutes => ( is => 'rw', isa => 'Int', required => 0, default => 0 );
+has public => ( is => 'rw', isa => 'Bool', default => 0 );
+has updatable => ( is => 'rw', isa => 'Bool', default => 0 );
+has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
+has primary_image => ( is => 'rw', isa => 'Int', required => 0 );
+
+# liste mit allen zugeordneten Movies:
+has movies => ( is => 'rw', isa => 'ArrayRef[Int]', required => 0, default => sub {[]} );
+
+
+around BUILDARGS => sub {
+	my $orig  = shift;
+	my $class = shift;
+	my $args = $class->$orig(@_);
+	
+	# allow database hash with table name as prefix	
+	for my $key (keys $args) {
+		if ( $key =~ /^event\./ ) {
+			my $val = delete $args->{$key};
+			$key =~ s/^event\.//;
+			$args->{$key} = $val;
+		}
+		else {
+			# either all are from db or nothing - no need to loop here
+			last;
+		}
+	}
+	# allow passing of camel case version of 'start_time' and 'duration_minutes' as param
+	if ( exists $args->{startTime} && ! exists $args->{start_time} ) {
+		my $dt = delete $args->{startTime};
+		$args->{start_time} = $dt;
+	}
+	if ( exists $args->{durationMinutes} && ! exists $args->{duration_minutes} ) {
+		my $dt = delete $args->{durationMinutes};
+		$args->{duration_minutes} = $dt;
+	}
+	return $args;
+};
+
+
+sub _build_datetime {
+	my $self = shift;
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
+	# TODO - konfigurierbar
+	$dt->set_locale('de_DE');
+	return $dt;
+}
+
+sub iso8601 {
+	my $self = shift;
+	return iso8601_time($self->datetime);
+}
+
+sub TO_JSON {
+	my $self = shift;	
+	my $json = {'id' => $self->id, 'title' => $self->title,
+		'start_time' => $self->iso8601(), 'duration'=> $self->duration_minutes, 
+		'description' => $self->description,
+		'primary_image' => $self->primary_image, 'external_id' => $self->external_id, 
+		'public'=> $self->public};
+	return $json;
+}
+
+
+sub _to_db_hash {
+	my $self = shift;	
+	return {'title' => $self->title, 'startTime' => $self->iso8601(),
+		'description' => $self->description, 'durationMinutes' => $self->duration_minutes,
+		'primary_image' => $self->primary_image, 'public'=> $self->public};
+}
+
+sub _to_movies_db_array_hash {
+	my $self = shift;
+	my @list;
+	for my $movie (@{$self->movies}) {
+		push @list, {event_id => $self->id, movie_id => $movie};
+	}
+	return @list;
+}
+
+
+__PACKAGE__->meta->make_immutable;
+1;

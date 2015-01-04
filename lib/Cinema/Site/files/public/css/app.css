@@ -19,3 +19,12 @@ body, html {
 dd.active {
 	text-decoration:underline;
 }
+
+.mcl-contentarea-submovie-title {
+    font-size: 1.25em;
+    /* line-height: 1.188em; */
+    font-family: 'Roboto Condensed', Arial;
+    font-weight: 400;
+    padding-top: 0.5em; 
+}
+

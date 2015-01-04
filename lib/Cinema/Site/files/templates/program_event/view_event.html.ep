@@ -1,0 +1,42 @@
+% layout 'default';
+% title 'Events - '.$event->title;
+
+    <div class="large-5 columns">
+        <div class="mcl-contentarea-details-gallery normal" >
+        </div>
+        <div class="mcl-contentarea-details-info">
+			% if ( $event->duration_minutes ) {
+            <b>Länge:</b> <%= $event->duration_minutes %> Min<br>
+			% }
+        </div>
+        % if ( defined stash('shows') ) {
+        <div class="mcl-contentarea-details-ticket">
+        %   for my $show (@{stash('shows')}) {
+            <div class="mcl-contentarea-details-ticket-box">
+                <div class="mcl-contentarea-details-ticket-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
+                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= Cinema::Utils::FormatHelper::create_url(stash('shopUrl'), {showId => $show->external_id}) %>" target="_blank">Ticket</a></div>
+            </div>
+        %   }
+        </div>              
+        % }
+    </div>
+    <div class="large-7 columns mcl-contentarea-content">
+        <p class="mcl-contentarea-movie-title"><%= $event->title %></p>
+        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $event->description %></p>
+        
+        % if ( (scalar @{$movies}) > 0 ) {
+        <p>Filmübersicht:</p>
+        %   for my $movie (@{$movies}) {
+        <p class="mcl-contentarea-submovie-title" style="line-height: 1.5;"><%= $movie->title %></p>
+        <p class="mcl-contentarea-movie-subtitle">
+        <%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> 
+		%     if ( $movie->director ) {
+        | R: <%= $movie->director %><br>
+		%     }
+	    </p>
+		%     if ( defined $movie->website ) {
+        <p><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
+		%     }
+		%   }
+		% }
+    </div>
