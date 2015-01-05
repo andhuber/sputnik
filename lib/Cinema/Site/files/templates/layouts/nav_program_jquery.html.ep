@@ -26,11 +26,13 @@ function loadProgram() {
 				var table = $(document.createElement('table')).addClass("mcr-movielist");
 				for ( var k = 0; k < day['movies'].length; ++k ) {
 					var movie = day['movies'][k];
-					var r = '<tr><td>' + movie['start_time'] + '</td><td>' + movie['title'];
+					var r = '<tr><td>' + movie['start_time'] + '</td><td><a href="' + $.appBaseUrl + 'program/movie/'
+						+ movie['id'] + '">'
+						+ movie['title'];
 					if ( movie['version'].length > 0 && movie['version'] != 'D' ) {
 						r+= ' (' + movie['version'] + ')'; 
 					}
-					r += '</td></tr>';
+					r += '</a></td></tr>';
 					table.append( r );
 				}
 				contentData.append(table);
