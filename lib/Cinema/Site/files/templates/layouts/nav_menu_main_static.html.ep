@@ -19,10 +19,10 @@
                         <li>
                              <a href="<%== url_for('/news') %>" style="width:155px">Events</a>
                              <ul>
-                                 <li><a href="#">Festivals</a></li>
-                                 <li><a href="#">Open Screening</a></li>
-                                 <li><a href="#">Lesungen</a></li>
-                                 <li><a href="#">Konzerte</a></li>
+                                 <li><a href="<%== url_for('/program/events') %>">Festivals</a></li>
+                                 <li><a href="<%== url_for('/pages/openscreening') %>">Open Screening</a></li>
+                                 <li><a href="<%== url_for('/pages/reading') %>">Lesungen</a></li>
+                                 <li><a href="<%== url_for('/pages/concerts') %>">Konzerte</a></li>
                              </ul>
                         </li>
                     </div>
