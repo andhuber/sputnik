@@ -517,6 +517,7 @@ sub shows_for_event {
 				startTime => $row->{'show.starttime'},
 				version => $row->{'show.version'},
 				kino => $row->{'auditorium.name'},
+				external_id => $row->{'show.external_id'},
 				movie => $movie
 		);
 		$show->timezone( $self->timezone );

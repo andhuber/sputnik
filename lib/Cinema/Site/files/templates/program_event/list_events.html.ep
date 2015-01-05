@@ -1,0 +1,180 @@
+% layout 'default';
+% title 'Admin - Events - Event-Details bearbeiten';
+
+%== stylesheet url_for('/css/foundation-icons.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload.css')
+%== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/tmpl.min.js')
+%== javascript url_for('/js/uploads/load-image.all.min.js')
+%== javascript url_for('/js/uploads/canvas-to-blob.min.js')
+%== javascript url_for('/js/uploads/jquery.iframe-transport.js')
+%== javascript url_for('/js/uploads/jquery.fileupload.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-process.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-image.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
+
+<script type="text/javascript">
+
+var editPanel;
+var currentId = 0;
+
+$( document ).ready(function() {
+	editPanel = $('#editor');
+	editPanel.css('display','none');
+	
+	// add click handlers to buttons
+	saveButton = $('#save-md');
+	cancelButton = $('#cancel-md');
+	
+	$('#imageEditor').css('display', 'none');
+});
+
+function editEvent(id) {
+	currentId = id;
+	// add editor to respective div 
+	var editId = '#edit' + currentId;
+	editPanel.appendTo($(editId));
+	getEditData();
+	
+	// prepare for image preview
+	$('#imageEditor :input').val('');
+    editPanel.slideDown(400);
+}
+  
+// put correct values in all fields
+function getEditData() {
+	var url = $.appBaseUrl + 'members/program/events/' + currentId;
+	$.ajax({
+		url: url
+		}).success(function(data) {
+			$('#preview').empty();
+			//displayImages(data);
+			
+			$('#title').val(data['title']);
+			$('#description').val(data['description']);
+			$('#duration').val(data['movie.durationMinutes']);
+			$('#rating').val(data['movie.rating']);
+			$('#genre').val(data['movie.genre']);
+			$('#country').val(data['movie.country']);
+			$('#year').val(data['movie.year']);
+			$('#director').val(data['movie.director']);
+			$('#cast').val(data['movie.cast']);
+	});
+}
+
+</script>
+
+<h3>Alle zukünftigen Events:</h3>
+
+<div id="movieList">
+% for my $event (@$events) {
+	<div id="ad<%== $event->id %>">
+		% if ($event->public) {
+		<a href="#" onclick="publish(<%== $event->id %>, 0)" title="Öffentlich" class="gylph-list"><i class="fi-check"></i></a>
+		% } else {
+		<a href="#" onclick="publish(<%== $event->id %>, 1)" title="Versteckt" class="gylph-list"><i class="fi-x-circle"></i></a>
+		% }
+		<%= $event->title %>
+		<a href="#" title="Bearbeiten" onclick="editEvent(<%== $event->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
+		
+		<div id="edit<%== $event->id %>"></div>
+		<br/>
+	</div>
+% }
+</div>
+
+<div id="imageEditor">
+	<hr/>
+	
+	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hier her:</p>
+	<%= include '/uploads/upload-form' %>
+	<%= include '/uploads/upload-js-templates' %> 
+	<script>	
+	$(function () {
+		'use strict';
+		$('#fileupload').fileupload({
+	        dataType: 'json',
+	        maxFileSize: 5000000,
+            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
+            context: $('#fileupload')[0]
+// 	        fail: function(e, data) {
+// 	        	if(data.jqXHR.status == 406) {
+//     				alert(data.jqXHR.responseText);
+//     			} else {
+//     				alert("Upload fehlgeschlagen. " + data.jqXHR.status);
+//     			}
+// 	        	var newText = $('#addedFilesWrapper').text().replace((data.files[0].name + ' '), '');
+// 	        	$('#addedFilesWrapper').text(newText);
+// 	        },
+	    });
+        $('#fileupload').addClass('fileupload-processing');
+        $.ajax({
+            dataType: 'json',
+            context: $('#fileupload')[0]
+        }).always(function () {
+            $(this).removeClass('fileupload-processing');
+        }).done(function (result) {
+            $(this).fileupload('option', 'done')
+                .call(this, $.Event('done'), {result: result});
+        });
+        $('#fileupload').bind('fileuploaddone', function (e, data) {
+        	reloadImages();
+        }).bind('fileuploaddestroy', function (e, data) {
+        	reloadImages();
+        });
+	});
+	</script>	
+	<div>ODER </div>
+	<div id="preview"></div>
+ 	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
+ 	<button class="button small" id="save-img" onclick="saveImage()">
+	    Speichern
+	</button>
+	<button class="button small" id="preview-img" onclick="preview()">
+	    Bildvorschau
+	</button>
+ 	<button class="button small" onclick="closeEditor()">
+      	Abbrechen
+ 	</button>
+ 	<hr/>
+</div>
+
+<div id="editor">
+
+  <div class="row">
+  	<div class="medium-12 columns">
+  	<label>Logo</label><ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
+  	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Titel<input type="text" id="title" /></label>
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-4 columns">
+    <label>Dauer in Minuten</label><input type="text" id="duration" />
+	</div>
+  	<div class="medium-4 columns">
+    <label>Start</label><input type="text" id="start_time" />
+	</div>
+  	<div class="medium-4 columns">
+    <label>Ende</label><input type="text" id="end_time" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-12 columns">
+    <label>Text</label><textarea id="description" rows="10"></textarea>
+	</div>
+  </div>
+  
+  <button class="small" id="save-md" onclick="save()">
+      Speichern
+  </button>
+  <button class="small" id="cancel-md" onclick="cancel()">
+      Abbrechen
+  </button>
+
+</div>

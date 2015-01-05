@@ -18,7 +18,7 @@ has list_column => sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime'
 		{auditorium => [ 'name' ]},
 		{movie => [ 'title', 'director', 'cast', 'country', 'year']} ] };
 
-has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version']},
+has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version', 'external_id']},
 		{auditorium => [ 'name' ]},
 		{movie => [ 'title', 'originalTitle', 'director', 'cast', 'country', 'year', 'descriptionShort', 
 			'descriptionLong', 'rating', 'durationMinutes', 'genre', 'producer', 'distributor', 

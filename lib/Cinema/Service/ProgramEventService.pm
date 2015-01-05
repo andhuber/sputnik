@@ -4,8 +4,11 @@ use Moose;
 use namespace::autoclean;
 use utf8;
 use DBIx::Custom;
+use DateTime;
+use DateTime::TimeZone;
 
 use Cinema::Domain::Movies::Event;
+use Cinema::Domain::Movies::Show;
 
 
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
@@ -13,20 +16,61 @@ has timezone => ( is => 'ro', isa => 'Item',
 				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
 
 
-sub list_events {
+sub list_public {
 	my $self = shift;
 	my $start_date = shift;
-	my $end_date = shift;
+	$start_date = (DateTime->today()->add(days => -14)) unless defined $start_date;
 	my @eventList;
 	
 	my $where = $self->dbi->where();
-	
 	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
+		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
     };
-	$where->clause( ['and', 'event.startTime <= :startDate', 'event.endTime <= :endDate', 'event.endTime >= :startDate'] );
+	$where->clause( ['and', 
+			'event.public = 1', 
+			[ 'or', ['and', 'event.startTime >= :startDate', 'event.endTime is null'], 'event.endTime > :startDate'] ] );
 	$where->param( $param );
+
+	my $event_model = $self->dbi->model('events');
+	my $result = $event_model->select( 
+			column => $event_model->columns_event_show_list,
+			where => $where,
+			append => ' order by event.startTime asc' );
+			
+	my $row;
+	my $event;
+	while ($row = $result->fetch_hash) {
+		if ( ! defined $event || $event->id != $row->{'event.id'} ) {
+			$event = new Cinema::Domain::Movies::Event($row);
+			push @eventList, $event;
+		}
+		my $show = new Cinema::Domain::Movies::Show(
+				id => $row->{'show.id'},
+				movie_id => $row->{'show.movie_id'},
+				event_id => $row->{'event.id'},
+				startTime => $row->{'show.startTime'},
+				external_id => $row->{'show.external_id'},
+				version => $row->{'show.version'},
+				timezone => $self->timezone );
+		push $event->shows, $show;
+	}
+	return @eventList;
+}
+
+
+sub list {
+	my $self = shift;
+	my $start_date = shift;
+	$start_date = (DateTime->today()->add(days => -14)) unless defined $start_date;
+	my @eventList;
+	
+	my $where = $self->dbi->where();
+	my $param = { 
+		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
+    };
+	$where->clause( [ 'or', ['and', 'event.startTime >= :startDate', 'event.endTime is null'], 'event.endTime > :startDate'] );
+	$where->param( $param );
+
 	my $event_model = $self->dbi->model('events');
 	my $result = $event_model->select( 
 			column => $event_model->columns_event_list,
@@ -39,6 +83,7 @@ sub list_events {
 	}
 	return @eventList;
 }
+
 
 sub get {
 	my $self = shift;

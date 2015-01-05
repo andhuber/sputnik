@@ -1,0 +1,35 @@
+% layout 'default';
+% title 'Sputnik Kino - Aktuelle Filme';
+%== stylesheet url_for('/css/foundation-icons.css')
+%== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
+<script type="text/javascript">
+$(function() {
+	$('.3dots').dotdotdot({
+		after: 'a.readmore'
+	});
+});
+</script>
+
+% for my $event (@{$list}) {
+<div class="row">
+	<div class='medium-3 columns'>
+		% for my $show (@{$event->shows}) { 
+		<p class="mcl-contentarea-movie-title"><%= $show->get_date_short %> <%= $show->get_time %><br/></p>
+		<!--img class="mcl-image-list" width="100%" alt="movie image" src="== movie->image_url->[0] >"/-->
+		% }
+	</div>
+	<div class="medium-9 columns mcl-contentarea-content"> 
+			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/event/'.$event->id) %>">
+			<%= $event->title %>
+		</a></p>
+		<p class="mcl-contentarea-movie-text 3dots" style="max-height: 180px;">
+			<%= $event->description %>
+			<a href="<%= url_for('/program/event/'.$event->id) %>" class="readmore"><b>mehr</b></a>
+		</p>
+	</div>
+</div>
+% }
+
+<div class="row"><div class="column-12 columns"> Aktuelle Events als 
+<a href="<%== url_for('/program/events.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
+</div></div>

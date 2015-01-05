@@ -23,22 +23,18 @@ has programService => sub {
 sub view_coming_events {
 	my $self = shift;
 
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
-	$self->app->log->debug(
-		'show program from ' . $date_now . ' to ' . $date_end );
-	my @showlist = $self->programService->list( $date_now, $date_end );
-	my @reslist = reformat_week_list(@showlist);
+	my $date_now = DateTime->today(); #->add( days => -3 );
+	$self->app->log->debug('show events from ' . $date_now );
+	my @eventlist = $self->eventService->list_public( $date_now );
 	
-	# Render template "program/view_current_week.html.ep" with message
-	# program/view_current_week.rss.ep
 	# using program/view_current_week.json.ep does not work - encoding to utf-8 gets
 	# screwed up - must use render(json=>..)
 	if ( $self->stash->{'format'} && $self->stash->{'format'} eq 'json' ) {
-		$self->render( json => {title => "program of week - sputnik",
-  								list => \@reslist} );
+		$self->render( json => {title => "coming events - sputnik cinema",
+  								list => \@eventlist} );
 	}
 	else {
-		$self->stash( list => \@reslist );
+		$self->stash( list => \@eventlist );
 		$self->stash( current_date => $date_now );
 		$self->render()
   	}
@@ -52,14 +48,16 @@ sub view_event {
 	my $event = $self->eventService->get($id);
 	return $self->render( status => 404 ) unless ( defined $event );
 	
-	$self->stash( event => $event );
 	my @shows = $self->programService->shows_for_event($id);
 	my @movies = $self->programService->movies_for_event($id);
+
+	$event->add_images_from_movies(@movies);
 	
+	$self->stash( event => $event );
 	$self->stash( shows => \@shows );
 	$self->stash( movies => \@movies );
+	$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	$self->render();
-	
 }
 
 1;
