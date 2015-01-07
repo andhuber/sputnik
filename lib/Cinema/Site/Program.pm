@@ -4,7 +4,7 @@ use DateTime;
 use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Service::ProgramService;
 use Cinema::Service::MoviePreviewService;
-use Cinema::Utils::FormatHelper qw(reformat_week_list get_image_type);
+use Cinema::Utils::FormatHelper qw(reformat_week_list get_image_type create_url);
 use Validator::Custom;
 use utf8;
 use Image::Info qw(image_type);
@@ -65,6 +65,31 @@ sub view_current_movies {
 	$self->stash( list => \@movielist );
 	$self->render()
 }
+
+
+sub tickets {
+	my $self = shift;
+	my $show_id = $self->param('showid');
+	my $shop_url = $self->app->config->{'tickets'}->{'shopUrl'};
+
+	if ( defined $show_id ) {
+		$self->app->log->info( 'query ticket sale for id ' . $show_id );
+		$shop_url = create_url($shop_url, {showId => $show_id});
+	}
+	else {
+		$self->app->log->info( 'query ticket sale, all events shown' );
+		my $pos = CORE::rindex( $shop_url, '&' );
+		if ( $pos > 0 ) {
+			$shop_url = substr($shop_url, 0, $pos);
+		}
+		else {
+			$shop_url = create_url($shop_url, {showId => 0});
+		}
+	}
+	$self->stash( shopUrl => $shop_url );
+	$self->render();
+}
+
 
 sub list_movies {
 	my $self = shift;

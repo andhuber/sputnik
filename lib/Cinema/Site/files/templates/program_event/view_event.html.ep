@@ -14,7 +14,7 @@
         %   for my $show (@{stash('shows')}) {
             <div class="mcl-contentarea-details-ticket-box">
                 <div class="mcl-contentarea-details-ticket-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= Cinema::Utils::FormatHelper::create_url(stash('shopUrl'), {showId => $show->external_id}) %>" target="_blank">Ticket</a></div>
+                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
             </div>
         %   }
         </div>              
@@ -29,11 +29,15 @@
         %   for my $movie (@{$movies}) {
         <p class="mcl-contentarea-submovie-title" style="line-height: 1.5;"><%= $movie->title %></p>
         <p class="mcl-contentarea-movie-subtitle">
-        <%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> 
+        <%= $movie->country %> <%= $movie->year %> 
+		%     if ( $movie->genre ) {
+        | <%= $movie->genre %> 
+		%     }
 		%     if ( $movie->director ) {
         | R: <%= $movie->director %><br>
 		%     }
 	    </p>
+        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->longDesc %></p>
 		%     if ( defined $movie->website ) {
         <p><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
 		%     }

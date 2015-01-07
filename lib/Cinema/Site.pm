@@ -219,6 +219,8 @@ sub startup {
 	# program - view
 	#   for admins: list-all / edit / create / delete n stuff
 	$r->get('/program')->to('program#view_current_week');
+	$r->get('/program/tickets')->to('program#tickets');
+	$r->get('/program/tickets/:showid')->to('program#tickets');
 	$r->get('/program/movies')->to('program#view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');
 	$r->get('/program/movie/:id')->to('program#view_movie');

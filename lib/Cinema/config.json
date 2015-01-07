@@ -60,5 +60,5 @@
 		"smtp-pass": "a"
 	},
 	
-	"tickets": { "shopUrl": "https://www.kinoheld.de//Kino-Berlin/Sputnik Kino/?showId={showId}"}
+	"tickets": { "shopUrl": "https://www.kinoheld.de/Kino-Berlin/Sputnik%20Kino/?mode=widget&target=self&showId={showId}"}
 }

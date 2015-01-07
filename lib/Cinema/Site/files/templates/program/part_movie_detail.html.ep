@@ -36,7 +36,7 @@
         %   for my $show (@{stash('shows')}) {
             <div class="mcl-contentarea-details-ticket-box">
                 <div class="mcl-contentarea-details-ticket-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= Cinema::Utils::FormatHelper::create_url(stash('shopUrl'), {showId => $show->external_id}) %>" target="_blank">Ticket</a></div>
+                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
             </div>
         %   }
         </div>              
