@@ -125,6 +125,7 @@ class WebserviceQuery:
 				# bug at cinetixx - sometimes object without FirstName attribute?!?
 				# sometimes Name + FirstName ....
 				try:
+					movie_key = None
 					person_name = None
 					if hasattr( person, 'FirstName' ):
 						person_name = person.FirstName.strip()
