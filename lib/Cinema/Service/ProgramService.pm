@@ -14,7 +14,7 @@ use Mojo::Upload;
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 has timezone => ( is => 'ro', isa => 'Item', 
 				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
-
+has queries => ( is => 'ro', isa => 'HashRef[Item]', default => sub{ {} } );
 
 sub list_movies {
 	my $self = shift;
@@ -384,7 +384,8 @@ sub item_show {
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
 			column => $show_model->detail_column,
-			where => $where );
+			where => $where,
+			reuse => $self->queries );
 	
 	# get result as a hash
 	my $show;
@@ -418,7 +419,8 @@ sub item_movie {
 		
 	my $movie_model = $self->dbi->model('movie');
 	my $result = $movie_model->select(
-			where => {'movie.id' => $mid } );
+			where => {'movie.id' => $mid },
+			reuse => $self->queries );
 	
 	my $movie;
 	my $row;
@@ -438,7 +440,8 @@ sub item_image {
 	my $movie_model = $self->dbi->model('movie');
 	my $result = $movie_model->select(
 			column => $movie_model->columns_image_binary,
-			where => {'image.id' => $mid } );
+			where => {'image.id' => $mid },
+			reuse => $self->queries );
 	
 	my %image;
 	my $row;
@@ -551,6 +554,45 @@ sub movies_for_event {
 }
 
 
+sub shows_featured {
+	my $self = shift;
+	my $max = shift;
+	$max = 6 unless defined $max;
+	
+	my $needed = $max;
+	my %shows;
+
+	# step 1: get all with flag "featured"
+	
+	# step 2: get random movie if to short
+	# fetch shows here to have link to movie or event as needed
+	if ( $needed > 0 ) {
+		
+		my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id) FROM `show`s WHERE s.startTime>current_timestamp';
+		my $sql_select = 'SELECT id, movie_id FROM `show` WHERE id >= :RND AND startTime>current_timestamp ORDER BY id ASC LIMIT 1';
+		
+		my $result = $self->dbi->execute($sql_min_max);
+		my $min_max = $result->fetch_one;
+	
+		while ( $needed > 0 ) {
+			my $random = (rand() * ($min_max->[1] - $min_max->[0])) + $min_max->[0];
+			$result = $self->dbi->execute( $sql_select, {RND => $random, reuse => $self->queries} );
+			
+			if ( my $row = $result->fetch_one ) {
+				# ok - get data, check movie_id, not id as many shows may have same movie!
+				if ( ! defined $shows{$row->[1]} ) {
+					my $show = $self->item_show( $row->[0] );
+					$shows{$show->movie_id} = $show;
+					$needed--;
+				}
+			}
+		}
+	}	
+	
+	return values %shows;	
+}
+
+
 sub _load_images_for_movie {
 	my $self = shift;
 	my $movie = shift;
@@ -558,8 +600,9 @@ sub _load_images_for_movie {
 	my $rowImg;
 	my $movie_model = $self->dbi->model('movie');
 	my $resImg = $movie_model->select(
-		column => $movie_model->columns_image,
-		where => {'movie.id' => $movie->id } );
+			column => $movie_model->columns_image,
+			where => {'movie.id' => $movie->id },
+			reuse => $self->queries );
 	
 	while ( $rowImg = $resImg->fetch_hash ) {
 		my $url = $rowImg->{'image.linkUrl'};

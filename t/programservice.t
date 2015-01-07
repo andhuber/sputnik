@@ -1,4 +1,4 @@
-use Test::More tests => 17;
+use Test::More tests => 18;
 use config_helper;
 use DateTime;
 
@@ -34,5 +34,10 @@ isnt( $show->kino, undef, 'get kino name ok');
 
 my @show_list = $srv->shows_for_movie(447);
 ok( @show_list, 'get all shows for an movie');
+
+my $count = 5;
+my @show_list = $srv->shows_featured($count);
+is( (scalar @show_list), $count, 'get exact number of movies');
+
 
 done_testing();
