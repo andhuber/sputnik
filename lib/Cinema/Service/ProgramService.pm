@@ -582,6 +582,7 @@ sub shows_featured {
 				# ok - get data, check movie_id, not id as many shows may have same movie!
 				if ( ! defined $shows{$row->[1]} ) {
 					my $show = $self->item_show( $row->[0] );
+					$self->_load_images_for_movie($show->movie);
 					$shows{$show->movie_id} = $show;
 					$needed--;
 				}

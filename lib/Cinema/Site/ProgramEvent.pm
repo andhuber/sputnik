@@ -5,6 +5,7 @@ use namespace::autoclean;
 use utf8;
 
 use Cinema::Domain::Movies::Event;
+use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Service::ProgramService;
 use Cinema::Service::ProgramEventService;
 
@@ -59,5 +60,35 @@ sub view_event {
 	$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	$self->render();
 }
+
+
+sub view_featured {
+	my $self = shift;
+	my $count = $self->app->config->{'program'}->{'max_featured_movies'} // 6;
+	$self->app->log->debug( 'show featured shows: ' . $count );
+	
+	my @show_list = $self->programService->shows_featured($count);
+	my @reslist;
+	
+	for my $show (@show_list) {
+		my $page;
+		if ($show->event_id) {
+			my $event = $self->eventService->get($show->event_id);
+			$page = new Cinema::Domain::Movies::MoviePreview(title => $event->title);
+			$page->link_url( $self->url_for('/program/event/'.$show->event_id)->to_string );
+		}
+		else {
+			$page = new Cinema::Domain::Movies::MoviePreview(title => $show->movie->title);
+			$page->link_url( $self->url_for('/program/movie/'.$show->movie_id)->to_string );
+		}
+		$page->lang($show->version);   # todo - D/E etc in Wort uebersetzen
+		$page->image_url( pop $show->movie->image_url);
+		push @reslist, $page;
+	}
+	$self->stash( list => \@reslist );
+	$self->render();	
+}
+
+
 
 1;

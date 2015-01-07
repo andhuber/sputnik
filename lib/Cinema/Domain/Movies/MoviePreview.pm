@@ -21,13 +21,13 @@ around BUILDARGS => sub {
 	# allow passing of 'date' as param for date_from too and 'imageurl' for 'image_url'
 	my $orig  = shift;
 	my $class = shift;
-	my $args = shift;
+	my $args = $class->$orig(@_);
 	
 	if ( exists $args->{date} && ! exists $args->{date_from} ) {
 		my $dt = delete $args->{date};
 		$args->{date_from} = $dt;
 	}
-	return $class->$orig($args);
+	return $args;
 };
 
 sub TO_JSON {
