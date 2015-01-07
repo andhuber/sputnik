@@ -156,12 +156,12 @@ class WebserviceQuery:
 		
 		# sometimes the links are something like "n/a" or "http://n/a"
 		movie["website"] = ""
-		if hasattr( result, 'LinkMovieInfo' ):
+		if hasattr( result, 'LinkMovieInfo' ) and result.LinkMovieInfo:
 			if result.LinkMovieInfo[0:4] == 'http' and not result.LinkMovieInfo == 'http://n/a':
 				movie["website"] = result.LinkMovieInfo
 
 		# another location is MovieDetails.Link - check there too
-		if not movie.get("website") and hasattr( aMovie, 'Link' ):
+		if not movie.get("website") and hasattr( aMovie, 'Link' ) and aMovie.Link:
 			if aMovie.Link[0:4] == 'http' and not aMovie.Link == 'http://n/a':
 				movie["website"] = aMovie.Link 
 		
@@ -283,16 +283,16 @@ class WebserviceQuery:
 			f.close()
 		
 # Testing Section
-query = WebserviceQuery( config.webservice )
-sputnikId = query.getSputnikId( )
+#query = WebserviceQuery( config.webservice )
+#sputnikId = query.getSputnikId( )
 #query.getAllAuditoriums( cinemaId=sputnikId )
 
 #startDate = datetime.datetime.now( )
 #startDate = datetime.datetime.now( ) + datetime.timedelta( days=-7 )
 #query.getMoviesForPeriod( startDate, 7 )
 
-event=1300744728 # 1328914512
-query.getMovieInformation( event )
+#event=1300744728 # 1328914512
+#query.getMovieInformation( event )
 #query.getShowsForEvent( event, startDate, 20 )
 #query.getAllShows( sputnikId, startDate, 7)
 
