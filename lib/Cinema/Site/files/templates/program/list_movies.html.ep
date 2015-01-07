@@ -28,7 +28,7 @@
 <div id="movieList">
 % for my $movie (@$movies) {
 	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %>
-	<a href="#" onclick="edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit glyph-list-right"></i></a>
+	<a href="javascript:edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	
 	<div id="edit<%== $movie->{'movie.id'} %>"></div>
 	<br/>

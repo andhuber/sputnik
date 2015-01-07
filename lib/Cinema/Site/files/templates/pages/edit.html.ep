@@ -20,17 +20,17 @@
 	<div id="page<%== $page->{'id'} %>">
 		% if ($page->{'editable'}) {
 			% if ($page->{'published'}) {
-			<a href="#" onclick="publish(<%== $page->{'id'} %>, 0)" title="Veröffentlicht" class="gylph-list"><i class="fi-check"></i></a>
+			<a href="javascript:publish(<%== $page->{'id'} %>, 0)" title="Veröffentlicht" class="gylph-list"><i class="fi-check"></i></a>
 			% } else {
-			<a href="#" onclick="publish(<%== $page->{'id'} %>, 1)" title="Versteckt" class="gylph-list"><i class="fi-x-circle"></i></a>
+			<a href="javascript:publish(<%== $page->{'id'} %>, 1)" title="Versteckt" class="gylph-list"><i class="fi-x-circle"></i></a>
 			% }
 		% } else {
 			<i class="fi-check glyph-list"></i> 
 		% }
 		<%== $page->{'title'} %>
 		% if ($page->{'editable'}) {
-			<a href="#" onclick="edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>', '<%== $page->{'url'} %>');"><i class="fi-page-edit glyph-list-right"></i></a>
-			<a href="#" onclick="deletePage(<%== $page->{'id'} %>)"><i class="fi-trash glyph-list-right"></i></a>
+			<a href="javascript:edit(<%== $page->{'id'} %>, '<%== $page->{'title'} %>', '<%== $page->{'url'} %>');"><i class="fi-page-edit glyph-list-right"></i></a>
+			<a href="javascript:deletePage(<%== $page->{'id'} %>)"><i class="fi-trash glyph-list-right"></i></a>
 		% } else {
 			<span class="glyph-list-right"><i>(Seite nicht editierbar)</i></span> 
 		% }
@@ -72,7 +72,7 @@
 	  <button class="small" id="cancel-md" onclick="cancel()">
 	      Abbrechen
 	  </button>
-	  <button class="small" id="switch-md" onclick="switchEditMode()">
+	  <button class="small glyph-list-right" id="switch-md" onclick="switchEditMode()">
 		  Zum HTML-Editor 
 	  </button>
 	  <button class="small" id="preview-md" onclick="showPreview()">

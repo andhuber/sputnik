@@ -16,15 +16,15 @@
 % for my $news (@$list) {
 	<div id="ad<%== $news->{'id'} %>">
 	% if ($news->{'published'}) {
-	<a href="#" onclick="publish(<%== $news->{'id'} %>, 0)" title="Veröffentlicht" class="glyph-list"><i class="fi-check"></i></a>
+	<a href="javascript:publish(<%== $news->{'id'} %>, 0)" title="Veröffentlicht" class="glyph-list"><i class="fi-check"></i></a>
 	% } else {
-	<a href="#" onclick="publish(<%== $news->{'id'} %>, 1)" title="Versteckt" class="glyph-list"><i class="fi-x-circle"></i></a>
+	<a href="javascript:publish(<%== $news->{'id'} %>, 1)" title="Versteckt" class="glyph-list"><i class="fi-x-circle"></i></a>
 	% }
 	<%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	&nbsp;
-	<a href="#" onclick="edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>');"><i class="fi-page-edit"></i></a>
+	<a href="javascript:edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>')"><i class="fi-page-edit"></i></a>
 	&nbsp;
-	<a href="#" onclick="deleteEntry(<%== $news->{'id'} %>)"><i class="fi-trash"></i></a>
+	<a href="javascript:deleteEntry(<%== $news->{'id'} %>)"><i class="fi-trash"></i></a>
 	<br/>
 	<%== $news->{'body'} %> 
 	</div>

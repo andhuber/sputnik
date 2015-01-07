@@ -17,10 +17,8 @@
 	% if ($user->{'is_author'}) {
 	<em class="glyph-list">Author</em>
 	% }
-	<a href="#" onclick="editUser(<%== $user->{'user_id'} %>);">
-		<i class="glyph-list fi-pencil"></i></a>
-	<a href="#" onclick="deleteUser(<%== $user->{'user_id'} %>)">
-		<i class="glyph-list fi-trash"></i></a>
+	<a href="javascript:editUser(<%== $user->{'user_id'} %>);"> <i class="glyph-list fi-pencil"></i></a>
+	<a href="javascript:deleteUser(<%== $user->{'user_id'} %>)"> <i class="glyph-list fi-trash"></i></a>
 	<div id="edit<%== $user->{'user_id'} %>">
 	</div>
 	<br/>

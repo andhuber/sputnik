@@ -296,13 +296,13 @@ function showImageUpload() {
 	% for my $p (@$list) {
 	<div id="ad<%== $p->id %>">
 	%   if ( $p->published ) {
-	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
+	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
 	%   } else {
-	<a href="#" onclick="publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
+	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
 	%   }
 	<%= $p->title %> <i class="fi-play-video glyph-list-right"> <%= $p->date_from %> </i> 
-	<a href="#" onclick="editEntry(<%== $p->id %>);" title="Bearbeiten"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
-	<a href="#" onclick="deleteEntry(<%== $p->id %>);" class="glyph-list-right" title="Löschen"><i class="fi-trash"></i></a>
+	<a href="javascript:editEntry(<%== $p->id %>);" title="Bearbeiten"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
+	<a href="javascript:deleteEntry(<%== $p->id %>);" class="glyph-list-right" title="Löschen"><i class="fi-trash"></i></a>
 	
 	<div id="edit<%== $p->id %>"></div>
 	<br/>
