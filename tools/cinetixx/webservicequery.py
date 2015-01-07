@@ -135,11 +135,12 @@ class WebserviceQuery:
 						movie_key = "director"
 					elif person.CastTypeKey == "ACT":
 						movie_key = "cast"
-						
-					if not movie.get( movie_key ):
-						movie[movie_key] = person_name
-					else:
-						movie[movie_key] += ", " + person_name
+					
+					if movie_key:
+						if not movie.get( movie_key ):
+							movie[movie_key] = person_name
+						else:
+							movie[movie_key] += ", " + person_name
 						
 				except AttributeError as ae:
 					print 'Cinetixx unable to supply correct data: ' + str(ae.args)
