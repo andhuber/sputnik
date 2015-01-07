@@ -8,8 +8,9 @@ use Cinema::Utils::FormatHelper qw(get_image_type);
 sub show {
 	my $self = shift;
 	my $url = $self->param('url');
-	$self->render(text => "item not found", status => 404) unless defined ($url);
+	$self->render( template => 'error404', status => 404) unless defined ($url);
 	my $data = $self->app->pagesService->getByUrl($url);
+	return $self->render( template => 'error404', status => 404) unless defined $data;
 	if ( $data->{'editable'} ) {
 		$self->stash( page => $data );
 		$self->render();

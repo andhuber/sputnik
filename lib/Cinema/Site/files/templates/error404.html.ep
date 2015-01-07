@@ -1,0 +1,6 @@
+% layout 'default';
+% title 'Spunikt Kino - Seite nicht gefunden';
+
+<h1>Seite nicht gefunden</h1>
+<div>Leider konnte die von gewünschte Seite nicht gefunden werden. Deshalb gibt es jetzt nur diesen Fehlertext hier...
+	</div>

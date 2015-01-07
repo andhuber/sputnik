@@ -366,7 +366,7 @@ sub view_movie {
 
 	$self->app->log->debug( 'show details for movie ' . $mid );
 	my $movie = $self->programService->item_movie($mid);
-	$self->render(text => "item not found", status => 404) unless defined ($movie);
+	$self->render( template => 'error404', status => 404) unless defined ($movie);
 	$self->stash( movie => $movie );
 	
 	my $show_events = $self->app->config->{'program'}->{'tickets_in_movie_detail'};

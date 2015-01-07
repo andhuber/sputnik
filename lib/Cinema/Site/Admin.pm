@@ -68,7 +68,7 @@ sub download_program {
 			fromDate => $start->dmy(), untilDate => $end->dmy() );
 	my $html = $self->render_to_string('program/preview_week_pdf');
 
-	return $self->render(text => "item not found", status => 404)
+	return $self->render(template => 'error404', status => 404)
 		unless defined ($html);
 	
 	# convert to PDF

@@ -46,7 +46,7 @@ sub view_event {
 	
 	$self->app->log->debug( 'event details for event ' . $id );
 	my $event = $self->eventService->get($id);
-	return $self->render( status => 404 ) unless ( defined $event );
+	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
 	
 	my @shows = $self->programService->shows_for_event($id);
 	my @movies = $self->programService->movies_for_event($id);
