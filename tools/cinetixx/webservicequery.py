@@ -123,11 +123,24 @@ class WebserviceQuery:
 		if hasattr( aMovie, 'CastList' ) and len( aMovie.CastList ) > 0:
 			for person in aMovie.CastList[0]:
 				# bug at cinetixx - sometimes object without FirstName attribute?!?
+				# sometimes Name + FirstName ....
 				try:
+					person_name = None
+					if hasattr( person, 'FirstName' ):
+						person_name = person.FirstName.strip()
+					if hasattr( person, 'Name' ):
+						person_name += " " + person.Name.strip()
+
 					if person.CastTypeKey == "DIR":
-						movie["director"].append(person.FirstName.strip())
+						movie_key = "director"
 					elif person.CastTypeKey == "ACT":
-						movie["cast"].append(person.FirstName.strip())
+						movie_key = "cast"
+						
+					if not movie.get( movie_key ):
+						movie[movie_key] = person_name
+					else:
+						movie[movie_key] += ", " + person_name
+						
 				except AttributeError as ae:
 					print 'Cinetixx unable to supply correct data: ' + str(ae.args)
 		
@@ -272,13 +285,13 @@ sputnikId = query.getSputnikId( )
 #startDate = datetime.datetime.now( ) + datetime.timedelta( days=-7 )
 #query.getMoviesForPeriod( startDate, 7 )
 
-#event=1317722342
-#query.getMovieInformation( event )
+event=1328914512
+query.getMovieInformation( event )
 #query.getShowsForEvent( event, startDate, 20 )
 #query.getAllShows( sputnikId, startDate, 7)
 
 #show = 1326929195
 #query.getShowInformation(show)
-#query.getEventDetails(1317722342) # 1329080969
+#query.getEventDetails(1329080969) # 1329080969
 
 
