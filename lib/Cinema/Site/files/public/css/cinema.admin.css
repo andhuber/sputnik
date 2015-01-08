@@ -43,7 +43,7 @@
 }
 
 /* reset link colors for admin area */
-#preview-list a {
+.admin a {
 	color: #0078A0;
 }
 

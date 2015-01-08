@@ -7,6 +7,7 @@
 		<h4>Filmdaten bearbeiten</h4>
 		<hr/>
 		<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
+		<a class="small button" href="<%== url_for('/members/program/events') %>">Events bearbeiten</a>
 		<a class="small button" href="<%== url_for('/members/program/coming-soon') %>">Demnächst im Programm</a>
 		<a class="small button" href="<%== url_for('/members/admin/download') %>">Programm als PDF herunterladen</a>
 		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>

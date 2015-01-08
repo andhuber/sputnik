@@ -3,6 +3,7 @@
 
 %== stylesheet url_for('/css/foundation-icons.css')
 
+<div class="admin">
 <div id="addUser">
 	<button id="create-user" class="small" onclick="createUser()"><i class="fi-plus glyph-list"></i>Neuer Nutzer</button>
 </div>
@@ -56,5 +57,5 @@
   <button class="small" id="cancel-user" onclick="javascript:cancelUser()"> 
   	<i class="fi-x glyph-list"></i> Abbrechen </button>
 </div>
-
+</div>
 %== javascript url_for('/js/userEdit.js') 

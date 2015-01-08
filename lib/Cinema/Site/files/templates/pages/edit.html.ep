@@ -11,6 +11,7 @@
 %== javascript url_for('/js/he.js') 
 %== javascript url_for('/js/to-markdown.js') 
 
+<div class="admin">
 <div id="addPage">
 	<button id="page-create" class="small" onclick="create()"><i class="fi-plus glyph-list"></i> Neue Seite erstellen</button>
 </div>
@@ -88,5 +89,6 @@
   <a class="close-reveal-modal">&#215;</a>
   <div id="imageDisplay"></div>
   <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
+</div>
 </div>
 %== javascript url_for('/js/pageEdit.js') 

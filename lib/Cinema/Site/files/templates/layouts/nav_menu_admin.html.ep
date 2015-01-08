@@ -20,6 +20,7 @@
         <a href="#">Filme</a>
         <ul class="dropdown">
           <li><a href="<%== url_for('/members/movies') %>"> Filmdetails bearbeiten</a></li>
+          <li><a href="<%== url_for('/members/program/events') %>"> Events bearbeiten</a></li>
           <li><a href="<%== url_for('/members/admin/im-export') %>"> Film Import/Export </a></li>
           <li><a href="<%== url_for('/members/program/coming-soon') %>"> Demnächst im Programm </a></li>
         </ul>

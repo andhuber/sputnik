@@ -31,11 +31,20 @@ $( document ).ready(function() {
 	$('#imageEditor').css('display', 'none');
 });
 
+function clearPreview() {
+	$('#editor input').val('');
+	$('#editor textarea').val('');
+	$('.adm-error-input, .adm-error').empty();
+	$('#imageEditor').hide();
+	//removeImagePreview();
+}
+
 function editEvent(id) {
 	currentId = id;
 	// add editor to respective div 
 	var editId = '#edit' + currentId;
 	editPanel.appendTo($(editId));
+	clearPreview();
 	getEditData();
 	
 	// prepare for image preview
@@ -54,21 +63,78 @@ function getEditData() {
 			
 			$('#title').val(data['title']);
 			$('#description').val(data['description']);
-			$('#duration').val(data['movie.durationMinutes']);
-			$('#rating').val(data['movie.rating']);
-			$('#genre').val(data['movie.genre']);
-			$('#country').val(data['movie.country']);
-			$('#year').val(data['movie.year']);
-			$('#director').val(data['movie.director']);
-			$('#cast').val(data['movie.cast']);
+			$('#start_time').val(data['start_time']);
+			$('#end_time').val(data['end_time']);
+			$('#duration').val(data['duration']);
 	});
 }
 
+function cancelEvent() {
+	editPanel.slideUp(400);
+	currentId = 0;	
+}
+
+function saveEvent() {
+	data = {};
+    data['title'] = $('#title').val();
+    data['duration'] = $('#duration').val();
+    data['description'] = $('#description').val();
+
+	$.ajax({
+		url: $.appBaseUrl + 'members/program/events/' + currentId,
+		type: 'PUT',
+		data: JSON.stringify(data),
+		dataType: 'json'
+		}).success(function(data) {
+			alert('Eintrag erfolgreich gespeichert');
+			console.log('function save, success callback');
+			editPanel.slideUp(600);
+			editPanel.remove();
+			location.reload();
+		}).fail(function(jqXHR) {
+			console.log('function save, error callback');
+			if (jqXHR.status == 400) {
+				var errmsg = jqXHR.responseJSON['messages'];
+				$('.adm-error-input, .adm-error').empty();
+				for (var key in errmsg) {
+					if (errmsg.hasOwnProperty(key)) {
+						$('#error_' + key).text(errmsg[key]);
+					}
+				}
+			}
+			else {
+				alert("Fehler beim Speichern des Eintrages \n"
+						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			}
+		});
+}
+
+// 1 - publish, 0 - unpublish
+function publish(id, publish) {
+	$.ajax({
+		url: $.appBaseUrl + 'members/program/events/' + id + '/publish/' + publish,
+		type: 'PUT'
+		}).success(function(data) {
+			var a = $('#ad' + id.toString() + ' a')[0];
+			if(publish == 1) {
+				alert('Eintrag erfolgreich veröffentlicht');
+				a.setAttribute('title', 'Veröffentlicht');
+				a.setAttribute('href', 'javascript:publish(' + id + ',0)');
+				$('#ad' + id.toString() + ' i')[0].setAttribute('class', 'fi-check');
+			} else {
+				alert('Eintrag erfolgreich zurückgezogen');
+				a.setAttribute('title', 'Versteckt');
+				a.setAttribute('href', 'javascript:publish(' + id + ',1)');
+				$('#ad' + id.toString() + ' i')[0].setAttribute('class', 'fi-x-circle');
+			}
+	});
+}
 </script>
 
+<div class="admin">
 <h3>Alle zukünftigen Events:</h3>
 
-<div id="movieList">
+<div id="eventList">
 % for my $event (@$events) {
 	<div id="ad<%== $event->id %>">
 		% if ($event->public) {
@@ -99,15 +165,6 @@ function getEditData() {
 	        maxFileSize: 5000000,
             acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
             context: $('#fileupload')[0]
-// 	        fail: function(e, data) {
-// 	        	if(data.jqXHR.status == 406) {
-//     				alert(data.jqXHR.responseText);
-//     			} else {
-//     				alert("Upload fehlgeschlagen. " + data.jqXHR.status);
-//     			}
-// 	        	var newText = $('#addedFilesWrapper').text().replace((data.files[0].name + ' '), '');
-// 	        	$('#addedFilesWrapper').text(newText);
-// 	        },
 	    });
         $('#fileupload').addClass('fileupload-processing');
         $.ajax({
@@ -121,7 +178,7 @@ function getEditData() {
         });
         $('#fileupload').bind('fileuploaddone', function (e, data) {
         	reloadImages();
-        }).bind('fileuploaddestroy', function (e, data) {
+        }).bind('fileuploaddestroyed', function (e, data) {
         	reloadImages();
         });
 	});
@@ -151,30 +208,36 @@ function getEditData() {
   <div class="row">
   	<div class="medium-12 columns">
     <label>Titel<input type="text" id="title" /></label>
+	<div id="error_title" class="adm-error-input"></div>
 	</div>
   </div>
   <div class="row">
   	<div class="medium-4 columns">
-    <label>Dauer in Minuten</label><input type="text" id="duration" />
+    	<label>Dauer in Minuten</label><input type="text" id="duration" />
+		<div id="error_duration" class="adm-error-input"></div>
 	</div>
   	<div class="medium-4 columns">
-    <label>Start</label><input type="text" id="start_time" />
+    	<label>Start</label><input type="text" id="start_time" disabled="disabled"/>
+		<div id="error_start_time" class="adm-error-input"></div>
 	</div>
   	<div class="medium-4 columns">
-    <label>Ende</label><input type="text" id="end_time" />
+    	<label>Ende</label><input type="text" id="end_time" disabled="disabled"/>
+		<div id="error_end_time" class="adm-error-input"></div>
 	</div>
   </div>
   <div class="row">
   	<div class="medium-12 columns">
-    <label>Text</label><textarea id="description" rows="10"></textarea>
+    	<label>Text</label><textarea id="description" rows="10"></textarea>
+		<div id="error_description" class="adm-error-input"></div>
 	</div>
   </div>
   
-  <button class="small" id="save-md" onclick="save()">
+  <button class="small" id="save-md" onclick="saveEvent()">
       Speichern
   </button>
-  <button class="small" id="cancel-md" onclick="cancel()">
+  <button class="small" id="cancel-md" onclick="cancelEvent()">
       Abbrechen
   </button>
 
+</div>
 </div>

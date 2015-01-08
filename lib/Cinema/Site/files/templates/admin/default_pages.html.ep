@@ -1,6 +1,7 @@
 % layout 'default';
 % title 'Auswahl der Startseite';
 
+<div class="admin">
 <div class="row">
 	<div class="columns medium-6">Startseite:<br/>
 	<select id="page_start">
@@ -27,7 +28,7 @@
 	</div>
 </div>
 <button name="submit" class="small" onClick="javascript:page_save()">Speichern</button>
-
+</div>
 <script>
 function page_save() {
 	var s = $('#page_start').find("option:selected").val();

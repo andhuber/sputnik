@@ -5,6 +5,7 @@
 %== javascript url_for('/js/jquery-ui/jquery-ui.min.js')
 %== javascript url_for('/js/menuEdit.js')
 
+<div class="admin">
 <h3>Menüstruktur des Footer</h3>
 
 <p>Bitte beachten - Es werden nur veröffentlichte Seiten (<i class="fi-check"></i>) angezeigt. Gesperrte Seiten
@@ -37,4 +38,4 @@ aktiviert werden.</p>
 <button class="small button" id="save-footer" onclick="saveFooter()">
   Footer speichern
 </button>
-
+</div>

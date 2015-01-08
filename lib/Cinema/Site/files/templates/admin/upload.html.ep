@@ -15,6 +15,7 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
+<div class="admin">
 <div id="imageEditor">
 	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
 	<%= include '/uploads/upload-form' %>
@@ -51,7 +52,7 @@
 <form id="imageDisplay"></form>
 
 <button class="btn" id="delete-md" onclick="deleteSelected()">Löschen</button>
-
+</div>
 %== javascript url_for('/js/uploadEdit.js')
 
 
