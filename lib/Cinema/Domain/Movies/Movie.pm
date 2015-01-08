@@ -124,16 +124,16 @@ sub TO_JSON_SHORTLIST {
 	my $self = shift;	
 	my $data = { title => $self->title };
 	if ( $self->director ) {
-		$self->{director} = $self->director;
+		$data->{director} = $self->director;
 	}
 	if ( $self->cast ) {
-		$self->{cast} = $self->cast;
+		$data->{cast} = $self->cast;
 	}
 	if ( $self->country ) {
-		$self->{country} = $self->country;
+		$data->{country} = $self->country;
 	}
 	if ( $self->year ) {
-		$self->{year} = $self->year;
+		$data->{year} = $self->year;
 	}
 	return $data;
 }

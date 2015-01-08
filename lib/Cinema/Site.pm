@@ -207,6 +207,11 @@ sub startup {
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 	$auth_bridge->get('/program/preview/list-shows')->to('program#preview_week_shows');
+
+	$auth_bridge->get('/program/events')->to(controller => 'program_event', action => 'list_events');
+	$auth_bridge->get('/program/events/:id')->to(controller => 'program_event', action => 'get_event');
+	$auth_bridge->put('/program/events/:id')->to(controller => 'program_event', action => 'save_event');
+	$auth_bridge->put('/program/events/:id/publish/:publish')->to(controller => 'program_event', action => 'publish_event' );
 	
 	# this is for file-upload plugin - it issues an get request on init
 	$auth_bridge->get('/movies/images' => sub { $self->render( json => [] ) } );
@@ -224,7 +229,8 @@ sub startup {
 	$r->get('/program')->to('program#view_current_week');
 	$r->get('/program/tickets')->to('program#tickets');
 	$r->get('/program/tickets/:showid')->to('program#tickets');
-	$r->get('/program/movies')->to('program#view_current_movies');
+	$r->get('/program/movies')->to(controller => 'program', action => 'view_current_movies', movies => 'all');
+	$r->get('/program/movies/week')->to(controller => 'program', action => 'view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');
 	$r->get('/program/movie/:id')->to('program#view_movie');
 	$r->get('/program/long')->to('program#program_of_week_long');

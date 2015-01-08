@@ -57,7 +57,14 @@ sub view_current_movies {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
-	$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end );
+	
+	if ( $self->stash('movies') eq 'all' ) {
+		$date_end = undef;
+		$self->app->log->debug( 'show program from ' . $date_now . ' (all)' );
+	}
+	else {
+		$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end );
+	}
 	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
 	
 	# Render template "program/view_current_week.html.ep" with message

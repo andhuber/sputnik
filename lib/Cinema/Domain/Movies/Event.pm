@@ -21,6 +21,7 @@ has public => ( is => 'rw', isa => 'Bool', default => 0 );
 has updatable => ( is => 'rw', isa => 'Bool', default => 0 );
 has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 has primary_image => ( is => 'rw', isa => 'Int', required => 0 );
+has timezone => ( is => 'rw', isa => 'Item', required => 0);
 
 # liste mit allen zugeordneten Movies:
 has movies => ( is => 'rw', isa => 'ArrayRef[Int]', required => 0, default => sub {[]} );
@@ -53,6 +54,10 @@ around BUILDARGS => sub {
 		my $dt = delete $args->{startTime};
 		$args->{start_time} = $dt;
 	}
+	if ( exists $args->{endTime} && ! exists $args->{end_time} ) {
+		my $dt = delete $args->{endTime};
+		$args->{end_time} = $dt;
+	}
 	if ( exists $args->{durationMinutes} && ! exists $args->{duration_minutes} ) {
 		my $dt = delete $args->{durationMinutes};
 		$args->{duration_minutes} = $dt;
@@ -65,7 +70,7 @@ sub _build_datetime_start {
 	my $self = shift;
 	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
 	# TODO - konfigurierbar
-	$dt->set_locale('de_DE');
+	$dt->set_locale('de_DE') if (defined $dt);
 	return $dt;
 }
 
@@ -73,7 +78,7 @@ sub _build_datetime_end {
 	my $self = shift;
 	my $dt = DateTime::Format::DateParse->parse_datetime( $self->end_time, $self->timezone->name() );	
 	# TODO - konfigurierbar
-	$dt->set_locale('de_DE');
+	$dt->set_locale('de_DE') if (defined $dt);
 	return $dt;
 }
 

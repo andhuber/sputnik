@@ -3,6 +3,7 @@ package Cinema::Site::ProgramEvent;
 use Mojo::Base 'Mojolicious::Controller';
 use namespace::autoclean;
 use utf8;
+use Validator::Custom;
 
 use Cinema::Domain::Movies::Event;
 use Cinema::Domain::Movies::MoviePreview;
@@ -97,6 +98,79 @@ sub view_featured {
 }
 
 
+sub list_events {
+	my $self = shift;
+	my @list = $self->eventService->list;
+	$self->stash( uploadUrl => $self->url_for('/members/cms/images') );
+	$self->stash( events => \@list );
+	$self->render();
+}
+
+
+sub get_event {
+	my $self = shift;
+	my $id = $self->param('id');
+	
+	$self->app->log->debug( 'get event details for event ' . $id );
+	my $event = $self->eventService->get($id);
+	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
+	
+	my @movies = $self->programService->movies_for_event($id);
+	$event->add_images_from_movies(@movies);
+	
+	my $json = $event->TO_JSON;
+	$json->{movie_data} = [];
+	
+	foreach (@movies) {
+		push $json->{movie_data}, $_->TO_JSON_SHORTLIST;
+	}
+	$self->render( json => $json );
+}
+
+
+sub save_event {
+	my $self = shift;
+	my $id = $self->param('id');
+	my $data = $self->req->json;
+	return $self->render(json => {error => 'missing parameter'}, status => 400 ) unless (defined $id && defined $data);
+	
+	my ($vres, $new_data) = $self->_validate_event($data);
+	if ( $vres->is_ok ) {
+		# fix name of one column
+		my $minutes = delete $new_data->{duration};
+		$new_data->{durationMinutes} = $minutes if (defined $minutes);
+		 
+		my $count = $self->eventService->update($id, $new_data);
+		if ( $count ) {
+			$self->render( json => {text=>'ok'} );
+		}
+		else {
+			$self->render(json => {error => 'error saving'}, status => 500 )
+		}
+	}
+	else {
+		$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys($vres->messages_to_hash)) );
+		$self->render( json => { messages => $vres->messages_to_hash}, status => 400 );
+	}
+}
+
+
+sub publish_event {
+	my $self = shift;
+	my $eid = $self->param('id');
+	my $publish = $self->param('publish');
+	return $self->render(json => {error => 'missing parameter'}, status => 400 ) unless (defined $eid && defined $publish);
+	
+	my $ret = $self->eventService->modify( $eid, { publish => $publish } );
+	if ( $ret ) {
+		$self->render(json => "ok");
+	}
+	else {
+		$self->render(json => {error => 'error saving'}, status => 500 );
+	}
+}
+
+
 sub _get_version_string {
 	my $self = shift;
 	my $ret = '';
@@ -113,5 +187,34 @@ sub _get_version_string {
 	}
 	return substr($ret, 5);
 }
+
+sub _validate_event {
+	my $self = shift;
+	my $data = shift;
+	# validate input - return error for display
+	my $vc = Validator::Custom->new;
+	my $rules = $vc->create_rule;
+	$rules->require('title')->check(
+		'trim_uni_collapse',
+		['not_blank' => 'Titel ist leer'],
+	    [{length => [1, 150]} => 'Titel ist zu lang (<150 Zeichen)']
+	);
+	$rules->optional('duration')->check(
+		'trim_uni_collapse',
+		[{uint => [0, 500]} => 'Zeitraum ist keine Zahl (<500)']
+		);
+	$rules->optional('description')->check(
+		'trim_uni_collapse',
+		[{length => [0, 1000]} => 'Beschreibung ist zu lang (<1000 Zeichen)']
+		);
+	my $res = $vc->validate($data, $rules);
+	if ( $res->is_ok) {
+		return ( $res, $res->data);
+	}
+	else {
+		return $res;
+	}
+}
+
 
 1;

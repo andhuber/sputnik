@@ -87,21 +87,22 @@ sub list {
 
 sub get {
 	my $self = shift;
-	my $id = shift;
+	my $eid = shift;
 	my $event;
 	
 	my $event_model = $self->dbi->model('events');
 	my $result = $event_model->select( 
 			column => $event_model->columns_event_list,
-			where => {'event.id' => $id});
+			where => {'event.id' => $eid});
 			
 	my $hash = $result->fetch_hash_one;
 	if ( defined $hash ) {
 		$event = new Cinema::Domain::Movies::Event($hash);
-			
+		$event->timezone($self->timezone);
+		
 		my $movies = $event_model->select( 
 				column => $event_model->columns_event_movies,
-				where => {'movies_for_event.event_id' => $id});
+				where => {'movies_for_event.event_id' => $eid});
 		
 		my $row;		
 		while ( $row = $movies->fetch_hash ) {
@@ -111,6 +112,35 @@ sub get {
 	return $event;
 }
 
+sub update {
+	my $self = shift;
+	my $id = shift;
+	my $event_cols = shift;;
+	
+	my $event_model = $self->dbi->model('events');
+	my $result = $event_model->update( 
+			$event_cols, where => {'id' => $id});
+			
+	return $result;
+}
+
+sub modify {
+	my $self = shift;
+	my $id = shift;
+	my $modify = shift;
+	
+	my $sql;
+	my $params;
+	my $result;
+	for my $action (keys $modify) {
+		if ( $action eq 'publish' ) {
+			$sql = 'update event set public = :VALUE where id= :ID';
+			$params = { VALUE => $modify->{$action}, ID => $id };
+		}
+		$result = $self->dbi->execute( $sql, $params );
+	} 
+	return $result;
+}
 
 __PACKAGE__->meta->make_immutable;
 1;
