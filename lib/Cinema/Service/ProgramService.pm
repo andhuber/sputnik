@@ -244,9 +244,13 @@ sub save_image_as_blob {
 			table => 'image');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 		
-		my $url = $base_url . '/' . $last_id;
-		
-		$self->dbi->update({linkUrl => $url},
+		if ( $base_url =~ /.*\/$/ ) {
+			$base_url .= $last_id;
+		}
+		else {
+			$base_url .= '/' . $last_id;
+		}
+		$self->dbi->update({linkUrl => $base_url},
 	    table => 'image',
 	    where => {id => $last_id}
 	);

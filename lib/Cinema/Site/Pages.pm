@@ -243,8 +243,6 @@ sub save_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	my $base = $self->req->url->to_abs->base;
-
 	my $upload = $self->req->upload('files');
 	my $name = $upload->{'filename'};
 	my $size = $upload->size;
@@ -285,16 +283,18 @@ sub save_image {
 		return;
 	}
 	
+	# do not use absolute urls to prevent problems with reverse proxies, return
+	# relative instead (fine for jquery file upload)
 	my $image_id = $self->app->cmsImageService->insert($file, $type);
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [
-			{ "url" => $base . '/image/' . $image_id,
-			  "thumbnailUrl" => $base . '/thumb/' . $image_id,
+			{ "url" => $self->url_for('/image/' . $image_id),
+			  "thumbnailUrl" => $self->url_for('/thumb/' . $image_id),
 			  "name" => $name,
 			  "type" => $type,
 			  "size" => $size,
-			  "deleteUrl" => $base . '/members/cms/images/' . $image_id,
+			  "deleteUrl" => $self->url_for('/members/cms/images/' . $image_id),
 			  "deleteType" => "DELETE" }
 			]});
 	}

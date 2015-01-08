@@ -306,8 +306,6 @@ sub upload_image {
 	my $self = shift;
 	my $id = $self->param('id');
 	
-	my $base = $self->req->url->to_abs->base;
-
 	my $upload = $self->req->upload('files');
 	my $name = $upload->{'filename'};
 	my $size = $upload->size;
@@ -347,18 +345,21 @@ sub upload_image {
 		$self->render(json => {text=>'unsupported image type'}, status => 406);
 		return;
 	}
-	
+
+	# prevent problems with reverse proxies - do not use absolute urls
+	# only save relative images as they are delivered from the same server as the html...
+	# the jquery file upload plugin is fine with this
 	my $image_id = $self->programService->save_image_as_blob(
-			$id, $file, $name, $type, $base . '/m-image');
+			$id, $file, $name, $type, $self->url_for('/m-image'));
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [
-			{ "url" => $base . '/m-image/' . $image_id,
-			  "thumbnailUrl" => $base . '/m-thumb/' . $image_id,
+			{ "url" => $self->url_for('/m-image/' . $image_id),
+			  "thumbnailUrl" => $self->url_for('/m-thumb/' . $image_id),
 			  "name" => $name,
 			  "type" => $type,
 			  "size" => $size,
-			  "deleteUrl" => $base . '/members/movies/images/' . $image_id,
+			  "deleteUrl" => $self->url_for('/members/movies/images/' . $image_id),
 			  "deleteType" => "DELETE" }
 			]});
 	}
