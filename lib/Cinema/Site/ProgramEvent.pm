@@ -81,8 +81,15 @@ sub view_featured {
 			$page = new Cinema::Domain::Movies::MoviePreview(title => $show->movie->title);
 			$page->link_url( $self->url_for('/program/movie/'.$show->movie_id)->to_string );
 		}
-		$page->lang($show->version);   # todo - D/E etc in Wort uebersetzen
-		$page->image_url( pop $show->movie->image_url);
+		my @versions = $self->programService->get_versions_for_movie($show->movie_id, {distinct => 1});
+		$page->lang( $self->_get_version_string(@versions) );   # todo - D/E etc in Wort uebersetzen
+		# manually choosen movies may have featured image, new randomly choosen not...
+		if ( $show->movie->featured_image_url ) {
+			$page->image_url( $show->movie->featured_image_url);
+		}
+		else {
+			$page->image_url( pop $show->movie->image_url);
+		}
 		push @reslist, $page;
 	}
 	$self->stash( list => \@reslist );
@@ -90,5 +97,21 @@ sub view_featured {
 }
 
 
+sub _get_version_string {
+	my $self = shift;
+	my $ret = '';
+	foreach my $lang (sort @_) {
+		if ( 'D' eq $lang ) {
+			$ret .= ' und Deutsch';
+		}
+		elsif ( 'E' eq $lang ) {
+			$ret .= ' und Englisch';
+		}
+		else {
+			$ret .= ' und ' . $lang;
+		}
+	}
+	return substr($ret, 5);
+}
 
 1;

@@ -22,6 +22,7 @@ has producer  => ( is => 'rw', isa => 'Maybe[Str]' );
 has distributor  => ( is => 'rw', isa => 'Maybe[Str]' );
 has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
+has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
 has language => ( is => 'rw', isa => 'Maybe[Str]' );
 
 
@@ -114,7 +115,8 @@ sub TO_JSON {
 		'trailer' => $self->trailer,
 		'website' => $self->website,
 		'logo' => $self->logo_url,
-		'images' => $self->image_url
+		'images' => $self->image_url,
+		'featured' => $self->featured_image_url
 	};
 }
 

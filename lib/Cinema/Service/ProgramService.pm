@@ -598,6 +598,33 @@ sub shows_featured {
 }
 
 
+sub get_versions_for_movie {
+	my $self = shift;
+	my $mid = shift;
+	my $args = shift;
+	
+	my $sql;
+	my @versions;
+	if ( $args->{'distinct'} ) {
+		$sql = 'select distinct(s.version) from `show` s where s.movie_id= :MOVIE and s.startTime>current_timestamp'; 
+	}
+	else {
+		$sql = 'select s.version, s.startTime from `show` s where s.movie_id= :MOVIE and s.startTime>current_timestamp'; 
+	}
+	my $result = $self->dbi->execute($sql, {MOVIE => $mid, reuse => $self->queries});
+	my $row = [];
+	while ( $row = $result->fetch ) {
+		if ( $args->{'distinct'} ) {
+			push @versions, $row->[0];
+		}
+		else {
+			push @versions, { version => $row->[0], datetime => $row->[1] };
+		}
+	}
+	return @versions;
+}
+
+
 sub _load_images_for_movie {
 	my $self = shift;
 	my $movie = shift;
@@ -612,6 +639,7 @@ sub _load_images_for_movie {
 	while ( $rowImg = $resImg->fetch_hash ) {
 		my $url = $rowImg->{'image.linkUrl'};
 		my $logo = $rowImg->{'image.isLogo'};
+		my $feat = $rowImg->{'image.isFeatured'};
 	
 		if ( defined $url && length($url) > 0 ) {
 			if ( $logo ) {
@@ -619,6 +647,10 @@ sub _load_images_for_movie {
 			}
 			else {
 				push $movie->image_url, $url;
+			}
+			# non-exclusive extra flag
+			if ( $feat ) {
+				$movie->featured_image_url( $url );
 			}
 		}
 	}

@@ -12,7 +12,7 @@ has join => sub { [ 'left outer join image on movie.id = image.movie_id',
 	'left outer join auditorium on show.auditorium_id = auditorium.id',
 	 ] };
 
-has columns_image =>  sub { [ {image => [ 'movie_id', 'isLogo', 'linkUrl', 'mimetype' ]} ]};
+has columns_image =>  sub { [ {image => [ 'movie_id', 'isLogo', 'isFeatured', 'linkUrl', 'mimetype' ]} ]};
 
 has columns_image_binary =>  sub { [ {image => [ 'movie_id', 'image', 'mimetype' ]} ]};
 
