@@ -207,6 +207,9 @@ sub startup {
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 	$auth_bridge->get('/program/preview/list-shows')->to('program#preview_week_shows');
+	
+	# this is for file-upload plugin - it issues an get request on init
+	$auth_bridge->get('/movies/images' => sub { $self->render( json => [] ) } );
 
 	# movie preview edit
 	$auth_bridge->get('/program/coming-soon')->to('program#list_movie_comingsoon');

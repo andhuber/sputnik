@@ -1,4 +1,4 @@
-<form id="fileupload" name="fileupload" method="post" enctype="multipart/form-data">
+<form id="fileupload" name="fileupload" method="post" enctype="multipart/form-data" action="<%== $uploadUrl %>">
 	<div class="row fileupload-buttonbar">
 		<!-- The fileinput-button span is used to style the file input field as button -->
 		<span class="button success fileinput-button">

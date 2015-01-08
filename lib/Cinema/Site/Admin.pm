@@ -36,6 +36,7 @@ sub updateDB {
 
 sub imageupload {
 	my $self = shift;
+	$self->stash( uploadUrl => $self->url_for('/members/cms/images') );
 	$self->render( template => 'admin/upload' );
 }
 

@@ -41,7 +41,7 @@
         });
         $('#fileupload').bind('fileuploaddone', function (e, data) {
         	loadImages();
-        }).bind('fileuploaddestroy', function (e, data) {
+        }).bind('fileuploaddestroyed', function (e, data) {
         	loadImages();
         });
 	});

@@ -100,6 +100,7 @@ sub list_movies {
 	my @movieList =
 	  $self->programService->list_movies( $date_now );
 
+	$self->stash( uploadUrl => $self->url_for('/members/program/images') );
 	$self->stash( movies => \@movieList );
 	$self->render();
 }
@@ -162,6 +163,7 @@ sub list_movie_comingsoon {
 	for my $p (@list) {
 		$self->_add_preview_image_urls($p);
 	}
+	$self->stash( uploadUrl => $self->url_for('/members/cms/images') );
 	$self->stash( list => \@list );
 	$self->render();
 }

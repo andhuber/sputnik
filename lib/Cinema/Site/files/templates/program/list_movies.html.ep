@@ -45,7 +45,9 @@
 	<script>	
 	$(function () {
 		'use strict';
-		$('#fileupload').fileupload({
+		var uploadForm = $('#fileupload');
+		uploadForm.attr('action', "<%== url_for('/members/program/images') %>");
+		uploadForm.fileupload({
 	        dataType: 'json',
 	        maxFileSize: 5000000,
             acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
@@ -60,7 +62,7 @@
 // 	        	$('#addedFilesWrapper').text(newText);
 // 	        },
 	    });
-        $('#fileupload').addClass('fileupload-processing');
+        uploadForm.addClass('fileupload-processing');
         $.ajax({
             dataType: 'json',
             context: $('#fileupload')[0]
@@ -70,9 +72,9 @@
             $(this).fileupload('option', 'done')
                 .call(this, $.Event('done'), {result: result});
         });
-        $('#fileupload').bind('fileuploaddone', function (e, data) {
+        uploadForm.bind('fileuploaddone', function (e, data) {
         	reloadImages();
-        }).bind('fileuploaddestroy', function (e, data) {
+        }).bind('fileuploaddestroyed', function (e, data) {
         	reloadImages();
         });
 	});
