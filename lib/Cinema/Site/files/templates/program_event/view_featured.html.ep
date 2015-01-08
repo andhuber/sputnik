@@ -1,0 +1,45 @@
+% layout 'default';
+% title 'Sputnik Kino - Film-Highlights';
+%== stylesheet url_for('/css/foundation-icons.css')
+
+<div class="row" style="padding-bottom: 0.975rem;">
+% my $i = 0;
+% for my $page (@{$list}) {
+	<div class="large-6 columns" style="padding-right: 0;">
+		<div class="large-6 columns hover img-panel">
+			<a href="<%== $page->link_url %>">
+			<div class="flip flip-mouseover">
+				<div id="line_3_front" class="front">
+					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
+				</div>
+				<div id="line_3_back" class="back">
+					<div class="img-back-text">
+					<p class="back-title"><%= $page->title %></p>
+					<p class="back-subtitle"><%= $page->lang %></p>
+					</div>
+				</div>
+			</div>
+			</a>
+		</div>
+	</div>
+%   if ( ($i > 0) && $i % 2 == 1 ) {
+</div>
+<div class="row" style="padding-bottom: 0.975rem;">
+%   }
+%   $i++;
+% }
+</div>
+
+<div class="row"><div class="columns large-12"><br/>Das aktuelle Programm als 
+<a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
+</div></div>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.hover').hover(function(){
+            $(this).addClass('flip');
+        },function(){
+            $(this).removeClass('flip');
+        });
+    });
+</script>
