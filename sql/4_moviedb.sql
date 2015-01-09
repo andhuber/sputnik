@@ -39,6 +39,7 @@ CREATE TABLE `image` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `isLogo` tinyint(1) NOT NULL DEFAULT '0',
   `isFeatured` tinyint(1) NOT NULL DEFAULT '0',
+  `isDeleted` tinyint(1) NULL DEFAULT 0,
   `image` mediumblob,
   `linkUrl` varchar(250) DEFAULT NULL,
   `movie_id` bigint NOT NULL,
