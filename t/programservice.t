@@ -1,4 +1,4 @@
-use Test::More tests => 18;
+use Test::More tests => 22;
 use config_helper;
 use DateTime;
 
@@ -38,6 +38,31 @@ ok( @show_list, 'get all shows for an movie');
 my $count = 5;
 my @show_list = $srv->shows_featured($count);
 is( (scalar @show_list), $count, 'get exact number of movies');
+
+my $movie_id = 1214;
+my $url = 'http://blah.de';
+my $iid = $srv->save_image($movie_id, $url);
+ok( $iid, 'got new image id ' . $iid);
+
+my $movie_img = $srv->getMovieDetails($movie_id);
+my $found = 0;
+for my $img (@{$movie_img->{images}}) {
+	if ($img->{'image.linkUrl'} eq $url) {
+		$found = 1;
+		last;
+	}
+}
+ok( $found, 'new movie image found');
+$srv->delete_image( movie_id => $movie_id, url => $url );
+$movie_img = $srv->getMovieDetails($movie_id);
+$found = 0;
+for my $img (@{$movie_img->{images}}) {
+	if ($img->{'image.linkUrl'} eq $url) {
+		$found = 1;
+		last;
+	}
+}
+is( $found, 0, 'delete movie image not found anymore');
 
 
 done_testing();
