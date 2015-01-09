@@ -34,19 +34,22 @@ around BUILDARGS => sub {
 	my $orig  = shift;
 	my $class = shift;
 	my $args = $class->$orig(@_);
+	my $rename = 1;
 	
 	if ( my $testkey = each $args ) {
 		# either all are from db or nothing - no need to loop here
 		if ( CORE::index($testkey, '.') < 0 ) {
-			return $args;
+			$rename = 0;
 		}		
 	}
-	# allow database hash with table name as prefix	
-	for my $key (keys $args) {
-		if ( $key =~ /^event\./ ) {
-			my $val = delete $args->{$key};
-			$key =~ s/^event\.//;
-			$args->{$key} = $val;
+	# allow database hash with table name as prefix
+	if ( $rename ) {
+		for my $key (keys $args) {
+			if ( $key =~ /^event\./ ) {
+				my $val = delete $args->{$key};
+				$key =~ s/^event\.//;
+				$args->{$key} = $val;
+			}
 		}
 	}
 	# allow passing of camel case version of 'start_time' and 'duration_minutes' as param

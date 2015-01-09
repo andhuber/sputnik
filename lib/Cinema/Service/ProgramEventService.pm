@@ -22,27 +22,51 @@ sub list_public {
 	$start_date = (DateTime->today()->add(days => -14)) unless defined $start_date;
 	my @eventList;
 	
-	my $where = $self->dbi->where();
 	my $param = { 
-		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
+		startDate => [$start_date, $start_date, $start_date] // $self->dbi->not_exists,
     };
-	$where->clause( ['and', 
-			'event.public = 1', 
-			[ 'or', ['and', 'event.startTime >= :startDate', 'event.endTime is null'], 'event.endTime > :startDate'] ] );
-	$where->param( $param );
-
-	my $event_model = $self->dbi->model('events');
-	my $result = $event_model->select( 
-			column => $event_model->columns_event_show_list,
-			where => $where,
-			append => ' order by event.startTime asc' );
-			
+	# this does not sort on show.starttime - its sorted on event.starttime :-((
+	#my $where = $self->dbi->where();
+	#$where->clause( ['and', 
+	#		'event.public = 1', 
+	#		[ 'or', ['and', 'event.startTime >= :startDate', 'event.endTime is null'], 'event.endTime > :startDate'] ] );
+	#$where->param( $param );
+	#
+	#my $event_model = $self->dbi->model('events');
+	#my $result = $event_model->select( 
+	#		column => $event_model->columns_event_show_list,
+	#		where => $where,
+	#		append => ' order by event.startTime asc' );
+	
+	# select all future events (does not matter if show is terminated or not) and order by show.starttime asc
+	my $sql = 'SELECT event.*, event.id as "event.id", show.id as "show.id", show.startTime as "show.startTime", show.movie_id as "show.movie_id", '
+		. ' show.external_id as "show.external_id", show.version as "show.version" FROM event LEFT OUTER JOIN '
+		. '(SELECT s.id, s.movie_id, s.external_id, s.version, s.event_id, s.starttime FROM `show` s '
+		. ' WHERE s.event_id is not null AND s.starttime> :startDate) AS `show` ON event.id=show.event_id '
+		. 'WHERE event.public=1 AND ((event.starttime> :startDate and event.endTime is null) OR event.endtime> :startDate) '
+		. 'ORDER BY show.starttime asc, event.starttime asc';
+	my $result = $self->dbi->execute( $sql, $param );
+				
 	my $row;
 	my $event;
 	while ($row = $result->fetch_hash) {
-		if ( ! defined $event || $event->id != $row->{'event.id'} ) {
+		if ( ! defined $event ) {
 			$event = new Cinema::Domain::Movies::Event($row);
 			push @eventList, $event;
+		}
+		elsif ( $event->id != $row->{'event.id'} ) {
+			# now sorted on show, not event starttime - events mixed up now, must lookup in list
+			$event = undef;
+			foreach (@eventList) {
+				if ( $_->id == $row->{'event.id'}) {
+					$event = $_;
+					last;
+				}
+			}
+			unless (defined $event) {
+				$event = new Cinema::Domain::Movies::Event($row); 
+				push @eventList, $event;
+			}
 		}
 		my $show = new Cinema::Domain::Movies::Show(
 				id => $row->{'show.id'},

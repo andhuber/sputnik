@@ -50,7 +50,7 @@ sub get_time {
 
 sub get_date_short {
 	my $self = shift;
-	return sprintf("%2d.%2d.", $self->datetime->day, $self->datetime->month);
+	return sprintf("%d.%d.", $self->datetime->day, $self->datetime->month);
 }
 
 sub TO_JSON {
