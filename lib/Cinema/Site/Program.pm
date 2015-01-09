@@ -305,15 +305,37 @@ sub save_movie {
 sub save_image {
 	my $self = shift;
 	my $id = $self->param('id');
-	
 	my $jsondata = $self->req->json;
+
+	return $self->render( json => {message => 'missing params'}, status => 400 ) 
+		unless (defined $id && defined $jsondata->{'url'});
+
 	$self->programService->save_image($id, $jsondata->{'url'});
+	$self->render(json => {text=>'ok'});
+}
+
+sub delete_image {
+	my $self = shift;
+	my $movie_id = $self->param('mid');
+	my $image_id = $self->param('iid');
+	my $jsondata = {};
+	if ( defined $image_id ) {
+		$jsondata = { id => $image_id };
+	}
+	else {
+		$jsondata = $self->req->json;
+	}
+	
+	return $self->render( json => {message => 'missing params'}, status => 400 ) 
+		unless (defined $movie_id);
+	
+	$self->programService->delete_image( movie_id => $movie_id, %{$jsondata} );
 	$self->render(json => {text=>'ok'});
 }
 
 sub upload_image {
 	my $self = shift;
-	my $id = $self->param('id');
+	my $mid = $self->param('id');
 	
 	my $upload = $self->req->upload('files');
 	my $name = $upload->{'filename'};
@@ -359,7 +381,7 @@ sub upload_image {
 	# only save relative images as they are delivered from the same server as the html...
 	# the jquery file upload plugin is fine with this
 	my $image_id = $self->programService->save_image_as_blob(
-			$id, $file, $name, $type, $self->url_for('/m-image'));
+			$mid, $file, $name, $type, $self->url_for('/m-image'));
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [
@@ -368,21 +390,13 @@ sub upload_image {
 			  "name" => $name,
 			  "type" => $type,
 			  "size" => $size,
-			  "deleteUrl" => $self->url_for('/members/movies/images/' . $image_id),
+			  "deleteUrl" => $self->url_for('/members/movies/'. $mid .'/images/' . $image_id),
 			  "deleteType" => "DELETE" }
 			]});
 	}
 	else {
 		$self->render(json => {text=>'error'}, status => 400);
 	}
-}
-
-sub delete_image {
-	my $self = shift;
-	my $id = $self->param('id');
-	
-	$self->programService->delete_image($id);
-	$self->render(json => {text=>'ok'});
 }
 
 sub view_show {

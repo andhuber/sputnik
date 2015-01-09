@@ -201,9 +201,10 @@ sub startup {
 	$auth_bridge->get('/movies')->to('program#list_movies');
 	$auth_bridge->get('/movies/:id')->to('program#edit_movie');
 	$auth_bridge->post('/movies/:id')->to('program#save_movie');
-	$auth_bridge->post('/movies/images/:id')->to('program#save_image');
-	$auth_bridge->delete('/movies/images/:id')->to('program#delete_image');
-	$auth_bridge->post('/movies/images/upload/:id')->to('program#upload_image');
+	$auth_bridge->post('/movies/:id/images')->to('program#save_image');
+	$auth_bridge->delete('/movies/:mid/images')->to('program#delete_image');
+	$auth_bridge->delete('/movies/:mid/images/:iid')->to('program#delete_image');
+	$auth_bridge->post('/movies/:id/images/upload')->to('program#upload_image');
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 	$auth_bridge->get('/program/preview/list-shows')->to('program#preview_week_shows');

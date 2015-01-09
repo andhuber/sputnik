@@ -192,7 +192,7 @@ sub getMovieDetails {
 			
 	my $images = $movie_model->select( 
 			column => $movie_model->columns_image,
-			where => {'movie.id' => $id});
+			where => {'movie.id' => $id, 'image.isDeleted' => 0});
 	
 	my $row;		
 	while ( $row = $images->fetch_hash ) {
@@ -298,31 +298,42 @@ sub save_image {
 
 sub delete_image {
 	my $self = shift;
-	my $image_id = shift;
-	my $movie_id;
+	my (%args) = @_;
 	
 	try {
 		my $image_model = $self->dbi->model('movie_image');
+		
+		my $params = {};
+		if ( $args{id} ) {
+			$params->{id} = $args{id};
+		}
+		else {
+			$params->{movie_id} = $args{movie_id};
+			$params->{linkUrl} = $args{url};
+		}
 		my $result = $image_model->select(
 				column => $image_model->columns_image_logo,
-				id => $image_id );
+				where => $params );
 		my $row = $result->fetch_hash_one;
 		
 		if ( defined $row ) {
-			$image_model->delete( id => $image_id );
+			# delte does not work, will be reimported nex time from external server
+			#$image_model->delete( where => \%args );
+			# update instead (and delete blob data)
+			$image_model->update({isDeleted => 1, isLogo => 0, isFeatured => 0, image => undef}, id => $row->{'image.id'} );
 			
-			# if no logo anymore set first as logo
+			# if no logo anymore, set first as logo
 			if ( $row->{'image.isLogo'} == 1 ) {
 				my $result =$image_model->select(
 					column => ['min(id)'],
-					where => { 'image.movie_id' => $row->{'image.movie_id'} } );
+					where => { 'image.movie_id' => $row->{'image.movie_id'}, isDeleted => 0 } );
 				my $row2 = $result->fetch_one;
 				if ( defined $row2 ) {
 					$image_model->update( {isLogo => 1}, id => $row2->[0] );
 				}
 			}
 		}
-	} 
+	}
 	catch ($err) {
 		warn "caught error: $err";
 	}
@@ -633,7 +644,7 @@ sub _load_images_for_movie {
 	my $movie_model = $self->dbi->model('movie');
 	my $resImg = $movie_model->select(
 			column => $movie_model->columns_image,
-			where => {'movie.id' => $movie->id },
+			where => {'movie.id' => $movie->id, 'image.isDeleted' => 0},
 			reuse => $self->queries );
 	
 	while ( $rowImg = $resImg->fetch_hash ) {
