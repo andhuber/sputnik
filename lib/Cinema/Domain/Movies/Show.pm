@@ -11,10 +11,11 @@ use Cinema::Utils::FormatHelper qw(iso8601_time);
 use utf8;
 
 has id => ( is => 'rw', isa => 'Int', required => 1 );
-has movie_id => ( is => 'rw', isa => 'Int', required => 1 );
-has event_id => ( is => 'rw', isa => 'Maybe[Int]', required => 0 );
-has start_time => ( is => 'rw', isa =>'Item', required => 1, init_arg => 'startTime' );
+has movie_id => ( is => 'rw', isa => 'Maybe[Int]', required => 0, default => 0 );
+has event_id => ( is => 'rw', isa => 'Maybe[Int]', required => 0, default => 0 );
+has start_time => ( is => 'rw', isa =>'Item', required => 1 );
 has movie => ( is => 'rw', isa => 'Item' );
+has event => ( is => 'rw', isa => 'Item' );
 has version => ( is => 'rw', isa => 'Str', required => 1 );
 has kino => ( is => 'rw', isa => 'Str' );
 has datetime => (is => 'ro', isa=>'Item', lazy => 1, 
@@ -22,7 +23,6 @@ has datetime => (is => 'ro', isa=>'Item', lazy => 1,
 has timezone => ( is => 'rw', isa => 'Item', required => 0 );
 has bookable => ( is => 'rw', isa => 'Maybe[Int]' );
 has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
-
 
 
 sub get_day {
@@ -56,8 +56,13 @@ sub get_date_short {
 sub TO_JSON {
 	my $self = shift;	
 	my %data = (day => $self->get_day, 
-		start_time => $self->get_time,
-		movie_id=> $self->movie_id);
+		start_time => $self->get_time);
+	if ( $self->movie_id ) {
+		$data{movie_id} = $self->movie_id;
+	}
+	else {
+		$data{movie_id} = 'e'.$self->event_id;
+	}
 	if ( $self->kino ) {
 		$data{kino} = $self->kino;
 	}

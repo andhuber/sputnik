@@ -138,7 +138,7 @@ sub save_event {
 	if ( $vres->is_ok ) {
 		# fix name of one column
 		my $minutes = delete $new_data->{duration};
-		$new_data->{durationMinutes} = $minutes if (defined $minutes);
+		$new_data->{duration_minutes} = $minutes if (defined $minutes);
 		 
 		my $count = $self->eventService->update($id, $new_data);
 		if ( $count ) {
@@ -185,7 +185,9 @@ sub _get_version_string {
 			$ret .= ' und ' . $lang;
 		}
 	}
-	return substr($ret, 5);
+	# remove ' und '
+	$ret = substr($ret, 5) if ( length($ret) > 5); 
+	return $ret;
 }
 
 sub _validate_event {

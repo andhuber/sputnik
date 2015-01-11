@@ -28,10 +28,10 @@
 </div>
 <div id="movieList">
 % for my $movie (@$movies) {
-	<div id="ad<%== $movie->{'movie.id'} %>"><%== $movie->{'movie.title'} %>
-	<a href="javascript:edit(<%== $movie->{'movie.id'} %>);"><i class="fi-page-edit glyph-list-right"></i></a>
+	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
+	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	
-	<div id="edit<%== $movie->{'movie.id'} %>"></div>
+	<div id="edit<%== $movie->id %>"></div>
 	<br/>
 	</div>
 % }

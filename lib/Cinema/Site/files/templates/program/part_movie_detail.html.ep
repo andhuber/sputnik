@@ -25,7 +25,7 @@
             <b>Jahr:</b> <%= $movie->year %><br>
 			% }
 			% if ( $movie->duration ) {
-            <b>Länge:</b> <%= $movie->duration %> Min<br>
+            <b>Länge:</b> <%= $movie->get_duration %> Min<br>
 			% }
 			% if ( $movie->rating ) {
             <b>FSK:</b> <%= $movie->rating %><br>
@@ -43,14 +43,14 @@
         % }
     </div>
     <div class="large-7 columns mcl-contentarea-content">
-            <p class="mcl-contentarea-movie-title"><%= $movie->title %></p>
+            <p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
             <p class="mcl-contentarea-movie-subtitle">
             <%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> | 
 			% if ( $movie->director ) {
             R: <%= $movie->director %><br>
 			% }
 		    </p>
-            <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->longDesc %></p>
+            <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
             <p>
 				% if ( defined $movie->website ) {
 				<a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a>

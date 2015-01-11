@@ -28,17 +28,21 @@ sub list_movies {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
 	$where->param( $param );
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_movies_title,
 			where => $where,
-			append => ' group by movie.id order by movie.title asc' );
+			append => ' group by view_movies.movie_versions__id order by view_movies.movie_versions__title asc' );
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
-		push @movieList, $row;
+		# TODO - create movie object?
+		push @movieList, new Cinema::Domain::Movies::Movie(
+				id => $row->{'view_movies.movie_versions__id'},
+				title => $row->{'view_movies.movie_versions__title'}
+			);
 	}
 	return @movieList;
 }
@@ -55,26 +59,36 @@ sub list_movies_short {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
 	$where->param( $param );
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_show_list_short,
 			where => $where,
-			append => ' order by show.startTime asc' );
+			append => ' order by shows.start_time asc' );
 			
 	# get result as an hash
 	my $row;
 	while ( $row = $result->fetch_hash ) {
-		my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'}
-		);
+		my $version;
+		my $movie;
+		if ( $row->{'shows.movie_id'} ) {
+			$movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'shows.movie_id'},
+				title => $row->{'view_movies.movie_versions__title'}
+			);
+			$movie->set_database_hash( $row );
+			$version = $movie->version;
+		}
+		else {
+			$version = $row->{'shows.movie_id'};
+			$version = "" unless (defined $version);
+		}
 		my $show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'}, 
-				startTime => $row->{'show.starttime'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $version,
 				movie => $movie
 		);
 		$show->timezone( $self->timezone );
@@ -95,15 +109,15 @@ sub list_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $show_model->select( 
 			column => $show_model->detail_column,
 			where => $where,
-			append => ' order by show.startTime asc, auditorium.name desc' );
+			append => ' order by shows.start_time asc, auditorium.name desc' );
 	
 	# get result as an hash
 	# save all movies in an local hash to not load them multiple times
@@ -111,25 +125,48 @@ sub list_movies_long {
 	my $row;
 	my %movie_cache;
 	while ( $row = $result->fetch_hash ) {
-		
-		my $movie = $movie_cache{$row->{'show.movie_id'}};
+		my $version;
+		my $movie = $movie_cache{$row->{'shows.movie_id'}};
 		if ( !defined $movie ) {
-			$movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'},
-			);
-			$movie->set_database_hash( $row );
-			$self->_load_images_for_movie($movie);			
-
-			# and store in cache
-			$movie_cache{$row->{'show.movie_id'}} = $movie;
+			if ( $row->{'shows.movie_id'} ) {
+				$movie = Cinema::Domain::Movies::Movie->new(
+					id => $row->{'shows.movie_id'},
+					title => $row->{'view_movies.movies__title'},
+				);
+				$movie->set_database_hash( $row );
+				$self->_load_images_for_movie($movie);			
+				$version = $movie->version;
+				
+				# and store in cache
+				$movie_cache{$row->{'shows.movie_id'}} = $movie;
+			}
+			else {
+				# get first movie from the event associated and put it into the show to display
+				$movie = $movie_cache{ 'e'.$row->{'shows.event_id'}};
+				
+				unless ( defined $movie ) {
+					my @movies = $self->movies_for_event($row->{'shows.event_id'}, 1);
+					
+					# skip if no movie...
+					if ( scalar(@movies) == 0) {
+						continue;
+					}
+					$movie = $movies[0];
+				}
+				# set version
+				$version = $row->{'program_event.version'};
+				$version = "" unless (defined $version);
+			}
 		}
-		
+		else {
+			$version = $movie->version;
+		}
 		my $show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'}, 
-				startTime => $row->{'show.starttime'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				event_id => $row->{'shows.event_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $version,
 				kino => $row->{'auditorium.name'},
 				movie => $movie
 		);
@@ -151,14 +188,14 @@ sub list_distinct_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
-	$where->param( $param );	
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->param( $param );
 	
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_distinct_movie_list,
 			where => $where,
-			append => ' group by movie.id, show.version order by movie.title asc' );
+			append => ' group by view_movies.movie_versions__id order by view_movies.movie_versions__title asc' );
 	
 	# get result as an hash
 	# save all movies in an local hash to not load them multiple times
@@ -166,10 +203,10 @@ sub list_distinct_movies_long {
 	my $row;
 	while ( $row = $result->fetch_hash ) {
 			my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'},
-				language => $row->{'show.version'}
+				id => $row->{'shows.movie_id'},
+				title => $row->{'view_movies.movies__title'}
 			);
+			
 			$movie->set_database_hash( $row );
 			$self->_load_images_for_movie($movie);			
 
@@ -178,21 +215,91 @@ sub list_distinct_movies_long {
 	return @movieList;
 }
 
-sub getMovieDetails {
+sub get_movie_details {
 	my $self = shift;
 	my $id = shift;
 	
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_movie_list,
-			where => {'movie.id' => $id});
+			where => {'view_movies.movie_versions__id' => $id});
+			
+	my $row = $result->fetch_hash_one;
+	return undef unless (defined $row);
+	
+	my $movie = new Cinema::Domain::Movies::Movie(
+			id => $row->{'view_movies.movie_versions__id'},
+			title => $row->{'view_movies.movies__title'}
+		);
+	$movie->set_database_hash($row);
+	# cannot use _load_images_for_movie here as it returns the url only!
+	# we need everything 
+	#$self->_load_images_for_movie($movie);
+
+	my $resImg = $movie_model->select(
+			column => $movie_model->columns_image,
+			where => {'view_movies.movie_versions__id' => $movie->id, 'movie_images.is_deleted' => 0},
+			reuse => $self->queries );
+	
+	my $rowImg;
+	while ( $rowImg = $resImg->fetch_hash ) {
+		foreach (keys $rowImg) {
+			my $val = delete $rowImg->{$_};
+			$_ =~ s/^movie_images\.//;
+			$rowImg->{$_} = $val;
+		}
+		delete $rowImg->{'movie_id'};
+		push $movie->images, $rowImg;
+	}
+	
+	return $movie;
+}
+
+sub get_movie_images {
+	my $self = shift;
+	my $id = shift;
+	
+	my $movie_model = $self->dbi->model('view_movies');
+	my $resImg = $movie_model->select(
+			column => $movie_model->columns_image,
+			where => {'view_movies.movie_versions__id' => $id, 'movie_images.is_deleted' => 0},
+			reuse => $self->queries );
+	
+	my $ret = {
+		images => []
+	};
+	
+	my $rowImg;
+	while ( $rowImg = $resImg->fetch_hash ) {
+		foreach (keys $rowImg) {
+			my $val = delete $rowImg->{$_};
+			$_ =~ s/^movie_images\.//;
+			$rowImg->{$_} = $val;
+		}
+		delete $rowImg->{'movie_id'};
+		push $ret->{images}, $rowImg;
+	}
+	
+	return $ret;
+}
+
+
+# this method fetches the base movie only, no special version
+sub get_base_movie_details {
+	my $self = shift;
+	my $id = shift;
+	
+	my $movie_model = $self->dbi->model('movies');
+	my $result = $movie_model->select( 
+			column => $movie_model->columns_movie_list,
+			where => {'id' => $id});
 			
 	my $movie = $result->fetch_hash_one;
 	$movie->{'images'} = [];
 			
 	my $images = $movie_model->select( 
 			column => $movie_model->columns_image,
-			where => {'movie.id' => $id, 'image.isDeleted' => 0});
+			where => {'movies.id' => $id, 'movie_images.is_deleted' => 0});
 	
 	my $row;		
 	while ( $row = $images->fetch_hash ) {
@@ -202,57 +309,94 @@ sub getMovieDetails {
 	return $movie;
 }
 
+# this method fetches the base movie only, no special version
+sub get_movie_id_for_movie_version {
+	my $self = shift;
+	my $id = shift;
+	
+	my $movie_model = $self->dbi->model('movie_versions');
+	my $result = $movie_model->select( 
+			column => ['movie_versions.movie_id'],
+			where => {'movie_versions.id' => $id});
+			
+	my $movie_id = $result->fetch_one;
+	return $movie_id->[0] if ( $movie_id );
+	return undef;
+}
+
 sub updateMovieDetails {
 	my $self = shift;
 	my $id = shift;
 	my $movie = shift;
 	
+	# refactor if validated to Movie object
 	my $title = $movie->{'movie.title'};
-	my $descriptionLong = $movie->{'movie.descriptionLong'};
+	my $desc_long = $movie->{'movie.desc'};
+	my $title_version = $movie->{'movie.title_version'};
+	my $desc_version_long = $movie->{'movie.desc_version'};
 	my $rating = $movie->{'movie.rating'};
-	my $durationMinutes = $movie->{'movie.durationMinutes'};
+	my $duration = $movie->{'movie.duration'};
 	my $genre = $movie->{'movie.genre'};
 	my $country = $movie->{'movie.country'};
 	my $year = $movie->{'movie.year'};
 	my $director = $movie->{'movie.director'};
 	my $cast = $movie->{'movie.cast'};
+	my $artwork_url = $movie->{'image.artwork'};
+	my $featured_url = $movie->{'image.featured'};
 	
-	$self->dbi->update({title => $title, descriptionLong => $descriptionLong, rating => $rating, 
-		genre => $genre, country => $country, year => $year,
-		director => $director, cast => $cast, durationMinutes => $durationMinutes,
-		updatable => 0},
-	    table => 'movie',
+	# version table first
+	$self->dbi->update({title => $title_version, description => $desc_version_long, 
+		duration_minutes => $duration, updatable => 0},
+	    table => 'movie_versions',
 	    where => {id => $id}
 	);
 	
-	my $imageUrl = $movie->{'image.linkUrl'};
-	$self->update_image($id, $imageUrl);
+	# movie base table afterwards
+	$self->dbi->update({title => $title, description => $desc_long, rating => $rating, 
+		genre => $genre, country => $country, year => $year, director => $director, 
+		cast => $cast, duration_minutes => $duration, updatable => 0},
+	    table => 'movies',
+	    join => 'movie_versions mv on mv.movie_id=movies.id ',
+	    where => {'mv.id' => $id}
+	);
+	
+	# set new artwork/logo
+	$self->update_image($id, $artwork_url);
+	# todo dito for featured
 }
 
 sub save_image_as_blob {
 	my $self = shift;
-	my $movie_id = shift;
-	my $file = shift;
-	my $name = shift;
-	my $type = shift;
-	my $base_url = shift;
-	
+	my (%args) = @_;
+
 	my $last_id;
-	
+	my $params = {
+		image => $args{file}, 
+		original_name => $args{name}, 
+		mimetype => $args{type}
+		#link_url => $args{url}
+	}; 
+	if (defined $args{movie_id} ) {
+		$params->{movie_id} = $args{movie_id};
+	}
+	else {
+		my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
+		return undef unless (defined $mid);
+		$params->{movie_id} = $mid;
+	}
+
 	try {
-		$self->dbi->insert({image => $file, movie_id => $movie_id, original_name => $name, mimetype => $type}, 
-			table => 'image');
+		my $image_model = $self->dbi->model('movie_image');
+		$image_model->insert($params);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 		
-		if ( $base_url =~ /.*\/$/ ) {
-			$base_url .= $last_id;
+		if ( $args{url} =~ /.*\/$/ ) {
+			$args{url} .= $last_id;
 		}
 		else {
-			$base_url .= '/' . $last_id;
+			$args{url} .= '/' . $last_id;
 		}
-		$self->dbi->update({linkUrl => $base_url},
-	    table => 'image',
-	    where => {id => $last_id}
+		$image_model->update({link_url => $args{url}}, where => {id => $last_id}
 	);
 	} 
 	catch ($err) {
@@ -267,26 +411,36 @@ sub update_image {
 	my $movie_id = shift;
 	my $imageUrl = shift;
 	
-	$self->dbi->update({isLogo => 0},
-	    table => 'image',
-	    where => {movie_id => $movie_id, isLogo => 1}
+	$self->dbi->update({is_artwork => 0},
+	    table => 'movie_images',
+	    where => {movie_id => $movie_id, is_artwork => 1}
 	);
 	
-	$self->dbi->update({isLogo => 1, movie_id => $movie_id},
-	    table => 'image',
-	    where => {linkUrl => $imageUrl}
+	$self->dbi->update({is_artwork => 1, movie_id => $movie_id},
+	    table => 'movie_images',
+	    where => {link_url => $imageUrl}
 	);
 }
 
 sub save_image {
 	my $self = shift;
-	my $movie_id = shift;
-	my $imageUrl = shift;
-	my $last_id;
+	my (%args) = @_;
 	
+	return undef unless (defined $args{url} && (defined $args{movie_id} || defined $args{movie_version_id}));
+	
+	my $last_id;
+	my $params = { link_url => $args{url} };
+	if (defined $args{movie_id} ) {
+		$params->{movie_id} = $args{movie_id};
+	}
+	else {
+		my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
+		return undef unless (defined $mid);
+		$params->{movie_id} = $mid;
+	}
 	try {
-		$self->dbi->insert({linkUrl => $imageUrl, movie_id => $movie_id}, 
-			table => 'image');
+		my $image_model = $self->dbi->model('movie_image');
+		$image_model->insert($params);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
 	catch ($err) {
@@ -308,8 +462,15 @@ sub delete_image {
 			$params->{id} = $args{id};
 		}
 		else {
-			$params->{movie_id} = $args{movie_id};
-			$params->{linkUrl} = $args{url};
+			if( $args{movie_id} ) {
+				$params->{movie_id} = $args{movie_id};	
+			}
+			if ( $args{movie_version_id} ) {
+				my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
+				return undef unless (defined $mid);
+				$params->{movie_id} = $mid;
+			}
+			$params->{link_url} = $args{url};
 		}
 		my $result = $image_model->select(
 				column => $image_model->columns_image_logo,
@@ -317,19 +478,25 @@ sub delete_image {
 		my $row = $result->fetch_hash_one;
 		
 		if ( defined $row ) {
-			# delte does not work, will be reimported nex time from external server
-			#$image_model->delete( where => \%args );
-			# update instead (and delete blob data)
-			$image_model->update({isDeleted => 1, isLogo => 0, isFeatured => 0, image => undef}, id => $row->{'image.id'} );
+			# delete does not work, will be reimported next time from external server
+			# check with and without table name - differs how it was called (where clause)
+			if ( $row->{'movie_images.is_imported'} || $row->{'is_imported'} ) {
+				# update instead (and delete blob data)
+				$image_model->update( {is_deleted => 1, is_artwork => 0, is_featured => 0, image => undef}, 
+					where => {id => $row->{'movie_images.id'}} );
+			}
+			else {
+				$image_model->delete( where => $params );
+			}
 			
 			# if no logo anymore, set first as logo
-			if ( $row->{'image.isLogo'} == 1 ) {
+			if ( $row->{'movie_images.is_artwork'} == 1 ) {
 				my $result =$image_model->select(
 					column => ['min(id)'],
-					where => { 'image.movie_id' => $row->{'image.movie_id'}, isDeleted => 0 } );
+					where => { 'movie_images.movie_id' => $row->{'movie_images.movie_id'}, is_deleted => 0 } );
 				my $row2 = $result->fetch_one;
 				if ( defined $row2 ) {
-					$image_model->update( {isLogo => 1}, id => $row2->[0] );
+					$image_model->update( {is_artwork => 1}, id => $row2->[0] );
 				}
 			}
 		}
@@ -352,32 +519,32 @@ sub list {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'show.startTime >= :startDate', 'show.startTime <= :endDate', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
 			column => $show_model->list_column,
 			where => $where,
-			append => ' order by show.startTime asc, auditorium.name desc' );
+			append => ' order by shows.start_time asc, auditorium.name desc' );
 	
 	# get result as an hash
 	my $row;
 	while ( $row = $result->fetch_hash ) {
 		my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'}
+				id => $row->{'shows.movie_id'},
+				title => $row->{'view_movies.movies__title'}
 		);
 		$movie->set_database_hash( $row );
 		my $show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'}, 
-				startTime => $row->{'show.starttime'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $row->{'view_movies.movie_versions__version'},
 				kino => $row->{'auditorium.name'},
-				movie => $movie
+				movie => $movie,
+				timezone => $self->timezone
 		);
-		$show->timezone( $self->timezone );
 		push @showList, $show;
 	}
 	return @showList;
@@ -393,7 +560,7 @@ sub item_show {
 	my $param = { 
 		showid => $sid
     };
-	$where->clause( ['and', 'show.id = :showid', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.id = :showid', 'shows.cancelled is null'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -406,22 +573,30 @@ sub item_show {
 	my $show;
 	my $row;
 	if ( $row = $result->fetch_hash_one ) {
-		my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'}
-		);
-		$movie->set_database_hash( $row );
-		
+		my ($movie, $version);
+		if ( $row->{'shows.movie_id'} ) {
+			$movie = Cinema::Domain::Movies::Movie->new(
+					id => $row->{'shows.movie_id'},
+					title => $row->{'view_movies.movies__title'}
+			);
+			$movie->set_database_hash( $row );
+			$version = $movie->version;
+		}
+		else {
+			# event version shall be set
+			$version = $row->{'program_events.version'};
+			$version = "" unless defined ($version);
+		}		
 		$show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'}, 
-				event_id => $row->{'show.event_id'}, 
-				startTime => $row->{'show.starttime'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				event_id => $row->{'shows.event_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $version,
 				kino => $row->{'auditorium.name'},
-				movie => $movie
+				movie => $movie,
+				timezone => $self->timezone
 		);
-		$show->timezone( $self->timezone );
 	}
 	return $show;
 }
@@ -432,15 +607,19 @@ sub item_movie {
 	my $mid = shift;
 	return undef unless (defined $mid);
 		
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select(
-			where => {'movie.id' => $mid },
+			where => {'movie_versions__id' => $mid },
 			reuse => $self->queries );
 	
 	my $movie;
 	my $row;
 	if ( $row = $result->fetch_hash_one ) {
-		$movie = Cinema::Domain::Movies::Movie->new($row);
+		$movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'movie_versions__id'},
+				title => $row->{'movies__title'},
+		);
+		$movie->set_database_hash( $row );
 	}
 	
 	$self->_load_images_for_movie( $movie ) if ( defined $movie );
@@ -449,21 +628,21 @@ sub item_movie {
 
 sub item_image {
 	my $self = shift;
-	my $mid = shift;
-	return undef unless (defined $mid);
+	my $iid = shift;
+	return undef unless (defined $iid);
 		
-	my $movie_model = $self->dbi->model('movie');
-	my $result = $movie_model->select(
-			column => $movie_model->columns_image_binary,
-			where => {'image.id' => $mid },
+	my $image_model = $self->dbi->model('movie_image');
+	my $result = $image_model->select(
+			column => $image_model->columns_image_binary,
+			id => $iid,
 			reuse => $self->queries );
 	
 	my %image;
 	my $row;
 	if ( $row = $result->fetch_hash_one ) {
-		if ( defined $row->{'image.image'} ) {
-			$image{'data'} = $row->{'image.image'};
-			$image{'mime'} = $row->{'image.mimetype'};
+		if ( defined $row->{'movie_images.image'} ) {
+			$image{'data'} = $row->{'movie_images.image'};
+			$image{'mime'} = $row->{'movie_images.mimetype'};
 			return \%image;
 		}
 	}
@@ -479,22 +658,30 @@ sub shows_for_movie {
 	my $param = { 
 		movieId => $mid
     };
-	$where->clause( ['and', 'show.movie_id = :movieId', 'show.cancelled is null',
-			'show.startTime > current_timestamp'] );
+	$where->clause( ['and', 'shows.movie_id = :movieId', 'shows.cancelled is null',
+			'shows.start_time > current_timestamp'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
 			column => $show_model->ticket_column,
 			where => $where,
-			append => ' order by show.startTime asc, show.auditorium_id asc' );
+			append => ' order by shows.start_time asc, shows.auditorium_id asc' );
 	
 	# get result as an hash
 	my @show_list;
 	my $row;
 	while ( $row = $result->fetch_hash ) {
-		my $show = Cinema::Domain::Movies::Show->new($row);
-		$show->timezone( $self->timezone );
+		my $show = Cinema::Domain::Movies::Show->new(
+			id => $row->{'shows.id'},
+			movie_id => $row->{'shows.movie_id'},
+			event_id => $row->{'shows.event_id'},
+			start_time => $row->{'shows.start_time'},
+			version => $row->{'movie_versions.version'},
+			bookable => $row->{'shows.bookable'},
+			external_id => $row->{'shows.external_id'},
+			timezone => $self->timezone		
+		);
 		push @show_list, $show;
 	}
 	return @show_list;
@@ -510,7 +697,7 @@ sub shows_for_event {
 	my $param = { 
 		eventid => $eid
     };
-	$where->clause( ['and', 'show.event_id = :eventid', 'show.cancelled is null'] );
+	$where->clause( ['and', 'shows.event_id = :eventid', 'shows.cancelled is null'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -522,20 +709,30 @@ sub shows_for_event {
 	my $show;
 	my $row;
 	while ( $row = $result->fetch_hash ) {
-		my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'show.movie_id'},
-				title => $row->{'movie.title'}
-		);
-		$movie->set_database_hash( $row );
-		
+		# should not be true as it is "shows for event" but test nonetheless
+		my $version;
+		my $movie;
+		if ( $row->{'shows.movie_id'} ) {
+			$movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'shows.movie_id'},
+				title => $row->{'view_movies.movies__title'}
+			);
+			$movie->set_database_hash( $row );
+			$version = $movie->version;
+		}
+		else {
+			# this should happen...
+			$version = $row->{'program_events.version'};
+			$version = "" unless (defined $version);
+		}
 		$show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'}, 
-				event_id => $row->{'show.event_id'}, 
-				startTime => $row->{'show.starttime'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				event_id => $row->{'shows.event_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $version,
 				kino => $row->{'auditorium.name'},
-				external_id => $row->{'show.external_id'},
+				external_id => $row->{'shows.external_id'},
 				movie => $movie
 		);
 		$show->timezone( $self->timezone );
@@ -548,24 +745,32 @@ sub shows_for_event {
 sub movies_for_event {
 	my $self = shift;
 	my $eid = shift;
+	my $max_count = shift;
 	return undef unless (defined $eid);
 		
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $self->dbi->select(
 			column => $movie_model->columns_movie_list,
 			table => 'movies_for_event',
-			join => 'join movie on movie.id=movies_for_event.movie_id',
+			join => 'join view_movies on view_movies.movie_versions__id=movies_for_event.movie_id',
 			where => {'movies_for_event.event_id' => $eid } );
 	
-	my @movieList;
+	my @movie_list;
 	my $row;
 	while ( $row = $result->fetch_hash ) {
-		my $movie = Cinema::Domain::Movies::Movie->new($row);
+		my $movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'view_movies.movie_versions__id'},
+				title => $row->{'view_movies.movies__title'}
+		);
+		$movie->set_database_hash( $row );
+		
 		$self->_load_images_for_movie( $movie ) if ( defined $movie );
-		push @movieList, $movie;
+		push @movie_list, $movie;
+		
+		last if (defined $max_count && $max_count == scalar(@movie_list));
 	}
 	
-	return @movieList;
+	return @movie_list;
 }
 
 
@@ -583,8 +788,8 @@ sub shows_featured {
 	# fetch shows here to have link to movie or event as needed
 	if ( $needed > 0 ) {
 		
-		my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id) FROM `show`s WHERE s.startTime>current_timestamp';
-		my $sql_select = 'SELECT id, movie_id FROM `show` WHERE id >= :RND AND startTime>current_timestamp ORDER BY id ASC LIMIT 1';
+		my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id) FROM `shows` s WHERE s.start_time>current_timestamp';
+		my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 ORDER BY id ASC LIMIT 1';
 		
 		my $result = $self->dbi->execute($sql_min_max);
 		my $min_max = $result->fetch_one;
@@ -617,10 +822,12 @@ sub get_versions_for_movie {
 	my $sql;
 	my @versions;
 	if ( $args->{'distinct'} ) {
-		$sql = 'select distinct(s.version) from `show` s where s.movie_id= :MOVIE and s.startTime>current_timestamp'; 
+		$sql = 'SELECT distinct(mv.version) FROM movie_versions mv JOIN shows s ON mv.id=s.movie_id '
+			.' WHERE s.movie_id= :MOVIE and s.start_time>current_timestamp'; 
 	}
 	else {
-		$sql = 'select s.version, s.startTime from `show` s where s.movie_id= :MOVIE and s.startTime>current_timestamp'; 
+		$sql = 'SELECT mv.version, s.start_time FROM movie_versions mv JOIN shows s ON mv.id=s.movie_id '
+			.' WHERE s.movie_id= :MOVIE and s.start_time>current_timestamp'; 
 	}
 	my $result = $self->dbi->execute($sql, {MOVIE => $mid, reuse => $self->queries});
 	my $row = [];
@@ -639,18 +846,19 @@ sub get_versions_for_movie {
 sub _load_images_for_movie {
 	my $self = shift;
 	my $movie = shift;
-
+	return unless (defined $movie);
+	
 	my $rowImg;
-	my $movie_model = $self->dbi->model('movie');
+	my $movie_model = $self->dbi->model('movie_versions');
 	my $resImg = $movie_model->select(
 			column => $movie_model->columns_image,
-			where => {'movie.id' => $movie->id, 'image.isDeleted' => 0},
+			where => {'movie_versions.id' => $movie->id, 'movie_images.is_deleted' => 0},
 			reuse => $self->queries );
 	
 	while ( $rowImg = $resImg->fetch_hash ) {
-		my $url = $rowImg->{'image.linkUrl'};
-		my $logo = $rowImg->{'image.isLogo'};
-		my $feat = $rowImg->{'image.isFeatured'};
+		my $url = $rowImg->{'movie_images.link_url'};
+		my $logo = $rowImg->{'movie_images.is_artwork'};
+		my $feat = $rowImg->{'movie_images.is_featured'};
 	
 		if ( defined $url && length($url) > 0 ) {
 			if ( $logo ) {

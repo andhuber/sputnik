@@ -1,6 +1,7 @@
 % layout 'default';
 % title 'Events - '.$event->title;
 
+<div class="row">
     <div class="large-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
         </div>
@@ -27,7 +28,7 @@
         % if ( (scalar @{$movies}) > 0 ) {
         <p>Filmübersicht:</p>
         %   for my $movie (@{$movies}) {
-        <p class="mcl-contentarea-submovie-title" style="line-height: 1.5;"><%= $movie->title %></p>
+        <p class="mcl-contentarea-submovie-title" style="line-height: 1.5;"><%= $movie->get_title %></p>
         <p class="mcl-contentarea-movie-subtitle">
         <%= $movie->country %> <%= $movie->year %> 
 		%     if ( $movie->genre ) {
@@ -37,10 +38,11 @@
         | R: <%= $movie->director %><br>
 		%     }
 	    </p>
-        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->longDesc %></p>
+        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
 		%     if ( defined $movie->website ) {
         <p><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
 		%     }
 		%   }
 		% }
     </div>
+</div>

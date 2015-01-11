@@ -39,12 +39,13 @@ sub list_public {
 	#		append => ' order by event.startTime asc' );
 	
 	# select all future events (does not matter if show is terminated or not) and order by show.starttime asc
-	my $sql = 'SELECT event.*, event.id as "event.id", show.id as "show.id", show.startTime as "show.startTime", show.movie_id as "show.movie_id", '
-		. ' show.external_id as "show.external_id", show.version as "show.version" FROM event LEFT OUTER JOIN '
-		. '(SELECT s.id, s.movie_id, s.external_id, s.version, s.event_id, s.starttime FROM `show` s '
-		. ' WHERE s.event_id is not null AND s.starttime> :startDate) AS `show` ON event.id=show.event_id '
-		. 'WHERE event.public=1 AND ((event.starttime> :startDate and event.endTime is null) OR event.endtime> :startDate) '
-		. 'ORDER BY show.starttime asc, event.starttime asc';
+	my $sql = 'SELECT program_events.*, program_events.id as "program_events.id", shows.id as "shows.id", '
+		. ' shows.start_time as "shows.start_time", shows.movie_id as "shows.movie_id", shows.external_id as "shows.external_id" '
+		. ' FROM program_events LEFT OUTER JOIN '
+		. '(SELECT s.id, s.movie_id, s.external_id, s.event_id, s.start_time FROM shows s '
+		. ' WHERE s.event_id is not null AND s.start_time> :startDate) AS `shows` ON program_events.id=shows.event_id '
+		. 'WHERE program_events.public=1 AND ((program_events.start_time> :startDate and program_events.end_time is null) OR program_events.end_time> :startDate) '
+		. 'ORDER BY shows.start_time asc, program_events.start_time asc';
 	my $result = $self->dbi->execute( $sql, $param );
 				
 	my $row;
@@ -54,11 +55,11 @@ sub list_public {
 			$event = new Cinema::Domain::Movies::Event($row);
 			push @eventList, $event;
 		}
-		elsif ( $event->id != $row->{'event.id'} ) {
+		elsif ( $event->id != $row->{'program_events.id'} ) {
 			# now sorted on show, not event starttime - events mixed up now, must lookup in list
 			$event = undef;
 			foreach (@eventList) {
-				if ( $_->id == $row->{'event.id'}) {
+				if ( $_->id == $row->{'program_events.id'}) {
 					$event = $_;
 					last;
 				}
@@ -69,12 +70,12 @@ sub list_public {
 			}
 		}
 		my $show = new Cinema::Domain::Movies::Show(
-				id => $row->{'show.id'},
-				movie_id => $row->{'show.movie_id'},
-				event_id => $row->{'event.id'},
-				startTime => $row->{'show.startTime'},
-				external_id => $row->{'show.external_id'},
-				version => $row->{'show.version'},
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'},
+				event_id => $row->{'program_events.id'},
+				start_time => $row->{'shows.start_time'},
+				external_id => $row->{'shows.external_id'},
+				version => $row->{'version'},
 				timezone => $self->timezone );
 		push $event->shows, $show;
 	}
@@ -92,14 +93,14 @@ sub list {
 	my $param = { 
 		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
     };
-	$where->clause( [ 'or', ['and', 'event.startTime >= :startDate', 'event.endTime is null'], 'event.endTime > :startDate'] );
+	$where->clause( [ 'or', ['and', 'program_events.start_time >= :startDate', 'program_events.end_time is null'], 'program_events.end_time > :startDate'] );
 	$where->param( $param );
 
 	my $event_model = $self->dbi->model('events');
 	my $result = $event_model->select( 
 			column => $event_model->columns_event_list,
 			where => $where,
-			append => ' order by event.startTime asc' );
+			append => ' order by program_events.start_time asc' );
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
@@ -117,7 +118,7 @@ sub get {
 	my $event_model = $self->dbi->model('events');
 	my $result = $event_model->select( 
 			column => $event_model->columns_event_list,
-			where => {'event.id' => $eid});
+			where => {'program_events.id' => $eid});
 			
 	my $hash = $result->fetch_hash_one;
 	if ( defined $hash ) {
@@ -158,7 +159,7 @@ sub modify {
 	my $result;
 	for my $action (keys $modify) {
 		if ( $action eq 'publish' ) {
-			$sql = 'update event set public = :VALUE where id= :ID';
+			$sql = 'update program_events set public = :VALUE where id= :ID';
 			$params = { VALUE => $modify->{$action}, ID => $id };
 		}
 		$result = $self->dbi->execute( $sql, $params );

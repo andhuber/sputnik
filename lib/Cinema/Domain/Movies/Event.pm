@@ -22,6 +22,7 @@ has updatable => ( is => 'rw', isa => 'Bool', default => 0 );
 has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 has primary_image => ( is => 'rw', isa => 'Int', required => 0 );
 has timezone => ( is => 'rw', isa => 'Item', required => 0);
+has version => ( is => 'rw', isa => 'Str', required => 0 );
 
 # liste mit allen zugeordneten Movies:
 has movies => ( is => 'rw', isa => 'ArrayRef[Int]', required => 0, default => sub {[]} );
@@ -45,26 +46,18 @@ around BUILDARGS => sub {
 	# allow database hash with table name as prefix
 	if ( $rename ) {
 		for my $key (keys $args) {
-			if ( $key =~ /^event\./ ) {
+			if ( $key =~ /^program_events\./ ) {
 				my $val = delete $args->{$key};
-				$key =~ s/^event\.//;
+				$key =~ s/^program_events\.//;
 				$args->{$key} = $val;
 			}
 		}
 	}
 	# allow passing of camel case version of 'start_time' and 'duration_minutes' as param
-	if ( exists $args->{startTime} && ! exists $args->{start_time} ) {
-		my $dt = delete $args->{startTime};
-		$args->{start_time} = $dt;
-	}
-	if ( exists $args->{endTime} && ! exists $args->{end_time} ) {
-		my $dt = delete $args->{endTime};
-		$args->{end_time} = $dt;
-	}
-	if ( exists $args->{durationMinutes} && ! exists $args->{duration_minutes} ) {
-		my $dt = delete $args->{durationMinutes};
-		$args->{duration_minutes} = $dt;
-	}
+	#if ( exists $args->{startTime} && ! exists $args->{start_time} ) {
+	#	my $dt = delete $args->{startTime};
+	#	$args->{start_time} = $dt;
+	#}
 	return $args;
 };
 
@@ -123,7 +116,7 @@ sub TO_JSON {
 sub _to_db_hash {
 	my $self = shift;	
 	return {'title' => $self->title, 'startTime' => $self->iso8601(),
-		'description' => $self->description, 'durationMinutes' => $self->duration_minutes,
+		'description' => $self->description, 'duration_minutes' => $self->duration_minutes,
 		'primary_image' => $self->primary_image, 'public'=> $self->public};
 }
 

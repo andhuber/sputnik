@@ -287,17 +287,26 @@ sub edit_movie {
 	my $self = shift;
 	my $id   = $self->param('id');
 
-	my @res   = $self->programService->getMovieDetails($id);
-	my $movie = $res[0];
+	my $movie  = $self->programService->get_movie_details($id);
+	$self->render( json => $movie->TO_JSON_LONG );
+}
 
+sub get_movie_images {
+	my $self = shift;
+	my $id   = $self->param('id');
+
+	my $movie   = $self->programService->get_movie_images($id);
 	$self->render( json => $movie );
 }
 
 sub save_movie {
 	my $self = shift;
 	my $id   = $self->param('id');
-
 	my $jsondata = $self->req->json;
+
+	# todo data validieren
+	# ...
+	
 	$self->programService->updateMovieDetails( $id, $jsondata );
 	$self->render( json => {text=>'ok'} );
 }
@@ -309,8 +318,11 @@ sub save_image {
 
 	return $self->render( json => {message => 'missing params'}, status => 400 ) 
 		unless (defined $id && defined $jsondata->{'url'});
-
-	$self->programService->save_image($id, $jsondata->{'url'});
+	
+	# todo data validieren
+	# ...
+	
+	$self->programService->save_image( movie_version_id => $id, url => $jsondata->{'url'});
 	$self->render(json => {text=>'ok'});
 }
 
@@ -329,7 +341,7 @@ sub delete_image {
 	return $self->render( json => {message => 'missing params'}, status => 400 ) 
 		unless (defined $movie_id);
 	
-	$self->programService->delete_image( movie_id => $movie_id, %{$jsondata} );
+	$self->programService->delete_image( movie_version_id => $movie_id, %{$jsondata} );
 	$self->render(json => {text=>'ok'});
 }
 
@@ -381,7 +393,7 @@ sub upload_image {
 	# only save relative images as they are delivered from the same server as the html...
 	# the jquery file upload plugin is fine with this
 	my $image_id = $self->programService->save_image_as_blob(
-			$mid, $file, $name, $type, $self->url_for('/m-image'));
+			movie_version_id => $mid, file => $file, name => $name, type => $type, url => $self->url_for('/m-image')->to_string);
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [
