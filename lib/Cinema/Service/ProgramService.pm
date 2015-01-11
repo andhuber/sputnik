@@ -345,17 +345,27 @@ sub updateMovieDetails {
 	my $featured_url = $movie->{'image.featured'};
 	
 	# version table first
-	$self->dbi->update({title => $title_version, description => $desc_version_long, 
-		duration_minutes => $duration, updatable => 0},
-	    table => 'movie_versions',
-	    where => {id => $id}
+	my $params = {
+		duration_minutes => $duration,
+		updatable => 0
+	};
+	# todo - fix title handling
+	if (defined $title_version) {
+		$params->{title} = $title_version;
+	}
+	else {
+		$params->{title} = $title;
+	}
+	$params->{description} = $desc_version_long;
+	$self->dbi->update($params, table => 'movie_versions', where => {id => $id}
 	);
 	
 	# get movie id for base table and images
 	my $mid = $self->get_movie_id_for_movie_version($id);
 	
 	# movie base table afterwards
-	$self->dbi->update({title => $title, description => $desc_long, rating => $rating, 
+	# not updated: title => $title, 
+	$self->dbi->update({description => $desc_long, rating => $rating, 
 		genre => $genre, country => $country, year => $year, director => $director, 
 		cast => $cast, duration_minutes => $duration, updatable => 0},
 	    table => 'movies',
