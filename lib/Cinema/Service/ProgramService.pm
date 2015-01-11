@@ -351,17 +351,19 @@ sub updateMovieDetails {
 	    where => {id => $id}
 	);
 	
+	# get movie id for base table and images
+	my $mid = $self->get_movie_id_for_movie_version($id);
+	
 	# movie base table afterwards
 	$self->dbi->update({title => $title, description => $desc_long, rating => $rating, 
 		genre => $genre, country => $country, year => $year, director => $director, 
 		cast => $cast, duration_minutes => $duration, updatable => 0},
 	    table => 'movies',
-	    join => 'movie_versions mv on mv.movie_id=movies.id ',
-	    where => {'mv.id' => $id}
+	    where => {'id' => $mid}
 	);
 	
 	# set new artwork/logo
-	$self->update_image($id, $artwork_url);
+	$self->update_image($mid, $artwork_url);
 	# todo dito for featured
 }
 
