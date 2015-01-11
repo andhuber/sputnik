@@ -1,0 +1,54 @@
+Voraussetzungen:
+===============
+es muss Python (>=2.7) und Python SUDS installiert sein:
+'''
+apt-get install python python-suds 
+'''
+
+Verwendung:
+===========
+
+webservicequery.py:
+Enthält für fast jede Methode des Webservice eine Funktion, die diese aufruft und in eigene Objekte verpackt.
+
+1. getSputnikId( self )
+sucht aus allen Kinos das mit Namen Sputnik und Stadt Berlin
+
+2. auditoriumsForCinema( self, sputnikId )
+liefert ids aller Kinosäle für das als Parameter angegebene Kino
+
+3. auditoriumInformation( self, auditorium )
+liefert für den gegebenen Kinosaal Name, SoundSystem, Anzahl Plätze
+
+4. getAllAuditoriums( self, cinemaId )
+liefert für das gegebene Kino alle Kinosäle mit den Infos aus 3.
+
+5. getMovieInformation( self, eventId )
+liefert eine Liste mit allen Filmen für das gegebene Event, samt Details wie Regisseur, Schauspieler, Jahr etc.
+
+6. getMoviesForPeriod( self, startDate, noDays )
+liefert eine Liste mit Ids der Events, die im Sputnik im Zeitraum von noDays Tagen ab startDate stattfinden
+
+7. getShowsForEvent( self, event, startDate, noDays )
+liefert eine Liste mit Ids der Shows im Sputnik im Zeitraum von noDays Tagen ab startDate, wo ein bestimmter Film (gegeben durch "event") gezeigt wird - bis jetzt noch nicht benutzt
+
+8. getAllShows( self, sputnik, startDate, noDays )
+liefert alle Shows im Sputnik für gegebenen Zeitraum
+
+9. getEventDetails( self, eventId )
+nur für Events, die mehr als einen Film beinhalten (also Festivals o.ä. sind): liefert für das gegebene Event Startzeit, Dauer und Titel
+
+database.py:
+Enthält Methoden für das Einfügen einzelner Kinosäle, Filme, Bilder, Shows und Events,
+sowie bisher drei Methoden für das Auslesen von Objekten aus dem Webservice und das Speichern dieser Objekte in der Datenbank, sofern sie nicht schon existieren.
+
+1. insertAllAuditoriums( ) - speichert alle Kinosäle des Sputnik
+2. insertAllMovies( startDate, noDays ) - speichert alle Filme im gegebenen Zeitraum im Sputnik
+					- sowie die URLs aller Bilder zum jeweiligen Film
+					- hat ein Event mehr als einen Film, wird er auch in unserem Universum als Event verbucht 
+						und entsprechend in die Datenbank gespeichert
+3. insertAllShows( startDate, noDays ) - speichert alle Shows im gegebenen Zeitraum im Sputnik und ordnet diese vorher Film und Kinosaal zu
+!!! Achtung: hierfür muss der Film bereits über das Event angelegt sein !!!
+TODO: nochmal prüfen
+
+
