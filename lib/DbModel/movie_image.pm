@@ -3,13 +3,15 @@ package DbModel::movie_image;
 use DbModel -base;
 #use Cinema::DbModel -base;
 
-has table => 'image';
+has table => 'movie_images';
 has primary_key => 'id';
 
-has columns_image =>  sub { [ {image => [ 'movie_id', 'isLogo', 'isFeatured', 'linkUrl', 'mimetype' ]} ]};
+has join => sub { [ 'join movie_versions on movie_images.movie_id = movie_versions.movie_id' ] };
 
-has columns_image_binary =>  sub { [ {image => [ 'movie_id', 'image', 'mimetype', 'original_name' ]} ]};
+has columns_image =>  sub { [ {movie_images => [ 'movie_id', 'is_artwork', 'is_featured', 'link_url', 'mimetype' ]} ]};
 
-has columns_image_logo => sub { [ {image => [ 'id', 'movie_id', 'isLogo', 'isFeatured' ]} ]};
+has columns_image_binary =>  sub { [ {movie_images => [ 'movie_id', 'image', 'mimetype', 'original_name' ]} ]};
+
+has columns_image_logo => sub { [ {movie_images => [ 'id', 'movie_id', 'is_artwork', 'is_featured', 'is_imported' ]} ]};
 
 1;

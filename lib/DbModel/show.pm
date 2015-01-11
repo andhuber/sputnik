@@ -3,27 +3,35 @@ package DbModel::show;
 use DbModel -base;
 #use Cinema::DbModel -base;
 
-has table => 'show';
+has table => 'shows';
 
 # all keys in this table
 has primary_key => 'id';
 
 # join to get all data from related tables with column list below
-has join => sub { [ 'left outer join auditorium on show.auditorium_id = auditorium.id',
-	'left outer join movie on show.movie_id = movie.id' ] };
+has join => sub { [ 'left outer join auditorium on shows.auditorium_id = auditorium.id',
+	'left outer join view_movies on shows.movie_id = view_movies.movie_versions__id',
+	'left outer join movie_versions on shows.movie_id = movie_versions.id',
+	'left outer join program_events on shows.event_id = program_events.id' ] };
 
 # this array-hashref lists all columns needed for a show listing
 # this can be used with $model->select( column => $model->list_column )
-has list_column => sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version']},
-		{auditorium => [ 'name' ]},
-		{movie => [ 'title', 'director', 'cast', 'country', 'year']} ] };
+has list_column => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time']},
+		{auditorium => ['name']},
+		{view_movies => ['movie_versions__title', 'movies__title', 'movies__director', 'movies__cast', 
+			'movies__country', 'movies__year', 'movie_versions__version']} ] };
 
-has detail_column =>  sub { [ { show => [ 'id', 'movie_id', 'event_id', 'starttime', 'version', 'external_id']},
-		{auditorium => [ 'name' ]},
-		{movie => [ 'title', 'originalTitle', 'director', 'cast', 'country', 'year', 'descriptionShort', 
-			'descriptionLong', 'rating', 'durationMinutes', 'genre', 'producer', 'distributor', 
-			'trailerLink', 'website' ]} ] };
+has detail_column =>  sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'external_id']},
+		{auditorium => ['name']},
+		{program_events => ['version']},
+		{view_movies => ['movies__id', 'movie_versions__title', 'movies__title', 'movies__original_title', 'movies__director', 'movies__cast', 
+			'movies__country', 'movies__year', 'movie_versions__description_short', 'movies__description_short', 
+			'movie_versions__description', 'movies__description', 'movies__rating', 'movie_versions__duration_minutes', 
+			'movies__duration_minutes', 'movies__genre', 'movies__producer', 'movies__distributor', 'movie_versions__version', 
+			'movies__trailer_link', 'movies__website', 'movie_versions__language']} ] };
 
-has ticket_column => sub {[ 'id', 'movie_id', 'event_id', 'startTime', 'version', 'bookable', 'external_id']};
+# check performance - use table movie_verisons or view?
+has ticket_column => sub {[ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'bookable', 'external_id']},
+		{movie_versions => ['version']} ]};
 	
 1;
