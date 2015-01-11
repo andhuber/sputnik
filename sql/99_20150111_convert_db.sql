@@ -261,14 +261,14 @@ cast,trailerLink,website from movie;
 INSERT INTO program_events(title,description,start_time,end_time,duration_minutes,public,
 updatable,external_id,version)
 SELECT e.title,e.description,e.startTime,e.endTime,e.durationMinutes,e.public,e.updatable,
-e.external_id,s.version FROM `event` e inner join `show` s on e.id=s.event_id
+e.external_id,s.version FROM `event` e inner join `show` s on e.id=s.event_id;
 
 INSERT INTO movie_images(is_artwork,image,link_url,external_id,mimetype,original_name,
 etag,modified_time,is_deleted,is_featured,movie_id)
 SELECT i.isLogo,i.image,i.linkUrl,i.external_id,i.mimetype,i.original_name,
 i.etag,i.modified_time,i.isDeleted,i.isFeatured,m.id
 FROM image i join movie mo on mo.id=i.movie_id
-join movies m on mo.external_id=m.external_id
+join movies m on mo.external_id=m.external_id;
 
 UPDATE movie_images set is_imported=1 where link_url like 'https://restservice.cinetixx%';
 UPDATE movie_images set link_url=concat('/m-image/',id) where link_url like '/m-image%';
