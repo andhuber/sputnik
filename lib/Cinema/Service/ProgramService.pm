@@ -149,7 +149,7 @@ sub list_movies_long {
 					
 					# skip if no movie...
 					if ( scalar(@movies) == 0) {
-						continue;
+						next;
 					}
 					$movie = $movies[0];
 				}
