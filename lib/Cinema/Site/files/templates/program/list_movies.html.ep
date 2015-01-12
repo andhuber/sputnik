@@ -16,7 +16,7 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
 <div class="admin">
-<h3>Die Filme dieser Woche:</h3>
+<h3>Die aktuellen Filme im Program</h3>
 
 <div class="row">
 	<div class="columns small-6">
@@ -28,6 +28,21 @@
 </div>
 <div id="movieList">
 % for my $movie (@$movies) {
+	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
+	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
+	% if ( $movie->is_featured ) {
+	<span class="movie_feature label round info">--- Startseite ---</span>	
+	% }
+	<div id="edit<%== $movie->id %>"></div>
+	<br/>
+	</div>
+% }
+</div>
+
+<h3>Aktuelle Filme kommender Events / Kurzfilme etc.</h3>
+
+<div id="movieList">
+% for my $movie (@$event_movies) {
 	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	% if ( $movie->is_featured ) {

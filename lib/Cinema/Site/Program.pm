@@ -104,11 +104,12 @@ sub list_movies {
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug('show movies from ' . $date_now );
 
-	my @movieList =
-	  $self->programService->list_movies( $date_now );
+	my @movies = $self->programService->list_movies( $date_now );
+	my @event_movies = $self->programService->list_movies_for_all_events( $date_now );
 
 	$self->stash( uploadUrl => $self->url_for('/members/program/images') );
-	$self->stash( movies => \@movieList );
+	$self->stash( movies => \@movies );
+	$self->stash( event_movies => \@event_movies );
 	$self->render();
 }
 

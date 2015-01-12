@@ -215,6 +215,42 @@ sub list_distinct_movies_long {
 	return @movieList;
 }
 
+
+sub list_movies_for_all_events {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @movieList;
+	
+	my $where = $self->dbi->where();
+	
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->param( $param );
+	my $movie_model = $self->dbi->model('view_movies');
+	my $result = $self->dbi->select( 
+			column => $movie_model->columns_movies_title,
+			table => 'view_movies',
+			join => ['JOIN movies_for_event ON view_movies.movie_versions__id=movies_for_event.movie_id',
+					'JOIN shows ON movies_for_event.event_id=shows.event_id'],
+			where => $where,
+			append => ' group by view_movies.movie_versions__id order by view_movies.movie_versions__title asc' );
+			
+	my $row;
+	while ($row = $result->fetch_hash) {
+		push @movieList, new Cinema::Domain::Movies::Movie(
+				id => $row->{'view_movies.movie_versions__id'},
+				title => $row->{'view_movies.movie_versions__title'},
+				is_featured => $row->{'view_movies.movie_versions__is_featured'}
+			);
+	}
+	return @movieList;
+}
+
+
 sub get_movie_details {
 	my $self = shift;
 	my $id = shift;

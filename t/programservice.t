@@ -1,4 +1,4 @@
-use Test::More tests => 21;
+use Test::More tests => 23;
 use config_helper;
 use DateTime;
 
@@ -17,6 +17,12 @@ ok( $srv, 'new program service created');
 my @result = $srv->list( DateTime->today(), DateTime->today()->add(days=>4) );
 isnt( @result, undef, 'result defined' );
 ok( (scalar @result) > 0, 'no empty result set' );
+
+# list from today for next x days with movies only indirectly referenced in shows throw events
+@result = $srv->list_movies_for_all_events( DateTime->today() );
+isnt( @result, undef, 'result defined' );
+ok( (scalar @result) > 0, 'no empty result set' );
+
 
 my $movie = $srv->item_movie(7);
 ok( $movie, 'get movie 7');
