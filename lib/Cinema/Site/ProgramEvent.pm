@@ -79,7 +79,7 @@ sub view_featured {
 			$page->link_url( $self->url_for('/program/event/'.$show->event_id)->to_string );
 		}
 		else {
-			$page = new Cinema::Domain::Movies::MoviePreview(title => $show->movie->title);
+			$page = new Cinema::Domain::Movies::MoviePreview(title => $show->movie->get_title);
 			$page->link_url( $self->url_for('/program/movie/'.$show->movie_id)->to_string );
 		}
 		my @versions = $self->programService->get_versions_for_movie($show->movie_id, {distinct => 1});

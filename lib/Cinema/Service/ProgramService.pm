@@ -930,6 +930,7 @@ sub get_versions_for_movie {
 	my $mid = shift;
 	my $args = shift;
 	
+	# TODO  -stimmt nicht mehr nach db umbau
 	my $sql;
 	my @versions;
 	if ( $args->{'distinct'} ) {
