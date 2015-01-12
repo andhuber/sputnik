@@ -283,6 +283,23 @@ sub publish_movie_comingsoon {
 	$self->render(json => {text=>'ok'});
 }
 
+sub movie_set_featured {
+	my $self = shift;
+	my $id = $self->param('id');
+	my $doFeature = 0;
+    if ( defined $self->param('featured') ) {
+    	$doFeature = 1 if ( lc($self->param('featured')) == 1 );
+    }
+    else {
+		my $jsondata = $self->req->json;
+		$doFeature = $jsondata-> {'featured'};
+    }
+  
+	$self->app->log->info("setting movie as featured=$doFeature with id " . $id);
+	$self->programService->set_movie_field(movie_id => $id, featured => $doFeature);
+  $self->render(json => {text=>'ok'});
+}
+
 sub edit_movie {
 	my $self = shift;
 	my $id   = $self->param('id');

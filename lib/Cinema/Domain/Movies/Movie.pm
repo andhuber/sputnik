@@ -30,6 +30,7 @@ has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
 has language => ( is => 'rw', isa => 'Maybe[Str]' );
 has version => ( is => 'rw', isa => 'Maybe[Str]' );
 has base_movie_id => ( is => 'rw', isa => 'Int', required => 0 );
+has is_featured => ( is => 'rw', isa => 'Bool', required => 0, default => 0 );
 
 # for json return - be able to add object with image-mata infos
 has images  => ( is => 'rw', isa => 'ArrayRef[Item]', default => sub { [] } );
@@ -168,6 +169,9 @@ sub set_database_hash {
 		elsif ( $key_check eq 'movies__id' ) {
 			$self->base_movie_id( $row->{$_} );
 		}
+		elsif ( $key_check eq 'movie_versions__is_featured' ) {
+			$self->is_featured( $row->{$_} );
+		}
 	}
 } 
 
@@ -188,7 +192,6 @@ sub TO_JSON {
 		'website' => $self->website,
 		'logo' => $self->logo_url,
 		'images' => $self->image_url,
-		'featured' => $self->featured_image_url
 	};
 }
 
@@ -212,7 +215,8 @@ sub TO_JSON_LONG {
 		'trailer' => $self->trailer,
 		'website' => $self->website,
 		'language' => $self->language,
-		'version' => $self->version
+		'version' => $self->version,
+		'is_featured' => $self->is_featured
 	};
 	if ( length($self->image_url) > 0 ) {
 		$data->{'logo'} = $self->logo_url;

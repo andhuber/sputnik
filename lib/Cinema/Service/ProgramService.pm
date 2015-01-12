@@ -38,10 +38,10 @@ sub list_movies {
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
-		# TODO - create movie object?
 		push @movieList, new Cinema::Domain::Movies::Movie(
 				id => $row->{'view_movies.movie_versions__id'},
-				title => $row->{'view_movies.movie_versions__title'}
+				title => $row->{'view_movies.movie_versions__title'},
+				is_featured => $row->{'view_movies.movie_versions__is_featured'}
 			);
 	}
 	return @movieList;
@@ -341,13 +341,15 @@ sub updateMovieDetails {
 	my $year = $movie->{'movie.year'};
 	my $director = $movie->{'movie.director'};
 	my $cast = $movie->{'movie.cast'};
+	my $is_featured = $movie->{'movie.featured'} // 0;
 	my $artwork_url = $movie->{'image.artwork'};
 	my $featured_url = $movie->{'image.featured'};
 	
 	# version table first
 	my $params = {
 		duration_minutes => $duration,
-		updatable => 0
+		updatable => 0,
+		is_featured => $is_featured
 	};
 	# todo - fix title handling
 	if (defined $title_version) {
@@ -357,8 +359,7 @@ sub updateMovieDetails {
 		$params->{title} = $title;
 	}
 	$params->{description} = $desc_version_long;
-	$self->dbi->update($params, table => 'movie_versions', where => {id => $id}
-	);
+	$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
 	
 	# get movie id for base table and images
 	my $mid = $self->get_movie_id_for_movie_version($id);
@@ -373,7 +374,8 @@ sub updateMovieDetails {
 	);
 	
 	# set new artwork/logo
-	$self->update_image($mid, $artwork_url);
+	$self->update_image(movie_id => $mid, url => $artwork_url, artwork => 1);
+	$self->update_image(movie_id => $mid, url => $featured_url, featured => 1);
 	# todo dito for featured
 }
 
@@ -420,18 +422,24 @@ sub save_image_as_blob {
 
 sub update_image {
 	my $self = shift;
-	my $movie_id = shift;
-	my $imageUrl = shift;
+	my (%args) = @_;
+	return -1 unless (defined $args{movie_id});
+	# empty url removes this flag from all images of this movie (=delete)
+	my $set_param = {};
+	if ( $args{artwork} ) {
+		$set_param->{is_artwork} = 0;
+	}
+	if ( $args{featured} ) {
+		$set_param->{is_featured} = 0;
+	}
+
+	my $image_model = $self->dbi->model('movie_image');
+	$image_model->update( $set_param, where => {movie_id => $args{movie_id}} );
 	
-	$self->dbi->update({is_artwork => 0},
-	    table => 'movie_images',
-	    where => {movie_id => $movie_id, is_artwork => 1}
-	);
-	
-	$self->dbi->update({is_artwork => 1, movie_id => $movie_id},
-	    table => 'movie_images',
-	    where => {link_url => $imageUrl}
-	);
+	foreach (keys $set_param) {
+		$set_param->{$_} = 1;
+	}
+	$image_model->update( $set_param, where => {movie_id => $args{movie_id}, link_url => $args{url}} );
 }
 
 sub save_image {
@@ -793,9 +801,35 @@ sub shows_featured {
 	
 	my $needed = $max;
 	my %shows;
-
-	# step 1: get all with flag "featured"
+	my $row;
 	
+	# step 1: get all with flag "featured"
+	my $show_model = $self->dbi->model('show');
+	my $result = $show_model->select( 
+			column => $show_model->column_featured_page,
+			where => 'shows.start_time>current_timestamp AND view_movies.movie_versions__is_featured>0',
+			append => 'GROUP BY view_movies.movie_versions__id' );
+	while ( $row = $result->fetch_hash ) {
+		my $movie = new Cinema::Domain::Movies::Movie(
+				id => $row->{'view_movies.movie_versions__id'},
+				title => $row->{'view_movies.movies__title'} );
+		$movie->set_database_hash($row);
+		$self->_load_images_for_movie($movie);
+		my $show = new Cinema::Domain::Movies::Show(
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'},
+				event_id => $row->{'shows.event_id'},
+				external_id => $row->{'shows.external_id'},
+				start_time => $row->{'shows.start_time'},
+				version => $movie->version,
+				movie => $movie,
+				timezone => $self->timezone );
+
+		$shows{$show->movie_id} = $show;
+		$needed--;
+		last if ($needed == 0);
+	}
+			
 	# step 2: get random movie if to short
 	# fetch shows here to have link to movie or event as needed
 	if ( $needed > 0 ) {
@@ -803,14 +837,14 @@ sub shows_featured {
 		my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id) FROM `shows` s WHERE s.start_time>current_timestamp';
 		my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 ORDER BY id ASC LIMIT 1';
 		
-		my $result = $self->dbi->execute($sql_min_max);
+		$result = $self->dbi->execute($sql_min_max);
 		my $min_max = $result->fetch_one;
-	
-		while ( $needed > 0 ) {
+
+		while ( defined $min_max && $needed > 0 ) {
 			my $random = (rand() * ($min_max->[1] - $min_max->[0])) + $min_max->[0];
 			$result = $self->dbi->execute( $sql_select, {RND => $random, reuse => $self->queries} );
 			
-			if ( my $row = $result->fetch_one ) {
+			if ( $row = $result->fetch_one ) {
 				# ok - get data, check movie_id, not id as many shows may have same movie!
 				if ( ! defined $shows{$row->[1]} ) {
 					my $show = $self->item_show( $row->[0] );
@@ -824,6 +858,27 @@ sub shows_featured {
 	
 	return values %shows;	
 }
+
+
+sub set_movie_field {
+	my $self = shift;
+	my (%args) = @_;
+	return -1 unless (defined $args{movie_id});
+	my $set_param = {};
+	if ( exists $args{featured} ) {
+		if ( $args{featured} ) {
+			$set_param->{is_featured} = 1;
+		}
+		else {
+			$set_param->{is_featured} = 0
+		}
+	}
+
+	my $movie_model = $self->dbi->model('movie_versions');
+	# attention  this is the real movie version id
+	$movie_model->update( $set_param, where => {id => $args{movie_id}} );
+}
+
 
 
 sub get_versions_for_movie {

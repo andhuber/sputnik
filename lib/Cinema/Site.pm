@@ -210,6 +210,8 @@ sub startup {
 	$auth_bridge->delete('/movies/:mid/images')->to('program#delete_image');
 	$auth_bridge->delete('/movies/:mid/images/:iid')->to('program#delete_image');
 	$auth_bridge->post('/movies/:id/images/upload')->to('program#upload_image');
+	$auth_bridge->put('/movies/:id/featured/:featured')->to(controller => 'program', action => 'movie_set_featured' );
+	
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 	$auth_bridge->get('/program/preview/list-shows')->to('program#preview_week_shows');

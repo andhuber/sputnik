@@ -28,10 +28,15 @@ has detail_column =>  sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_ti
 			'movies__country', 'movies__year', 'movie_versions__description_short', 'movies__description_short', 
 			'movie_versions__description', 'movies__description', 'movies__rating', 'movie_versions__duration_minutes', 
 			'movies__duration_minutes', 'movies__genre', 'movies__producer', 'movies__distributor', 'movie_versions__version', 
-			'movies__trailer_link', 'movies__website', 'movie_versions__language']} ] };
+			'movies__trailer_link', 'movies__website', 'movie_versions__language', 'movie_versions__is_featured']} ] };
 
 # check performance - use table movie_verisons or view?
 has ticket_column => sub {[ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'bookable', 'external_id']},
 		{movie_versions => ['version']} ]};
-	
+		
+has column_featured_page => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'external_id']},
+		{view_movies => ['movie_versions__id', 'movie_versions__is_featured', 'movie_versions__version', 
+			'movie_versions__title', 'movies__title']}]};
+
+
 1;

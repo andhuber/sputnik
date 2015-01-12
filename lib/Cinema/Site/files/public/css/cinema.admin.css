@@ -27,7 +27,7 @@
 }
 
 .glyph-list-right {
-	margin-left: 10px;	
+	margin-left: 10px;
 }
 
 .drag-drop-menu ul {
@@ -68,4 +68,8 @@
 .panel {
 	padding: 1.25rem;
 	height: auto;
+}
+
+.movie_feature {
+	margin-left: 10px;
 }

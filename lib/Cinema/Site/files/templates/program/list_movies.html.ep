@@ -30,7 +30,9 @@
 % for my $movie (@$movies) {
 	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
-	
+	% if ( $movie->is_featured ) {
+	<span class="movie_feature label round info">--- Startseite ---</span>	
+	% }
 	<div id="edit<%== $movie->id %>"></div>
 	<br/>
 	</div>
@@ -91,8 +93,33 @@
   <div class="row">
   	<div class="medium-12 columns">
   	<fieldset>
-    	<legend>Movie Images</legend>
+    	<legend>Filmbilder</legend>
     	<ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
+  	</fieldset>
+  	</div>
+  </div>
+  <div class="row">
+  	<div class="large-12 columns">
+  	<fieldset>
+    	<legend>spezielle Filmbilder - per Drag-And-Drop von oben hier hin ziehen</legend>
+    	<ul class="large-block-grid-3">
+    	<li class="text-center">
+			<div style="border:1" id="dropArtwork" ondrop="dropImgArtwork(event)" ondragover="allowDrop(event)">
+			<span>Filmplakat (Hochformat)</span> <a href="javascript:deleteImgSpecial('dropArtwork');"> ( <i class="fi-trash"></i> ) </a><br/>
+			<img src="" id="imgArtwork" width="100px" height="50px"/>
+			</div>
+		</li>
+    	<li class="text-center">
+			<div style="border-width:1px" id="dropFeatured" ondrop="dropImgFeatured(event)" ondragover="allowDrop(event)">
+			<span>Featured Bild (Startseite)</span> <a href="javascript:deleteImgSpecial('dropFeatured');"> ( <i class="fi-trash"></i> ) </a><br/>
+			<img src="" id="imgFeatured" width="100px" height="50px"/>
+			</div>
+		</li>
+    	<li class="text-center">
+			<button class="small info" id="setFeatured" onclick="setAsFeatured()"> Zur Startseite hinzufügen </button>
+			<input type="hidden" name="movie_featured" id="movie_featured" value="0"/>
+		</li>
+		</ul>  	
   	</fieldset>
   	</div>
   </div>
@@ -138,12 +165,8 @@
 	</div>
   </div>
   
-  <button class="small" id="save-md" onclick="save()">
-      Speichern
-  </button>
-  <button class="small" id="cancel-md" onclick="cancel()">
-      Abbrechen
-  </button>
+  <button class="small" id="save-md" onclick="save()"> Speichern </button>
+  <button class="small" id="cancel-md" onclick="cancel()"> Abbrechen </button>
 </div>
 
 <div id="deleteImagesModal" class="reveal-modal" data-reveal>
