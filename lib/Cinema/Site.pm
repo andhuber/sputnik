@@ -164,6 +164,10 @@ sub startup {
 	# news system - view
 	$r->get('/news')->to('news#view_published');
 
+	# newsletter with management
+	$r->post('newsletter/subscribe')->to('homepage#newsletter_subscribe');
+	$r->post('newsletter/unsubscribe')->to('homepage#newsletter_unsubscribe');
+	
 	# setup all news route with auth for RESTful service
 	$auth_bridge->get('/news')->to('news#list_shortened');
 	$auth_bridge->get('/news/:id')->to('news#get');

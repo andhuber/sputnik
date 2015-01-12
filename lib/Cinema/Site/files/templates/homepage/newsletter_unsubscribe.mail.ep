@@ -1,0 +1,3 @@
+Die folgende Adresse möchte aus dem Newsletter GELÖSCHT werden:
+
+Email: <%== $email %>

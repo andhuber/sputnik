@@ -46,14 +46,7 @@ sub impressum {
 sub send_contact {
 	my $self = shift;
 	# params needed: c_name, c_fname, c_email, c_message - either form-encoded or json
-	my $form_params;
-	
-	if ( CORE::index($self->req->headers->content_type, 'application/json') != -1 ) {
-		$form_params = $self->req->json;
-	}
-	else {
-		$form_params = $self->req->body_params->to_hash;
-	}
+	my $form_params = $self->_get_params_form_or_json;
 	
 	# data validation
 	$self->app->log->info( 'request from contact form received' );
@@ -94,7 +87,7 @@ sub send_contact {
 		
 		$self->app->log->info( 'contact request successful validated - sending mail with ' 
 			. $app_conf->{'mail'}->{'mailer'} . '[from=' . $mail_conf->{reply_to} . ", name=" 
-			. $self->stash('fullname') );
+			. $self->stash('fullname') .']' );
 
 		my $mail = $self->mail( %{$mail_conf} );
 		
@@ -107,6 +100,81 @@ sub send_contact {
 }
 
 
+sub newsletter_subscribe {
+	my $self = shift;
+	# params needed: n_email - either form-encoded or json
+	my $form_params = $self->_get_params_form_or_json;
+	my $vresult = $self->_validate_email_param($form_params);
+	# data validation
+	$self->app->log->info( 'request from newsletter subscribe form received' );
+	if ( $vresult->is_ok ) {
+		$self->stash( email => $vresult->data->{n_email} );
+		$self->render_mail();
+		
+		my $app_conf = $self->app->config;
+		my $mail_conf = { to => $app_conf->{'contact'}->{'mail_to'},
+			subject => $app_conf->{'contact'}->{'newsletter_subject'} };
+		
+		$self->app->log->info( 'newsletter subscribe successful validated - sending mail with ' 
+			. $app_conf->{'mail'}->{'mailer'} . '[for=' . $self->stash('email') .']' );
+		my $mail = $self->mail( %{$mail_conf} );
+		$self->render( json => 'ok' );
+	}
+	else {
+		$self->app->log->debug( 'newsletter subscribe validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
+	}
+}
+
+
+sub newsletter_unsubscribe {
+	my $self = shift;
+	# params needed: n_email - either form-encoded or json
+	my $form_params = $self->_get_params_form_or_json;
+	my $vresult = $self->_validate_email_param($form_params);
+	# data validation
+	$self->app->log->info( 'request from newsletter unsubscribe form received' );
+	if ( $vresult->is_ok ) {
+		$self->stash( email => $vresult->data->{n_email} );
+		$self->render_mail();
+		
+		my $app_conf = $self->app->config;
+		my $mail_conf = { to => $app_conf->{'contact'}->{'mail_to'},
+			subject => $app_conf->{'contact'}->{'newsletter_subject'} };
+		
+		$self->app->log->info( 'newsletter unsubscribe successful validated - sending mail with ' 
+			. $app_conf->{'mail'}->{'mailer'} . '[for=' . $self->stash('email') .']' );
+		my $mail = $self->mail( %{$mail_conf} );
+		$self->render( json => 'ok' );
+	}
+	else {
+		$self->app->log->debug( 'newsletter unsubscribe validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
+	}
+}
+
+
+sub _validate_email_param {
+	my $self = shift;
+	my $form_params = shift;
+	
+	my $vc = Cinema::Utils::Validators::get_validator();
+	my $rules = $vc->create_rule;
+	$rules->require('n_email')->message('E-Mail muss angegeben werden (max 100 Zeichen)')
+		->check( 'trim', 'email', {length => [1, 100]} );
+	return $vc->validate($form_params, $rules);
+}
+
+sub _get_params_form_or_json {
+	my $self = shift;
+	if ( CORE::index($self->req->headers->content_type, 'application/json') != -1 ) {
+		return $self->req->json;
+	}
+	else {
+		return $self->req->body_params->to_hash;
+	}
+	
+}
 1;
 
 #
