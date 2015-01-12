@@ -45,6 +45,7 @@
    },
    "contact" : {
       "set_reply_to" : 1,
+      "newsletter_subject" : "Newslettereintrag von Webseite",
       "mail_subject" : "Kontaktanfrage über Webseite",
       "mail_from" : "test_u@test.seide.st",
       "mail_to" : "test-kino@seide.st"
