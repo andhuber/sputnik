@@ -83,6 +83,7 @@ CREATE TABLE `movie_versions` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `movie_id` bigint NOT NULL,
   `updatable` tinyint(2) NOT NULL DEFAULT 1,
+  `is_featured` tinyint(1) DEFAULT 0,
   `flag3D` tinyint(1) DEFAULT 0,
   `flagDigital` tinyint(1) DEFAULT 0,
   `duration_minutes` int(11) DEFAULT NULL,
@@ -94,6 +95,7 @@ CREATE TABLE `movie_versions` (
   `version` varchar(30) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `external` (`external_id`),
+  INDEX `idx_movie_version_featured` (is_featured),
   FOREIGN KEY `fk_movieversion_movie`(movie_id) REFERENCES `movies` (id) ON DELETE CASCADE ON UPDATE CASCADE
 ) DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -220,6 +222,7 @@ CREATE TABLE `booking` (
 ) DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+
 DROP VIEW IF EXISTS `view_movies`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
@@ -235,7 +238,8 @@ CREATE VIEW `view_movies` AS
 		mv.flagDigital AS "movie_versions__flagDigital", mv.duration_minutes AS "movie_versions__duration_minutes",
 		mv.external_id AS "movie_versions__external_id", mv.title AS "movie_versions__title",
 		mv.description_short AS "movie_versions__description_short", mv.description AS "movie_versions__description",
-		mv.language AS "movie_versions__language", mv.version AS "movie_versions__version"
+		mv.language AS "movie_versions__language", mv.version AS "movie_versions__version",
+		mv.is_featured AS "movie_versions__is_featured"
 	FROM movies m INNER JOIN movie_versions mv ON mv.movie_id=m.id;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
