@@ -342,6 +342,10 @@ sub updateMovieDetails {
 	my $director = $movie->{'movie.director'};
 	my $cast = $movie->{'movie.cast'};
 	my $is_featured = $movie->{'movie.featured'} // 0;
+	my $version = $movie->{'movie.version'};
+	my $language = $movie->{'movie.language'};
+	my $website = $movie->{'movie.website'};
+	my $trailer = $movie->{'movie.trailer'};
 	my $artwork_url = $movie->{'image.artwork'};
 	my $featured_url = $movie->{'image.featured'};
 	
@@ -359,6 +363,9 @@ sub updateMovieDetails {
 		$params->{title} = $title;
 	}
 	$params->{description} = $desc_version_long;
+	$params->{language} = $language if ($language);
+	$params->{version} = $version if ($version);
+
 	$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
 	
 	# get movie id for base table and images
@@ -368,6 +375,7 @@ sub updateMovieDetails {
 	# not updated: title => $title, 
 	$self->dbi->update({description => $desc_long, rating => $rating, 
 		genre => $genre, country => $country, year => $year, director => $director, 
+		trailer_link => $trailer, website => $website,
 		cast => $cast, duration_minutes => $duration, updatable => 0},
 	    table => 'movies',
 	    where => {'id' => $mid}

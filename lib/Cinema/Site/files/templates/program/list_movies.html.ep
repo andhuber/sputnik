@@ -137,16 +137,30 @@
 	</div>
   </div>
   <div class="row">
-  	<div class="medium-6 columns">
+  	<div class="medium-5 columns">
     <label>Land</label><input type="text" id="country" />
 	</div>
-  	<div class="medium-6 columns">
+  	<div class="medium-2 columns">
     <label>Jahr</label><input type="text" id="year" />
+	</div>
+  	<div class="medium-5 columns">
+    <label>Sprache</label><input type="text" id="movie_language" />
 	</div>
   </div>
   <div class="row">
-  	<div class="medium-12 columns">
+  	<div class="medium-6 columns">
+    <label>Webseite</label><input type="url" id="website" />
+	</div>
+  	<div class="medium-6 columns">
+    <label>Trailer</label><input type="url" id="trailer" />
+	</div>
+  </div>
+  <div class="row">
+  	<div class="medium-8 columns">
     <label>Genre</label><input type="text" id="genre" />
+	</div>
+  	<div class="medium-4 columns">
+    <label>Version</label><input type="text" id="movie_version" />
 	</div>
   </div>
   <div class="row">
