@@ -408,11 +408,10 @@ sub updateMovieDetails {
 	my $mid = $self->get_movie_id_for_movie_version($id);
 	
 	# movie base table afterwards
-	# not updated: title => $title, 
-	$self->dbi->update({description => $desc_long, rating => $rating, 
-		genre => $genre, country => $country, year => $year, director => $director, 
-		trailer_link => $trailer, website => $website,
-		cast => $cast, duration_minutes => $duration, updatable => 0},
+	# not updated by now: title => $title, description => $desc_long
+	$self->dbi->update( { rating => $rating, genre => $genre, country => $country, year => $year, 
+				director => $director, trailer_link => $trailer, website => $website,
+				cast => $cast, duration_minutes => $duration, updatable => 0},
 	    table => 'movies',
 	    where => {'id' => $mid}
 	);
