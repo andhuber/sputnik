@@ -133,7 +133,7 @@ sub login {
 		$self->render();
 		return;
 	}
-	$self->app->log->info("login called with $name / $pass");
+	$self->app->log->info("login called with $name / ****");
 
 	# now try to auth...
 	my $auth_ok = $self->authenticate( $name, $pass );
