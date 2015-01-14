@@ -22,7 +22,7 @@ sub get_user {
     if ( defined $id ) {
 		$user = $self->app->userService->get(user_id => $id);
     }
-	$self->render(json => "item not found", status => 404) unless defined ($user);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($user);
 
 	$self->app->log->info("editUser called, rendering user with id " . $id);
 	$self->render(json => $user );

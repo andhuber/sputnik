@@ -435,6 +435,7 @@ sub view_show {
 
 	$self->app->log->debug( 'show details for show ' . $sid );
 	my $show = $self->programService->get_show($sid);
+	return $self->render( template => 'error404', status => 404) unless defined ($show);
 	$self->stash( show => $show );
 	$self->render();
 }
@@ -445,7 +446,7 @@ sub view_movie {
 
 	$self->app->log->debug( 'show details for movie ' . $mid );
 	my $movie = $self->programService->item_movie($mid);
-	$self->render( template => 'error404', status => 404) unless defined ($movie);
+	return $self->render( template => 'error404', status => 404) unless defined ($movie);
 	$self->stash( movie => $movie );
 	
 	my $show_events = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
@@ -461,7 +462,7 @@ sub get_image {
 	my $self = shift;
 	my $mid  = $self->param('id');
 	my $image = $self->programService->item_image($mid);
-	$self->render(text => "item not found", status => 404) unless defined ($image);
+	return $self->render(text => "item not found", status => 404) unless defined ($image);
 	
 	my $max_age = $self->app->config->{'program'}->{'image_cache_max_age'};
 	$self->res->headers->cache_control('max-age=' . $max_age);
@@ -473,7 +474,7 @@ sub get_image_thumb {
 	my $self = shift;
 	my $mid  = $self->param('id');
 	my $image = $self->programService->item_image($mid);
-	$self->render(text => "item not found", status => 404) unless defined ($image);
+	return $self->render(text => "item not found", status => 404) unless defined ($image);
 	
 	# Imager needs type without "image/" part...
 	my $type = $image->{'mime'};

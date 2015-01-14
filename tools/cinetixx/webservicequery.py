@@ -279,8 +279,9 @@ class WebserviceQuery:
 			f.close()
 		
 # Testing Section
-#query = WebserviceQuery( config.webservice )
-#sputnikId = query.getSputnikId( )
+config.webservice['debug'] = True
+query = WebserviceQuery( config.webservice )
+sputnikId = query.getSputnikId( )
 #query.getAllAuditoriums( cinemaId=sputnikId )
 
 #startDate = datetime.datetime.now( )
@@ -292,8 +293,8 @@ class WebserviceQuery:
 #query.getShowsForEvent( event, startDate, 20 )
 #query.getAllShows( sputnikId, startDate, 7)
 
-#show = 1326929195
-#query.getShowInformation(show)
+show = 1329482193 #1334445694 #1334442526 #1334433525 ok #1329084397 show deleted
+query.getShowInformation(show)
 #query.getEventDetails(1329080969) # 1329080969
 
 

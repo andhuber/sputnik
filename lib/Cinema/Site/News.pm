@@ -74,7 +74,7 @@ sub list_shortened {
 sub get {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->render(text => "item not found", status => 404) unless defined ($id);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($id);
 	
 	my @list = $self->newsService->show($id);
 	my $pieceOfNews = $list[0];
@@ -87,7 +87,7 @@ sub get {
 sub edit {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->render(text => "item not found", status => 404) unless defined ($id);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
 	if(defined $self->current_user) {
@@ -146,7 +146,7 @@ sub delete {
 	$self->app->log->info("delete called, deleting entry with id " . $id);
 	my $count = $self->newsService->delete($id);
 	if ( $count == 0 ) {
-		$self->render(text => "item not found", status => 404)
+		$self->render(json => "item not found", status => 404)
 	}
 	else {
 		$self->render(json => 'ok');

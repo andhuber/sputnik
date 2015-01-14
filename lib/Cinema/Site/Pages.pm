@@ -8,7 +8,7 @@ use Cinema::Utils::FormatHelper qw(get_image_type);
 sub show {
 	my $self = shift;
 	my $url = $self->param('url');
-	$self->render( template => 'error404', status => 404) unless defined ($url);
+	return $self->render( template => 'error404', status => 404) unless defined ($url);
 	my $data = $self->app->pagesService->getByUrl($url);
 	return $self->render( template => 'error404', status => 404) unless defined $data;
 	if ( $data->{'editable'} ) {
@@ -50,7 +50,7 @@ sub edit {
 sub get_item {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->render(text => "item not found", status => 404) unless defined ($id);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($id);
 	
 	my @list = $self->app->pagesService->getById($id);
 	my $page = $list[0];
@@ -62,7 +62,7 @@ sub get_item {
 sub edit_item {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->render(text => "item not found", status => 404) unless defined ($id);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
 	
@@ -101,7 +101,7 @@ sub edit_menu {
 sub move {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->render(text => "item not found", status => 404) unless defined ($id);
+	return $self->render(json => {text=>'not found'}, status => 404) unless defined ($id);
 	
 	my $jsondata = $self->req->json;
 	my $mode = $self->param('dir');
@@ -185,7 +185,7 @@ sub get_image {
 	my $self = shift;
 	my $id  = $self->param('id');
 	my $image = $self->app->cmsImageService->get($id);
-	$self->render(text => "item not found", status => 404) unless defined ($image);
+	return $self->render(text => "item not found", status => 404) unless defined ($image);
 	
 	my $max_age = $self->app->config->{'cms'}->{'image_cache_max_age'};
 	$self->res->headers->cache_control('max-age=' . $max_age);
@@ -198,7 +198,7 @@ sub get_image_thumb {
 	my $self = shift;
 	my $id  = $self->param('id');
 	my $image = $self->app->cmsImageService->get($id);
-	$self->render(text => "item not found", status => 404) unless defined ($image);
+	return $self->render(text => "item not found", status => 404) unless defined ($image);
 	$image->scale(200, 200);
 	
 	# send to browser
