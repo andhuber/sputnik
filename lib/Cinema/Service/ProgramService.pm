@@ -398,7 +398,7 @@ sub updateMovieDetails {
 	else {
 		$params->{title} = $title;
 	}
-	$params->{description} = $desc_version_long;
+	$params->{description} = $desc_long; # later: $desc_version_long;
 	$params->{language} = $language if ($language);
 	$params->{version} = $version if ($version);
 
