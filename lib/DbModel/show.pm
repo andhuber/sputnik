@@ -21,7 +21,7 @@ has list_column => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time'
 		{view_movies => ['movie_versions__title', 'movies__title', 'movies__director', 'movies__cast', 
 			'movies__country', 'movies__year', 'movie_versions__version']} ] };
 
-has detail_column =>  sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'external_id']},
+has detail_column =>  sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'bookable', 'external_id']},
 		{auditorium => ['name']},
 		{program_events => ['version']},
 		{view_movies => ['movies__id', 'movie_versions__title', 'movies__title', 'movies__original_title', 'movies__director', 'movies__cast', 
