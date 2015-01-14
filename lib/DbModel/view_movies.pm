@@ -21,7 +21,7 @@ has columns_show_list => sub { [ {view_movies => ['movie_versions__id', 'movie_v
 		{shows => ['id', 'movie_id', 'start_time']} ]};
 		
 has columns_show_list_short => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__title', 'movie_versions__version' ]},
-		{shows => ['id', 'movie_id', 'start_time']} ]};
+		{shows => ['id', 'movie_id', 'event_id', 'start_time']} ]};
 	
 has columns_movie_list => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__description', 'movies__description', 
 	'movie_versions__title', 'movies__title', 'movies__rating', 'movies__duration_minutes', 'movie_versions__duration_minutes', 

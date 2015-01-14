@@ -251,6 +251,63 @@ sub list_movies_for_all_events {
 }
 
 
+sub list_shows_short {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my @movieList;
+	
+	my $where = $self->dbi->where();
+	
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->param( $param );
+	my $show_model = $self->dbi->model('show');
+	my $result = $show_model->select( 
+			column => $show_model->columns_show_list_short,
+			where => $where,
+			append => ' order by shows.start_time asc' );
+			
+	# get result as an hash
+	my $row;
+	while ( $row = $result->fetch_hash ) {
+		my ($version, $movie, $event);
+		
+		if ( $row->{'shows.movie_id'} ) {
+			$movie = Cinema::Domain::Movies::Movie->new(
+				id => $row->{'shows.movie_id'},
+				title => $row->{'view_movies.movie_versions__title'}
+			);
+			$movie->set_database_hash( $row );
+			$version = $movie->version;
+		}
+		else {
+			$event = new Cinema::Domain::Movies::Event(
+				id => $row->{'shows.event_id'},
+				title => $row->{'program_events.title'}
+			);
+			$version = $row->{'program_events.version'};
+			$version = "" unless (defined $version);
+		}
+		my $show = Cinema::Domain::Movies::Show->new(
+				id => $row->{'shows.id'},
+				movie_id => $row->{'shows.movie_id'}, 
+				event_id => $row->{'shows.event_id'}, 
+				start_time => $row->{'shows.start_time'},
+				version => $version,
+				event => $event,
+				movie => $movie
+		);
+		$show->timezone( $self->timezone );
+		push @movieList, $show;
+	}
+	return @movieList;
+}
+
+
 sub get_movie_details {
 	my $self = shift;
 	my $id = shift;

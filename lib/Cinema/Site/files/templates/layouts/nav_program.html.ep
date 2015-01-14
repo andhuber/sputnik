@@ -1,5 +1,5 @@
 % my $numDays = $self->app->config->{'program'}->{'nav_program_days'} || 4;
-% my @movies = $self->app->programService->list_movies_short( 
+% my @movies = $self->app->programService->list_shows_short( 
 %		DateTime->now()->truncate( to => 'day' ), 
 %		DateTime->now()->add( days => $numDays )->truncate( to => 'day' ));
 % my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
@@ -18,8 +18,12 @@
 % for (my $i = 0; $i < scalar @reslist; $i++) {
 	<table class="mcr-movielist content <%== 'active' if ($i == 0) %>" id="panel<%== $i %>">
 %   for my $show (@{$reslist[$i]->{'movies'}}) {
-		<tr><td><%== $show->get_time %></td><td><a href="<%== url_for('/program/movie/'.$show->movie_id) %>">
-		%= $show->movie->get_title
+		<tr><td><%== $show->get_time %></td><td>
+		% if ( $show->movie ) {
+			<a href="<%== url_for('/program/movie/'.$show->movie_id) %>"><%= $show->movie->get_title %>
+		% } else {
+			<a href="<%== url_for('/program/event/'.$show->event_id) %>"><%= $show->event->title %>
+		% }
 		</a></td></tr>
 %   }
 	</table>
