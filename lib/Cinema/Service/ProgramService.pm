@@ -5,6 +5,7 @@ use DBIx::Custom;
 
 use Cinema::Domain::Movies::Show;
 use Cinema::Domain::Movies::Movie;
+use Cinema::Domain::Movies::Event;
 use namespace::autoclean; 
 use TryCatch;
 use utf8;
