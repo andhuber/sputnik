@@ -119,8 +119,13 @@ sub create_url {
 
 sub create_html_video_tag {
 	my $url = shift;
-	if ( $url =~ /http.*www\.youtube.*$/ ) {
+	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
+	}
+	if ( $url =~ /http.*www\.youtube.*watch\?v=\/.*$/ ) {
+		# watch url not allowed in iframe - reformat
+		$url =~ s/.*v=(\w+).*/$1/;
+		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube.com/embed/$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
 	}
 	else {
   		return qq(<a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>);
