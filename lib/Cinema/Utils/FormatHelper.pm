@@ -120,12 +120,22 @@ sub create_url {
 sub create_html_video_tag {
 	my $url = shift;
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
-		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
+		# create alternative watch url for non-iframes
+		my $mid = $url;
+		$mid =~ s/.*embed\/(\w+)\/?.*/$1/;
+		return qq(
+<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
+<p><a href="https://www.youtube.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+</iframe>);
 	}
 	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
 		# watch url not allowed in iframe - reformat
-		$url =~ s/.*v=(\w+).*/$1/;
-		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube.com/embed/$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
+		my $mid = $url;
+		$mid =~ s/.*v=(\w+).*/$1/;
+		return qq(
+<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
+<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+</iframe>);
 	}
 	else {
   		return qq(<a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>);
