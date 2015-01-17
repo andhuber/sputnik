@@ -122,7 +122,7 @@ sub create_html_video_tag {
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
 	}
-	if ( $url =~ /http.*www\.youtube.*watch\?v=\/.*$/ ) {
+	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
 		# watch url not allowed in iframe - reformat
 		$url =~ s/.*v=(\w+).*/$1/;
 		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube.com/embed/$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
