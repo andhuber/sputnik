@@ -652,21 +652,23 @@ sub list {
 	# get result as an hash
 	my $row;
 	while ( $row = $result->fetch_hash ) {
-		my $movie = Cinema::Domain::Movies::Movie->new(
-				id => $row->{'shows.movie_id'},
-				title => $row->{'view_movies.movies__title'}
-		);
-		$movie->set_database_hash( $row );
-		my $show = Cinema::Domain::Movies::Show->new(
-				id => $row->{'shows.id'},
-				movie_id => $row->{'shows.movie_id'}, 
-				start_time => $row->{'shows.start_time'},
-				version => $row->{'view_movies.movie_versions__version'},
-				kino => $row->{'auditorium.name'},
-				movie => $movie,
-				timezone => $self->timezone
-		);
-		push @showList, $show;
+		if ( $row->{'shows.movie_id'} ) {
+			my $movie = Cinema::Domain::Movies::Movie->new(
+					id => $row->{'shows.movie_id'},
+					title => $row->{'view_movies.movies__title'}
+			);
+			$movie->set_database_hash( $row );
+			my $show = Cinema::Domain::Movies::Show->new(
+					id => $row->{'shows.id'},
+					movie_id => $row->{'shows.movie_id'}, 
+					start_time => $row->{'shows.start_time'},
+					version => $row->{'view_movies.movie_versions__version'},
+					kino => $row->{'auditorium.name'},
+					movie => $movie,
+					timezone => $self->timezone
+			);
+			push @showList, $show;
+		}
 	}
 	return @showList;
 } 
