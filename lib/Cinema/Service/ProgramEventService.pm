@@ -41,7 +41,7 @@ sub list_public {
 	# select all future events (does not matter if show is terminated or not) and order by show.starttime asc
 	my $sql = 'SELECT program_events.*, program_events.id as "program_events.id", shows.id as "shows.id", '
 		. ' shows.start_time as "shows.start_time", shows.movie_id as "shows.movie_id", shows.external_id as "shows.external_id" '
-		. ' FROM program_events LEFT OUTER JOIN '
+		. ' FROM program_events INNER JOIN '
 		. '(SELECT s.id, s.movie_id, s.external_id, s.event_id, s.start_time, s.cancelled FROM shows s '
 		. ' WHERE s.event_id is not null AND s.start_time> :startDate) AS `shows` ON program_events.id=shows.event_id '
 		. 'WHERE program_events.public=1 AND shows.cancelled is null AND ' 
