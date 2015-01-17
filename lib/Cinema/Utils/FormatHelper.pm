@@ -119,7 +119,7 @@ sub create_url {
 
 sub create_html_video_tag {
 	my $url = shift;
-	if ( $url =~ /http.*www\.youtube.*embed\/\w+$/ ) {
+	if ( $url =~ /http.*www\.youtube.*$/ ) {
 		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
 	}
 	else {
