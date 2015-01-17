@@ -53,13 +53,13 @@
 			% }
 		    </p>
             <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
-            <p>
-				% if ( $movie->website ) {
-				<a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a>
-				% }
-				% if ( $movie->trailer )  {
-				<a href="<%= $movie->trailer %>" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>
-				% }
-            </p>
+			% if ( $movie->website ) {
+			<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
+			% }
+			% if ( $movie->trailer )  {
+			<div class="resize-video normal">
+			%== Cinema::Utils::FormatHelper::create_html_video_tag($movie->trailer)
+			</div>
+			% }
     </div>
 </div> 

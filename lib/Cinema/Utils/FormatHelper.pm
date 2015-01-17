@@ -116,4 +116,16 @@ sub create_url {
 	}
 	return $url;
 }
+
+sub create_html_video_tag {
+	my $url = shift;
+	if ( $url =~ /http.*www\.youtube.*embed\/\w+$/ ) {
+		return qq(<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0"/>);
+	}
+	else {
+  		return qq(<a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>);
+	}
+}
+	
+
 1;
