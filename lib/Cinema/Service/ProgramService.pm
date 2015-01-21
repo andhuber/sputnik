@@ -945,7 +945,7 @@ sub shows_featured {
 		$result = $self->dbi->execute($sql_min_max);
 		my $min_max = $result->fetch_one;
 
-		while ( defined $min_max && $needed > 0 ) {
+		while ( defined $min_max->[0] && $needed > 0 ) {
 			my $random = (rand() * ($min_max->[1] - $min_max->[0])) + $min_max->[0];
 			$result = $self->dbi->execute( $sql_select, {RND => $random, reuse => $self->queries} );
 			

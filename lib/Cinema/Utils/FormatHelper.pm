@@ -65,7 +65,7 @@ sub reformat_week_list {
 	}
 
 	# and push last one
-	push @reslist, $a_day;
+	push(@reslist, $a_day) if (defined $a_day->{'day'});
 	return @reslist;	
 }
 
@@ -141,6 +141,23 @@ sub create_html_video_tag {
   		return qq(<a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a>);
 	}
 }
+
+sub convert_to_youtube_embeded_url {
+	my $url = shift;
+	if ( $url =~ /^http.*www\.youtube\./ ) {
+		if ( $url =~ /\/embed\/.*$/ ) {
+			# already right version
+		}
+		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
+			$url =~ s/^(http.*www\.youtube\.[a-zA-Z\.]+).*v=(\w+).*/$1\/embed\/$2/;
+		}
+		return (1, $url);
+	}
+	else {
+		# is no youtube, return unchanged
+		return (0, $url);
+	}
 	
+};
 
 1;
