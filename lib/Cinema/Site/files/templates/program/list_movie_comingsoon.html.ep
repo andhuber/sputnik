@@ -342,11 +342,11 @@ function showImageUpload() {
 	<input id="e-image" type="hidden" name="imageUrl" value=""/>
 
 	<div class="row">
-		<div class="large-4 columns">
+		<div class="medium-4 columns">
 			<form id="imagePreview" class="border-black"><i>Kein Bild vorhanden</i></form>
 			<div id="error_image_url" class="adm-error"></div>
 		</div>
-		<div class="large-8 columns">
+		<div class="medium-8 columns">
 			<button id="btnImageDb" class="small" data-reveal-id="imageDbModal" onclick="loadImagesFromDb()">Bild aus DB</button>
 			<button class="small" data-reveal-id="imageExternModal" onclick="clearExternImageModal()">externes Bild</button>
 			<button class="small" onclick="showImageUpload()">Neues Bild</button>
@@ -395,7 +395,7 @@ function showImageUpload() {
 	</div>
 	
 	<div class="row" style="margin-top: 15px;">
-		<div class="large-12 columns">
+		<div class="medium-12 columns">
 		<button class="small button" id="save-movie-preview" onclick="saveEntry()">
 			<i class="fi-check glyph-list"></i> Speichern
 		</button>

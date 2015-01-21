@@ -1,10 +1,10 @@
 %= memorize header => begin 
 <!-- header container left -->
-<div class="large-8 columns border-black header text-center" style="padding:12px;">
+<div class="medium-8 columns border-black header text-center" style="padding:12px;">
     <img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik" width="230"/>
 </div>
 <!-- header container right -->
-<div class="large-4 columns border-black border-no-left header" style="padding-left:0px;">
+<div class="medium-4 columns border-black border-no-left header" style="padding-left:0px;">
     <span style="font-size:smaller;display:none;">
     	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
         030/ 694 11 47<br>

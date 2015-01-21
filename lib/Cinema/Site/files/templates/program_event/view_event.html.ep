@@ -2,7 +2,7 @@
 % title 'Events - '.$event->title;
 
 <div class="row">
-    <div class="large-5 columns">
+    <div class="medium-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
         </div>
         <div class="mcl-contentarea-details-info">
@@ -23,7 +23,7 @@
         </div>              
         % }
     </div>
-    <div class="large-7 columns mcl-contentarea-content">
+    <div class="medium-7 columns mcl-contentarea-content">
         <p class="mcl-contentarea-movie-title"><%= $event->title %></p>
         <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $event->description %></p>
         

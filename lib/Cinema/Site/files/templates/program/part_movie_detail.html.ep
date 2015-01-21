@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="large-5 columns">
+    <div class="medium-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
 		% if ( $movie->logo_url ) {
             <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
@@ -44,7 +44,7 @@
         </div>              
         % }
     </div>
-    <div class="large-7 columns mcl-contentarea-content">
+    <div class="medium-7 columns mcl-contentarea-content">
             <p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
             <p class="mcl-contentarea-movie-subtitle">
             <%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> | 

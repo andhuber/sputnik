@@ -23,7 +23,7 @@
     <!-- main content -->
     <div class="row" style="margin-top:20px;">
         <!-- main content left -->
-        <div class="large-8 columns no-padding-left">
+        <div class="medium-8 columns no-padding-left">
 		    <%= include 'layouts/nav_menu_main_static' %>
 	  
 		   % if ( $self->is_user_authenticated ) {
@@ -38,7 +38,7 @@
 		</div><!-- END left content -->
 
 		<!-- main content right -->
-		<div id="mcr-movielist" class="large-4 columns" style="padding-top: 10px; padding-bottom: 10px;">
+		<div id="mcr-movielist" class="medium-4 columns" style="padding-top: 10px; padding-bottom: 10px;">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
 	</div><!-- END main content -->

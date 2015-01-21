@@ -114,10 +114,10 @@
   	</div>
   </div>
   <div class="row">
-  	<div class="large-12 columns">
+  	<div class="medium-12 columns">
   	<fieldset>
     	<legend>spezielle Filmbilder - per Drag-And-Drop von oben hier hin ziehen</legend>
-    	<ul class="large-block-grid-3">
+    	<ul class="medium-block-grid-3">
     	<li class="text-center">
 			<div style="border:1" id="dropArtwork" ondrop="dropImgArtwork(event)" ondragover="allowDrop(event)">
 			<span>Filmplakat (Hochformat)</span> <a href="javascript:deleteImgSpecial('dropArtwork');"> ( <i class="fi-trash"></i> ) </a><br/>

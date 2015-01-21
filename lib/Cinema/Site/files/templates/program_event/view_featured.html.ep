@@ -5,8 +5,8 @@
 <div class="row" style="padding-bottom: 0.975rem;">
 % my $i = 0;
 % for my $page (@{$list}) {
-	<div class="large-6 columns" style="padding-right: 0;">
-		<div class="large-6 columns hover img-panel">
+	<div class="medium-6 columns" style="padding-right: 0;">
+		<div class="medium-6 columns hover img-panel">
 			<a href="<%== $page->link_url %>">
 			<div class="flip flip-mouseover">
 				<div id="line_3_front" class="front">
@@ -30,7 +30,7 @@
 % }
 </div>
 
-<div class="row"><div class="columns large-12"><br/>Das aktuelle Programm als 
+<div class="row"><div class="columns medium-12"><br/>Das aktuelle Programm als 
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
 </div></div>
 
