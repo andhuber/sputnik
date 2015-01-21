@@ -937,30 +937,52 @@ sub shows_featured {
 			
 	# step 2: get random movie if to short
 	# fetch shows here to have link to movie or event as needed
-	if ( $needed > 0 ) {
-		
-		my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id) FROM `shows` s WHERE s.start_time>current_timestamp';
-		my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 ORDER BY id ASC LIMIT 1';
-		
-		$result = $self->dbi->execute($sql_min_max);
-		my $min_max = $result->fetch_one;
-
-		while ( defined $min_max->[0] && $needed > 0 ) {
-			my $random = (rand() * ($min_max->[1] - $min_max->[0])) + $min_max->[0];
-			$result = $self->dbi->execute( $sql_select, {RND => $random, reuse => $self->queries} );
+	RND_FETCH: {
+		if ( $needed > 0 ) {
 			
-			if ( $row = $result->fetch_one ) {
-				# ok - get data, check movie_id, not id as many shows may have same movie!
-				if ( ! defined $shows{$row->[1]} ) {
-					my $show = $self->item_show( $row->[0] );
-					$self->_load_images_for_movie($show->movie);
-					$shows{$show->movie_id} = $show;
-					$needed--;
+			my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id), COUNT(DISTINCT(s.movie_id)) FROM `shows` s WHERE s.start_time>current_timestamp';
+			my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 ORDER BY id ASC';
+			
+			$result = $self->dbi->execute($sql_min_max);
+			my $min_max = $result->fetch_one;
+	
+			# be shure to exit (e.g. no more than 3 movies avail...)
+			while ( defined $min_max->[0] && $needed > 0 ) {
+				
+				if ( $min_max->[2] < $needed + 3 ) {
+					
+					# do not try to find different, just use all avail up-to needed
+					$result = $self->dbi->execute( $sql_select, {RND => 0, reuse => $self->queries} );
+					
+					while ( $row = $result->fetch ) {
+						if ( ! defined $shows{$row->[1]} ) {
+							my $show = $self->item_show( $row->[0] );
+							$self->_load_images_for_movie($show->movie);
+							$shows{$show->movie_id} = $show;
+							$needed--;
+							last RND_FETCH if ($needed == 0);
+						}
+					}
+					# nothing more to fetch - leave outer while!
+					last RND_FETCH;
+				}
+				else {	
+					my $random = (rand() * ($min_max->[1] - $min_max->[0])) + $min_max->[0];
+					$result = $self->dbi->execute( $sql_select, {RND => $random, reuse => $self->queries, append => 'LIMIT 1' } );
+					
+					if ( $row = $result->fetch_one ) {
+						# ok - get data, check movie_id, not id as many shows may have same movie!
+						if ( ! defined $shows{$row->[1]} ) {
+							my $show = $self->item_show( $row->[0] );
+							$self->_load_images_for_movie($show->movie);
+							$shows{$show->movie_id} = $show;
+							$needed--;
+						}
+					}
 				}
 			}
-		}
+		}	
 	}	
-	
 	return values %shows;	
 }
 
