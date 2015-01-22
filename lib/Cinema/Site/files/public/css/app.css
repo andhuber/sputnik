@@ -7,16 +7,13 @@ body, html {
 	max-width: 70rem;
 }
 
-.mcr-movielist dd > a {
-	padding-left: 0px;
-	padding-right: 10px;
-	padding-top: 0px;
-	padding-bottom: 0px;
-	background-color: #FFFFFF;
-	font-size: 1.7rem;
+.mcr-movielist-header > a {
+	padding: 0px 10px 0px 0px !important;
+	background-color: #FFFFFF !important;
+	font-size: 1.7rem !important;
 }
 
-dd.active {
+.mcr-movielist-header.active a {
 	text-decoration:underline;
 }
 
