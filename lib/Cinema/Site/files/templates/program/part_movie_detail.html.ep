@@ -47,9 +47,11 @@
     <div class="medium-7 columns mcl-contentarea-content">
             <p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
             <p class="mcl-contentarea-movie-subtitle">
-            <%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> | 
+            <%= $movie->country %> <%= $movie->year %>
+			% if ( $movie->genre ) {
+            | <%= $movie->genre %>
 			% if ( $movie->director ) {
-            R: <%= $movie->director %><br>
+            | R: <%= $movie->director %><br>
 			% }
 		    </p>
             <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>

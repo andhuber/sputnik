@@ -2,44 +2,32 @@
 % title 'Sputnik Kino - Demnächst im Programm';
 %== stylesheet url_for('/css/foundation-icons.css')
 
-<div class="row" style="padding-bottom: 0.975rem;">
-% my $i = 0;
 % for my $page (@{$list}) {
-	<div class="medium-6 columns" style="padding-right: 0;">
-		<div class="largemedium6 columns hover img-panel">
-		% if ( $page->link_url ) {
-			<a href="<%== $page->link_url %>">
+<div class="row">
+	<div class='medium-5 columns'>
+		% if ( $page->image_url ) {
+		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== url_for($page->image_url) %>"/>
 		% }
-			<div class="flip flip-mouseover">
-				<div id="line_3_front" class="front">
-					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
-				</div>
-				<div id="line_3_back" class="back">
-					<div class="img-back-text">
-					<p class="back-title"><%= $page->title %></p>
-					<p class="back-subtitle">
-						% if ( $page->lang ) {
-						<%= $page->lang %> /
-						% }
-						% if ( $page->date_from ) {
-						<%= $page->date_from %> 
-						% }
-					</p>
-					</div>
-				</div>
-			</div>
-		% if ( $page->link_url ) {
-			</a>
-		% }
-		</div>
 	</div>
-%   if ( ($i > 0) && $i % 2 == 1 ) {
+	<div class="medium-7 columns mcl-contentarea-content"> 
+		<p class="mcl-contentarea-movie-title"><%= $page->title %></p>
+		<p class="mcl-contentarea-movie-subtitle">
+			% if ( $page->lang ) {
+			<%= $page->lang %> 
+			% }
+			% if ( $page->date_from ) {
+			| <%= $page->date_from %> 
+			% }
+		</p>
+		<p class="mcl-contentarea-movie-text">
+			<%= $page->description %>
+			% if ( $page->link_url ) {
+			<p class="mcl-contentarea-movie-text" ><a href="<%= $page->link_url %>" target="_blank">Zur Webseite &gt;&gt;&gt;</a></p>
+			% }
+		</p>
+	</div>
 </div>
-<div class="row" style="padding-bottom: 0.975rem;">
-%   }
-%   $i++;
 % }
-</div>
 
 <div class="row"><div class="columns medium-12"><br/>Das aktuelle Programm als 
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>

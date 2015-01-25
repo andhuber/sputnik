@@ -14,8 +14,7 @@
 				</div>
 				<div id="line_3_back" class="back">
 					<div class="img-back-text">
-					<p class="back-title"><%= $page->title %></p>
-					<p class="back-subtitle"><%= $page->lang %></p>
+					<p class="back-title" style="max-height: 160px;overflow: hidden;"><%= $page->title %></p>
 					</div>
 				</div>
 			</div>
