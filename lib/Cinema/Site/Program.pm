@@ -638,7 +638,7 @@ sub _validate_coming_soon_data {
 		);
 	$rules->optional('description')->check(
 		'trim_uni_collapse',
-		[{length => [0, 300]} => 'Beschreibung ist zu lang (<300 Zeichen)']
+		[{length => [0, 1000]} => 'Beschreibung ist zu lang (<1000 Zeichen)']
 		);
 	$rules->require('image_url')->check(
 		'trim_uni_collapse',
