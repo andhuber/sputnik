@@ -8,19 +8,19 @@
                 <div style="clear:both;overflow:hidden;height:23px;">
                     <ul class="button-group left">
                         <li class="border-black">
-							<a href="https://www.facebook.com/sputnik.kino.berlin">
+							<a href="https://www.facebook.com/sputnik.kino.berlin" target="_blank">
                             <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
                                 style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
 							</a>
 						</li>
                         <li class="border-black">
-							<a href=" https://www.flickr.com/photos/93581504@N02/">
+							<a href=" https://www.flickr.com/photos/93581504@N02/" target="_blank">
                             <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr" 
                                 style="height:20px;padding:2px 3px 0px 8px;margin:0;vertical-align:top;">
 							</a>
 						</li>
                         <li class="border-black">
-							<a href="https://plus.google.com/110635148013333948890">
+							<a href="https://plus.google.com/110635148013333948890" target="_blank">
                             <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus" 
                                 style="height:20px;margin:0;vertical-align:top;padding:4px 0px 0px 5px;">
 							</a>
@@ -44,13 +44,13 @@
 				</div>
 			</div>
             <div class="medium-5 columns" style="padding-top:4px; padding-left: 0px; padding-right: 0px;">
-                <span class="footer-image"><a href="http://www.europa-cinemas.org/en/">
+                <span class="footer-image"><a href="http://www.europa-cinemas.org/en/" target="_blank">
                 	<img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
                 </a></span>
-                <span class="footer-image"><a href="http://www.agkino.de/">
+                <span class="footer-image"><a href="http://www.agkino.de/" target="_blank">
                     <img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="Logo Arbeitsgemeinschaft Kino" width="90">
                 </a></span>
-                <span class="footer-image"><a href="http://www.indiekino.de">
+                <span class="footer-image"><a href="http://www.indiekino.de" target="_blank">
                     <img src="<%== url_for('/images/logo_indiekino_sw.png') %>" alt="Logo Indiekino Berlin" width="120">
                 </a></span>
             </div>
