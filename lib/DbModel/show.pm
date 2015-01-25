@@ -19,7 +19,7 @@ has join => sub { [ 'left outer join auditorium on shows.auditorium_id = auditor
 has list_column => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time']},
 		{auditorium => ['name']},
 		{view_movies => ['movie_versions__title', 'movies__title', 'movies__director', 'movies__cast', 
-			'movies__country', 'movies__year', 'movie_versions__version']} ] };
+			'movies__country', 'movies__year', 'movie_versions__version', 'movie_versions__is_featured']} ] };
 
 has detail_column =>  sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time', 'bookable', 'external_id']},
 		{auditorium => ['name']},
@@ -38,7 +38,8 @@ has column_featured_page => sub { [ {shows => ['id', 'movie_id', 'event_id', 'st
 		{view_movies => ['movie_versions__id', 'movie_versions__is_featured', 'movie_versions__version', 
 			'movie_versions__title', 'movies__title']}]};
 
-has columns_show_list_short => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__title', 'movie_versions__version' ]},
+has columns_show_list_short => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__title', 'movie_versions__version',
+			'movie_versions__is_featured' ]},
 		{shows => ['id', 'movie_id', 'event_id', 'start_time']},
 		{program_events => ['id', 'title', 'version']} ]};
 	

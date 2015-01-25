@@ -30,8 +30,11 @@
 % for my $movie (@$movies) {
 	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
-	% if ( $movie->is_featured ) {
+	% if ( $movie->is_featured == 1 ) {
 	<span class="movie_feature label round info">--- Startseite ---</span>	
+	% }
+	% if ( $movie->is_featured == -1 ) {
+	<span class="movie_feature label round warning">--- Versteckt ---</span>	
 	% }
 	<div id="edit<%== $movie->id %>"></div>
 	<br/>

@@ -7,9 +7,13 @@
      <span class='small-2 large-1 columns'><%= $show->get_time() %></span>
      <span class='small-2 small-push-8 large-2 large-push-9 columns text-right'><%= $show->kino %></span>
      <span class='small-8 small-pull-2 large-9 large-pull-2 columns'>
+     % if ( $show->movie->is_featured >= 0 ) {	
      <a href="<%= url_for('/program/movie/'.$show->movie->id) %>">
      <%= $show->movie->get_title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %>
      </a>
+     % } else {
+     <%= $show->movie->get_title %>
+     % }
      </span> 
    </div>
   % }

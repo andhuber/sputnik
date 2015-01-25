@@ -22,7 +22,11 @@
 %   for my $show (@{$reslist[$i]->{'movies'}}) {
 		<tr><td><%== $show->get_time %></td><td>
 		% if ( $show->movie ) {
+			% if ( $show->movie->is_featured < 0 ) {
+			<%= $show->movie->get_title %>
+			% } else {
 			<a href="<%== url_for('/program/movie/'.$show->movie_id) %>"><%= $show->movie->get_title %>
+			% }
 		% } else {
 			<a href="<%== url_for('/program/event/'.$show->event_id) %>"><%= $show->event->title %>
 		% }

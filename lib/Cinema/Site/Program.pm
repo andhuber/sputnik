@@ -67,9 +67,16 @@ sub view_current_movies {
 	}
 	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
 	
+	# remove hidden ones
+	my @keep = ();
+	while (@movielist) {
+	    my $element = shift @movielist;
+	    push @keep, $element unless ( $element->is_featured < 0 );
+	}
+
 	# Render template "program/view_current_week.html.ep" with message
 	# program/view_current_week.rss.ep
-	$self->stash( list => \@movielist );
+	$self->stash( list => \@keep );
 	$self->render()
 }
 

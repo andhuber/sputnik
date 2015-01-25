@@ -50,6 +50,7 @@
             <%= $movie->country %> <%= $movie->year %>
 			% if ( $movie->genre ) {
             | <%= $movie->genre %>
+			% }
 			% if ( $movie->director ) {
             | R: <%= $movie->director %><br>
 			% }
