@@ -83,7 +83,7 @@ CREATE TABLE `movie_versions` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `movie_id` bigint NOT NULL,
   `updatable` tinyint(2) NOT NULL DEFAULT 1,
-  `is_featured` tinyint(1) DEFAULT 0,
+  `is_featured` tinyint(2) DEFAULT 0,
   `flag3D` tinyint(1) DEFAULT 0,
   `flagDigital` tinyint(1) DEFAULT 0,
   `duration_minutes` int(11) DEFAULT NULL,

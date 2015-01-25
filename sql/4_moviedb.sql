@@ -352,7 +352,7 @@ CREATE TABLE `movie_previews` (
   title varchar(150) NOT NULL,
   lang varchar(20) NOT NULL DEFAULT '',
   date_from varchar(50) NOT NULL DEFAULT '',
-  description varchar(300) NOT NULL DEFAULT '',
+  description varchar(1000) NOT NULL DEFAULT '',
   PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
