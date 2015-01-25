@@ -5,6 +5,7 @@ use namespace::autoclean;
 use utf8;
 use Validator::Custom;
 
+use Cinema::Site::Pages;
 use Cinema::Domain::Movies::Event;
 use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Service::ProgramService;
@@ -21,7 +22,7 @@ has programService => sub {
 
 
 # this method lists all events beginning with today where start is in the
-# future and end is not
+# future or end is not set
 sub view_coming_events {
 	my $self = shift;
 
@@ -29,6 +30,14 @@ sub view_coming_events {
 	$self->app->log->debug('show events from ' . $date_now );
 	my @eventlist = $self->eventService->list_public( $date_now );
 	
+	if ( scalar(@eventlist) == 0 ) {
+		# redirect to static events page instead...
+		# overwrite controller and action for template selection and set url parameter
+		$self->req->params->append( url => 'events' );
+		$self->stash( controller => 'pages', action=> 'show' );
+		return $self->Cinema::Site::Pages::show;
+	}
+
 	# using program/view_current_week.json.ep does not work - encoding to utf-8 gets
 	# screwed up - must use render(json=>..)
 	if ( $self->stash->{'format'} && $self->stash->{'format'} eq 'json' ) {
