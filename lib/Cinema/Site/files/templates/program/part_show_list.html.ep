@@ -1,5 +1,6 @@
 % for my $day (@$list) {
-  <div class="row header">
+  <div class="row">
+  	<hr />
     <div class="small-12 columns"><h3><%= $day->{'day'} %></h3></div>
   </div>
   % for my $show (@{$day->{'movies'}}) {
