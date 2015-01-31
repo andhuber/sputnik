@@ -292,47 +292,63 @@ class Database:
 	# tested ok
 	def get_id_for_movie( self, externalId ):
 		self.cur.execute( "SELECT id FROM movies WHERE external_id = %s", externalId )
-	    	row = self.cur.fetchone()
+		row = self.cur.fetchone()
 		if self.cur.rowcount > 0:
-	   		return row[0]
+			return row[0]
 		else:
 			return None
 
 	# tested ok
 	def get_movie( self, externalId ):
 		self.cur.execute( "SELECT id, title FROM movies WHERE external_id = %s", externalId )
-	    	row = self.cur.fetchone()
+		row = self.cur.fetchone()
 		if self.cur.rowcount > 0:
-	   		return dict(zip(['id', 'title'], row))
+			return dict(zip(['id', 'title'], row))
 		else:
 			return None
 
 	# tested ok
 	def get_id_for_movie_version( self, externalId ):
 		self.cur.execute( "SELECT id FROM movie_versions WHERE external_id = %s", externalId )
-	    	row = self.cur.fetchone()
+		row = self.cur.fetchone()
 		if self.cur.rowcount > 0:
-	   		return row[0]
+			return row[0]
 		else:
 			return None
 
 	# tested ok
 	def get_id_for_auditoriumName( self, name ):
 		self.cur.execute( "SELECT id FROM auditorium WHERE name = %s", name )
-	    	row = self.cur.fetchone()
-	   	if self.cur.rowcount > 0:
-	   		return row[0]
+		row = self.cur.fetchone()
+		if self.cur.rowcount > 0:
+			return row[0]
 		else:
 			return None
 	
 	# tested ok
 	def get_movie_version_for_movie( self, externalId ):
 		self.cur.execute( "SELECT mv.id, mv.language, mv.version FROM movie_versions mv JOIN movie m ON m.id=mv.movie_id WHERE m.external_id = %s", externalId )
-    		rows = self.cur.fetchall()
-	   	if self.cur.rowcount > 0:
-	   		return rows
+		rows = self.cur.fetchall()
+		if self.cur.rowcount > 0:
+			return rows
 		else:
 			return None
+
+	# tested ok
+	def get_all_current_shows( self ):
+		self.cur.execute( "SELECT external_id, start_time, movie_id, event_id, cancelled FROM shows WHERE start_time>current_timestamp ORDER BY start_time ASC" )
+		result = []
+		row = self.cur.fetchone()
+		while row:
+			show = {'external_id': row[0], 'start_time': row[1], 'movie_id': row[2], 'event_id': row[3], 'cancelled': row[4]}
+			result.append(show)
+			row = self.cur.fetchone()
+		return result
+
+	# tested ok
+	def cancel_show( self, extid ):
+		self.cur.execute( "UPDATE shows set cancelled=1 WHERE external_id=%s", extid )
+		return
 
 	def open(self):
 		self.db = MySQLdb.connect( self.config['host'], self.config['user'], self.config['password'], self.config['database'] )

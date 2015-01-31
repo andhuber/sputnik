@@ -104,14 +104,26 @@ class Main:
 			self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
 			
 		# last: shows referencing them all
+		# need to check for deleted shows as this is not available from import
+		current_shows = self.output.get_all_current_shows()
+		
 		for show in result['shows']:
 			show_id = self.output.get_id_for_show(show['external_id'])
 			if show_id:
 				# this one exists, try to update
 				self.output.update_show(show)
+				# and remove from current
+				for c_show in current_shows:
+					if show['external_id'] == c_show['external_id']:
+						current_shows.remove(c_show)
+						break
 			else:
 				show_id = self.output.insert_show(show)
-				
+		
+		# all shows in current list have no new version / must be cancelled
+		for show in current_shows:
+			self.output.cancel_show(show['external_id'])
+		
 		if not was_open:
 			self.output.close()
 
