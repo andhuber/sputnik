@@ -12,7 +12,7 @@ $(function() {
 	<div class='medium-5 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->image_url->[0] %>"/>
 	</div>
-	<div class="medium-7 columns mcl-contentarea-content"> 
+	<div class="medium-7 columns"> 
 			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/movie/'.$movie->id) %>">
 			<%= $movie->get_title %>
 		</a></p>
@@ -23,7 +23,7 @@ $(function() {
 			% }
 			| <%= $movie->version %>
 		</p>
-		<p class="mcl-contentarea-movie-text 3dots" style="height: 160px;">
+		<p class="mcl-contentarea-movie-text 3dots" style="height: 130px;">
 			<%= $movie->get_description %>
 			<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><b>mehr</b></a>
 		</p>

@@ -127,7 +127,7 @@ a, a:hover, a:focus {
     font-size: 2em;
     line-height: 2;
     font-weight: bold;
-    padding-top: 0.4em; 
+    padding-top: 0.4em;
 }
 
 .mcl-contentarea-content-subtitle {
@@ -153,12 +153,14 @@ a, a:hover, a:focus {
     font-size: 2em;
     font-weight: bold;
     line-height: 1.2;
+    margin-bottom: 0;
 }
 
 .mcl-contentarea-movie-subtitle {
     font-size: 1em;
     line-height: 2;
     font-weight: 300;
+    margin-bottom: 0;
 }
 
 .mcl-contentarea-movie-text {
@@ -166,7 +168,7 @@ a, a:hover, a:focus {
     /* line-height: 1.188em; */
     font-family: 'Roboto Condensed', Arial;
     font-weight: 300;
-    padding-bottom: 1.5em; 
+    /* padding-bottom: 1.5em;*/
 }
 
 .mcl-contentarea-movie-text a{ 
@@ -210,6 +212,7 @@ a, a:hover, a:focus {
 
 .mcl-image-list {
     margin-top:6px;
+    margin-bottom:1.25em;
     width: 100%;
     z-index: 500;
     position: relative;

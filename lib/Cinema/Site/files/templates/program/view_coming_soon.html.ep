@@ -9,7 +9,7 @@
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== url_for($page->image_url) %>"/>
 		% }
 	</div>
-	<div class="medium-7 columns mcl-contentarea-content"> 
+	<div class="medium-7 columns"> 
 		<p class="mcl-contentarea-movie-title"><%= $page->title %></p>
 		<p class="mcl-contentarea-movie-subtitle">
 			% if ( $page->lang ) {
