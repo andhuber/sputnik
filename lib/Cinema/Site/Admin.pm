@@ -45,10 +45,10 @@ sub im_export {
 	$self->render( template => 'admin/im-export' );
 }
 
-sub download_program {
+sub export_program_pdf {
 	my $self = shift;
 	
-	my @dates = _fake_dates_of_current_week();
+	my @dates = _dates_of_next_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
 	
@@ -85,6 +85,34 @@ sub download_program {
 	$self->render( data => $data );
 }
 
+sub export_program_flyer {
+	my $self = shift;
+	
+	my @dates = _dates_of_next_week();
+	my $start = $dates[0];
+	my $end = $dates[1];
+	
+	# get show list
+	my @showList = $self->programService->list($start, $end);
+	my @reslist = reformat_week_list(@showList);
+	
+	# movies
+	#my @showListLong = $self->programService->list_movies_long($start, $end);
+	#my %movieList;
+	#for my $show (@showListLong) {
+	#	$movieList{$show->movie_id} = $show->movie;
+	#}
+	#my @movieList = (values %movieList);
+	#my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
+	
+	$self->stash( list => \@reslist);
+	#$self->stash( movies => \@sortedList);
+	$self->stash( fromDate => $start->dmy(), untilDate => $end->dmy() );
+
+	# render data
+	$self->render( template => 'program/export_flyer' );
+}
+
 sub _dates_of_current_week {
 	my $self = shift;
 	my $date_start = DateTime->today();
@@ -94,15 +122,15 @@ sub _dates_of_current_week {
 	while($date_start->day_of_week() != $thursday) {
 		$date_start->add( days => 1 );
 	}
-	# set end date to value of start date and add 7 days from there
+	# set end date to value of start date and substract 7 days from there
 	my $date_end = $date_start->clone();
-	$date_end->add( days => 7 );
+	$date_end->add( days => -7 );
 	
 	return ($date_start, $date_end)
 }
 
 # workaround for wednesdays where cinetixx does not reveal any future program items
-sub _fake_dates_of_current_week {
+sub _dates_of_next_week {
 	my $self = shift;
 	my $date_start = DateTime->today();
 	
@@ -111,11 +139,12 @@ sub _fake_dates_of_current_week {
 	while($date_start->day_of_week() != $thursday) {
 		$date_start->add( days => 1 );
 	}
-	# set end date to value of start date and add 7 days from there
+	# set end date to value of start date and add 7 days from there 
+	# (this is next thursday 0:00)
 	my $date_end = $date_start->clone();
-	$date_end->add( days => -7 );
+	$date_end->add( days => 7 );
 	
-	return ($date_end, $date_start)
+	return ($date_start, $date_end)
 }
 
 # user login formular

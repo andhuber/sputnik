@@ -150,7 +150,8 @@ sub startup {
 	$auth_bridge->get('/admin')->to('admin#admin');
 	$auth_bridge->get('/admin/updatedb')->to('admin#updateDB');
 	$auth_bridge->get('/admin/imageupload')->to('admin#imageupload');
-	$auth_bridge->get('/admin/download')->to('admin#download_program');
+	$auth_bridge->get('/admin/export/next_week.pdf')->to('admin#export_program_pdf');
+	$auth_bridge->get('/admin/export/next_week_flyer')->to('admin#export_program_flyer');
 	$auth_bridge->get('/admin/im-export')->to('admin#im_export');
 	$auth_bridge->get('/admin/defaultpage')->to('admin#list_default_pages');
 	$auth_bridge->post('/admin/defaultpage')->to('admin#edit_default_page');
