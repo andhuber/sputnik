@@ -3,7 +3,7 @@
 %= notifications 'humane' => [qw/warn success/];
 <link rel="stylesheet" href="<%== url_for('/css/spk.form.css') %>" />
 <div id="showPage" class="row">
-<div class="medium-12 columns">
+<div class="medium-12 columns mcl-contentarea-content">
 <%== $page->{"body"} %>
 </div>
 </div>

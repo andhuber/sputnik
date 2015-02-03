@@ -7,10 +7,10 @@ body, html {
 	max-width: 70rem;
 }
 
-.mcr-movielist-header > a {
+#tabPrgDays .mcr-movielist-header a {
 	padding: 0px 10px 0px 0px !important;
 	background-color: #FFFFFF !important;
-	font-size: 1.7rem !important;
+	font-size: 1.5rem !important;
 }
 
 .mcr-movielist-header.active a {
@@ -25,3 +25,22 @@ body, html {
     padding-top: 0.5em; 
 }
 
+.mcl-contentarea-content p { 
+        font-size: 1.25em;
+        font-weight: 300;
+        line-height: 1.5;
+        padding-bottom: 1.5em;
+}
+
+.mcl-contentarea-content h3 {
+        font-size: 2em;
+        font-weight: bold;
+        line-height: 2;
+        padding-top: 0.4em;
+}
+
+.mcl-contentarea-content h4 {
+        font-size: 1.25em;
+        font-weight: bold;
+        line-height: 3;
+}
