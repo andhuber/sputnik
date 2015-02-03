@@ -44,7 +44,7 @@
         </div>              
         % }
     </div>
-    <div class="medium-7 columns mcl-contentarea-content">
+    <div class="medium-7 columns">
             <p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
             <p class="mcl-contentarea-movie-subtitle">
             <%= $movie->country %> <%= $movie->year %>
