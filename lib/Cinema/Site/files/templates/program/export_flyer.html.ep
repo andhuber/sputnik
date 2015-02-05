@@ -1,21 +1,27 @@
 % layout 'minimal';
 % title 'Filmvorschau - Flyer';
-
+<h3>Programm der Woche vom <%= $fromDate %> bis <%= $untilDate %></h3>
+<table>
 % for my $day (@$list) {
-  <div class="row">
-    <div class="small-12 columns"><h3><%= $day->{'day'} %></h3></div>
-  </div>
+  <tr>
+    <td colspan="3"><h4><%= $day->{'day'} %></h4></td>
+  </tr>
   % for my $show (@{$day->{'movies'}}) {
   %   if ( $show->movie->is_featured >= 0 ) {	
-   <div class="row">
-     <span class='medium-1 columns'><%= $show->get_time() %></span>
-     <span class='medium-9 columns'><%= $show->movie->get_title %> / <%= $show->movie->version %></span> 
-     <span class='medium-2 columns text-right'>- <%= $show->kino %></span>
-   </div>
+   <tr>
+     <td><%= $show->get_time() %></td>
+     <td>
+     % if ( $show->event_id() ) {
+     	<a href="<%== url_for('/program/event/' . $show->event_id()) %>">
+     % } else {
+     	<a href="<%== url_for('/program/movie/' . $show->movie_id()) %>">
+     % }
+     % my $title = $show->movie->get_title;
+     % $title =~ s/(.+)\s*\(Om\w+\)\s*$/\1/;
+	 	<%= $title %> / <%= $show->movie->version %></a></td> 
+     <td><%= $show->kino %></td>
+   </tr>
   %   }
   % }
-  	<hr />
 % }
-
-
-
+</table>
