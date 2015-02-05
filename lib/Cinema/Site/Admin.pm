@@ -107,7 +107,7 @@ sub export_program_flyer {
 	
 	$self->stash( list => \@reslist);
 	#$self->stash( movies => \@sortedList);
-	$self->stash( fromDate => $start->dmy(), untilDate => $end->dmy() );
+	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );
 
 	# render data
 	$self->render( template => 'program/export_flyer' );
