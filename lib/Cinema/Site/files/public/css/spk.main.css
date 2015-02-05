@@ -222,7 +222,6 @@ a, a:hover, a:focus {
 .mcl-contentarea-details-gallery { position: relative; overflow: auto; }
 .mcl-contentarea-details-gallery li { list-style: none; }
 .mcl-contentarea-details-gallery ul li { float: left; }
-ul { margin-left: 0rem; }
 
 .unslider-arrow {
     border: 1px solid white;
