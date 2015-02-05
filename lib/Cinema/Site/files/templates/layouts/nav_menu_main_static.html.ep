@@ -8,18 +8,20 @@
                     </div>
                     <div style="margin: 0 3em 0 0;float:left;padding:0;">
                         <li>
-                            <a href="<%== url_for('/program/movies') %>" style="width:115px">Filme</a>
+                            <a href="#" style="width:118px">Filme</a>
                             <ul>
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
+                                <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
                                 <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
                             </ul>
                         </li>
                     </div>
                     <div style="float:left;padding:0;margin:0 1em 0 0;">
                         <li>
-                             <a href="<%== url_for('/program/events') %>" style="width:155px">Events</a>
+                             <a href="#" style="width:155px">Events</a>
                              <ul>
-                                 <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
+                                 <li><a href="<%== url_for('/show/berlinale') %>">Berlinale</a></li>
+                                 <!--li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
                                  <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
                                  <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
                                  <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
@@ -28,7 +30,7 @@
                     </div>
                     <div style="margin-right: 0;float:left;padding:0;margin:0;">
                         <li>
-                            <a href="<%== url_for('/show/sputnik') %>" class="nav-show-sputnik">Sputnik</a>
+                            <a href="#" class="nav-show-sputnik">Sputnik</a>
                             <ul>
                                 <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
                                 <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
