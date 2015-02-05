@@ -32,6 +32,12 @@ body, html {
         padding-bottom: 1.5em;
 }
 
+.mcl-contentarea-content ul, ol { 
+        font-size: 1.25em;
+        font-weight: 300;
+        line-height: 1.5;
+}
+
 .mcl-contentarea-content h3 {
         font-size: 2em;
         font-weight: bold;
