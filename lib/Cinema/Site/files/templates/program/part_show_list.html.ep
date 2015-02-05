@@ -10,7 +10,13 @@
      % if ( $show->movie->is_featured >= 0 ) {	
      <a href="<%= url_for('/program/movie/'.$show->movie->id) %>">
      <span class='mcl-contentarea-content-text'><%= $show->movie->get_title %></span><br/>
-     Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, <%= $show->movie->year %>
+     Regie: <%= $show->movie->director %>
+     %   if ( $show->movie->country ) {
+       - <%= $show->movie->country %>
+     %   }
+     %   if ( $show->movie->year ) {
+       - <%= $show->movie->year %>
+     %   }
      </a>
      % } else {
      <span class='mcl-contentarea-content-text'><%= $show->movie->get_title %></span>

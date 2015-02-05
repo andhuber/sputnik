@@ -17,7 +17,10 @@ $(function() {
 			<%= $movie->get_title %>
 		</a></p>
 		<p class="mcl-contentarea-movie-subtitle">
-			<%= $movie->country %> <%= $movie->year %> | <%= $movie->genre %> 
+			<%= $movie->country %> <%= $movie->year %>
+			% if ( $movie->genre ) {
+				| <%= $movie->genre %> 
+			% }
 			% if ( $movie->director ) {
 				| R: <%= $movie->director %> 
 			% }
