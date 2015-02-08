@@ -1,9 +1,33 @@
+% import DateTime
 <!DOCTYPE html>
 <html>
-<head>
+<head profile="http://dublincore.org/documents/dcq-html/">
 <meta charset="utf-8" />
+<meta http-equiv="content-language" content="de" >
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="revisit-after" content="1 day">
+<meta name="author" content="Sputnik Kino | Andrea Stosiek">
+<meta name="audience" content="all">
+<meta name="keywords" content="Kino Programmkino Spuntik Film Programm unabhängig">
+<meta name="description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
+<meta name="creation_date" content="<%== DateTime->now()->ymd() %>">
+
+<meta name="DC.title" content="Sputnik Kino - Berlins höchstes Programmkino">
+<meta name="DC.creator" content="Sputnik Kino | Andrea Stosiek">
+<meta name="DC.subject" content="Kino Programmkino Spuntik Film Programm unabhängig">
+<meta name="DC.description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
+<meta name="DC.publisher" content="Sputnik Kino | Andrea Stosiek">
+<meta name="DC.contributor" content="Sputnik Kino | Andrea Stosiek">
+<meta name="DC.type" content="Text" scheme="DCTERMS.DCMIType">
+<meta name="DC.format" content="text/html" scheme="DCTERMS.IMT">
+<meta name="DC.language" content="de" scheme="DCTERMS.RFC3066">
+<meta name="DC.coverage" content="Berlin" scheme="DCTERMS.TGN">
+<meta name="DC.rights" content="Alle Rechte liegen beim Autor">
+<meta name="DC.date" content="<%== Cinema::Utils::FormatHelper::iso8601_time(DateTime->now()) %>" scheme="DCTERMS.W3CDTF">
+
 <title><%= title %></title>
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
 <link rel='stylesheet' href="<%== url_for('/css/roboto-condensed.css') %>" type="text/css">
 <link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/f5/css/foundation.css') %>" />
