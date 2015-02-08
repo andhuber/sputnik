@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Filmdetails - '.$movie->get_title;
+% title 'Sputnik Kino - Filmdetails - '.$movie->get_title;
 
 <!-- a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a-->
 %= include 'program/part_movie_detail'

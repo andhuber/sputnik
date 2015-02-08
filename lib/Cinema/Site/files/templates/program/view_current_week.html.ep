@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Wochenprogramm';
+% title 'Sputnik Kino - Berlins höchstes Programmkino';
 %== stylesheet url_for('/css/foundation-icons.css')
 
 <%= include 'program/part_show_list' %>

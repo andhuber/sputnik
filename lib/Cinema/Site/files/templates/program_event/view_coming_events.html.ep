@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Sputnik Kino - Aktuelle Filme';
+% title 'Sputnik Kino - Aktuelle Events';
 %== stylesheet url_for('/css/foundation-icons.css')
 %== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
 <script type="text/javascript">

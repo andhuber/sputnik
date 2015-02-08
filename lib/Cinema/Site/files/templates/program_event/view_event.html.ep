@@ -1,5 +1,5 @@
 % layout 'default';
-% title 'Events - '.$event->title;
+% title 'Sputnik Kino - Events - '.$event->title;
 
 <div class="row">
     <div class="medium-5 columns">
