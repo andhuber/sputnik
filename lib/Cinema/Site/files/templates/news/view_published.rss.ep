@@ -9,7 +9,7 @@
 % 	if( $news->{'published'} ) {
  <entry>
    <title><%= $news->{'title'} %></title>
-    <link href="<%= url_for('/news/') %>"/>
+    <link href="<%= url_for('/news/')->to_abs %>"/>
     <id><%= $news->{'id'} %></id>
     <updated><%= iso8601_time( $news->{'created_time'} ) %></updated>
     <summary><%= $news->{'body'} %></summary>
