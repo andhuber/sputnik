@@ -7,7 +7,7 @@
     <td colspan="3"><h4><%= $day->{'day'} %></h4></td>
   </tr>
   % for my $show (@{$day->{'movies'}}) {
-  %   if ( $show->movie->is_featured >= 0 ) {	
+  %   if ( $show->event || $show->movie->is_featured >= 0 ) {	
    <tr>
      <td><%= $show->get_time() %></td>
      <td>
@@ -16,9 +16,9 @@
      % } else {
      	<a href="<%== url_for('/program/movie/' . $show->movie_id()) %>">
      % }
-     % my $title = $show->movie->get_title;
+     % my $title = $show->get_title;
      % $title =~ s/(.+)\s*\(Om\w+\)\s*$/\1/;
-	 	<%= $title %> / <%= $show->movie->version %></a></td> 
+	 	<%= $title %> / <%= $show->version %></a></td> 
      <td><%= $show->kino %></td>
    </tr>
   %   }

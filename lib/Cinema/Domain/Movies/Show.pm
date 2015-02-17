@@ -53,6 +53,13 @@ sub get_date_short {
 	return sprintf("%d.%d.", $self->datetime->day, $self->datetime->month);
 }
 
+sub get_title {
+	my $self = shift;
+	return $self->event->title if ( $self->event );
+	return $self->movie->get_title if ( $self->movie );
+	return undef;
+}
+
 sub TO_JSON {
 	my $self = shift;	
 	my %data = (day => $self->get_day, 

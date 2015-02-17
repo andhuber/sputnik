@@ -10,7 +10,7 @@
    <p>
      <span><%= $show->get_time() %></span>
      <span><%= $show->kino %>: </span>
-     <span><%= $show->movie->get_title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, 
+     <span><%= $show->get_title %>, Regie: <%= $show->movie->director %>, <%= $show->movie->country %>, 
      		<%= $show->movie->year %></span> 
    </p>
   % }

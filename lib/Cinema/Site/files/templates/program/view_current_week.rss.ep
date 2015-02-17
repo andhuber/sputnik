@@ -8,17 +8,23 @@
 % for my $day (@$list) {
  % for my $show (@{$day->{'movies'}}) {
  <entry>
-   <title><%= $show->movie->title %></title>
-    <link href="<%= url_for('/program/movie/'.$show->movie->id) %>"/>
+   <title><%= $show->get_title %></title>
     <id><%= $show->id %></id>
     <updated><%= $show->iso8601() %></updated>
-    <summary><%= $show->get_day() %>, <%= $show->get_time() %></summary>
+    <summary><%= $show->get_day() %> - <%= $show->get_time() %> - <%= $show->kino %></summary>
+    % if ( $show->event ) {
+    <link href="<%= url_for('/program/event/'.$show->event->id) %>"/>
     <content>
-    	<%= $show->get_day() %>, <%= $show->get_time() %><br/>
-    	Kino: <%= $show->kino %><br/>
+    	<%= $show->get_day() %>, <%= $show->get_time() %>, <%= $show->kino %><br/>
+    </content>
+    % } else {
+    <link href="<%= url_for('/program/movie/'.$show->movie->id) %>"/>
+    <content>
+    	<%= $show->get_day() %>, <%= $show->get_time() %>, Kino: <%= $show->kino %><br/>
     	Regie: <%= $show->movie->director %><br/>
     	Land/Jahr: <%= $show->movie->country %>, <%= $show->movie->year %>
     </content>
+    % }
   </entry>
   % }
 % }

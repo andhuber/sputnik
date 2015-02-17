@@ -251,11 +251,27 @@ sub list_movies_for_all_events {
 	return @movieList;
 }
 
+sub list_shows_long {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my $show_model = $self->dbi->model('show');
+	return $self->_list_shows($start_date, $end_date, $show_model->columns_show_list);
+}
 
 sub list_shows_short {
 	my $self = shift;
 	my $start_date = shift;
 	my $end_date = shift;
+	my $show_model = $self->dbi->model('show');
+	return $self->_list_shows($start_date, $end_date, $show_model->columns_show_list_short);
+}
+
+sub _list_shows {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my $columns = shift;
 	my @movieList;
 	
 	my $where = $self->dbi->where();
@@ -268,7 +284,7 @@ sub list_shows_short {
 	$where->param( $param );
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
-			column => $show_model->columns_show_list_short,
+			column => $columns,
 			where => $where,
 			append => ' order by shows.start_time asc' );
 			
@@ -302,6 +318,7 @@ sub list_shows_short {
 				event => $event,
 				movie => $movie
 		);
+		$show->kino( $row->{'auditorium.name'} ) if ( defined $row->{'auditorium.name'} );
 		$show->timezone( $self->timezone );
 		push @movieList, $show;
 	}

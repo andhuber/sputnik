@@ -7,19 +7,24 @@
      <span class='small-2 large-1 columns mcl-contentarea-content-text'><%= $show->get_time() %></span>
      <span class='small-2 small-push-8 large-2 large-push-9 columns text-right  mcl-contentarea-content-text'><%= $show->kino %></span>
      <span class='small-8 small-pull-2 large-9 large-pull-2 columns'>
-     % if ( $show->movie->is_featured >= 0 ) {	
+     % if ( $show->event || $show->movie->is_featured >= 0 ) {
+     %   if ( $show->event ) {
+     <a href="<%= url_for('/program/event/'.$show->event->id) %>">
+     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span><br/>
+	 %   } else {     	
      <a href="<%= url_for('/program/movie/'.$show->movie->id) %>">
-     <span class='mcl-contentarea-content-text'><%= $show->movie->get_title %></span><br/>
+     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span><br/>
      Regie: <%= $show->movie->director %>
-     %   if ( $show->movie->country ) {
+     %     if ( $show->movie->country ) {
        - <%= $show->movie->country %>
-     %   }
-     %   if ( $show->movie->year ) {
+     %     }
+     %     if ( $show->movie->year ) {
        - <%= $show->movie->year %>
+     %     }
      %   }
      </a>
      % } else {
-     <span class='mcl-contentarea-content-text'><%= $show->movie->get_title %></span>
+     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span>
      % }
      </span> 
    </div>

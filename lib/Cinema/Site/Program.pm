@@ -21,7 +21,7 @@ has previewService => sub {
 };
 
 
-# this method lists all movies of the current week with their time, name and some
+# this method lists all shows of the current week with their time, name and some
 # other meta-infos either as json or as html listing. Every Time a movie is shown
 # has its own entry.
 # There are no images or description texts of these movies. 
@@ -31,7 +31,7 @@ sub view_current_week {
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
 		'show program from ' . $date_now . ' to ' . $date_end );
-	my @showlist = $self->programService->list( $date_now, $date_end );
+	my @showlist = $self->programService->list_shows_long( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
 	
 	# Render template "program/view_current_week.html.ep" with message

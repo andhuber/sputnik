@@ -38,10 +38,16 @@ has column_featured_page => sub { [ {shows => ['id', 'movie_id', 'event_id', 'st
 		{view_movies => ['movie_versions__id', 'movie_versions__is_featured', 'movie_versions__version', 
 			'movie_versions__title', 'movies__title']}]};
 
-has columns_show_list_short => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__title', 'movie_versions__version',
+has columns_show_list_short => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time']},
+		{view_movies => ['movie_versions__id', 'movie_versions__title', 'movie_versions__version',
 			'movie_versions__is_featured' ]},
-		{shows => ['id', 'movie_id', 'event_id', 'start_time']},
 		{program_events => ['id', 'title', 'version']} ]};
 	
+has columns_show_list => sub { [ {shows => ['id', 'movie_id', 'event_id', 'start_time']},
+		{auditorium => ['name']},
+		{view_movies => ['movie_versions__title', 'movies__title', 'movies__director', 'movies__cast', 
+			'movies__country', 'movies__year', 'movie_versions__version', 'movie_versions__is_featured']},
+		{program_events => ['id', 'title', 'version']} ] };
+
 
 1;
