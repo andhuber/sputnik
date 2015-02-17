@@ -13,12 +13,12 @@
     <updated><%= $show->iso8601() %></updated>
     <summary><%= $show->get_day() %> - <%= $show->get_time() %> - <%= $show->kino %></summary>
     % if ( $show->event ) {
-    <link href="<%= url_for('/program/event/'.$show->event->id) %>"/>
+    <link href="<%= url_for('/program/event/'.$show->event->id)->to_abs %>"/>
     <content>
     	<%= $show->get_day() %>, <%= $show->get_time() %>, <%= $show->kino %><br/>
     </content>
     % } else {
-    <link href="<%= url_for('/program/movie/'.$show->movie->id) %>"/>
+    <link href="<%= url_for('/program/movie/'.$show->movie->id)->to_abs %>"/>
     <content>
     	<%= $show->get_day() %>, <%= $show->get_time() %>, Kino: <%= $show->kino %><br/>
     	Regie: <%= $show->movie->director %><br/>
