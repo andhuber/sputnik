@@ -93,7 +93,7 @@ sub export_program_flyer {
 	my $end = $dates[1];
 	
 	# get show list
-	my @showList = $self->programService->list_shows_long($start, $end);
+	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
 	
 	# movies

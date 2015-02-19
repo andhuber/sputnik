@@ -259,6 +259,14 @@ sub list_shows_long {
 	return $self->_list_shows($start_date, $end_date, $show_model->columns_show_list);
 }
 
+sub list_shows_medium {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my $show_model = $self->dbi->model('show');
+	return $self->_list_shows($start_date, $end_date, $show_model->columns_show_list);
+}
+
 sub list_shows_short {
 	my $self = shift;
 	my $start_date = shift;

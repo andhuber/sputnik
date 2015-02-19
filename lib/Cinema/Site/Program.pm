@@ -31,7 +31,7 @@ sub view_current_week {
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
 		'show program from ' . $date_now . ' to ' . $date_end );
-	my @showlist = $self->programService->list_shows_long( $date_now, $date_end );
+	my @showlist = $self->programService->list_shows_medium( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
 	
 	# Render template "program/view_current_week.html.ep" with message
