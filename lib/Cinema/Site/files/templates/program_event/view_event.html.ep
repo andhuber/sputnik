@@ -4,6 +4,9 @@
 <div class="row">
     <div class="medium-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
+	        % if ( (scalar @{$movies}) > 0 && (scalar @{$movies->[0]->image_url}) > 0  ) {
+            <img src="<%= $movies->[0]->image_url->[0] %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
+	        % }
         </div>
         <div class="mcl-contentarea-details-info">
 			% if ( $event->duration_minutes ) {
@@ -23,7 +26,7 @@
         </div>              
         % }
     </div>
-    <div class="medium-7 columns mcl-contentarea-content">
+    <div class="medium-7 columns">
         <p class="mcl-contentarea-movie-title"><%= $event->title %></p>
         <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $event->description %></p>
         
@@ -41,7 +44,7 @@
 		%     }
 	    </p>
         <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
-		%     if ( defined $movie->website ) {
+		%     if ( $movie->website ) {
         <p><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
 		%     }
 		%   }
