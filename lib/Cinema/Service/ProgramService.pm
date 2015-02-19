@@ -559,13 +559,27 @@ sub update_image {
 		$set_param->{is_featured} = 0;
 	}
 
+	# reset this params first
 	my $image_model = $self->dbi->model('movie_image');
 	$image_model->update( $set_param, where => {movie_id => $args{movie_id}} );
 	
+	# now set new ones
 	foreach (keys $set_param) {
 		$set_param->{$_} = 1;
 	}
-	$image_model->update( $set_param, where => {movie_id => $args{movie_id}, link_url => $args{url}} );
+	# first check if this url exists or if given url is an absolut one while locally uploaded images
+	# have relative one saved only:
+	# a) http://webservice.cinetixx.de/image/blah.blub.jpg
+	# b) /m-image/1234
+	my $res = $image_model->select( where => {movie_id => $args{movie_id}, link_url => $args{url}} );
+	if ( $res->fetch_one ) {
+		$image_model->update( $set_param, where => {movie_id => $args{movie_id}, link_url => $args{url}} );
+	}
+	else {
+		# try version without sheme/protocol etc. - use $u->path or $u->path_query?
+		my $url = Mojo::URL->new($args{url});
+		$image_model->update( $set_param, where => {movie_id => $args{movie_id}, link_url => $url->path} );
+	}
 }
 
 sub save_image {
