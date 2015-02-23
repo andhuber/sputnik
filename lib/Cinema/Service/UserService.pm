@@ -116,7 +116,7 @@ sub edit {
 				is_author => $user->is_author,
 				is_admin => $user->is_admin,
 			},
-			where => {id => $user->user_id}
+			id => $user->user_id
 		);
 	} 
 	catch ($err) {
