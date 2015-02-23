@@ -1,11 +1,11 @@
 <div class="row">
     <div class="medium-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
-		% if ( $movie->logo_url ) {
-            <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
-		% }
-		% elsif ( $movie->image_url ) {
+		% if ( $movie->image_url ) {
             <img src="<%= $movie->image_url->[0] %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
+		% }
+		% elsif ( $movie->logo_url ) {
+            <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
 		% }
         </div>
         <div class="mcl-contentarea-details-info">
