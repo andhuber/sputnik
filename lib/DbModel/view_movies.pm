@@ -26,7 +26,7 @@ has columns_show_list_short => sub { [ {view_movies => ['movie_versions__id', 'm
 has columns_movie_list => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__description', 'movies__description', 
 	'movie_versions__title', 'movies__title', 'movies__rating', 'movies__duration_minutes', 'movie_versions__duration_minutes', 
 	'movies__genre', 'movies__country', 'movies__year', 'movies__director', 'movies__cast', 'movies__website', 'movies__trailer_link',
-	'movie_versions__version', 'movie_versions__language']} ]};
+	'movie_versions__version', 'movie_versions__language', 'movie_versions__is_featured']} ]};
 	
 has columns_movies_title => sub { [ {view_movies => [ 'movie_versions__id', 'movie_versions__title', 'movie_versions__is_featured' ]} ]};
 
