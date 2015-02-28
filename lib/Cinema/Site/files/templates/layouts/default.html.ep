@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="<%== url_for('/css/app.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" />
+<link rel="icon" type="image/png" href="/favicon.png">
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
