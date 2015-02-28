@@ -288,13 +288,13 @@ sputnikId = query.getSputnikId( )
 #startDate = datetime.datetime.now( ) + datetime.timedelta( days=-7 )
 #query.getMoviesForPeriod( startDate, 7 )
 
-#event=1300744728 # 1328914512
+event=1323249982 # 1328914512
 #query.getMovieInformation( event )
 #query.getShowsForEvent( event, startDate, 20 )
 #query.getAllShows( sputnikId, startDate, 7)
 
-show = 1329482193 #1334445694 #1334442526 #1334433525 ok #1329084397 show deleted
-query.getShowInformation(show)
-#query.getEventDetails(1329080969) # 1329080969
+#show = 1329697621 #1334445694 #1334442526 #1334433525 ok #1329084397 show deleted
+#query.getShowInformation(show)
+query.getEventDetails(1323249982) # 1329080969
 
 
