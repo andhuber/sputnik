@@ -1,14 +1,23 @@
 % my $numDays = $self->app->config->{'program'}->{'nav_program_days'} || 4;
 % my @movies = $self->app->programService->list_shows_short( 
 %		DateTime->now()->truncate( to => 'day' ), 
-%		DateTime->now()->add( days => $numDays )->truncate( to => 'day' ));
+%		DateTime->now()->add( days => $numDays * 2 )->truncate( to => 'day' ));
 % my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
 
 <!-- main content right date list -->
 <ul class="mcr-movielist tabs" data-tab id="tabPrgDays" role="tablist">
 % for (my $i = 0; $i < scalar @reslist; $i++) {
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
-  <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %>" role="presentational" id="tabPrg<%== $i %>">
+%     # add '<' and '>' to switch between days visible 
+%     if ( $i > 0 && ($i % 4) == 0 ) {
+	<li class="mcr-movielist-header mcr-movielist-prev-next" role="presentational" id="tabNext">
+		<a href="#" onclick="navProgramNext(<%= $i %>)" role="tab" aria-selected="false"> &gt; </a>
+	</li>
+	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentational" id="tabPrevious">
+		<a href="#" onclick="navProgramPrevious(<%= $i-1 %>)" role="tab" aria-selected="false"> &lt; </a>
+	</li>
+%     }
+  <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %> <%== 'hide' if ($i > 3) %>" role="presentational" id="tabPrg<%== $i %>">
   <a href="#panelPrg<%== $i %>" role="tab" tabindex="0" controls="panelPrg<%== $i %>"
   	aria-selected="<%== 'true' if ($i == 0) %><%== 'false' if ($i != 0) %>"><%== $reslist[$i]->{'movies'}->[0]->get_date_short %></a></li>
 %   }
@@ -17,7 +26,7 @@
 <!-- main content right timetable -->
 <div class="tabs-content lmcr-movielist">
 % for (my $i = 0; $i < scalar @reslist; $i++) {
-	<table class="mcr-movielist content <%== 'active' if ($i == 0) %>" role="tabpanel" id="panelPrg<%== $i %>"
+	<table class="mcr-movielist content <%== 'active' if ($i == 0) %> <%== 'hide' if ($i > 3) %>" role="tabpanel" id="panelPrg<%== $i %>"
 		aria-hidden="<%== 'false' if ($i == 0) %><%== 'true' if ($i != 0) %>">
 %   for my $show (@{$reslist[$i]->{'movies'}}) {
 		<tr><td><%== $show->get_time %></td><td>
@@ -50,12 +59,66 @@ function restoreNavProgramDay() {
 	if (typeof(Storage) !== "undefined") {
 		var panel = sessionStorage.navProgramPanel;
 		if ( typeof(panel) !== "undefined" ) {
-			var tab = 'tabPrg' + panel.substring(8);
-			$('#tabPrg0').removeClass('active').children('a').attr('aria-selected', 'false');
-			$('#panelPrg0').removeClass('active').attr('aria-hidden', 'true');
-			$('#' + tab).addClass('active').children('a').attr('aria-selected', 'true');
-			$('#' + panel).addClass('active').attr('aria-hidden', 'false');
+			var currentId = 0;
+			var panelId = panel.substring(8);
+			if ( panelId >= <%= $numDays %> ) {
+				navProgramNext(<%= $numDays %>);
+				currentId = <%= $numDays %>;
+			}
+			if ( panelId != currentId ) {
+				var tab = 'tabPrg' + panelId;
+				$('#tabPrg' + currentId).removeClass('active').children('a').attr('aria-selected', 'false');
+				$('#panelPrg' + currentId).removeClass('active').attr('aria-hidden', 'true');
+				$('#' + tab).addClass('active').children('a').attr('aria-selected', 'true');
+				$('#' + panel).addClass('active').attr('aria-hidden', 'false');
+			}
 		}
+	}
+}
+
+function navProgramPrevious(idDay) {
+	storeNavProgramDay('panelPrg' + idDay);
+	$('#tabPrevious').addClass('hide');
+	$('#tabNext').removeClass('hide');
+	// hide everything after..
+	var idHide = idDay;
+	var idHideLast = idHide + <%= $numDays %>;
+	for ( ; ++idHide < idHideLast; ) {
+		$('#tabPrg' + idHide).removeClass('active').addClass('hide').children('a').attr('aria-selected', 'false');
+		$('#panelPrg' + idHide).removeClass('active').addClass('hide').attr('aria-hidden', 'true');
+	}
+	// show up to this.
+	var idShow = idDay;
+	for ( ; idShow >= 0; --idShow) {
+		$('#tabPrg' + idShow).removeClass('hide');
+		$('#panelPrg' + idShow).removeClass('hide');
+		if ( idShow == idDay ) {
+			$('#tabPrg' + idShow).addClass('active').children('a').attr('aria-selected', 'true');
+			$('#panelPrg' + idShow).addClass('active').attr('aria-hidden', 'false');
+		}
+	}
+}
+
+function navProgramNext(idDay) {
+	storeNavProgramDay('panelPrg' + idDay);
+	$('#tabPrevious').removeClass('hide');
+	$('#tabNext').addClass('hide');
+	// show from here
+	var idShow = idDay;
+	var idShowLast = idShow + <%= $numDays %>;
+	for ( ; idShow < idShowLast; ++idShow ) {
+		$('#tabPrg' + idShow).removeClass('hide');
+		$('#panelPrg' + idShow).removeClass('hide');
+		if ( idShow == idDay ) {
+			$('#tabPrg' + idShow).addClass('active').children('a').attr('aria-selected', 'true');
+			$('#panelPrg' + idShow).addClass('active').attr('aria-hidden', 'false');
+		}
+	}
+	// hide everything before
+	var idHide = idDay;
+	for ( ; --idHide >= 0; ) {
+		$('#tabPrg' + idHide).removeClass('active').addClass('hide').children('a').attr('aria-selected', 'false');
+		$('#panelPrg' + idHide).removeClass('active').addClass('hide').attr('aria-hidden', 'true');
 	}
 }
 
