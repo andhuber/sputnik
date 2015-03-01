@@ -1,4 +1,4 @@
--webkit-baseline-middle/*
+/*
     
     mcr = main-content-right
     mcl = main-content-left
@@ -185,31 +185,31 @@ a, a:hover, a:focus {
     /* margin-top:0.7rem; */
 }
 
-.mcl-contentarea-details-ticket {
+.mcl-content-tickets {
     font-weight: 300;
     clear:both;
     overflow:hidden;
     width:100%;
     margin-bottom: 0.812em;
 }
-.mcl-contentarea-details-ticket-box {
+.mcl-content-tickets-box {
     float:left;
     width: 3em;
     margin-right: 0.188em;
     margin-bottom:0.313em;
 }
-.mcl-contentarea-details-ticket-box-date {
+.mcl-content-tickets-box-date {
     border: 1px solid black;
     border-bottom: 0px;
     text-align: center;
     padding: 2px;
 }
-.mcl-contentarea-details-ticket-box-buy {
+.mcl-content-tickets-box-buy {
     border: 1px solid black;
     padding: 2px;
     text-align: center;
 }
-.mcl-contentarea-details-ticket-box-buy a {
+.mcl-content-tickets-box-buy a {
     color:black;
 }
 
@@ -275,20 +275,19 @@ input#header-form-field-search {
 .border-no-left { border-left: 0px;}
     
 ::-webkit-input-placeholder { /* WebKit browsers */
-    color:    black;
+    color: black;
 }
 :-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-   color:    black;
-   opacity:  1;
+   color:   black;
+   opacity: 1;
 }
 ::-moz-placeholder { /* Mozilla Firefox 19+ */
-   color:    black;
-   opacity:  1;
+   color:   black;
+   opacity: 1;
 }
 :-ms-input-placeholder { /* Internet Explorer 10+ */
-   color:    black;
+   color: black;
 }
-
 
 
 /* main site flip */
@@ -406,3 +405,23 @@ input#header-form-field-search {
     background-position:right top;
 }
 
+.mcl-content-tickets-description table, .mcl-content-tickets-description td {
+    border: 0;
+    background-color: #fff;
+    padding: 0;
+    margin: 0;
+}
+
+.mcl-content-tickets-description td {
+    vertical-align: top;
+    padding: 0 5px 10px 0;
+}
+
+.mcl-content-tickets-description {
+    clear:both;
+    overflow:hidden;
+    width:100%;
+    line-height: 1.5;
+    font-size: 0.85rem;
+    font-weight: 300;
+}

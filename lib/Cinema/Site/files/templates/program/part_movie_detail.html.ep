@@ -1,3 +1,4 @@
+% use Cinema::Utils::CSSHelper qw(css_class_for_movie_version has_non_german_version);
 <div class="row">
     <div class="medium-5 columns">
         <div class="mcl-contentarea-details-gallery normal" >
@@ -32,16 +33,19 @@
 			% }
         </div>
         % if ( defined stash('shows') ) {
-        <div class="mcl-contentarea-details-ticket">
+        <div class="mcl-content-tickets">
         %   for my $show (@{stash('shows')}) {
         %     if ( $show->bookable ) {
-            <div class="mcl-contentarea-details-ticket-box">
-                <div class="mcl-contentarea-details-ticket-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
+            <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
+                <div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
+                <div class="mcl-content-tickets-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
             </div>
         %     }
         %   }
-        </div>              
+        </div>
+        %   if ( has_non_german_version( @{stash('shows')} ) ) {
+        %=    include 'program/div_version_descriptions'
+        %   }
         % }
     </div>
     <div class="medium-7 columns">

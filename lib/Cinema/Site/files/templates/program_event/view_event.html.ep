@@ -14,12 +14,12 @@
 			% }
         </div>
         % if ( defined stash('shows') ) {
-        <div class="mcl-contentarea-details-ticket">
+        <div class="mcl-content-tickets">
         %   for my $show (@{stash('shows')}) {
         %     if ( $show->bookable ) {
-            <div class="mcl-contentarea-details-ticket-box">
-                <div class="mcl-contentarea-details-ticket-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                <div class="mcl-contentarea-details-ticket-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
+            <div class="mcl-content-tickets-box">
+                <div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
+                <div class="mcl-content-tickets-box-buy"><a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a></div>
             </div>
         %     }
         %   }

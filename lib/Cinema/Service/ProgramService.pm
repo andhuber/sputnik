@@ -815,16 +815,28 @@ sub item_image {
 
 sub shows_for_movie {
 	my $self = shift;
-	my $mid = shift;
+	my %args = @_;
+	my $mid = $args{'movie_id'} || die 'movie_id paramter missing';
+	my $versions = $args{'all_versions'} || 0;
 	
 	my $where = $self->dbi->where();
 	my $param = { 
 		movieId => $mid
     };
-	$where->clause( ['and', 'shows.movie_id = :movieId', 'shows.cancelled is null',
-			'shows.start_time > current_timestamp'] );
 	$where->param( $param );	
-	
+
+	# easier select, only movies for this language version
+	if ( ! $versions ) {
+		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+				'shows.movie_id = :movieId'] );
+	}
+	else  {
+		# bit mor complex - need all movie_version ids from the corresponding base movie for
+		# all language, not only the one given as parameter
+		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+				'movie_versions.movie_id  in (select m.id from movies m inner join movie_versions mv2 
+					on m.id=mv2.movie_id where mv2.id = :movieId)', ] );
+	}
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
 			column => $show_model->ticket_column,
