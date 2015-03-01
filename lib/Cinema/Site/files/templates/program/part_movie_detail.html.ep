@@ -1,13 +1,20 @@
 % use Cinema::Utils::CSSHelper qw(css_class_for_movie_version has_non_german_version);
+%== javascript url_for('/js/unslider/unslider.min.js')
 <div class="row">
     <div class="medium-5 columns">
-        <div class="mcl-contentarea-details-gallery normal" >
+    	<div style="height:180px;max-height:180px;">
+        <div class="mcl-contentarea-details-gallery normal">
 		% if ( $movie->image_url ) {
-            <img src="<%= $movie->image_url->[0] %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
+			<ul>
+        %   foreach ( @{$movie->image_url} ) {
+            <li><img src="<%= $_ %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');"></li>
+		%   }
+			</ul>
 		% }
 		% elsif ( $movie->logo_url ) {
             <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
 		% }
+        </div>
         </div>
         <div class="mcl-contentarea-details-info">
 			% if ( $movie->genre ) {
@@ -70,3 +77,40 @@
 			% }
     </div>
 </div> 
+<script type="text/javascript">
+function resizeImage(thisID) {
+    var id = thisID.replace(/\s+/g,'');
+    var checknormal = $('.'+id).hasClass('normal');
+    if (checknormal) {
+        $('.mcl-content-tickets').css('opacity','0.2');
+        $('.mcl-contentarea-details-info').css('opacity','0.2');
+        $('.mcl-contentarea-content').css('opacity','0.2');
+        $('#header').css('opacity','0.2');
+        $('#navi').css('opacity','0.2');
+        $('.mcr-movielist').css('opacity','0.2');
+        $('.'+id).animate({width: '650px',height:'100%'},1000);
+        $('.'+id).removeClass('normal');
+    } else {
+        $('.'+id).animate({width: '100%', height:'180px'},1000);
+        $('.'+id).addClass('normal');
+        $('.mcl-content-tickets').css('opacity','1');
+        $('.mcl-contentarea-details-info').css('opacity','1');
+        $('.mcl-contentarea-content').css('opacity','1');
+        $('#header').css('opacity','1');
+        $('#navi').css('opacity','1');
+        $('.mcr-movielist').css('opacity','1');
+    }
+    return false;
+}
+
+$(function() {
+    $('.mcl-contentarea-details-gallery').unslider({
+        speed: 1000,
+    	delay: 5000,
+    	keys: true,  
+    	dots: false,
+    	fluid: true
+    });
+    $('.mcl-contentarea-details-gallery').css('height','180px');
+});
+</script>
