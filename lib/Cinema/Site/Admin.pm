@@ -136,13 +136,17 @@ sub _dates_of_next_week {
 	
 	# figure out next thursday: 1 - Monday, 4 - Thursday
 	my $thursday = 4;
-	while($date_start->day_of_week() != $thursday) {
-		$date_start->add( days => 1 );
+	my $current_day = $date_start->day_of_week();
+	if ( $current_day < $thursday) {
+		$date_start->add( days => ($thursday - $current_day) );
 	}
-	# set end date to value of start date and add 7 days from there 
-	# (this is next thursday 0:00)
+	elsif ( $current_day > $thursday ) {
+		$date_start->add( days => (7 - $current_day + $thursday ) );
+	}
+	# set end date to value of start date and add 7 days from there minus 1 sec 
+	# (this is next wednesday 23:59:59)
 	my $date_end = $date_start->clone();
-	$date_end->add( days => 7 );
+	$date_end->add( days => 7 )->add( seconds => -1 );
 	
 	return ($date_start, $date_end)
 }
