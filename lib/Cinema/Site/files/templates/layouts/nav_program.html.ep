@@ -11,10 +11,10 @@
 %     # add '<' and '>' to switch between days visible 
 %     if ( $i > 0 && ($i % 4) == 0 ) {
 	<li class="mcr-movielist-header mcr-movielist-prev-next" role="presentational" id="tabNext">
-		<a href="#" onclick="navProgramNext(<%= $i %>)" role="tab" aria-selected="false"> &gt; </a>
+		<div aria-selected="false" role="tab" onclick="navProgramNext(<%= $i %>)"> &gt; </div>
 	</li>
 	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentational" id="tabPrevious">
-		<a href="#" onclick="navProgramPrevious(<%= $i-1 %>)" role="tab" aria-selected="false"> &lt; </a>
+		<div aria-selected="false" role="tab" onclick="navProgramPrevious(<%= $i-1 %>)"> &lt; </div>
 	</li>
 %     }
   <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %> <%== 'hide' if ($i > 3) %>" role="presentational" id="tabPrg<%== $i %>">
@@ -83,7 +83,7 @@ function navProgramPrevious(idDay) {
 	// hide everything after..
 	var idHide = idDay;
 	var idHideLast = idHide + <%= $numDays %>;
-	for ( ; ++idHide < idHideLast; ) {
+	for ( ; ++idHide <= idHideLast; ) {
 		$('#tabPrg' + idHide).removeClass('active').addClass('hide').children('a').attr('aria-selected', 'false');
 		$('#panelPrg' + idHide).removeClass('active').addClass('hide').attr('aria-hidden', 'true');
 	}

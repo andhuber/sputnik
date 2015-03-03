@@ -17,6 +17,9 @@ body, html {
 	list-style: none;
 	float: left;
 	position: relative;
+	cursor: pointer;
+	margin-top: -3px; 
+	vertical-align: top
 }
 
 .mcr-movielist-header.active a {
