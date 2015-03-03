@@ -10,7 +10,7 @@
 % for (my $i = 0; $i < $list_length && $i < ($num_days * 2); $i++) {
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
 %     # add '<' and '>' to switch between days visible 
-%     if ( $i > 0 && ($i % 4) == 0 ) {
+%     if ( $i > 0 && ($i % $num_days) == 0 ) {
 	<li class="mcr-movielist-header mcr-movielist-prev-next" role="presentational" id="tabNext">
 		<div aria-selected="false" role="tab" onclick="navProgramNext(<%= $i %>)"> &gt; </div>
 	</li>
@@ -18,7 +18,7 @@
 		<div aria-selected="false" role="tab" onclick="navProgramPrevious(<%= $i-1 %>)"> &lt; </div>
 	</li>
 %     }
-  <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %> <%== 'hide' if ($i > 3) %>" role="presentational" id="tabPrg<%== $i %>">
+  <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %> <%== 'hide' if ($i >= $num_days) %>" role="presentational" id="tabPrg<%== $i %>">
   <a href="#panelPrg<%== $i %>" role="tab" tabindex="0" controls="panelPrg<%== $i %>"
   	aria-selected="<%== 'true' if ($i == 0) %><%== 'false' if ($i != 0) %>"><%== $reslist[$i]->{'movies'}->[0]->get_date_short %></a></li>
 %   }
