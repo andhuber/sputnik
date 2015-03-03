@@ -1,12 +1,13 @@
-% my $numDays = $self->app->config->{'program'}->{'nav_program_days'} || 4;
+% my $num_days = $self->app->config->{'program'}->{'nav_program_days'} || 4;
 % my @movies = $self->app->programService->list_shows_short( 
 %		DateTime->now()->truncate( to => 'day' ), 
-%		DateTime->now()->add( days => $numDays * 2 )->truncate( to => 'day' ));
+%		DateTime->now()->add( days => $num_days * 2 )->truncate( to => 'day' ));
 % my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
 
 <!-- main content right date list -->
 <ul class="mcr-movielist tabs" data-tab id="tabPrgDays" role="tablist">
-% for (my $i = 0; $i < scalar @reslist; $i++) {
+% my $list_length = scalar @reslist;
+% for (my $i = 0; $i < $list_length && $i < ($num_days * 2); $i++) {
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
 %     # add '<' and '>' to switch between days visible 
 %     if ( $i > 0 && ($i % 4) == 0 ) {
@@ -61,9 +62,9 @@ function restoreNavProgramDay() {
 		if ( typeof(panel) !== "undefined" ) {
 			var currentId = 0;
 			var panelId = panel.substring(8);
-			if ( panelId >= <%= $numDays %> ) {
-				navProgramNext(<%= $numDays %>);
-				currentId = <%= $numDays %>;
+			if ( panelId >= <%= $num_days %> ) {
+				navProgramNext(<%= $num_days %>);
+				currentId = <%= $num_days %>;
 			}
 			if ( panelId != currentId ) {
 				var tab = 'tabPrg' + panelId;
@@ -82,7 +83,7 @@ function navProgramPrevious(idDay) {
 	$('#tabNext').removeClass('hide');
 	// hide everything after..
 	var idHide = idDay;
-	var idHideLast = idHide + <%= $numDays %>;
+	var idHideLast = idHide + <%= $num_days %>;
 	for ( ; ++idHide <= idHideLast; ) {
 		$('#tabPrg' + idHide).removeClass('active').addClass('hide').children('a').attr('aria-selected', 'false');
 		$('#panelPrg' + idHide).removeClass('active').addClass('hide').attr('aria-hidden', 'true');
@@ -105,7 +106,7 @@ function navProgramNext(idDay) {
 	$('#tabNext').addClass('hide');
 	// show from here
 	var idShow = idDay;
-	var idShowLast = idShow + <%= $numDays %>;
+	var idShowLast = idShow + <%= $num_days %>;
 	for ( ; idShow < idShowLast; ++idShow ) {
 		$('#tabPrg' + idShow).removeClass('hide');
 		$('#panelPrg' + idShow).removeClass('hide');
