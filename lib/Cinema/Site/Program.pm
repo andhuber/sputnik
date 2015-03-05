@@ -269,6 +269,21 @@ sub delete_movie_comingsoon {
 }
 
 
+sub order_movie_comingsoon {
+	my $self = shift;
+	my $jsondata = $self->req->json;
+	return $self->render(json => {text=>'data missing'}, status => 400) unless defined $jsondata;
+
+	$self->app->log->info("reorder comming-soon entry with to " . $jsondata );
+	if ( $self->previewService->reorder(@{$jsondata}) ) {
+		$self->render(json => {text=>'ok'});
+	}
+	else {
+		$self->render(json => {text=>'error saving data'}, status => 500)
+	}
+}
+
+
 sub publish_movie_comingsoon {
 	my $self = shift;
 	my $id = $self->param('id');
@@ -306,7 +321,7 @@ sub movie_set_featured {
   
 	$self->app->log->info("setting movie as featured=$doFeature with id " . $id);
 	$self->programService->set_movie_field(movie_id => $id, featured => $doFeature);
-  $self->render(json => {text=>'ok'});
+	$self->render(json => {text=>'ok'});
 }
 
 sub edit_movie {

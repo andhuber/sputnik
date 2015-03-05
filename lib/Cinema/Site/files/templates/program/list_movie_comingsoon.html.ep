@@ -3,6 +3,8 @@
 %== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
 %== stylesheet url_for('/css/uploads/jquery.fileupload.css')
+%== stylesheet url_for('/js/jquery-ui/jquery-ui.min.css')
+%== javascript url_for('/js/jquery-ui/jquery-ui.min.js')
 %== javascript url_for('/js/uploads/jquery.ui.widget.js')
 %== javascript url_for('/js/uploads/tmpl.min.js')
 %== javascript url_for('/js/uploads/load-image.all.min.js')
@@ -280,6 +282,29 @@ function showImageUpload() {
 	$('#imageEditor').slideDown(200);
 }
 
+$(function() {
+	$('#preview-list').sortable({
+		update: function(event, ui) {
+			var order = $(this).sortable('toArray');
+			for ( var i = 0; i < order.length; ++i) {
+				order[i] = order[i].substring(2);
+			}
+			var method = 'POST';
+			var url = $.appBaseUrl + 'members/program/coming-soon/order';
+			$.ajax({
+				url: url,
+				type: method,
+				data: JSON.stringify(order),
+				dataType: 'json',
+				contentType: 'application/json'
+				}).success(function(jqXHR) {
+					console.log('function save new order, success callback');
+				}).fail(function(jqXHR) {
+					console.log('function save new order, error callback');
+			});
+		}
+	});
+});
 </script>
 <div class="admin">
 <button class="small button" id="new-movie-preview" onclick="javascript:showPreviewNew();">
@@ -291,10 +316,11 @@ function showImageUpload() {
 
 
 <h2>Liste der aktuellen Filmpreviews</h2>
+<p>Die Reihenfolge der Previews kann per Drag-N-Drop verändert werden.</p>
 
-<div id="preview-list">
+<ul id="preview-list" class="no-bullet">
 	% for my $p (@$list) {
-	<div id="ad<%== $p->id %>">
+	<li id="ad<%== $p->id %>">
 	%   if ( $p->published ) {
 	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
 	%   } else {
@@ -306,9 +332,9 @@ function showImageUpload() {
 	
 	<div id="edit<%== $p->id %>"></div>
 	<br/>
-	</div>
+	</li>
 	% }
-</div>
+</ul>
 
 <div id="editor" style="display: none;">
 	<div class="row">

@@ -12,7 +12,7 @@ has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 
 sub list {
 	my $self = shift;
-	my $result = $self->dbi->model('movie_previews')->select(append => 'order by title asc');
+	my $result = $self->dbi->model('movie_previews')->select(append => 'order by view_order asc, title asc');
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
@@ -23,7 +23,9 @@ sub list {
 
 sub list_published {
 	my $ self = shift;
-	my $result = $self->dbi->model('movie_previews')->select(where => "published=1");
+	my $result = $self->dbi->model('movie_previews')->select(
+			where => "published=1", 
+			append => 'order by view_order asc, title asc');
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
@@ -37,10 +39,7 @@ sub get {
 	my $id = shift;
 	return undef unless defined $id;
 	
-	my $where = $self->dbi->where;
-	$where->clause("id=$id");
-	
-	my $result = $self->dbi->model('movie_previews')->select(where => $where);
+	my $result = $self->dbi->model('movie_previews')->select(where => { id => $id });
 	my $row = $result->fetch_hash_one;
 	if (defined $row) {
 		return new Cinema::Domain::Movies::MoviePreview($row);
@@ -88,6 +87,23 @@ sub delete {
     	where => {id => $id},
 	);
 	return $count;
+}
+
+sub reorder {
+	my $self = shift;
+	my $table = $self->dbi->model('movie_previews');
+	my $idx = 1;
+	try {
+		foreach (@_) {
+			$table->update({view_order => $idx}, id => $_);
+			++$idx;
+		}
+	} 
+	catch ($err) {
+		warn "caught error: $err";
+		return 0;
+	}
+	return 1;
 }
 
 sub publish {

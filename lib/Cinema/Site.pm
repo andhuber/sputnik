@@ -228,6 +228,7 @@ sub startup {
 	# movie preview edit
 	$auth_bridge->get('/program/coming-soon')->to('program#list_movie_comingsoon');
 	$auth_bridge->post('/program/coming-soon')->to('program#create_movie_comingsoon');
+	$auth_bridge->post('/program/coming-soon/order')->to('program#order_movie_comingsoon');
 	$auth_bridge->get('/program/coming-soon/:id')->to('program#get_movie_comingsoon');
 	$auth_bridge->put('/program/coming-soon/:id')->to('program#edit_movie_comingsoon');
 	$auth_bridge->delete('/program/coming-soon/:id')->to('program#delete_movie_comingsoon');
