@@ -49,9 +49,23 @@ sub write_config_file {
 	open my $fh, ">", $cfg_file;
 	print $fh $json_str;
 	close $fh;
-	
+
 	move($cfg_file, $app->config_file) or return 0;
+	signal_reload_to_parent($app);
 	return 1;
+}
+
+
+sub signal_reload_to_parent {
+	my $app = shift;
+	my $ppid = getppid();
+	# check if where are on hypnotoad or morbo
+	# in-app reload via signals only supported on hypnotoad
+	# $ENV{HYPNOTOAD_PID} was initial ppid - can be changed through reloads
+	if ( $ENV{HYPNOTOAD_EXE} ) {
+		$app->log->info( "Starting hot deployment for Hypnotoad server $ppid" );
+		kill 'USR2', $ppid;
+	}
 }
 
 
