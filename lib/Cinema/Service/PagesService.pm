@@ -21,16 +21,13 @@ has menu_all => ( is => 'ro', isa => 'Int', default => 0 );
 
 
 # do not touch - needed in pages#show / Site.pm for routing
+# this method only returns published pages
 sub getByUrl {
 	my $self = shift;
 	my $url = shift;
-	my $where = $self->dbi->where;
 	$url = '/'.$url unless (index($url, '/') == 0);
-	$where->clause("url='" . $url ."'");
-	
-	my $result = $self->dbi->model('pages')->select(where => $where);
+	my $result = $self->dbi->model('pages')->select(where => { url => $url, published => 1});
 	my $row = $result->fetch_hash_one;
-
 	return $row;
 }
 
