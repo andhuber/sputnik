@@ -48,12 +48,20 @@
 <div class="wmd-panel">
 
   <div class="well form-inline">
-    <label class="nav-header">Titel</label>
-    <input type="text" id="page-title" placeholder="Titel" >
-    <label class="nav-header">URL</label>
-    <input type="text" id="page-url" placeholder="URL mit /, z.B. '/home'" >
+    <div class="row">
+      <div class="columns medium-12">
+        <label class="nav-header">Titel</label>
+        <input type="text" id="page-title" placeholder="Titel" >
+  	  </div>
+  	  <div class="columns medium-9">
+        <label class="nav-header">URL</label>
+        <input type="text" id="page-url" placeholder="URL mit /, z.B. '/home'" >
+  	  </div>
+  	  <div class="columns medium-3" style="padding-top:11px">
+        <button onclick="save()" class="small right">Speichern</button>
+  	  </div>
+    </div>
   </div>
-  
   <div id="markdown-wrapper" class="row">
 	  <div id="wmd-button-bar"></div>
 	  <textarea class="wmd-input" id="wmd-input"></textarea>
@@ -80,8 +88,8 @@
 		  Textvorschau 
 	  </button>
   </div>
-  
 </div>
+<hr/>
 </div>
 
 <a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
