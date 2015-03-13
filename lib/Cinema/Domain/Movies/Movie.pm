@@ -95,6 +95,18 @@ sub get_duration {
 	return $self->duration;
 }
 
+sub get_image_for_version  {
+	my $self = shift;
+	my $len = scalar @{$self->image_url};
+	my $version = lc($self->version);
+	
+	if ( $len > 1 ) {
+		if ( $version =~ /engl/ || $version =~ /omu/ || $version =~ /ov/ ) {
+			return $self->image_url->[1];
+		}
+	}
+	return $self->image_url->[0] if ( $self->image_url );
+}
 
 # the parameter is an hash-ref from database select where the keys are 'table.column'
 # due to "select .. join ..." queries

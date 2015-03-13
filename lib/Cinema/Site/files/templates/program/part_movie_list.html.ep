@@ -10,7 +10,7 @@ $(function() {
 % for my $movie (@{$list}) {
 <div class="row">
 	<div class='medium-5 columns'>
-		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->image_url->[0] %>"/>
+		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>
 	</div>
 	<div class="medium-7 columns"> 
 			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/movie/'.$movie->id) %>">
