@@ -8,7 +8,7 @@
                     </div>
                     <div style="margin: 0 3em 0 0;float:left;padding:0;">
                         <li>
-                            <a href="#" style="width:118px">Filme</a>
+                            <a href="#" style="width:118px" class="nav-no-click">Filme</a>
                             <ul>
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                                 <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
@@ -18,7 +18,7 @@
                     </div>
                     <div style="float:left;padding:0;margin:0 1em 0 0;">
                         <li>
-                             <a href="#" style="width:155px">Events</a>
+                             <a href="#" style="width:155px" class="nav-no-click">Events</a>
                              <ul>
                                  <li><a href="<%== url_for('/program/events') %>">Specials</a></li-->
                                  <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
@@ -30,7 +30,7 @@
                     </div>
                     <div style="margin-right: 0;float:left;padding:0;margin:0;">
                         <li>
-                            <a href="#" class="nav-show-sputnik">Sputnik</a>
+                            <a href="#" class="nav-show-sputnik" style="text-decoration: none;">Sputnik</a>
                             <ul>
                                 <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
                                 <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>

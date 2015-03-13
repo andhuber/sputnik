@@ -2,6 +2,11 @@
     cursor: url(/images/icon_sputnik_small.png), auto;
 }
 
+#navi .nav-no-click:hover {
+    cursor: default;
+    text-decoration: none;
+}
+
 .pl1em {
     padding-left: 1em;
 }
