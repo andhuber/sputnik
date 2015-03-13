@@ -10,11 +10,14 @@ sub css_class_for_movie_version {
 	if ( $version_string =~ /omu/i ) {
 		return 'language-omu';
 	}
-	elsif ( $version_string =~ /ov/i ) {
-		return 'language-omu';
+	elsif ( $version_string =~ /englut/i ) {
+		return 'language-omeu';
 	}
 	elsif ( $version_string =~ /omeu/i ) {
 		return 'language-omeu';
+	}
+	elsif ( $version_string =~ /ov/i ) {
+		return 'language-ov';
 	}
 	return '';
 }
