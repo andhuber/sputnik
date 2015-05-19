@@ -36,7 +36,7 @@ sub get_default_config() {
 			page_start => '/', 
 			page_impressum => '/contact'
 		},
-		tickets => { shopUrl => 'https://www.kinoheld.de/Kino-Berlin/Sputnik Kino/?showId={showId}' }
+		tickets => { shopUrl => 'https://www.kinoheld.de/Kino-Berlin/Sputnik Kino/?mode=widget&target=self&rb=1&showId={showId}' }
 	}
 }
 
