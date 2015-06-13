@@ -7,9 +7,8 @@ use DateTime::Locale;
 use Cinema::Utils::FormatHelper qw(iso8601_time);
 use utf8;
 
-has id => ( is => 'rw', isa => 'Int', required => 0 );
-has title => ( is => 'rw', isa => 'Str', required => 1 );
-has description => ( is => 'rw', isa => 'Str', required => 0 );
+with 'Cinema::Domain::Movies::BaseObject';
+
 has start_time => ( is => 'rw', isa =>'Item', required => 0 );
 has datetime_start => (is => 'ro', isa=>'Item', lazy => 1, 
 				builder => '_build_datetime_start', init_arg => undef );
@@ -22,7 +21,6 @@ has updatable => ( is => 'rw', isa => 'Bool', default => 0 );
 has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 has primary_image => ( is => 'rw', isa => 'Int', required => 0 );
 has timezone => ( is => 'rw', isa => 'Item', required => 0);
-has version => ( is => 'rw', isa => 'Str', required => 0 );
 
 # liste mit allen zugeordneten Movies:
 has movies => ( is => 'rw', isa => 'ArrayRef[Int]', required => 0, default => sub {[]} );

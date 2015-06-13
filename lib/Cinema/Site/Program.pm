@@ -3,6 +3,7 @@ use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
 use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Service::ProgramService;
+use Cinema::Service::ProgramEventService;
 use Cinema::Service::MoviePreviewService;
 use Cinema::Utils::FormatHelper qw(reformat_week_list get_image_type create_url);
 use Validator::Custom;
@@ -18,6 +19,11 @@ has programService => sub {
 
 has previewService => sub {
 	new Cinema::Service::MoviePreviewService( dbi => shift->app->dbi );
+};
+
+has eventService => sub {
+	my $self = shift;
+	new Cinema::Service::ProgramEventService( dbi => $self->app->dbi );
 };
 
 
@@ -67,6 +73,17 @@ sub view_current_movies {
 	}
 	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
 	
+	# fetch events too if needed
+	if ( $self->stash('show_events') eq 'true' ) {
+		$self->app->log->debug( 'add events to show program list too' );
+		my @eventlist = $self->eventService->list_public( $date_now, $date_end );
+		if ( @eventlist > 0 ) {
+			# only add and sort if some events are found...
+			push(@eventlist, @movielist);
+			@movielist = sort { $a->get_title cmp $b->get_title } @eventlist;
+		}
+	}
+	
 	# remove hidden ones
 	my @keep = ();
 	while (@movielist) {
@@ -74,8 +91,8 @@ sub view_current_movies {
 	    push @keep, $element unless ( $element->is_featured < 0 );
 	}
 
-	# Render template "program/view_current_week.html.ep" with message
-	# program/view_current_week.rss.ep
+	# Render template "program/view_current_movies.html.ep" with message
+	# program/view_currentmovies.rss.ep
 	$self->stash( list => \@keep );
 	$self->render()
 }

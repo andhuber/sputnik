@@ -4,8 +4,9 @@ use Moose; #does use strict; use warnings; for you
 use namespace::autoclean;
 use utf8;
 
-has id => ( is => 'rw', isa => 'Int', required => 1 );
-has title => ( is => 'rw', isa => 'Str', required => 1 );
+with 'Cinema::Domain::Movies::BaseObject';
+
+has '+id' => ( required => 1 );
 has title_original => ( is => 'rw', isa => 'Maybe[Str]' );
 has title_version => ( is => 'rw', isa => 'Maybe[Str]' );
 has director  => ( is => 'rw', isa => 'Str' );
@@ -28,9 +29,7 @@ has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
 has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
 has language => ( is => 'rw', isa => 'Maybe[Str]' );
-has version => ( is => 'rw', isa => 'Maybe[Str]' );
 has base_movie_id => ( is => 'rw', isa => 'Int', required => 0 );
-has is_featured => ( is => 'rw', isa => 'Int', required => 0, default => 0 );
 
 # for json return - be able to add object with image-mata infos
 has images  => ( is => 'rw', isa => 'ArrayRef[Item]', default => sub { [] } );
@@ -60,7 +59,7 @@ around BUILDARGS => sub {
 
 	# allow passing of long name for trailer as param
 	if ( exists $args->{trailer_link} && ! exists $args->{trailer} ) {
-		my $v = delete $args->{trailer_ling};
+		my $v = delete $args->{trailer_link};
 		$args->{trailer} = $v;
 	}
 	return $args;

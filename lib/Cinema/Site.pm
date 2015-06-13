@@ -239,7 +239,8 @@ sub startup {
 	$r->get('/program')->to('program#view_current_week');
 	$r->get('/program/tickets')->to('program#tickets');
 	$r->get('/program/tickets/:showid')->to('program#tickets');
-	$r->get('/program/movies')->to(controller => 'program', action => 'view_current_movies', movies => 'all');
+	$r->get('/program/movies')->to(controller => 'program', action => 'view_current_movies', 
+			movies => 'all', show_events => 'true' );
 	$r->get('/program/movies/week')->to(controller => 'program', action => 'view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');
 	$r->get('/program/movie/:id')->to('program#view_movie');
