@@ -20,7 +20,7 @@
 %     }
   <li class="mcr-movielist-header tab-title <%== 'active' if ($i == 0) %> <%== 'hide' if ($i >= $num_days) %>" role="presentational" id="tabPrg<%== $i %>">
   <a href="#panelPrg<%== $i %>" role="tab" tabindex="0" controls="panelPrg<%== $i %>"
-  	aria-selected="<%== 'true' if ($i == 0) %><%== 'false' if ($i != 0) %>"><%== $reslist[$i]->{'movies'}->[0]->get_date_short %></a></li>
+  	aria-selected="<%== 'true' if ($i == 0) %><%== 'false' if ($i != 0) %>"><%== $reslist[$i]->{'movies'}->[0]->get_day_of_week() %><%== $reslist[$i]->{'movies'}->[0]->get_date_short %></a></li>
 %   }
 % }
 </ul>

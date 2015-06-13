@@ -53,6 +53,13 @@ sub get_date_short {
 	return sprintf("%d.%d.", $self->datetime->day, $self->datetime->month);
 }
 
+sub get_day_of_week {
+	my $self = shift;
+	return $self->datetime->day_abbr();
+	# %a seems to include the '.' at the end: 'Fr.', get name without point needs to be done manually? 
+	#return $self->datetime->strftime('%a');
+}
+
 sub get_title {
 	my $self = shift;
 	return $self->event->title if ( $self->event );
