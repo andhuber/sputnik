@@ -7,6 +7,7 @@ use Mojo::ByteStream 'b';
 use Encode;
 use DateTime::Format::DateParse;
 use DateTime::Locale;
+use POSIX 'strftime';
 use Cinema::Utils::FormatHelper qw(iso8601_time);
 use utf8;
 
@@ -55,9 +56,11 @@ sub get_date_short {
 
 sub get_day_of_week {
 	my $self = shift;
-	return $self->datetime->day_abbr();
-	# %a seems to include the '.' at the end: 'Fr.', get name without point needs to be done manually? 
-	#return $self->datetime->strftime('%a');
+	# perl 'de' locale include '.' at the end (e.g. 'Fr.')
+	# used in dt->day_abbr() dt->strftime('%a') and dt->format_cldr('eee')
+	# must use own array or remove dot from auto-formatted...
+	my $days = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+	return $days->[$self->datetime->day_of_week()];
 }
 
 sub get_title {
