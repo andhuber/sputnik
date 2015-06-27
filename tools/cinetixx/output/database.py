@@ -1,5 +1,6 @@
 #!/usr/bin/python
 import MySQLdb
+import pytz
 
 class Database:
 	kmysqlduplicateentry = 1062
@@ -127,8 +128,8 @@ class Database:
 		try:
 			self.cur.execute( 
 				"INSERT INTO `program_events` (external_id, title, start_time, end_time, duration_minutes, description, version) VALUES(%s, %s, %s, %s, %s, %s, %s)", 
-				( event["external_id"], event["title"], event["start_time"], event["end_time"], event["duration_minutes"],
-				  event["description"], event.get("version") ))
+				( event["external_id"], event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+				  event["duration_minutes"], event["description"], event.get("version") ))
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
@@ -153,11 +154,12 @@ class Database:
 			# allowed to overwrite the title'n'stuff?
 			if is_upd > 0:
 				self.cur.execute( "UPDATE `program_events` SET title=%s, start_time=%s, end_time=%s, duration_minutes=%s, description=%s, version=%s WHERE external_id=%s", 
-							( event["title"], event["start_time"], event["end_time"], event["duration_minutes"], event["description"],
-							event.get("version"), event["external_id"] ))
+							( event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+							  event["duration_minutes"], event["description"], event.get("version"), event["external_id"] ))
 			else:
 				self.cur.execute( "UPDATE `program_events` SET start_time=%s, end_time=%s, duration_minutes=%s WHERE external_id=%s", 
-							( event["start_time"], event["end_time"], event["duration_minutes"], event["external_id"] ))
+							( event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+							  event["duration_minutes"], event["external_id"] ))
 		except MySQLdb.Error, message:
 			print "error: " + str(message[0])
 			raise 
@@ -253,7 +255,8 @@ class Database:
 			event_id = self.get_id_for_event(event_id)
 		try:
 			self.cur.execute( "INSERT INTO shows (external_id, movie_id, event_id, start_time, bookable, auditorium_id) VALUES(%s, %s, %s, %s, %s, %s)", 
-							( show["external_id"], movie_id, event_id, show["start_time"], show.get("bookable"), auditorium_id ) )
+							( show["external_id"], movie_id, event_id, show["start_time"].astimezone (pytz.utc),
+							  show.get("bookable"), auditorium_id ) )
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
@@ -281,7 +284,8 @@ class Database:
 			event_id = self.get_id_for_event(event_id)
 		try:
 			self.cur.execute( "UPDATE shows SET movie_id=%s, event_id=%s, start_time=%s, auditorium_id=%s, bookable=%s WHERE external_id=%s", 
-							( movie_id, event_id, show["start_time"], auditorium_id, show["bookable"], show["external_id"] ) )
+							( movie_id, event_id, show["start_time"].astimezone (pytz.utc), auditorium_id, 
+							  show["bookable"], show["external_id"] ) )
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 
@@ -338,9 +342,12 @@ class Database:
 	def get_all_current_shows( self ):
 		self.cur.execute( "SELECT external_id, start_time, movie_id, event_id, cancelled FROM shows WHERE start_time>current_timestamp ORDER BY start_time ASC" )
 		result = []
+		utc_tz = pytz.utc
 		row = self.cur.fetchone()
 		while row:
 			show = {'external_id': row[0], 'start_time': row[1], 'movie_id': row[2], 'event_id': row[3], 'cancelled': row[4]}
+			# now add timezone info - mysql has none, but we save everything in utc
+			show['start_time'] = utc_tz.localize(show['start_time'], is_dst=None)
 			result.append(show)
 			row = self.cur.fetchone()
 		return result

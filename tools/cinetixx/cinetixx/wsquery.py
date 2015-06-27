@@ -3,6 +3,7 @@ __author__ = 'stefan'
 from suds.client import Client
 from suds.sax.element import Element
 from suds.sax.attribute import Attribute
+from pytz import timezone
 import datetime 
 
 class WebserviceQuery:
@@ -29,6 +30,9 @@ class WebserviceQuery:
 		self.cinema_city = config['cinema-city']
 		self.sputnikId = None
 		self.debug = config.get('debug')
+		if not config.get('timezone'):
+			config['timezone'] = 'Europe/Berlin'
+		self.default_timezone = timezone(config['timezone'])
 		
 	def get_cinema_id( self ):
 		""" find the needed cinema id for the configured cinema to query program and events.
@@ -312,6 +316,7 @@ class WebserviceQuery:
 	# tested ok
 	def get_shows_for_period( self, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
+		print "query ws for shows from %s until %s" % (str(startDate), str(endDate))
 		result = self.client.service.GetShowsForCinema( cinemaId=self.get_cinema_id(), dateFrom=startDate, dateUntil=endDate )
 		self.dumpXmlToFile('GetShowsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
 		shows = [ ]
@@ -320,7 +325,7 @@ class WebserviceQuery:
 				show = { }
 				show["external_id"] = entry.ShowId
 		 		show["movie_id"] = entry.MovieId
-				show["start_time"] = entry.Beginning
+				show["start_time"] = self._set_timezone(entry.Beginning)
 				show["auditorium"] = entry.Auditorium
 				show["duration_minutes"] = entry.Duration
 
@@ -341,7 +346,8 @@ class WebserviceQuery:
 					show['event'] = resultInfo.EventId
 					show["bookable"] = resultInfo.FlagBookable
 					# skip rest of data, not needed
-					
+
+				print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), str(show["lang_version"]))
 				shows.append( show )
 		return shows
 
@@ -350,12 +356,19 @@ class WebserviceQuery:
 		self.dumpXmlToFile('GetShowInformation_' + str(showId) + '.txt', result)
 		return result
 	
-	def dumpXmlToFile(self, filename, xml_str):
-		if self.debug:
+	def dumpXmlToFile(self, filename, xml_str, force_debug=False):
+		if force_debug or self.debug:
 			f = open('xx_' + filename, 'w')
 			f.write( str(xml_str) )
 			f.close()
 		
+	def _set_timezone(self, date):
+		if date.tzinfo:
+			return date
+		tz_dt = self.default_timezone.localize(date, is_dst=None)
+		return tz_dt
+
+	
 # Testing Section
 #import config
 #query = WebserviceQuery( config.webservice )

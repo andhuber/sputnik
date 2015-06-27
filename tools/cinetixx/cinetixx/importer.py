@@ -77,4 +77,3 @@ class CinetixxImport:
 		print "%s webservice queries finished" % dtnow
 		
 		return ret		
-
