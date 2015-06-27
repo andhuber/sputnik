@@ -33,7 +33,9 @@ sub get_day {
 
 sub _build_datetime {
 	my $self = shift;
-	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, 'UTC' );	
+	# this second call to set timezone converts values from utc into local time
+	$dt->set_time_zone( $self->timezone->name() );
 	# TODO - konfigurierbar
 	$dt->set_locale('de_DE');
 	return $dt;

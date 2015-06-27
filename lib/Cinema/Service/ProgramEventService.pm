@@ -13,7 +13,7 @@ use Cinema::Domain::Movies::Show;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 has timezone => ( is => 'ro', isa => 'Item', 
-				default => sub { DateTime::TimeZone->new( name => 'CET' ) } );
+				default => sub { DateTime::TimeZone->new( name => 'Europe/Berlin' ) } );
 
 
 sub list_public {
