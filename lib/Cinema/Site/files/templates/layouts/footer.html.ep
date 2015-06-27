@@ -8,7 +8,7 @@
                 <div style="clear:both;overflow:hidden;height:23px;">
                     <ul class="button-group left">
                         <li class="border-black">
-							<a href="https://www.facebook.com/sputnik.kino.berlin" target="_blank">
+							<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
                             <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
                                 style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
 							</a>
