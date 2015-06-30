@@ -262,8 +262,8 @@ class WebserviceQuery:
 			m_version["flagDigital"] = None
 
 		m_version["duration_minutes"] = eventInfo.Duration
-		m_version["start_time"] = eventInfo.DateFrom
-		m_version["end_time"] = eventInfo.DateUntil
+		m_version["start_time"] = self._set_timezone(eventInfo.DateFrom)
+		m_version["end_time"] = self._set_timezone(eventInfo.DateUntil)
 
 		m_version["description_short"] = None
 		m_version["description"] = None
@@ -363,7 +363,7 @@ class WebserviceQuery:
 			f.close()
 		
 	def _set_timezone(self, date):
-		if date.tzinfo:
+		if not date or date.tzinfo:
 			return date
 		tz_dt = self.default_timezone.localize(date, is_dst=None)
 		return tz_dt

@@ -126,9 +126,12 @@ class Database:
 	# tested ok
 	def insert_event( self, event ):
 		try:
+			# check for nonetype - no end may be defined
+			if event["end_time"]:
+				event["end_time"] = event["end_time"].astimezone (pytz.utc)
 			self.cur.execute( 
 				"INSERT INTO `program_events` (external_id, title, start_time, end_time, duration_minutes, description, version) VALUES(%s, %s, %s, %s, %s, %s, %s)", 
-				( event["external_id"], event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+				( event["external_id"], event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"],
 				  event["duration_minutes"], event["description"], event.get("version") ))
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
@@ -151,14 +154,17 @@ class Database:
 			if self.cur.rowcount > 0:
 				is_upd = row[0]
 			
+			# check for nonetype - no end may be defined
+			if event["end_time"]:
+				event["end_time"] = event["end_time"].astimezone (pytz.utc)
 			# allowed to overwrite the title'n'stuff?
 			if is_upd > 0:
 				self.cur.execute( "UPDATE `program_events` SET title=%s, start_time=%s, end_time=%s, duration_minutes=%s, description=%s, version=%s WHERE external_id=%s", 
-							( event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+							( event["title"], event["start_time"].astimezone (pytz.utc), event["end_time"],
 							  event["duration_minutes"], event["description"], event.get("version"), event["external_id"] ))
 			else:
 				self.cur.execute( "UPDATE `program_events` SET start_time=%s, end_time=%s, duration_minutes=%s WHERE external_id=%s", 
-							( event["start_time"].astimezone (pytz.utc), event["end_time"].astimezone (pytz.utc),
+							( event["start_time"].astimezone (pytz.utc), event["end_time"],
 							  event["duration_minutes"], event["external_id"] ))
 		except MySQLdb.Error, message:
 			print "error: " + str(message[0])
