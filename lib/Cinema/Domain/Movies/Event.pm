@@ -86,6 +86,56 @@ sub iso8601_end {
 	return iso8601_time($self->datetime_end);
 }
 
+# ================================
+# wrapper for movie object methods
+sub get_image_for_version  {
+	my $self = shift;
+	my $len = scalar @{$self->movies};
+	my $version = lc($self->version);
+	
+	if ( $len > 0 ) {
+		return $self->movies->[0]->get_image_for_version();
+	}
+	else {
+		if ( scalar @{$self->movie_images} > 0 ) {
+			return $self->movie_images->[0];
+		}
+	}
+}
+
+sub country {
+	my $self = shift;
+	if ( @{$self->movies} > 0 ) {
+		return $self->movies->[0]->country;
+	}
+	return '';
+}
+
+sub year {
+	my $self = shift;
+	if ( @{$self->movies} > 0 ) {
+		return $self->movies->[0]->year;
+	}
+	return '';
+}
+
+sub genre {
+	my $self = shift;
+	if ( @{$self->movies} > 0 ) {
+		return $self->movies->[0]->genre;
+	}
+	return '';
+}
+
+sub director {
+	my $self = shift;
+	if ( @{$self->movies} > 0 ) {
+		return $self->movies->[0]->director;
+	}
+	return '';
+}
+
+# ================================
 
 sub add_images_from_movies {
 	my $self = shift;
