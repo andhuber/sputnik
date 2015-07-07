@@ -107,8 +107,7 @@ sub startup {
 	my $r = $self->routes;
 
 	# private routes - auth needed
-	my $auth_bridge = $r->route('/members')->under( 
-		sub {
+	my $auth_bridge = $r->under('/members' => sub {
 			my $self = shift;
 			$self->app->log->info( 'protected ressource called, user has auth: '
 				  . $self->is_user_authenticated );
@@ -118,8 +117,7 @@ sub startup {
 		}
 	);
 	# private routes - auth needed
-	my $admin_bridge = $r->route('/members')->under(
-		sub {
+	my $admin_bridge = $r->under('/members' => sub {
 			my $self = shift;
 			$self->app->log->info( 'protected admin ressource called, user has auth: '
 				  . $self->current_user->is_admin() );
