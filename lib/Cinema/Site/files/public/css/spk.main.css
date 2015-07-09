@@ -31,8 +31,8 @@ a, a:hover, a:focus {
 }
 
 .button-group { 
-    margin-top:-1px;
-    margin-left:0px;
+    margin-top:0;
+    margin-left:0;
     margin-bottom:2px;
 }
 
@@ -49,8 +49,13 @@ a, a:hover, a:focus {
     padding-right: 1px;
 }
 .footer-text {
-    margin-left:39px;
+    margin-left:30px;
 }
+.footer-social {
+    border-right: 1px solid black;
+    padding-bottom: 10px;
+}
+
 .footer-image {
     margin-left: 28px;    
 }

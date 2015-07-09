@@ -6,26 +6,24 @@
             <div class="medium-7 columns" style="padding-left: 0px;">
                 <!-- footer icons left-->
                 <div style="clear:both;overflow:hidden;height:23px;">
-                    <ul class="button-group left">
-                        <li class="border-black">
-							<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
-                            <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
-                                style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
-							</a>
-						</li>
-                        <li class="border-black">
-							<a href=" https://www.flickr.com/photos/93581504@N02/" target="_blank">
-                            <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr" 
-                                style="height:20px;padding:2px 3px 0px 8px;margin:0;vertical-align:top;">
-							</a>
-						</li>
-                        <li class="border-black">
-							<a href="https://plus.google.com/110635148013333948890" target="_blank">
-                            <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus" 
-                                style="height:20px;margin:0;vertical-align:top;padding:4px 0px 0px 5px;">
-							</a>
-						</li>
-					</ul>
+                    <span class="footer-social">
+						<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
+                        <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
+                            style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
+						</a>
+					</span>
+                    <span class="footer-social">
+						<a href=" https://www.flickr.com/photos/93581504@N02/" target="_blank">
+                        <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr" 
+                            style="height:20px;padding:2px 3px 0px 8px;margin:0;vertical-align:top;">
+						</a>
+					</span>
+                    <span class="footer-social">
+						<a href="https://plus.google.com/110635148013333948890" target="_blank">
+                        <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus" 
+                            style="height:20px;margin:0;vertical-align:top;padding:4px 0px 0px 5px;">
+						</a>
+					</span>
 					<span class="footer-text">Hasenheide 54 | 10967 Berlin</span>
 					<span class="footer-text">Tel: 030 694 11 47</span>
 					<span class="footer-text"><a href="mailto:post@sputnik-kino.com">post@sputnik-kino.com</a></span>
