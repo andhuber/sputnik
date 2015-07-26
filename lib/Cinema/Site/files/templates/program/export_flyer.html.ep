@@ -18,7 +18,9 @@
      % }
      % my $title = $show->get_title;
      % $title =~ s/(.+)\s*\(Om\w+\)\s*$/$1/;
-	 	<%= $title %> / <%= $show->version %></a></td> 
+     % my $version = $show->version;
+     % $version =~ s/^D$/DF/;
+	 	<%= $title %> (<%= $version %>)</a></td> 
      <td><%= $show->kino %></td>
    </tr>
   %   }
