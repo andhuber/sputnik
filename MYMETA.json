@@ -27,15 +27,16 @@
       },
       "runtime" : {
          "requires" : {
+            "Authen::SASL" : "2.15",
             "Crypt::Eksblowfish::Bcrypt" : "0",
             "DBD::mysql" : "0",
             "DBI" : "0",
             "DBIx::Connector" : "0.53",
             "DBIx::Custom" : "0.30",
             "DateTime::Format::DateParse" : "0.05",
-            "DateTime::Timezone" : "0",
-            "DateTime::Timezone::SystemV" : "0",
-            "DateTime::Timezone::Tzfile" : "0",
+            "DateTime::TimeZone" : "0",
+            "DateTime::TimeZone::SystemV" : "0",
+            "DateTime::TimeZone::Tzfile" : "0",
             "EV" : "0",
             "Email::Valid" : "0.190",
             "File::Copy::Recursive" : "0",
@@ -49,7 +50,8 @@
             "Imager" : "0",
             "JSON" : "0",
             "List::Util" : "0",
-            "Mojolicious" : "5.14",
+            "MIME::Base64" : "0",
+            "Mojolicious" : "6.12",
             "Mojolicious::Plugin::Authentication" : "1.26",
             "Mojolicious::Plugin::Mail" : "1.3",
             "Mojolicious::Plugin::Memorize" : "0",
@@ -130,9 +132,6 @@
       },
       "DbModel::displayorder" : {
          "file" : "lib/DbModel/displayorder.pm"
-      },
-      "DbModel::movie" : {
-         "file" : "lib/DbModel/movie.pm"
       },
       "DbModel::movie_image" : {
          "file" : "lib/DbModel/movie_image.pm"

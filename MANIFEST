@@ -186,3 +186,5 @@ t/newsservice.t
 t/pagesservice.t
 t/programservice.t
 t/userservice.t
+META.yml
+META.json
