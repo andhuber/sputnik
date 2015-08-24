@@ -51,10 +51,10 @@
       "mail_to" : "test-kino@seide.st"
    },
    "movie-import" : {
-      "username" : "post@sputnik-kino.com",
+      "username" : "STBE_SERVICE_SSEIDE",
       "cinema-name" : "Sputnik",
       "interpreter" : "python",
-      "password" : "j+3D5S=i",
+      "password" : "pw4c1n3t1xx!",
       "config-param" : "-c",
       "cinema-city" : "Berlin",
       "url" : "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",

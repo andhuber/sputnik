@@ -364,7 +364,8 @@ class Database:
 		return
 
 	def open(self):
-		self.db = MySQLdb.connect( self.config['host'], self.config['user'], self.config['password'], self.config['database'] )
+		self.db = MySQLdb.connect( host=self.config['host'], user=self.config['user'], passwd=self.config['password'], 
+								db=self.config['database'], charset='utf8' )
 		self.db.autocommit(True)
 		self.cur = self.db.cursor() 
 

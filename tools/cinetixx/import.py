@@ -3,6 +3,7 @@ from cinetixx.importer import CinetixxImport
 from output.database import Database
 import datetime 
 import argparse
+import logging
 import config
 import json
 import sys
@@ -167,6 +168,9 @@ class Main:
 			
 # TEST CALLS
 
+logging.basicConfig(level=logging.WARN)
+logging.getLogger('suds.client').setLevel(logging.CRITICAL)
+
 parser = argparse.ArgumentParser(
 	description='query cinetixx webservice and import new program data into local database.')
 parser.add_argument('-c', '--config', dest='config_file',
@@ -176,14 +180,20 @@ parser.add_argument('daycount', type=int, default=10,
                    help='number of days into future to import (default 10)')
 
 # let params overwrite it
-args = parser.parse_args()
-main = Main(args)
-
-startDate = datetime.datetime.now( )
-days = args.daycount
-#print 'using no days: ', days
-# now start import
-#startDate = startDate + datetime.timedelta( days=2 )
-print "%s import started" % str(datetime.datetime.now())
-main.insert_program( startDate, days )
-print "%s import finished" % str(datetime.datetime.now())
+try:
+	args = parser.parse_args()
+	main = Main(args)
+	
+	startDate = datetime.datetime.now( )
+	days = args.daycount
+	#print 'using no days: ', days
+	# now start import
+	#startDate = startDate + datetime.timedelta( days=2 )
+	print "%s import started" % str(datetime.datetime.now())
+	main.insert_program( startDate, days )
+	print "%s import finished" % str(datetime.datetime.now())
+except Exception as e:
+	print "Exec Error({0}): {1}".format(
+									e.errno if hasattr(e, 'errno') else 0,
+									e.message if hasattr(e, 'message') and e.message else str(e))
+	
