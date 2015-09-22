@@ -152,7 +152,7 @@ sub program_of_week_long {
 	my $json_data = {start_date => $date_now, end_date => $date_end,
 		movies => []};
 	foreach my $show (@movieList) {
-		push $json_data->{'movies'}, $show->TO_JSON_LONG;
+		push @{$json_data->{'movies'}}, $show->TO_JSON_LONG;
 	}
 	$self->render(json => $json_data ); 
 }
@@ -244,7 +244,7 @@ sub edit_movie_comingsoon {
 			$self->render( json => {text=>'ok'} );
 		}
 		else {
-			$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+			$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
 			$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 		}
 	}
@@ -270,7 +270,7 @@ sub create_movie_comingsoon {
 		}
 	}
 	else {
-		$self->app->log->debug( 'create movie preview request validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->app->log->debug( 'create movie preview request validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }

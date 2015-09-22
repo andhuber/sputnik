@@ -94,7 +94,7 @@ sub send_contact {
 		$self->render( json => 'ok' );
 	}
 	else {
-		$self->app->log->debug( 'contact request validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->app->log->debug( 'contact request validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }
@@ -121,7 +121,7 @@ sub newsletter_subscribe {
 		$self->render( json => 'ok' );
 	}
 	else {
-		$self->app->log->debug( 'newsletter subscribe validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->app->log->debug( 'newsletter subscribe validation failed for '. join(':', keys( %{$vresult->messages_to_hash})) );
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }
@@ -148,7 +148,7 @@ sub newsletter_unsubscribe {
 		$self->render( json => 'ok' );
 	}
 	else {
-		$self->app->log->debug( 'newsletter unsubscribe validation failed for '. join(':', keys($vresult->messages_to_hash)) );
+		$self->app->log->debug( 'newsletter unsubscribe validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }

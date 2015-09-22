@@ -98,7 +98,7 @@ sub view_featured {
 			$page->image_url( $show->movie->featured_image_url);
 		}
 		else {
-			$page->image_url( pop $show->movie->image_url);
+			$page->image_url( pop @{$show->movie->image_url});
 		}
 		push @reslist, $page;
 	}
@@ -131,7 +131,7 @@ sub get_event {
 	$json->{movie_data} = [];
 	
 	foreach (@movies) {
-		push $json->{movie_data}, $_->TO_JSON_SHORTLIST;
+		push @{$json->{movie_data}}, $_->TO_JSON_SHORTLIST;
 	}
 	$self->render( json => $json );
 }
@@ -158,7 +158,7 @@ sub save_event {
 		}
 	}
 	else {
-		$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys($vres->messages_to_hash)) );
+		$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys(%{$vres->messages_to_hash})) );
 		$self->render( json => { messages => $vres->messages_to_hash}, status => 400 );
 	}
 }

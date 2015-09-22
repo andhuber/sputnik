@@ -78,7 +78,7 @@ sub list_public {
 				external_id => $row->{'shows.external_id'},
 				version => $row->{'version'},
 				timezone => $self->timezone );
-		push $event->shows, $show;
+		push @{$event->shows}, $show;
 	}
 	return @eventList;
 }
@@ -133,7 +133,7 @@ sub get {
 		
 		my $row;		
 		while ( $row = $movies->fetch_hash ) {
-			push $event->movies, $row->{'movies_for_event.movie_id'};
+			push @{$event->movies}, $row->{'movies_for_event.movie_id'};
 		}		
 	}			
 	return $event;
@@ -159,7 +159,7 @@ sub modify {
 	my $sql;
 	my $params;
 	my $result;
-	for my $action (keys $modify) {
+	for my $action (keys %{$modify}) {
 		if ( $action eq 'publish' ) {
 			$sql = 'update program_events set public = :VALUE where id= :ID';
 			$params = { VALUE => $modify->{$action}, ID => $id };
