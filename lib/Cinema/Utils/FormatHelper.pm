@@ -62,7 +62,7 @@ sub reformat_week_list {
 				$cur_day = $show->datetime->day_name;
 			}
 		}
-		push $a_day->{'movies'}, $show;
+		push @{$a_day->{'movies'}}, $show;
 	}
 
 	# and push last one

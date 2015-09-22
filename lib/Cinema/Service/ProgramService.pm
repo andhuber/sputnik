@@ -362,13 +362,13 @@ sub get_movie_details {
 	
 	my $rowImg;
 	while ( $rowImg = $resImg->fetch_hash ) {
-		foreach (keys $rowImg) {
+		foreach (keys %{$rowImg}) {
 			my $val = delete $rowImg->{$_};
 			$_ =~ s/^movie_images\.//;
 			$rowImg->{$_} = $val;
 		}
 		delete $rowImg->{'movie_id'};
-		push $movie->images, $rowImg;
+		push @{$movie->images}, $rowImg;
 	}
 	
 	return $movie;
@@ -390,13 +390,13 @@ sub get_movie_images {
 	
 	my $rowImg;
 	while ( $rowImg = $resImg->fetch_hash ) {
-		foreach (keys $rowImg) {
+		foreach (keys %{$rowImg}) {
 			my $val = delete $rowImg->{$_};
 			$_ =~ s/^movie_images\.//;
 			$rowImg->{$_} = $val;
 		}
 		delete $rowImg->{'movie_id'};
-		push $ret->{images}, $rowImg;
+		push @{$ret->{images}}, $rowImg;
 	}
 	
 	return $ret;
@@ -422,7 +422,7 @@ sub get_base_movie_details {
 	
 	my $row;		
 	while ( $row = $images->fetch_hash ) {
-			push($movie->{'images'}, $row);
+			push @{$movie->{'images'}}, $row;
 	}		
 			
 	return $movie;
@@ -564,7 +564,7 @@ sub update_image {
 	$image_model->update( $set_param, where => {movie_id => $args{movie_id}} );
 	
 	# now set new ones
-	foreach (keys $set_param) {
+	foreach (keys %{$set_param}) {
 		$set_param->{$_} = 1;
 	}
 	# first check if this url exists or if given url is an absolut one while locally uploaded images
@@ -1116,7 +1116,7 @@ sub _load_images_for_movie {
 				$movie->logo_url( $url );
 			}
 			else {
-				push $movie->image_url, $url;
+				push @{$movie->image_url}, $url;
 			}
 			# non-exclusive extra flag
 			if ( $feat ) {

@@ -112,7 +112,7 @@ sub get_image_for_version  {
 sub set_database_hash {
 	my $self = shift;
 	my $row = shift;
-	foreach (keys $row) {
+	foreach (keys %{$row}) {
 
 		# fix key if coming from view_movies
 		my $key_check = $_;

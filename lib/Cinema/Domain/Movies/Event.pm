@@ -35,7 +35,7 @@ around BUILDARGS => sub {
 	my $args = $class->$orig(@_);
 	my $rename = 1;
 	
-	if ( my $testkey = each $args ) {
+	if ( my $testkey = each %{$args} ) {
 		# either all are from db or nothing - no need to loop here
 		if ( CORE::index($testkey, '.') < 0 ) {
 			$rename = 0;
@@ -43,7 +43,7 @@ around BUILDARGS => sub {
 	}
 	# allow database hash with table name as prefix
 	if ( $rename ) {
-		for my $key (keys $args) {
+		for my $key (keys %{$args}) {
 			if ( $key =~ /^program_events\./ ) {
 				my $val = delete $args->{$key};
 				$key =~ s/^program_events\.//;
@@ -141,10 +141,10 @@ sub add_images_from_movies {
 	my $self = shift;
 	foreach (@_) {
 		if ( $_->logo_url ) {
-			push $self->movie_logos, $_->logo_url;
+			push @{$self->movie_logos}, $_->logo_url;
 		}
 		for my $url ( $_->image_url ) {
-			push $self->movie_images, $url;
+			push @{$self->movie_images}, $url;
 		} 
 	};
 }

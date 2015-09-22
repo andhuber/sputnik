@@ -272,8 +272,8 @@ sub configure_mail_plugin {
 				AuthUser => $self->config->{'mail'}->{'smtp-user'},
 				AuthPass => $self->config->{'mail'}->{'smtp-pass'} ];
 		if ($self->config->{'mail'}->{'smtp-port'}) {
-			push $mail_conf->{howargs}, 'Port';
-			push $mail_conf->{howargs}, $self->config->{'mail'}->{'smtp-port'};
+			push @{$mail_conf->{howargs}}, 'Port';
+			push @{$mail_conf->{howargs}}, $self->config->{'mail'}->{'smtp-port'};
 		}
 	}
 	# email sending via templates
