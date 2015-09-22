@@ -34,8 +34,9 @@ around BUILDARGS => sub {
 	my $class = shift;
 	my $args = $class->$orig(@_);
 	my $rename = 1;
+	my $testkey;
 	
-	if ( my $testkey = each %{$args} ) {
+	if ( defined($args) && ($testkey = each %{$args}) ) {
 		# either all are from db or nothing - no need to loop here
 		if ( CORE::index($testkey, '.') < 0 ) {
 			$rename = 0;
