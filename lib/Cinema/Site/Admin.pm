@@ -228,7 +228,7 @@ sub edit_default_page {
 		$jsondata->{'page_start'} =~ s/^\s+|\s+$//g;
 		if ( $jsondata->{'page_start'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
 			if ( $jsondata->{'page_start'} ne $self->app->config->{'cms'}->{'page_start'} ) {
-				$self->app->log->debug("set new start page to: " . $jsondata->{'page_start'});
+				$self->app->log->debug("set new start page to: " . $jsondata->{'page_start'}) if $self->app->log->is_debug;
 				$self->app->config->{'cms'}->{'page_start'} = $jsondata->{'page_start'};
 				$changed = 1;
 			}
@@ -241,7 +241,7 @@ sub edit_default_page {
 		$jsondata->{'page_impressum'} =~ s/^\s+|\s+$//g;
 		if ( $jsondata->{'page_impressum'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
 			if ( $jsondata->{'page_impressum'} ne $self->app->config->{'cms'}->{'page_impressum'} ) {
-				$self->app->log->debug("set new impressum page to: " . $jsondata->{'page_impressum'});
+				$self->app->log->debug("set new impressum page to: " . $jsondata->{'page_impressum'}) if $self->app->log->is_debug;
 				$self->app->config->{'cms'}->{'page_impressum'} = $jsondata->{'page_impressum'};
 				$changed = 1;
 			}

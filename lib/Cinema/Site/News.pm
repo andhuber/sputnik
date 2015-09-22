@@ -20,7 +20,7 @@ sub view_published {
 	my $maxCount = $self->app->config->{'news'}->{'max_published'};
 	my @newsList = $self->newsService->list(max=>$maxCount, published=>1);
 	# Render template "news/view_published.html.ep" with message
-	$self->app->log->debug("view_published called,");
+	$self->app->log->debug("view_published called,") if $self->app->log->is_debug;
 	
 	my $format = $self->stash->{'format'};
 	if ( defined $format && $format eq 'json' ) {
@@ -47,7 +47,7 @@ sub list_json {
 
 sub list_shortened {
 	my $self = shift;
-	$self->app->log->info('edit news called - listing all news');
+	$self->app->log->info('edit news called - listing all news') if $self->app->log->is_debug;
 	my @newsList = $self->newsService->list();
 	
 	# iterate over list and shorten entries

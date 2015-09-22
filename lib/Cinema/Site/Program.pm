@@ -36,7 +36,7 @@ sub view_current_week {
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
-		'show program from ' . $date_now . ' to ' . $date_end );
+		'show program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list_shows_medium( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
 	
@@ -66,16 +66,16 @@ sub view_current_movies {
 	
 	if ( $self->stash('movies') eq 'all' ) {
 		$date_end = undef;
-		$self->app->log->debug( 'show program from ' . $date_now . ' (all)' );
+		$self->app->log->debug( 'show program from ' . $date_now . ' (all)' ) if $self->app->log->is_debug;
 	}
 	else {
-		$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end );
+		$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	}
 	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
 	
 	# fetch events too if needed
 	if ( $self->stash('show_events') eq 'true' ) {
-		$self->app->log->debug( 'add events to show program list too' );
+		$self->app->log->debug( 'add events to show program list too' ) if $self->app->log->is_debug;
 		my @eventlist = $self->eventService->list_public( $date_now, $date_end );
 		if ( @eventlist > 0 ) {
 			# only add and sort if some events are found...
@@ -126,7 +126,7 @@ sub list_movies {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
-	$self->app->log->debug('show movies from ' . $date_now );
+	$self->app->log->debug('show movies from ' . $date_now ) if $self->app->log->is_debug;
 
 	my @movies = $self->programService->list_movies( $date_now );
 	my @event_movies = $self->programService->list_movies_for_all_events( $date_now );
@@ -143,7 +143,7 @@ sub program_of_week_long {
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
 	$self->app->log->debug(
-		'show long movie list from ' . $date_now . ' to ' . $date_end );
+		'show long movie list from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 
 	my @movieList =
 	  $self->programService->list_movies_long( $date_now, $date_end );
@@ -163,7 +163,7 @@ sub program_of_week_short {
 	# days can be undef - ok for method call
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week($days);
 	$self->app->log->debug(
-		'show short movie list from ' . $date_now . ' to ' . $date_end );
+		'show short movie list from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 
 	my @movieList = $self->programService->list_movies_short( 
 			$date_now->truncate( to => 'day' ),
@@ -244,7 +244,8 @@ sub edit_movie_comingsoon {
 			$self->render( json => {text=>'ok'} );
 		}
 		else {
-			$self->app->log->debug( 'edit movie preview request validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
+			$self->app->log->debug( 'edit movie preview request validation failed for '. 
+					join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
 			$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 		}
 	}
@@ -270,7 +271,8 @@ sub create_movie_comingsoon {
 		}
 	}
 	else {
-		$self->app->log->debug( 'create movie preview request validation failed for '. join(':', keys(%{$vresult->messages_to_hash})) );
+		$self->app->log->debug( 'create movie preview request validation failed for '. 
+				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }
@@ -473,7 +475,7 @@ sub view_show {
 	my $self = shift;
 	my $sid  = $self->param('id');
 
-	$self->app->log->debug( 'show details for show ' . $sid );
+	$self->app->log->debug( 'show details for show ' . $sid ) if $self->app->log->is_debug;
 	my $show = $self->programService->get_show($sid);
 	return $self->render( template => 'error404', status => 404) unless defined ($show);
 	$self->stash( show => $show );
@@ -484,7 +486,7 @@ sub view_movie {
 	my $self = shift;
 	my $mid  = $self->param('id');
 
-	$self->app->log->debug( 'show details for movie ' . $mid );
+	$self->app->log->debug( 'show details for movie ' . $mid ) if $self->app->log->is_debug;
 	my $movie = $self->programService->item_movie($mid);
 	return $self->render( template => 'error404', status => 404) unless defined ($movie);
 	$self->stash( movie => $movie );
@@ -558,7 +560,7 @@ sub preview_week_movies {
 	$date_end->add( days => $preview_days );
 
 	$self->app->log->debug(
-		'preview program from ' . $date_now . ' to ' . $date_end );
+		'preview program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
 	
 	$self->stash( list => \@showlist );
@@ -574,7 +576,7 @@ sub preview_week_shows {
 	$date_end->add( days => $preview_days );
 
 	$self->app->log->debug(
-		'preview program from ' . $date_now . ' to ' . $date_end );
+		'preview program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
 	
@@ -591,7 +593,7 @@ sub preview_details {
 	$date_end->add( days => $preview_days );
 
 	$self->app->log->debug(
-		'preview movie details from ' . $date_now . ' to ' . $date_end );
+		'preview movie details from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showList = $self->programService->list_movies_long( $date_now, $date_end );
 
 	# need to remove duplicates, only movies are of interest
