@@ -94,7 +94,7 @@ class Main:
 								item_found = True
 								ev['movie_version_ids'].append(item[0])
 								break
-						if not found:
+						if not item_found:
 							new_mv = self.create_movie_version_from_event(ev, mid)
 							ev['movie_version_ids'].append(mid)
 					else:
