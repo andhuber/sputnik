@@ -170,10 +170,14 @@ class WebserviceQuery:
 		if hasattr( result, 'TextList' ) and len( result.TextList ) > 0:
 			for text in result.TextList[0]:
 				# cinetixx gives an WEB_TEXT_1 (short) and WEB_TEXT_3 (long together with 1)
-				if text.Type == 'WEB_TEXT_1':
-					movie["description_short"] = text.Text.strip()
-				else:
-					temp_text = temp_text + " " + text.Text.strip()
+				if 'Text' in text:
+					if text.Type == 'WEB_TEXT_1':
+						movie["description_short"] = text.Text.strip()
+					else:
+						if temp_text:
+							temp_text += " " + text.Text.strip()
+						else:
+							temp_text = text.Text.strip()
 		movie["description"] = movie["description_short"] + " " + temp_text  
 		movie["description"] = movie["description"].strip()
 		
