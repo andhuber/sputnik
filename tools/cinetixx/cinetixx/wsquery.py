@@ -221,13 +221,19 @@ class WebserviceQuery:
 	# tested ok
 	def get_movie_version( self, eventId ):
 		""" This method calls the ws method GetEventInformation to get an movie_version object
-		    It dows not call the GetMovieInformation method to query base movie data - this must be
+		    It does not call the GetMovieInformation method to query base movie data - this must be
 		    done manually for all movies needed (to not call getMovieInformation to often)
 		"""
 		eventInfo = self.client.service.GetEventInformation( eventId=eventId )
 		self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', eventInfo)
 		
 		m_version = {}
+		
+		if not hasattr( eventInfo, '_EventId' ):
+			print 'MISSING _EVENTID FOR GetEventIformation: ' + str(eventId)
+			self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', eventInfo, True)
+			return None
+		
 		m_version["external_id"] = eventInfo._EventId
 
 		if hasattr( eventInfo, 'Name' ) and eventInfo.Name:

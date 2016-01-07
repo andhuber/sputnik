@@ -31,7 +31,9 @@ class CinetixxImport:
 			mv_id = show["event"]
 			show["movie_id"] = mv_id
 			if not mv_id in movie_versions:
-				movie_versions[ mv_id ] = self.webservice.get_movie_version(mv_id)
+				movieInfo = self.webservice.get_movie_version(mv_id)
+				if movieInfo:
+					movie_versions[ mv_id ] = movieInfo
 
 		print "%s got different movie_versions from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions))
 	
