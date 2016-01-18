@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# -*- coding: utf-8 -*-
+
 from cinetixx.importer import CinetixxImport
 from output.database import Database
 import datetime 

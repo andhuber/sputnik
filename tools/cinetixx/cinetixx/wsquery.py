@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 __author__ = 'stefan'
 
 from suds.client import Client
@@ -332,33 +333,37 @@ class WebserviceQuery:
 		shows = [ ]
 		if result.ShowInfoList:
 			for entry in result.ShowInfoList[0]:
-				show = { }
-				show["external_id"] = entry.ShowId
-		 		show["movie_id"] = entry.MovieId
-				show["start_time"] = self._set_timezone(entry.Beginning)
-				show["auditorium"] = entry.Auditorium
-				show["duration_minutes"] = entry.Duration
-
-				if hasattr( entry, 'LanguageVersion' ) and entry.LanguageVersion:
-					show["lang_version"] = entry.LanguageVersion.strip()
-					tmp_str = show["lang_version"].split(",", 1)
-					show["version"] = tmp_str[0]
-					show["language"] = tmp_str[1].strip()
-				else:
-					show["lang_version"] = ""
-					show["version"] = ""
-					show["language"] = ""
-				
-				# call self.client.service.GetShowInformation( showId=entry.ShowId ) for extra information, 
-				# needed to get associated event id 
-				resultInfo = self.get_show_information( entry.ShowId )
-				if resultInfo:
-					show['event'] = resultInfo.EventId
-					show["bookable"] = resultInfo.FlagBookable
-					# skip rest of data, not needed
-
-				print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), str(show["lang_version"]))
-				shows.append( show )
+				try:
+					show = { }
+					show["external_id"] = entry.ShowId
+			 		show["movie_id"] = entry.MovieId
+					show["start_time"] = self._set_timezone(entry.Beginning)
+					show["auditorium"] = entry.Auditorium
+					show["duration_minutes"] = entry.Duration
+	
+					if hasattr( entry, 'LanguageVersion' ) and entry.LanguageVersion:
+						show["lang_version"] = entry.LanguageVersion.strip()
+						tmp_str = show["lang_version"].split(",", 1)
+						show["version"] = tmp_str[0]
+						show["language"] = tmp_str[1].strip()
+					else:
+						show["lang_version"] = ""
+						show["version"] = ""
+						show["language"] = ""
+					
+					# call self.client.service.GetShowInformation( showId=entry.ShowId ) for extra information, 
+					# needed to get associated event id 
+					resultInfo = self.get_show_information( entry.ShowId )
+					if resultInfo:
+						show['event'] = resultInfo.EventId
+						show["bookable"] = resultInfo.FlagBookable
+						# skip rest of data, not needed
+					# found unicode in lang_version: e.g. "Englisch/Französisch" - str() does not work there!
+					# http://code.activestate.com/recipes/466341-guaranteed-conversion-to-unicode-or-byte-string/
+					print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), show["lang_version"])
+					shows.append( show )
+				except Exception as e:
+					print "ERROR checking movie with id %s:" % (str(show["movie_id"])), e
 		return shows
 
 	def get_show_information( self, showId ):
@@ -378,7 +383,15 @@ class WebserviceQuery:
 		tz_dt = self.default_timezone.localize(date, is_dst=None)
 		return tz_dt
 
-	
+	# method for debug/console output from http://code.activestate.com/recipes/466341-guaranteed-conversion-to-unicode-or-byte-string/
+	def safe_str(obj):
+		""" return the byte string representation of obj """
+		try:
+			return str(obj)
+		except UnicodeEncodeError:
+			# obj is unicode
+			return unicode(obj).encode('unicode_escape')
+
 # Testing Section
 #import config
 #query = WebserviceQuery( config.webservice )
