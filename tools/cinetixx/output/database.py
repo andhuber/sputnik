@@ -283,15 +283,17 @@ class Database:
 				raise Exception( "movie version id not in database" )
 		if not auditorium_id:
 			auditorium_id = self.get_id_for_auditoriumName( show["auditorium"] )
-
+		if not "cancelled" in show:
+			show["cancelled"] = 0;
+			
 		event_id = show.get("event_id")	
 		if event_id:
 			# replace external with internal one
 			event_id = self.get_id_for_event(event_id)
 		try:
-			self.cur.execute( "UPDATE shows SET movie_id=%s, event_id=%s, start_time=%s, auditorium_id=%s, bookable=%s WHERE external_id=%s", 
+			self.cur.execute( "UPDATE shows SET movie_id=%s, event_id=%s, start_time=%s, auditorium_id=%s, bookable=%s, cancelled=%s WHERE external_id=%s", 
 							( movie_id, event_id, show["start_time"].astimezone (pytz.utc), auditorium_id, 
-							  show["bookable"], show["external_id"] ) )
+							  show["bookable"], show["cancelled"], show["external_id"] ) )
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 
