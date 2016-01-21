@@ -360,7 +360,7 @@ class WebserviceQuery:
 						# skip rest of data, not needed
 					# found unicode in lang_version: e.g. "Englisch/Französisch" - str() does not work there!
 					# http://code.activestate.com/recipes/466341-guaranteed-conversion-to-unicode-or-byte-string/
-					print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), unicode(show["lang_version"]))
+					print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), self.safe_str(show["lang_version"]))
 					shows.append( show )
 				except Exception as e:
 					print "ERROR checking movie with id %s:" % (str(show["movie_id"])), e
@@ -384,7 +384,7 @@ class WebserviceQuery:
 		return tz_dt
 
 	# method for debug/console output from http://code.activestate.com/recipes/466341-guaranteed-conversion-to-unicode-or-byte-string/
-	def safe_str(obj):
+	def safe_str(self, obj):
 		""" return the byte string representation of obj """
 		try:
 			return str(obj)
