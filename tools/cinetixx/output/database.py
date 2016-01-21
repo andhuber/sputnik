@@ -284,7 +284,7 @@ class Database:
 		if not auditorium_id:
 			auditorium_id = self.get_id_for_auditoriumName( show["auditorium"] )
 		if not "cancelled" in show:
-			show["cancelled"] = 0;
+			show["cancelled"] = None;
 			
 		event_id = show.get("event_id")	
 		if event_id:
