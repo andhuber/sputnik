@@ -16,10 +16,9 @@
      % } else {
      	<a href="<%== url_for('/program/movie/' . $show->movie_id()) %>">
      % }
-     % my $title = $show->get_title;
-     % $title =~ s/(.+)\s*\(Om\w+\)\s*$/$1/;
      % my $version = $show->version;
      % $version =~ s/^D$/DF/;
+     % my $title = $show->get_title_without_version($version);
 	 	<%= $title %> (<%= $version %>)</a></td> 
      <td><%= $show->kino %></td>
    </tr>

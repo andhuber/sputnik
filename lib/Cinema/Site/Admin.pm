@@ -89,6 +89,8 @@ sub export_program_flyer {
 	my $self = shift;
 	
 	my @dates = _dates_of_next_week();
+	# test
+	#my @dates = _dates_of_current_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
 	
@@ -115,16 +117,16 @@ sub export_program_flyer {
 
 sub _dates_of_current_week {
 	my $self = shift;
-	my $date_start = DateTime->today();
+	my $date_end = DateTime->today();
 	
 	# figure out next thursday: 1 - Monday, 4 - Thursday
 	my $thursday = 4;
-	while($date_start->day_of_week() != $thursday) {
-		$date_start->add( days => 1 );
+	while($date_end->day_of_week() != $thursday) {
+		$date_end->add( days => 1 );
 	}
 	# set end date to value of start date and substract 7 days from there
-	my $date_end = $date_start->clone();
-	$date_end->add( days => -7 );
+	my $date_start = $date_end->clone();
+	$date_start->add( days => -7 );
 	
 	return ($date_start, $date_end)
 }

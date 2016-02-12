@@ -72,6 +72,15 @@ sub get_title {
 	return undef;
 }
 
+sub get_title_without_version {
+	my $self = shift;
+	my $version = shift;
+    my $title = $self->get_title;
+    $title =~ s/(.+)\s*\($version\)\s*$/$1/;	
+    return $title;	
+}
+
+
 sub TO_JSON {
 	my $self = shift;	
 	my %data = (day => $self->get_day, 
