@@ -7,7 +7,7 @@ INSTALLATION FOR DEVELOPMENT
 
 First - install cpan-minus and base database packages for perl via system package management.
 
-	apt-get install cpanm libdbi-perl libdbd-mysql-perl libdatetime-perl \
+	apt-get install cpanminus libdbi-perl libdbd-mysql-perl libdatetime-perl \
 		libdatetime-timezone-perl libdatetime-timezone-systemv-perl \
 		libdatetime-timezone-tzfile-perl libimager-perl \
 		libhtml-tidy-perl libxml-parser-perl
@@ -18,10 +18,10 @@ into its own user-directory (e.g. ~/perl5)
 	cd <project-dir>
 	perl Build.PL
 	./Build installdeps --cpan_client 'cpanm -l perl5'
-	
-Now this path (<project-dir>/perl5) can be added to the shell environment variable PERL5LIB or 
+
+Now this path (<project-dir>/perl5) can be added to the shell environment variable PERL5LIB or
 set within the eclipse project or server startup script:
-	
+
 	echo 'export PERL5LIB=<project-dir>/perl5/lib/perl5:$PERL5LIB' >> ~/.profile
 	. ~/.profile
 
@@ -37,7 +37,7 @@ INSTALLATION OF PYTHON WEBSERVICE-IMPORTER
 The script needs Python 2.7 and the follwoing packages to be installed:
 
 	apt-get install python-suds python-mysqldb
-	
+
 
 USAGE DURING DEVELOPMENT
 
@@ -45,8 +45,8 @@ Start Mojolicious built-in web server:
 
     cd <project-dir>
     ./script/cinema_site daemon
-    
-Now you can connect with the url given at the command line 
+
+Now you can connect with the url given at the command line
 (http://127.0.0.1:3000)
 
 
@@ -61,7 +61,7 @@ You can also look for information at:
 
 	Project Homepage
 		https://redmine.trilobyte-se.de/projects/sputnik-website
-		
+
     Search Issues
         https://redmine.trilobyte-se.de/projects/sputnik-website/issues
 

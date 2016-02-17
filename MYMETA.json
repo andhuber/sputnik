@@ -4,7 +4,7 @@
       "Stefan Seide"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Module::Build version 0.4003, CPAN::Meta::Converter version 2.132830",
+   "generated_by" : "Module::Build version 0.421",
    "license" : [
       "perl_5"
    ],
@@ -33,9 +33,9 @@
             "DBIx::Connector" : "0.53",
             "DBIx::Custom" : "0.30",
             "DateTime::Format::DateParse" : "0.05",
-            "DateTime::Timezone" : "0",
-            "DateTime::Timezone::SystemV" : "0",
-            "DateTime::Timezone::Tzfile" : "0",
+            "DateTime::TimeZone" : "0",
+            "DateTime::TimeZone::SystemV" : "0",
+            "DateTime::TimeZone::Tzfile" : "0",
             "EV" : "0",
             "Email::Valid" : "0.190",
             "File::Copy::Recursive" : "0",
@@ -130,9 +130,6 @@
       },
       "DbModel::displayorder" : {
          "file" : "lib/DbModel/displayorder.pm"
-      },
-      "DbModel::movie" : {
-         "file" : "lib/DbModel/movie.pm"
       },
       "DbModel::movie_image" : {
          "file" : "lib/DbModel/movie_image.pm"
