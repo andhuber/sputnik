@@ -1,12 +1,19 @@
+--
+-- Table structure for table `news`
+--
+
 DROP TABLE IF EXISTS `news`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `news` (
-  `id` BIGINT NOT NULL AUTO_INCREMENT,
-  `created_time` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
-  `modified_time` DATETIME NULL,
-  `published` TINYINT DEFAULT 0,
-  `title` VARCHAR(255) NOT NULL,
-  `author` VARCHAR(45) NOT NULL,
-  `body` TEXT NOT NULL,
-  `body_markdown` TEXT NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `created_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `modified_time` datetime DEFAULT NULL,
+  `published` tinyint(4) DEFAULT '0',
+  `title` varchar(255) NOT NULL,
+  `author` varchar(45) NOT NULL,
+  `body` mediumtext NOT NULL,
+  `body_markdown` text,
   PRIMARY KEY (`id`)
-) DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
