@@ -59,6 +59,29 @@ sub delete {
 	my $self = shift;
 	my $id = shift;
 	
+	# adds empty element through method call ?!
+	my $listPages = $self->checkPages($id);
+	
+	# check if url of image in body
+	if(scalar @{$listPages} == 0) {
+		# check if image is used on coming-soon page
+		my $listComingSoon = $self->checkComingSoon($id);
+		if(scalar @{$listComingSoon} == 0) {
+			my $count = $self->dbi->delete(
+	    		table => 'cms_image',
+	    		where => {id => $id},
+			);
+			return $count;
+		}
+		return $listComingSoon;	
+	}
+	return $listPages;	
+}
+
+sub checkPages {
+	my $self = shift;
+	my $id = shift;
+	
 	my $where = $self->dbi->where(
 	    clause => ['and', ':body{like}'],
 	    param  => {body => "%/image/$id%"}
@@ -70,15 +93,27 @@ sub delete {
 	my @list;
 	my $row;
 	while ($row = $result->fetch_hash) {
+		$row->{'source'} = 'CMS';
 		push @list, $row;
 	}
-	# check if url of image in body
-	if(scalar @list == 0) {
-		my $count = $self->dbi->delete(
-	    	table => 'cms_image',
-	    	where => {id => $id},
-		);
-		return $count;
+	return \@list;
+}
+
+sub checkComingSoon {
+	my $self = shift;
+	my $id = shift;
+	
+	my $where = $self->dbi->where;
+	$where->clause("image_id=$id");
+	my $result = $self->dbi->model('movie_previews')->select( 
+			column => 'title',
+			where =>  $where
+	);
+	my @list;
+	my $row;
+	while ($row = $result->fetch_hash) {
+		$row->{'source'} = 'Demnaechst';
+		push @list, $row;
 	}
 	return \@list;
 }
