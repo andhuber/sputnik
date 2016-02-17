@@ -9,16 +9,19 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
+--
+-- Table structure for table `dbix_versions`
+--
 
-DROP TABLE IF EXISTS dbix_versions;
+DROP TABLE IF EXISTS `dbix_versions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE IF NOT EXISTS dbix_versions (
-  id int NOT NULL AUTO_INCREMENT,
-  version varchar(50) NOT NULL,
-  PRIMARY KEY (id),
-  UNIQUE KEY dbix_versions (version)
-) DEFAULT CHARSET=utf8;
+CREATE TABLE `dbix_versions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `version` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `dbix_versions` (`version`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 
