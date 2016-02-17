@@ -30,7 +30,7 @@ has home_path => sub {
 };
 
 # config file, defaults to 'config.json' or name set from default mojolicious
-# MOJO_CONFIG environment variable 
+# MOJO_CONFIG environment variable
 has config_file => sub {
 	my $self = shift;
 	return $ENV{MOJO_CONFIG} if $ENV{MOJO_CONFIG};
@@ -54,7 +54,7 @@ has pagesService => sub {
 };
 
 has cmsImageService => sub {
-	new Cinema::Service::CMSImageService( dbi => shift->dbi );	
+	new Cinema::Service::CMSImageService( dbi => shift->dbi );
 };
 
 has programService => sub {
@@ -100,7 +100,7 @@ sub startup {
 		'Notifications' => { 'Humane' => { base_class => 'jackedup' } } );
 	$self->plugin('Memorize');
 	$self->configure_mail_plugin();
-	
+
 	# Router
 	# =========================================
 	# public routes
@@ -168,7 +168,7 @@ sub startup {
 	# newsletter with management
 	$r->post('newsletter/subscribe')->to('homepage#newsletter_subscribe');
 	$r->post('newsletter/unsubscribe')->to('homepage#newsletter_unsubscribe');
-	
+
 	# setup all news route with auth for RESTful service
 	$auth_bridge->get('/news')->to('news#list_shortened');
 	$auth_bridge->get('/news/:id')->to('news#get');
@@ -202,7 +202,7 @@ sub startup {
 	$auth_bridge->post('/cms/images')->to('pages#save_image');
 	$auth_bridge->delete('/cms/images/:id')->to('pages#delete');
 
-	# movie edits  
+	# movie edits
 	$auth_bridge->get('/movies')->to('program#list_movies');
 	$auth_bridge->get('/movies/:id')->to('program#edit_movie');
 	$auth_bridge->post('/movies/:id')->to('program#save_movie');
@@ -212,7 +212,7 @@ sub startup {
 	$auth_bridge->delete('/movies/:mid/images/:iid')->to('program#delete_image');
 	$auth_bridge->post('/movies/:id/images/upload')->to('program#upload_image');
 	$auth_bridge->put('/movies/:id/featured/:featured')->to(controller => 'program', action => 'movie_set_featured' );
-	
+
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');
 	$auth_bridge->get('/program/preview/details')->to('program#preview_details');
 	$auth_bridge->get('/program/preview/list-shows')->to('program#preview_week_shows');
@@ -221,7 +221,7 @@ sub startup {
 	$auth_bridge->get('/program/events/:id')->to(controller => 'program_event', action => 'get_event');
 	$auth_bridge->put('/program/events/:id')->to(controller => 'program_event', action => 'save_event');
 	$auth_bridge->put('/program/events/:id/publish/:publish')->to(controller => 'program_event', action => 'publish_event' );
-	
+
 	# this is for file-upload plugin - it issues an get request on init
 	$auth_bridge->get('/movies/images' => sub { $self->render( json => [] ) } );
 
@@ -233,7 +233,7 @@ sub startup {
 	$auth_bridge->put('/program/coming-soon/:id')->to('program#edit_movie_comingsoon');
 	$auth_bridge->delete('/program/coming-soon/:id')->to('program#delete_movie_comingsoon');
 	$auth_bridge->put('/program/coming-soon/:id/publish/:publish')->to('program#publish_movie_comingsoon');
-	
+
 	# program - view
 	#   for admins: list-all / edit / create / delete n stuff
 	$r->get('/program')->to('program#view_current_week');
@@ -248,7 +248,10 @@ sub startup {
 	$r->get('/program/coming-soon')->to('program#view_coming_soon');
 
 	$r->get('/program/featured')->to(controller => 'program_event', action => 'view_featured');
-	$r->get('/program/events')->to(controller => 'program_event', action => 'view_coming_events');
+	# new route - only static event page from cms
+	$r->get('/program/events')->to(controller => 'program_event', action => 'view_static_events');
+	# alternative route - events from movies if avail, cms page otherwise
+	#$r->get('/program/events')->to(controller => 'program_event', action => 'view_coming_events');
 	$r->get('/program/event/:id')->to(controller => 'program_event', action => 'view_event');
 
 	$r->get('/error-403')->to('error-403')
@@ -257,13 +260,13 @@ sub startup {
 
 sub configure_mail_plugin {
 	my $self = shift;
-	my $mail_conf = { 
+	my $mail_conf = {
 		from => $self->config->{'contact'}->{'mail_from'},
 		type => 'text/plain',
 		charset => 'utf-8',
-		encoding => 'quoted-printable' 
+		encoding => 'quoted-printable'
 	};
-	
+
 	# default mailer is local sendmail - reconfigure if config sets "smtp"
 	if ( $self->config->{'mail'}->{'mailer'} eq 'smtp' ) {
 
