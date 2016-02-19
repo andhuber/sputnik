@@ -38,7 +38,7 @@ The script needs Python 2.7 and the follwoing packages to be installed:
 
 <<<<<<< HEAD
 	apt-get install python-suds python-mysqldb python-tz
-	
+
 =======
 	apt-get install python-suds python-mysqldb
 
@@ -50,6 +50,11 @@ Start Mojolicious built-in web server:
 
     cd <project-dir>
     ./script/cinema_site daemon
+
+or better (using morbo server with automatic recompile of html/perl):
+
+    cd <project-dir>
+    ./dev-server.sh
 
 Now you can connect with the url given at the command line
 (http://127.0.0.1:3000)
