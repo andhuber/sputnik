@@ -21,21 +21,29 @@ has programService => sub {
 };
 
 
+# this method just redirects to the cms page 'events', nothing
+# used from database
+sub view_static_events {
+	my $self = shift;
+	# redirect to static events page instead...
+	# overwrite controller and action for template selection and set url parameter
+	$self->req->params->append( url => 'events' );
+	$self->stash( controller => 'pages', action=> 'show' );
+	return $self->Cinema::Site::Pages::show;
+}
+
 # this method lists all events beginning with today where start is in the
 # future or end is not set
+# if list is empty the static events page from cms is used instead
 sub view_coming_events {
 	my $self = shift;
 
 	my $date_now = DateTime->today(); #->add( days => -3 );
 	$self->app->log->debug('show events from ' . $date_now ) if $self->app->log->is_debug;
 	my @eventlist = $self->eventService->list_public( $date_now );
-	
+
 	if ( scalar(@eventlist) == 0 ) {
-		# redirect to static events page instead...
-		# overwrite controller and action for template selection and set url parameter
-		$self->req->params->append( url => 'events' );
-		$self->stash( controller => 'pages', action=> 'show' );
-		return $self->Cinema::Site::Pages::show;
+		$self->view_static_events;
 	}
 
 	# using program/view_current_week.json.ep does not work - encoding to utf-8 gets
@@ -54,16 +62,16 @@ sub view_coming_events {
 sub view_event {
 	my $self = shift;
 	my $id = $self->param('id');
-	
 	$self->app->log->debug( 'event details for event ' . $id ) if $self->app->log->is_debug;
+
 	my $event = $self->eventService->get($id);
 	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
-	
+
 	my @shows = $self->programService->shows_for_event($id);
 	my @movies = $self->programService->movies_for_event($id);
 
 	$event->add_images_from_movies(@movies);
-	
+
 	$self->stash( event => $event );
 	$self->stash( shows => \@shows );
 	$self->stash( movies => \@movies );
@@ -76,10 +84,10 @@ sub view_featured {
 	my $self = shift;
 	my $count = $self->app->config->{'program'}->{'max_featured_movies'} // 6;
 	$self->app->log->debug( 'show featured shows: ' . $count ) if $self->app->log->is_debug;
-	
+
 	my @show_list = $self->programService->shows_featured($count);
 	my @reslist;
-	
+
 	for my $show (@show_list) {
 		my $page;
 		if ($show->event_id) {
@@ -103,7 +111,7 @@ sub view_featured {
 		push @reslist, $page;
 	}
 	$self->stash( list => \@reslist );
-	$self->render();	
+	$self->render();
 }
 
 
@@ -119,17 +127,17 @@ sub list_events {
 sub get_event {
 	my $self = shift;
 	my $id = $self->param('id');
-	
 	$self->app->log->debug( 'get event details for event ' . $id ) if $self->app->log->is_debug;
+
 	my $event = $self->eventService->get($id);
 	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
-	
+
 	my @movies = $self->programService->movies_for_event($id);
 	$event->add_images_from_movies(@movies);
-	
+
 	my $json = $event->TO_JSON;
 	$json->{movie_data} = [];
-	
+
 	foreach (@movies) {
 		push @{$json->{movie_data}}, $_->TO_JSON_SHORTLIST;
 	}
@@ -142,13 +150,13 @@ sub save_event {
 	my $id = $self->param('id');
 	my $data = $self->req->json;
 	return $self->render(json => {error => 'missing parameter'}, status => 400 ) unless (defined $id && defined $data);
-	
+
 	my ($vres, $new_data) = $self->_validate_event($data);
 	if ( $vres->is_ok ) {
 		# fix name of one column
 		my $minutes = delete $new_data->{duration};
 		$new_data->{duration_minutes} = $minutes if (defined $minutes);
-		 
+
 		my $count = $self->eventService->update($id, $new_data);
 		if ( $count ) {
 			$self->render( json => {text=>'ok'} );
@@ -158,7 +166,7 @@ sub save_event {
 		}
 	}
 	else {
-		$self->app->log->debug( 'edit movie preview request validation failed for '. 
+		$self->app->log->debug( 'edit movie preview request validation failed for '.
 				join(':', keys(%{$vres->messages_to_hash})) ) if $self->app->log->is_debug;
 		$self->render( json => { messages => $vres->messages_to_hash}, status => 400 );
 	}
@@ -170,7 +178,7 @@ sub publish_event {
 	my $eid = $self->param('id');
 	my $publish = $self->param('publish');
 	return $self->render(json => {error => 'missing parameter'}, status => 400 ) unless (defined $eid && defined $publish);
-	
+
 	my $ret = $self->eventService->modify( $eid, { publish => $publish } );
 	if ( $ret ) {
 		$self->render(json => "ok");
@@ -196,7 +204,7 @@ sub _get_version_string {
 		}
 	}
 	# remove ' und '
-	$ret = substr($ret, 5) if ( length($ret) > 5); 
+	$ret = substr($ret, 5) if ( length($ret) > 5);
 	return $ret;
 }
 

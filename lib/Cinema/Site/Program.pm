@@ -675,10 +675,10 @@ sub _validate_coming_soon_data {
 		'trim_uni_collapse',
 		[{length => [0, 1000]} => 'Beschreibung ist zu lang (<1000 Zeichen)']
 		);
-	$rules->require('image_url')->check(
+	$rules->optional('image_id')->check('int')->default(0);
+	$rules->optional('image_url')->check(
 		'trim_uni_collapse',
-		['not_blank' => 'Bild-URL ist leer'],
-	    [{length => [1, 250]} => 'Bild-URL ist zu lang (<250 Zeichen)']
+	    [{length => [0, 250]} => 'Bild-URL ist zu lang (<250 Zeichen)']
 	);
 	$rules->optional('link_url')->check(
 		'trim_uni_collapse',

@@ -96,7 +96,15 @@ function getEntryData(id) {
 			$('#e-lang').val(data['lang']);
 			$('#e-desc').val(data['description']);
 			$('#e-link').val(data['link_url']);
-			addImagePreview(data['image_url']);
+			if(data['image_id'] && data['image_id'] > 0) {
+				$('#e-image-id').val(data['image_id']);
+				$('#e-image').val('');
+				createThumbUrl(data['image_id']);
+			} else {
+				$('#e-image').val(data['image_url']);
+				$('#e-image-id').val('');
+				addImagePreview(data['image_url']);
+			}
 			
 		}).fail(function(jqXHR) {
 			console.log('function get data, error callback');
@@ -113,6 +121,7 @@ function saveEntry() {
     item['description'] = $('#e-desc').val();
     item['image_url'] = $('#e-image').val();
     item['link_url'] = $('#e-link').val();
+    item['image_id'] = $('#e-image-id').val();
     
 	var method = 'POST';
 	var url = $.appBaseUrl + 'members/program/coming-soon';
@@ -152,25 +161,19 @@ function saveEntry() {
 	});
 }
 
-
-function addImagePreview(url, thumbUrl) {
-	if(typeof url != 'undefined' && url != null) {
-		$('#e-image').val(url);
+function addImagePreview(thumbUrl) {
+	if(typeof thumbUrl != 'undefined' && thumbUrl != null) {
 		// set new image preview
 		var target = $('#imagePreview').empty();
 		var newImg = document.createElement('img');
-		if ( typeof thumbUrl !== 'undefined' ) {
-			newImg.src = thumbUrl;
-		}
-		else {
-			newImg.src = url;
-		}
+		newImg.src = thumbUrl;
 		target.append( newImg );
 	}
 }
 
 function removeImagePreview(url) {	
 	$('#e-image').val('');
+	$('#e-image-id').val('');
 	$('#imagePreview').empty().append('<p class="text-center"><br/><i>Kein Bild vorhanden</i></p>');
 }
 
@@ -254,13 +257,18 @@ function includeDbImage() {
 	}
 	else {
 		var img = selected.val();
-		if (!window.location.origin) {
-			 window.location.origin = window.location.protocol + '//' + window.location.host;
-		}
-		var url = window.location.origin + '/image/' + img;
 		$('#imageDbModal').foundation('reveal', 'close');
-		addImagePreview(url, window.location.origin + '/thumb/' + img);
+		$('#e-image').val('');
+		$('#e-image-id').val(img);
+		createThumbUrl(img);
 	}
+}
+
+function createThumbUrl(img) {
+	if (!window.location.origin) {
+		 window.location.origin = window.location.protocol + '//' + window.location.host;
+	}
+	addImagePreview(window.location.origin + '/thumb/' + img);
 }
 
 function includeExternImage() {
@@ -270,6 +278,8 @@ function includeExternImage() {
 			url = 'http://' + url;
 		}
 		$('#imageExternModal').foundation('reveal', 'close');
+		$('#e-image').val(url);
+		$('#e-image-id').val('');
 		addImagePreview(url);
 	}
 }
@@ -366,6 +376,7 @@ $(function() {
 		</div>
 	</div>
 	<input id="e-image" type="hidden" name="imageUrl" value=""/>
+	<input id="e-image-id" type="hidden" name="imageId" value=""/>
 
 	<div class="row">
 		<div class="medium-4 columns">
@@ -409,7 +420,10 @@ $(function() {
 	        $('#fileupload').bind('fileuploaddone', function (e, data) {
 	        	try {
 	        		var files = data.result.files;
-		        	addImagePreview(files[0].url, files[0].thumbnailUrl);
+	        		var id = files[0].url.replace(/^.*\/(\w+)$/, '$1');
+	        		$('#e-image').val('');
+	        		$('#e-image-id').val(id);
+		        	addImagePreview(files[0].thumbnailUrl);
 			    } catch (e) {
 			    	alert('Problem beim Upload: neue URL konnte nicht gefunden werden. Bitte jetzt das Bild aus der Datenbank auswählen.');
 			    }

@@ -224,8 +224,7 @@ sub delete {
 		
 		foreach(@$pages) {
 			my $elem = $_;
-			my $title = $elem->{'title'};
-		  	$text .= '"' . $title . '" ';
+		  	$text .= '"' . $elem->{'source'} . ': ' . $elem->{'title'} . '" ';
 		}
 		$self->render(text => $text, status => 409);
 	}

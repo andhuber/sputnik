@@ -1,41 +1,58 @@
+--
+-- Table structure for table `pages`
+--
+
 DROP TABLE IF EXISTS `pages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `pages` (
-  `id` BIGINT NOT NULL AUTO_INCREMENT,
-  `url` VARCHAR(255) NOT NULL,
-  `published` TINYINT NOT NULL DEFAULT 0,
-  `title` VARCHAR(255) NOT NULL,
-  `body` MEDIUMTEXT NOT NULL,
-  `body_markdown` MEDIUMTEXT,
-  `editable` TINYINT NOT NULL DEFAULT 1,
-  PRIMARY KEY (`id`)
-) DEFAULT CHARSET=utf8;
-CREATE UNIQUE INDEX uq_url ON `pages`(`url`);
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `url` varchar(255) NOT NULL,
+  `published` tinyint(4) NOT NULL DEFAULT '0',
+  `title` varchar(255) NOT NULL,
+  `body` mediumtext NOT NULL,
+  `body_markdown` mediumtext,
+  `editable` tinyint(4) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `displayorder`
+--
 
 DROP TABLE IF EXISTS `displayorder`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `displayorder` (
-  `id` INT NOT NULL AUTO_INCREMENT,
-  `page_id` BIGINT,
-  `order_main` INT NOT NULL,
-  `order_footer` INT NOT NULL,
-  PRIMARY KEY (`id`)
-) DEFAULT CHARSET=utf8;
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `page_id` int(11) DEFAULT NULL,
+  `order_main` int(11) DEFAULT '0',
+  `order_footer` int(11) DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `page` (`page_id`),
+  CONSTRAINT `page` FOREIGN KEY (`page_id`) REFERENCES `pages` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-ALTER TABLE `displayorder` 
-ADD CONSTRAINT `page`
-  FOREIGN KEY (`page_id`)
-  REFERENCES `sputnik`.`pages` (`id`)
-  ON DELETE CASCADE
-  ON UPDATE CASCADE;
+
+--
+-- Table structure for table `cms_image`
+--
 
 DROP TABLE IF EXISTS `cms_image`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `cms_image` (
-  id BIGINT AUTO_INCREMENT,
-  image MEDIUMBLOB,
-  mimetype VARCHAR(50),
-  etag CHAR(16) DEFAULT null,
-  modified_time DATETIME NULL,
-  PRIMARY KEY(id)
-) DEFAULT CHARSET=utf8;
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `image` mediumblob,
+  `mimetype` varchar(50) DEFAULT NULL,
+  `etag` char(16) DEFAULT NULL,
+  `modified_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
 
 insert into pages (id,url,published,title,body,editable) values (1,'/program',1,'Aktuell','',0);
