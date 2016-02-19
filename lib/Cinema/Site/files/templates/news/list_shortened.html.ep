@@ -23,7 +23,7 @@
 	% }
 	<%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	&nbsp;
-	<a href="javascript:edit(<%== $news->{'id'} %>, '<%== $news->{'title'} %>')"><i class="fi-page-edit"></i></a>
+	<a href="javascript:edit(<%== $news->{'id'} %>)"><i class="fi-page-edit"></i></a>
 	&nbsp;
 	<a href="javascript:deleteEntry(<%== $news->{'id'} %>)"><i class="fi-trash"></i></a>
 	<br/>
