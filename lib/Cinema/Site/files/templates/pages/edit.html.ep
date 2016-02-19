@@ -95,7 +95,9 @@
 <a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
 <div id="myModal" class="reveal-modal" data-reveal>
   <a class="close-reveal-modal">&#215;</a>
-  <div id="imageDisplay"></div>
+ <fieldset >
+	<ol id="imageDisplay" class="medium-block-grid-4"></ol>
+</fieldset>
   <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>
 </div>

@@ -49,7 +49,9 @@
 	</script>
 </div>
 
-<form id="imageDisplay"></form>
+<fieldset >
+	<ol id="imageDisplay" class="medium-block-grid-3"></ol>
+</fieldset>
 
 <button class="btn" id="delete-md" onclick="deleteSelected()">Löschen</button>
 </div>
