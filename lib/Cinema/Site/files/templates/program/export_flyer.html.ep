@@ -26,3 +26,9 @@
   % }
 % }
 </table>
+
+<h3>Alle Filme</h3>
+% for my $movie (@$movies) {
+<%= $movie->{get_title} %> (<%= join(' + ', keys $movie->{version}) %>)</br>
+% }
+

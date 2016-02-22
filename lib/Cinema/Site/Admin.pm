@@ -88,9 +88,9 @@ sub export_program_pdf {
 sub export_program_flyer {
 	my $self = shift;
 	
-	my @dates = _dates_of_next_week();
+	#my @dates = _dates_of_next_week();
 	# test
-	#my @dates = _dates_of_current_week();
+	my @dates = _dates_of_current_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
 	
@@ -98,17 +98,26 @@ sub export_program_flyer {
 	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
 	
-	# movies
-	#my @showListLong = $self->programService->list_movies_long($start, $end);
-	#my %movieList;
-	#for my $show (@showListLong) {
-	#	$movieList{$show->movie_id} = $show->movie;
-	#}
-	#my @movieList = (values %movieList);
-	#my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
+	# extract all movies from list - base version
+	my %movieList;
+	for my $show (@showList) {
+		my $m = $movieList{$show->movie->base_movie_id};
+		if ($m) {
+			# add version to existing movie
+			$m->{version}->{$show->movie->version} = 1;
+		}
+		else {
+			# create new new object
+			$m->{get_title} = $show->get_title_without_version($show->movie->version);
+			$m->{version}->{$show->movie->version} = 1;
+			$movieList{$show->movie->base_movie_id} = $m;
+		}
+	}
+	my @movieList = (values %movieList);
+	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
 	
 	$self->stash( list => \@reslist);
-	#$self->stash( movies => \@sortedList);
+	$self->stash( movies => \@sortedList);
 	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );
 
 	# render data
