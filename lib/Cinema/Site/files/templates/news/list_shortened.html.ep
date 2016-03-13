@@ -1,7 +1,6 @@
 % layout 'default';
 % title 'Admin - News - Nachrichten bearbeiten';
 
-%== stylesheet url_for('/css/foundation-icons.css')
 %== stylesheet url_for('/js/pagedown/pagedown.css')
 %== javascript url_for('/js/pagedown/Markdown.Converter.js') 
 %== javascript url_for('/js/pagedown/Markdown.Editor.js') 

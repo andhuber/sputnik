@@ -1,0 +1,31 @@
+%= memorize nav_menu_main_small => begin
+	<div id="nav_main_small_bg"></div> 
+	<div id="nav_main_small" class="border-black"> 
+	    <ul id="nav_small_ul" class="side-nav">
+            <li>
+                <a href="<%== url_for('/') %>">Home</a>
+            </li>
+            <li><a href="<%== url_for('/program/movies') %>">Filme aktuell</a></li>
+            <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
+            <li><a href="<%== url_for('/program/coming-soon') %>">demnächst im Programm</a></li>
+            <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
+            <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
+            <li><a href="<%== url_for('/show/history') %>">Geschichte</a></li>
+            <li><a href="<%== url_for('/show/mietbar') %>">Sputnik Mietbar</a></li>
+            <li><a href="<%== url_for('/show/contact') %>">Kontakt + Preise</a></li>
+	    </ul>
+	</div>
+	<script>
+	$(function() {
+		$('#nav_small_menu').on('click', function() {
+			$('#nav_main_small_bg').show();
+			$('#nav_main_small').show();
+			// .css({width: '100%', height: '100%'})
+		});
+		$('#nav_main_small_bg').on('click', function() {
+			$('#nav_main_small').hide();
+			$(this).hide();
+		});
+	});
+	</script>
+% end

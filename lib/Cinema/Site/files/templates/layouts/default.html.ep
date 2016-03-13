@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="<%== url_for('/css/app.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/css/foundation-icons.css') %>" />
 <link rel="icon" type="image/png" href="/favicon.png">
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
@@ -44,18 +45,16 @@
     <div class="row header">
     <%= include 'layouts/header' %>
     </div>  
+   % if ( $self->is_user_authenticated ) {
+    <%= include 'layouts/nav_menu_admin' %>
+   % }
 
     <!-- main content -->
     <div class="row" style="margin-top:20px;">
         <!-- main content left -->
         <div class="medium-8 columns no-padding-left">
 		    <%= include 'layouts/nav_menu_main_static' %>
-	  
-		   % if ( $self->is_user_authenticated ) {
-		    <%= include 'layouts/nav_menu_admin' %>
-		   % }
-		
-		    <div style="margin-top:7em;">&nbsp;</div>
+
 		    <!-- main content left contentarea -->
 		    <div id="mcl-contentarea">
 			<%= content %>
