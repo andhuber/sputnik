@@ -11,8 +11,10 @@
     padding-left: 1em;
 }
 
-.no-padding-left {
-    padding-left:0px;
+@media only screen and (min-width: 40.063em) {
+    .no-padding-left {
+        padding-left:0px;
+    }
 }
 
 .pl2em {
