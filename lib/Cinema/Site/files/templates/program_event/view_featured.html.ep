@@ -2,10 +2,10 @@
 % title 'Sputnik Kino - Berlins höchstes Programmkino';
 %== stylesheet url_for('/css/foundation-icons.css')
 
-<div class="row" style="padding-bottom: 0.975rem;">
+<div class="row featured-row">
 % my $i = 0;
 % for my $page (@{$list}) {
-	<div class="medium-6 columns" style="padding-right: 0;">
+	<div class="medium-6 columns featured-row-movie">
 		<div class="medium-6 columns hover img-panel">
 			<a href="<%== $page->link_url %>">
 			<div class="flip flip-mouseover">
