@@ -13,11 +13,20 @@ a, a:hover, a:focus {
 }
 
 /* style defintions for classes */
-.header {
-    height: 9em;
-    margin-top: 1.5em;
-    margin-bottom: 1em;
+@media only screen and (max-width: 40em) {
+  .header {
+      height: 9em;
+      margin-bottom: 1em;
+  }
 }
+@media only screen and (min-width: 40.063em) {
+  .header {
+      height: 9em;
+      margin-top: 1.5em;
+      margin-bottom: 1em;
+  }
+}
+
 .border-black {
     border: 1px solid black;
 }
