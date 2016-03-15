@@ -24,7 +24,7 @@ sub updateDB {
 	if ( defined $config && length($config) > 0 )  {
 		$config .= " " . $self->app->config_file;
 	}
-	open(EXEC, '-|', 
+	open(EXEC, '-|',
 		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10")
 	  or $output = "can't execute script: $!";
 
@@ -47,15 +47,15 @@ sub im_export {
 
 sub export_program_pdf {
 	my $self = shift;
-	
+
 	my @dates = _dates_of_next_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
-	
+
 	# get show list
 	my @showList = $self->programService->list($start, $end);
 	my @reslist = reformat_week_list(@showList);
-	
+
 	# movies
 	my @showListLong = $self->programService->list_movies_long($start, $end);
 	my %movieList;
@@ -64,40 +64,40 @@ sub export_program_pdf {
 	}
 	my @movieList = (values %movieList);
 	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
-	
-	$self->stash( list => \@reslist, movies => \@sortedList, 
+
+	$self->stash( list => \@reslist, movies => \@sortedList,
 			fromDate => $start->dmy(), untilDate => $end->dmy() );
 	my $html = $self->render_to_string('program/preview_week_pdf');
 
 	return $self->render(template => 'error404', status => 404)
 		unless defined ($html);
-	
+
 	# convert to PDF
 	my $data = html_to_pdf($html->to_string);
-	
+
 	# set headers
 	$self->res->headers->content_type( 'application/pdf' );
 	my $file = 'program' . $start->dmy() . '.pdf';
 	$self->res->headers->content_disposition("attachment; filename=$file");
 	$self->res->headers->cache_control('max-age=1, no-cache');
-	
+
 	# render PDF data
 	$self->render( data => $data );
 }
 
 sub export_program_flyer {
 	my $self = shift;
-	
-	#my @dates = _dates_of_next_week();
+
+	my @dates = _dates_of_next_week();
 	# test
-	my @dates = _dates_of_current_week();
+	#my @dates = _dates_of_current_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
-	
+
 	# get show list
 	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
-	
+
 	# extract all movies from list - base version
 	my %movieList;
 	for my $show (@showList) {
@@ -115,7 +115,7 @@ sub export_program_flyer {
 	}
 	my @movieList = (values %movieList);
 	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
-	
+
 	$self->stash( list => \@reslist);
 	$self->stash( movies => \@sortedList);
 	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );
@@ -127,7 +127,7 @@ sub export_program_flyer {
 sub _dates_of_current_week {
 	my $self = shift;
 	my $date_end = DateTime->today();
-	
+
 	# figure out next thursday: 1 - Monday, 4 - Thursday
 	my $thursday = 4;
 	while($date_end->day_of_week() != $thursday) {
@@ -136,7 +136,7 @@ sub _dates_of_current_week {
 	# set end date to value of start date and substract 7 days from there
 	my $date_start = $date_end->clone();
 	$date_start->add( days => -7 );
-	
+
 	return ($date_start, $date_end)
 }
 
@@ -144,7 +144,7 @@ sub _dates_of_current_week {
 sub _dates_of_next_week {
 	my $self = shift;
 	my $date_start = DateTime->today();
-	
+
 	# figure out next thursday: 1 - Monday, 4 - Thursday
 	my $thursday = 4;
 	my $current_day = $date_start->day_of_week();
@@ -154,11 +154,11 @@ sub _dates_of_next_week {
 	elsif ( $current_day > $thursday ) {
 		$date_start->add( days => (7 - $current_day + $thursday ) );
 	}
-	# set end date to value of start date and add 7 days from there minus 1 sec 
+	# set end date to value of start date and add 7 days from there minus 1 sec
 	# (this is next wednesday 23:59:59)
 	my $date_end = $date_start->clone();
 	$date_end->add( days => 7 )->add( seconds => -1 );
-	
+
 	return ($date_start, $date_end)
 }
 
@@ -212,7 +212,7 @@ sub list_default_pages {
 	my $self = shift;
 	my @list = $self->app->pagesService->sortedList($self->app->pagesService->menu_all);
 	$self->app->log->info("admin/default_page called, rendering pages list");
-	
+
 	my @filteredList;
 	for my $page (@list) {
 		if ( $page->{'published'} ) {
@@ -223,16 +223,16 @@ sub list_default_pages {
 	$self->stash( current_start => $self->app->config->{'cms'}->{'page_start'} );
 	$self->stash( current_impressum => $self->app->config->{'cms'}->{'page_impressum'} );
 	$self->render( template => 'admin/default_pages' );
-}	
+}
 
 
 sub edit_default_page {
 	my $self = shift;
 	my $jsondata = $self->req->json;
-	
-	return $self->render(text => "param missing", status => 400) 
+
+	return $self->render(text => "param missing", status => 400)
 			unless (defined $jsondata);
-	
+
 	# only accept some sources:
 	my $changed = 0;
 	if ( defined $jsondata->{'page_start'} ) {
@@ -267,7 +267,7 @@ sub edit_default_page {
 	$self->app->memorize->expire('nav_menu_main');
 	$self->app->memorize->expire('nav_footer');
 	$self->app->log->info('save new config file - cms params: ' . $self->app->config->{'cms'});
-	
+
 	if( Cinema::Utils::ConfigHelper::write_config_file($self->app) ) {
 		$self->render( json => 'ok');
 	}
