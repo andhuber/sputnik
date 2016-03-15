@@ -1,12 +1,15 @@
 %= memorize header => begin 
 <!-- header container left -->
-<div class="medium-8 columns border-black header text-center" style="padding:12px;">
+<div class="small-10 medium-8 columns border-black header text-center" style="padding:12px;">
     <a href="<%== url_for('/') %>">
     	<img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik" width="230"/>
     </a>
 </div>
 <!-- header container right -->
-<div class="medium-4 columns border-black border-no-left header show-for-medium-up" style="padding-left:0px;">
+<div class="small-2 columns border-black border-no-left header text-center show-for-small-only" style="padding-left:0;padding-right:0;">
+	<a id="nav_small_menu" href="#"> <i class="fi-list" style="font-size:4rem"></i></a>
+</div>	
+<div class="medium-4 columns border-black border-no-left header show-for-medium-up" style="padding-left:0;">
     <span style="font-size:smaller;display:none;">
     	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
         030/ 694 11 47<br>
@@ -18,4 +21,5 @@
 		</form>
 	</div>
 </div>
+<%= include 'layouts/nav_menu_main_static_small' %>
 % end

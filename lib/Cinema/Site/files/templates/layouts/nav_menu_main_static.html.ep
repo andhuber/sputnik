@@ -1,5 +1,5 @@
 %= memorize nav_menu_main => begin 
-            <div class="no-padding pl2em" style="width:100%;">
+            <div class="no-padding show-for-medium-up" style="width:100%;">
                 <ul id="navi" class="medium-12 columns">
                     <div style="margin: 0 4em 0 0;float:left;padding:0;">
                         <li>
@@ -8,7 +8,7 @@
                     </div>
                     <div style="margin: 0 3em 0 0;float:left;padding:0;">
                         <li>
-                            <a href="#" style="width:118px" class="nav-no-click">Filme</a>
+                            <a href="#" style="width:120px" class="nav-no-click">Filme</a>
                             <ul>
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                                 <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
@@ -18,7 +18,7 @@
                     </div>
                     <div style="float:left;padding:0;margin:0 1em 0 0;">
                         <li>
-                             <a href="#" style="width:155px" class="nav-no-click">Events</a>
+                             <a href="#" style="width:158px" class="nav-no-click">Events</a>
                              <ul>
                                  <li><a href="<%== url_for('/program/events') %>">Specials</a></li-->
                                  <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
@@ -41,4 +41,5 @@
                 </ul>
             </div>
 
+		    <div class="show-for-medium-up" style="margin-top:7em;">&nbsp;</div>
 % end

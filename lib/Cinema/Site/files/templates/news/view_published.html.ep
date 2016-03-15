@@ -1,6 +1,5 @@
 % layout 'default';
 % title 'News';
-%== stylesheet url_for('/css/foundation-icons.css')
 
 <h3>Die letzten neuesten und aktuellsten News wo gibt!</h3>
 
