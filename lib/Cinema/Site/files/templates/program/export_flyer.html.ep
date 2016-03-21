@@ -1,5 +1,19 @@
 % layout 'minimal';
 % title 'Filmvorschau - Flyer';
+Auswahl der Filmwoche: 
+<select id="dateSelect" size="1" onchange="reloadFlyerExport()">
+%for my $d (@$startDateList) {
+<option value="<%= $d->ymd('-') %>"><%= $d->dmy('.') %></option>	
+%}
+</select>
+<script>
+	document.getElementById("dateSelect").value = "<%= $startDateSelected->ymd('-') %>";
+	function reloadFlyerExport() {
+		document.location.href = "<%== url_for('/members/admin/export/next_week_flyer') %>?start=" + 
+				document.getElementById("dateSelect").value;
+	}	
+</script>
+
 <h3>Programm der Woche vom <%= $fromDate %> bis <%= $untilDate %></h3>
 <table>
 % for my $day (@$list) {

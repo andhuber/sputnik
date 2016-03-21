@@ -1,6 +1,7 @@
 package Cinema::Site::Admin;
 use Mojo::Base 'Mojolicious::Controller';
 use DateTime;
+use DateTime::Format::DateParse;
 use File::Basename 'dirname';
 use HTTP::Headers;
 use HTTP::Message;
@@ -11,6 +12,11 @@ has programService => sub {
 	my $self = shift;
 	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
 };
+
+has timezone => sub {
+	DateTime::TimeZone->new( name => 'Europe/Berlin' );
+};
+
 
 sub updateDB {
 	my $self = shift;
@@ -89,11 +95,22 @@ sub export_program_flyer {
 	my $self = shift;
 
 	my @dates = _dates_of_next_week();
-	# test
-	#my @dates = _dates_of_current_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
+	# create list of start-dates for drop-down
+	my @startDates = (
+			$start->clone(), 
+			$start->clone()->add(days => -7), 
+			$start->clone()->add(days => -14)
+	);
 
+	# check if param given for other start date than next week
+	my $sdt = $self->param('start');
+	if ($sdt) {
+		$start = DateTime::Format::DateParse->parse_datetime($sdt, $self->timezone->name());
+		$end = $start->clone()->add(days => 7)->add( seconds => -1 );
+	}
+		
 	# get show list
 	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
@@ -116,8 +133,10 @@ sub export_program_flyer {
 	my @movieList = (values %movieList);
 	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
 
-	$self->stash( list => \@reslist);
-	$self->stash( movies => \@sortedList);
+	$self->stash( list => \@reslist );
+	$self->stash( movies => \@sortedList );
+	$self->stash( startDateList => \@startDates );
+	$self->stash( startDateSelected => $start );	
 	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );
 
 	# render data
