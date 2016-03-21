@@ -94,6 +94,7 @@ sub export_program_pdf {
 sub export_program_flyer {
 	my $self = shift;
 
+	## first - create date list
 	my @dates = _dates_of_next_week();
 	my $start = $dates[0];
 	my $end = $dates[1];
@@ -111,11 +112,13 @@ sub export_program_flyer {
 		$end = $start->clone()->add(days => 7)->add( seconds => -1 );
 	}
 		
-	# get show list
+	## second - get current show list
 	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
 
-	# extract all movies from list - base version
+	## third - extract all movies from list - get base version for single movie list
+	# createnew "movie" object as it must contain all aired versions as string for concatenation
+	# "real" movie object not useful there...
 	my %movieList;
 	for my $show (@showList) {
 		my $m = $movieList{$show->movie->base_movie_id};
@@ -124,17 +127,30 @@ sub export_program_flyer {
 			$m->{version}->{$show->movie->version} = 1;
 		}
 		else {
-			# create new new object
+			# create new object
 			$m->{get_title} = $show->get_title_without_version($show->movie->version);
 			$m->{version}->{$show->movie->version} = 1;
+			$m->{year} = $show->movie->year;
+			$m->{country} = $show->movie->country;
+			$m->{director} = $show->movie->director;
 			$movieList{$show->movie->base_movie_id} = $m;
 		}
 	}
 	my @movieList = (values %movieList);
-	my @sortedList = sort {$a->{title} cmp $b->{title}} @movieList;
+	my @sortedList = sort {$a->{get_title} cmp $b->{get_title}} @movieList;
 
+	## fourth - get list of new movies not running the week before
+	my @showOldList = $self->programService->list_shows_medium($start->clone()->add(days => -7), $start);
+	my %movieNewList = %movieList;
+	for my $show (@showOldList) {
+		delete( $movieNewList{$show->movie->base_movie_id} );
+	}
+	my @sortedNewList = sort {$a->{get_title} cmp $b->{get_title}} (values %movieNewList);
+	
+	## last - prepare rendering
 	$self->stash( list => \@reslist );
 	$self->stash( movies => \@sortedList );
+	$self->stash( newMovies => \@sortedNewList );
 	$self->stash( startDateList => \@startDates );
 	$self->stash( startDateSelected => $start );	
 	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );

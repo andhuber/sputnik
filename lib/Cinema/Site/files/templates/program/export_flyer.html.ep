@@ -46,3 +46,8 @@ Auswahl der Filmwoche:
 <%= $movie->{get_title} %> (<%= join(' + ', keys $movie->{version}) %>)</br>
 % }
 
+<h3>Alle neuen Filme dieser Woche</h3>
+% for my $movie (@$newMovies) {
+<%= $movie->{get_title} %> (<%= join(' + ', keys $movie->{version}) %>) <%= $movie->{country} %> <%= $movie->{year} %>, R: <%= $movie->{director} %>  </br>
+% }
+<br>
