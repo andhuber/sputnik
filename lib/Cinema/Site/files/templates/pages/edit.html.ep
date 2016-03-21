@@ -96,7 +96,7 @@
 <div id="myModal" class="reveal-modal" data-reveal>
   <a class="close-reveal-modal">&#215;</a>
  <fieldset >
-	<ol id="imageDisplay" class="medium-block-grid-4"></ol>
+	<ol id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ol>
 </fieldset>
   <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>

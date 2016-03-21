@@ -231,12 +231,16 @@ function loadImagesFromDb() {
 		  	  		var img = $('<img />').attr({ 
 		  	            'src': src
 		  	        });
-		  	  		var radio = $('<input>').attr({ 
+		  	        var label = $('<label>').attr({
+		  	        	'for': 'img-' + key
+		  	        })
+		  	  		var radio = $('<input>').attr({
+		  	  			'id': 'img-' + key, 
 		  	            'type': 'radio',
 		  	            'value': value,
 		  	            'name': 'imgSelection'
 		  	        });
-		  	        var li = $('<li>').append( radio, img );
+		  	        var li = $('<li>').append( radio, '<br>', label.append(img) );
 		  	  		$('#imageDisplay').prepend(li);
 				});
 			} 

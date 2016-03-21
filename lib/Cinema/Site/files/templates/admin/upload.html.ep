@@ -49,7 +49,7 @@
 </div>
 
 <fieldset >
-	<ol id="imageDisplay" class="medium-block-grid-3"></ol>
+	<ol id="imageDisplay" class="medium-block-grid-3 large-block-grid-4"></ol>
 </fieldset>
 
 <button class="btn" id="delete-md" onclick="deleteSelected()">Löschen</button>
