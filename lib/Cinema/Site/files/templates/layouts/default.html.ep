@@ -2,43 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head profile="http://dublincore.org/documents/dcq-html/">
-<meta charset="utf-8" />
-<meta http-equiv="content-language" content="de" >
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="revisit-after" content="1 day">
-<meta name="author" content="Sputnik Kino | Andrea Stosiek">
-<meta name="audience" content="all">
-<meta name="keywords" content="Kino Programmkino Spuntik Film Programm unabhängig">
-<meta name="description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
-<meta name="creation_date" content="<%== DateTime->now()->ymd() %>">
-
-<meta name="DC.title" content="Sputnik Kino - Berlins höchstes Programmkino">
-<meta name="DC.creator" content="Sputnik Kino | Andrea Stosiek">
-<meta name="DC.subject" content="Kino Programmkino Spuntik Film Programm unabhängig">
-<meta name="DC.description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
-<meta name="DC.publisher" content="Sputnik Kino | Andrea Stosiek">
-<meta name="DC.contributor" content="Sputnik Kino | Andrea Stosiek">
-<meta name="DC.type" content="Text" scheme="DCTERMS.DCMIType">
-<meta name="DC.format" content="text/html" scheme="DCTERMS.IMT">
-<meta name="DC.language" content="de" scheme="DCTERMS.RFC3066">
-<meta name="DC.coverage" content="Berlin" scheme="DCTERMS.TGN">
-<meta name="DC.rights" content="Alle Rechte liegen beim Autor">
-<meta name="DC.date" content="<%== Cinema::Utils::FormatHelper::iso8601_time(DateTime->now()) %>" scheme="DCTERMS.W3CDTF">
-
-<title><%= title %></title>
-<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
-<link rel='stylesheet' href="<%== url_for('/css/roboto-condensed.css') %>" type="text/css">
-<link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/f5/css/foundation.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/app.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/foundation-icons.css') %>" />
-<link rel="icon" type="image/png" href="/favicon.png">
-<script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
-<script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
-<script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
+<%= include 'layouts/html_head' %>
 </head>
 <body>
     <!-- header -->
@@ -52,7 +16,7 @@
     <!-- main content -->
     <div class="row" style="margin-top:20px;">
         <!-- main content left -->
-        <div class="medium-8 columns no-padding-left">
+        <div class="medium-8 columns small-12 no-padding-left">
 		    <%= include 'layouts/nav_menu_main_static' %>
 
 		    <!-- main content left contentarea -->
@@ -62,7 +26,7 @@
 		</div><!-- END left content -->
 
 		<!-- main content right -->
-		<div id="mcr-movielist" class="medium-4 columns" style="padding-top: 10px; padding-bottom: 10px;">
+		<div id="mcr-movielist" class="medium-4 columns show-for-medium-up" style="padding-top: 10px; padding-bottom: 10px;">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
 	</div><!-- END main content -->

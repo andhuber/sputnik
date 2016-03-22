@@ -1,4 +1,4 @@
-% layout 'default';
+% layout 'default_main';
 % title 'Sputnik Kino - Berlins höchstes Programmkino';
 %== stylesheet url_for('/css/foundation-icons.css')
 
