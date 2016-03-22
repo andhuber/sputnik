@@ -26,7 +26,7 @@
 		</div><!-- END left content -->
 
 		<!-- main content right -->
-		<div id="mcr-movielist" class="medium-4 columns show-for-medium-up" style="padding-top: 10px; padding-bottom: 10px;">
+		<div id="mcr-movielist" class="medium-4 columns show-for-medium-up">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
 	</div><!-- END main content -->

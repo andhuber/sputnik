@@ -43,7 +43,7 @@ a, a:hover, a:focus {
 	font-size: 1rem;
 }
 
-/* style defintions for classes */
+/* style defintions for classes - small screens */
 @media only screen and (max-width: 40em) {
   .header {
       height: 9em;
@@ -51,12 +51,27 @@ a, a:hover, a:focus {
   }
 
   .featured-row-movie {
-    padding-right: 0;
-    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .mcl-contentarea-main-gallery {
+  	padding-left: 0;
+  	padding-right: 0;
   }
 
+  .img-panel {
+  	margin-left: auto;
+  	margin-right: auto;
+  	float: none;
+  }
+
+  
+  .lmcr-movielist {
+    margin-bottom: 0;  	
+  }
 }
 
+/* medium up screens */
 @media only screen and (min-width: 40.063em) {
   .header {
       height: 9em;
@@ -70,6 +85,17 @@ a, a:hover, a:focus {
   
   .featured-row-movie {
     padding-right: 0;
+  }
+
+  .img-panel {
+    width: 100%;
+    position: relative;
+    padding-left: 0;
+  }
+  
+  #mcr-movielist {
+  	padding-top: 10px; 
+  	padding-bottom: 10px;
   }
 }
 
@@ -363,11 +389,6 @@ input#header-form-field-search {
 .front, .back, .img-panel, .mcl-contentarea-main-gallery {
     width: 25.5em;
     height: 16em;
-}
-.img-panel {
-    width: 100%;
-    position: relative;
-    padding-left: 0;
 }
 .img-panel .front {
     background: none;

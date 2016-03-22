@@ -16,7 +16,7 @@
     <!-- main content -->
     <div class="row" style="margin-top:20px;">
 		<!-- main content right -->
-		<div id="mcr-movielist" class="medium-4 medium-push-8 columns" style="padding-top: 10px; padding-bottom: 10px;">
+		<div id="mcr-movielist" class="medium-4 medium-push-8 columns">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
         <!-- main content left -->
