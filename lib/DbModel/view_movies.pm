@@ -32,6 +32,8 @@ has columns_movies_title => sub { [ {view_movies => [ 'movie_versions__id', 'mov
 
 has columns_distinct_movie_list => sub { [ {view_movies => [ 'movie_versions__id', 'movie_versions__description', 'movies__description',
 	'movies__title', 'movie_versions__title', 'movies__rating', 'movie_versions__duration_minutes', 'movies__duration_minutes', 
-	'movies__genre', 'movies__country', 'movies__year', 'movies__director', 'movie_versions__version', 'movie_versions__is_featured']},
+	'movies__genre', 'movies__country', 'movies__year', 'movies__director', 'movie_versions__version', 'movie_versions__is_featured', 
+	'movie_versions__language'
+	]},
 		{shows => [ 'id', 'movie_id']} ]};
 1;

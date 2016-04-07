@@ -184,7 +184,7 @@ sub list_distinct_movies_long {
 	my @movieList;
 	
 	my $where = $self->dbi->where();
-	# the // operator test if left-hand side is defined, otherwise returns right-hand side
+	# the // operator tests if left-hand side is defined, otherwise returns right-hand side
 	my $param = { 
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
@@ -198,8 +198,8 @@ sub list_distinct_movies_long {
 			where => $where,
 			append => ' group by view_movies.movie_versions__id order by view_movies.movie_versions__title asc' );
 	
-	# get result as an hash
-	# save all movies in an local hash to not load them multiple times
+	# get result as a hash
+	# save all movies in a local hash to not load them multiple times
 	# (especially the images)
 	my $row;
 	while ( $row = $result->fetch_hash ) {

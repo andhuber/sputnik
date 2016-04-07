@@ -8,7 +8,7 @@ $(function() {
 </script>
 
 % for my $movie (@{$list}) {
-<div class="row">
+<div class="row" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
 	<div class='medium-5 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>
 	</div>
@@ -28,7 +28,7 @@ $(function() {
 		</p>
 		<p class="mcl-contentarea-movie-text 3dots" style="height: 130px;">
 			<%= $movie->get_description %>
-			<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><b>mehr</b></a>
+			<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><strong>mehr</strong></a>
 		</p>
 	</div>
 </div>
