@@ -2,6 +2,8 @@
 % title 'Sputnik Kino - Berlins höchstes Programmkino';
 %== stylesheet url_for('/css/foundation-icons.css')
 
+<%= include 'program/search_filters' %>
+
 <%= include 'program/part_movie_list' %>
 
 <div class="row"><div class="column-12 columns"> Aktuelles Programm als 

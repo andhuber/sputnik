@@ -1,0 +1,22 @@
+<div class="row">
+	<div id="search_filters" class="right">
+		<ul class="tabs" data-tab>
+		  <li class="tab-title"><a href="#panel1">Datum</a></li>
+		  <li class="tab-title"><a href="#panel2">Sprache</a></li>
+		  <li class="tab-title"><a href="#panel3">Fassung</a></li>
+		</ul>
+		<div class="tabs-content">
+		  <div class="content" id="panel1">
+		    <p>Some datepicker.</p>
+		  </div>
+		  <div class="content" id="panel2">
+		    <a id="german">deutsch</a> | <a id="english">englisch</a> | <a id="french">französisch</a> | <a id="other">andere</a>
+		    <a class="clear_filter right">Filter zurücksetzen</a>
+		  </div>
+		  <div class="content" id="panel3">
+		  	<a id="df">DF</a> | <a id="ov">OV</a> | <a id="omu">OmU</a> | <a id="omeu">OmeU</a>s
+		  	<a class="clear_filter right">Filter zurücksetzen</a>
+		  </div>
+		</div>
+	</div>
+</div>

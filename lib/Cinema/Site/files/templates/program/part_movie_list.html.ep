@@ -1,4 +1,5 @@
-<script type="text/javascript" src="<%= url_for('/js/dotdotdot/jquery.dotdotdot.min.js') %>"></script>
+%== javascript url_for('/js/search_filter.js')
+%== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js') 
 <script type="text/javascript">
 $(function() {
 	$('.3dots').dotdotdot({
@@ -6,9 +7,8 @@ $(function() {
 	});
 });
 </script>
-
 % for my $movie (@{$list}) {
-<div class="row" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
+<div class="row movie" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
 	<div class='medium-5 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>
 	</div>
