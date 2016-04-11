@@ -120,13 +120,15 @@ sub create_url {
 
 sub create_html_video_tag {
 	my $url = shift;
+	# convert normal youtube links to version with "erweiterter Datenschutz"
+	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		# create alternative watch url for non-iframes
 		my $mid = $url;
 		$mid =~ s/.*embed\/(\w+)\/?.*/$1/;
 		return qq(
 <iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
-<p><a href="https://www.youtube.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+<p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
 </iframe>);
 	}
 	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
@@ -134,7 +136,7 @@ sub create_html_video_tag {
 		my $mid = $url;
 		$mid =~ s/.*v=(\w+).*/$1/;
 		return qq(
-<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
+<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
 <p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
 </iframe>);
 	}
@@ -145,12 +147,14 @@ sub create_html_video_tag {
 
 sub convert_to_youtube_embeded_url {
 	my $url = shift;
-	if ( $url =~ /^http.*www\.youtube\./ ) {
+	if ( $url =~ /^http.*www\.youtube[\.\-]/ ) {
 		if ( $url =~ /\/embed\/.*$/ ) {
-			# already right version
+			# already right version - just check for nocookie domain ("erweiterter Datenschutz")
+			$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
 		}
 		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
-			$url =~ s/^(http.*www\.youtube\.[a-zA-Z\.]+).*v=(\w+).*/$1\/embed\/$2/;
+			# make shure youtube-nocookie is used as domain 
+			$url =~ s/^(http.*www\.youtube)[\-\w]*(\.[a-zA-Z\.]+).*v=(\w+).*/$1-nocookie$2\/embed\/$3/;
 		}
 		return (1, $url);
 	}
