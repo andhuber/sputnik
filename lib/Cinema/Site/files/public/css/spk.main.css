@@ -69,6 +69,14 @@ a, a:hover, a:focus {
   .lmcr-movielist {
     margin-bottom: 0;  	
   }
+
+  .mcl-image-list {
+    margin-top:6px;
+    margin-bottom:1.25em;
+    max-height:300px;
+    min-width:80%;
+    max-width=100%;
+  }
 }
 
 /* medium up screens */
@@ -96,6 +104,14 @@ a, a:hover, a:focus {
   #mcr-movielist {
   	padding-top: 10px; 
   	padding-bottom: 10px;
+  }
+
+  .mcl-image-list {
+    margin-top:6px;
+    margin-bottom:1.25em;
+    width: 100%;
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -302,14 +318,6 @@ a, a:hover, a:focus {
 }
 .mcl-content-tickets-box-buy a {
     color:black;
-}
-
-.mcl-image-list {
-    margin-top:6px;
-    margin-bottom:1.25em;
-    width: 100%;
-    z-index: 500;
-    position: relative;
 }
 
 /* gallery and slider */

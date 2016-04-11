@@ -3,4 +3,5 @@
 
 <!-- a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a-->
 %= include 'program/part_movie_detail'
+%= include 'program/part_movie_detail_smallscreen'
 <!-- a href="<%= url_for('/program')%>">Zurück zur Filmübersicht</a-->

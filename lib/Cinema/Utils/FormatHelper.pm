@@ -162,7 +162,25 @@ sub convert_to_youtube_embeded_url {
 		# is no youtube, return unchanged
 		return (0, $url);
 	}
-	
 };
 
+sub convert_to_youtube_watch_url {
+	my $url = shift;
+	if ( $url =~ /^http.*www\.youtube[\.\-]/ ) {
+		if ( $url =~ /\/embed\/.*$/ ) {
+			# remove nocookie if needed, convert movie id to watch
+			$url =~ s/^(.*)\/embed\/(.*)/$1\/watch?v=$2/; 
+			$url =~ s/(.*)-nocookie(.*)/$1$2/ if $url =~ /nocookie/;
+		}
+		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
+			# already right version - just check for not using nocookie domain ("erweiterter Datenschutz")
+			$url =~ s/(.*)-nocookie(.*)/$1$2/ if $url =~ /nocookie/;
+		}
+		return (1, $url);
+	}
+	else {
+		# is no youtube, return unchanged
+		return (0, $url);
+	}
+};
 1;
