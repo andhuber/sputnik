@@ -97,6 +97,24 @@ sub view_current_movies {
 	$self->render()
 }
 
+sub view_filtered_movies {
+	my $self = shift;
+	my $date = $self->param('date');
+	
+	my $start_date = DateTime->from_epoch( epoch => $date / 1000 );
+	$start_date->set_time_zone( 'Europe/Berlin' );
+
+	$start_date->set( hour   => 0,
+      				  minute => 0,
+      				  second => 0 );
+    my $end_date = $start_date->clone->set( hour   => 23,
+      										minute => 59,
+      										second => 59 );
+	
+	my @movielist = $self->programService->list_filtered_movies_long( $start_date, $end_date );
+
+	$self->render(json => { ids => \@movielist } ); 
+}
 
 sub tickets {
 	my $self = shift;

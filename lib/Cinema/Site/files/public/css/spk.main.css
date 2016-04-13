@@ -511,3 +511,20 @@ input#header-form-field-search {
     font-size: 0.85rem;
     font-weight: 300;
 }
+
+#search_filters .tab-title > a {
+	background-color: white;
+	font-weight: 600;
+	padding: 5px 0;
+	width: 80px;
+}
+
+#search_filters .tab-title > a:hover,
+#search_filters .tab-title.active > a {
+	text-decoration: underline;
+}
+
+.content a.active,
+.content a:hover {
+	text-decoration: underline;
+}

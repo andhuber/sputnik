@@ -1,4 +1,4 @@
-use Test::More tests => 23;
+use Test::More tests => 24;
 use config_helper;
 use DateTime;
 
@@ -23,6 +23,18 @@ ok( (scalar @result) > 0, 'no empty result set' );
 isnt( @result, undef, 'result defined' );
 ok( (scalar @result) > 0, 'no empty result set' );
 
+my $startDate = DateTime->today();
+my $endDate = DateTime->today()->add( days => 1 )->subtract( seconds => 1 );
+my @movieIds = $srv->list_filtered_movies_long( $startDate, $endDate );
+
+my @shows = $srv->list_shows_short( $startDate, $endDate );
+my $containsAll = 1;
+foreach(@shows) {
+	if(!$_->movie_id ~~ @movieIds) {
+		$containsAll = 0;
+	}
+}
+ok($containsAll, 'movie id from show is in movie ids');
 
 my $movie = $srv->item_movie(7);
 ok( $movie, 'get movie 7');

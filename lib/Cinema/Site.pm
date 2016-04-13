@@ -241,6 +241,7 @@ sub startup {
 			movies => 'all', show_events => 'true' );
 	$r->get('/program/movies/week')->to(controller => 'program', action => 'view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');
+	$r->post('/program/movies')->to('program#view_filtered_movies');
 	$r->get('/program/movie/:id')->to('program#view_movie');
 	$r->get('/program/long')->to('program#program_of_week_long');
 	$r->get('/program/short')->to('program#program_of_week_short');

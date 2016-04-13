@@ -216,6 +216,30 @@ sub list_distinct_movies_long {
 	return @movieList;
 }
 
+sub list_filtered_movies_long {
+	my $self = shift;
+	my $start_date = shift;
+	my $end_date = shift;
+	my $where = $self->dbi->where();
+	
+	my $param = { 
+		startDate => $start_date // $self->dbi->not_exists,
+    	endDate => $end_date // $self->dbi->not_exists
+    };
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->param( $param );
+	my $result = $self->dbi->select( 
+			column => 'distinct(movie_id)',
+			table => 'shows',
+			where => $where);
+	my $movie_ids = $result->fetch_all;
+	my @movieList;
+	
+	foreach(@$movie_ids) {
+		push (@movieList, $_->[0]);
+	}
+	return @movieList;
+}
 
 sub list_movies_for_all_events {
 	my $self = shift;
