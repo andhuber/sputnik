@@ -548,6 +548,10 @@ input#header-form-field-search {
 	text-decoration: underline;
 }
 
+#search_filters > .tabs-content > .content {
+	padding-top: 0.25em;
+}
+
 .content a.active,
 .content a:hover {
 	text-decoration: underline;
