@@ -1,11 +1,8 @@
-/*
-    
-    mcr = main-content-right
+/*  mcr = main-content-right
     mcl = main-content-left
 */
-
 .cb {
-    clear:both;
+    clear: both;
     overflow: hidden;
 }
 a, a:hover, a:focus {
@@ -21,16 +18,16 @@ a, a:hover, a:focus {
 #nav_main_small_bg {
     z-index: 8950;
     display: none;
-    position:fixed; 
-    top:0; 
-    left:0; 
-    width:100%; 
-    height:100%;
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
 }
 
 #nav_small_ul  {
     z-index: 9000;
-	position:absolute;
+	position: absolute;
 	right: 10px;
 	top: 10px;
 	width: 200px;
@@ -65,17 +62,24 @@ a, a:hover, a:focus {
   	float: none;
   }
 
-  
   .lmcr-movielist {
     margin-bottom: 0;  	
   }
 
   .mcl-image-list {
-    margin-top:6px;
-    margin-bottom:1.25em;
-    max-height:300px;
-    min-width:80%;
-    max-width=100%;
+    margin-top: 1.25em;
+    max-height: 300px;
+    width: 100%;
+  }
+  
+  .mcl-contentarea-movie-title {
+  	margin-top: 0.5em;
+  }
+  
+  .mcl-contentarea-movie-text {
+	height: auto !important;
+	max-height: 130px;
+	margin-bottom: 1.5em;
   }
 }
 
@@ -142,11 +146,13 @@ a, a:hover, a:focus {
     text-align: center;
     font-size: small;
 }
+
 .footer-right {
     padding-right: 1px;
 }
+
 .footer-text {
-    margin-left:30px;
+    margin-left: 30px;
 }
 .footer-social {
     border-right: 1px solid black;
@@ -158,42 +164,48 @@ a, a:hover, a:focus {
 }
 
 .footer-image-line {
-    text-align:right;
-    padding-right:5px  
+    text-align: right;
+    padding-right: 5px  
 }
+
 .link-verysmall {
     border: 1px solid black;
     padding: 1px 5px 1px 10px;
     margin-right:1px;
-    /* temp style */
     text-align: center;
     font-size: small;
 }
+
 .link-big {
     border: 0;
     padding: 3px;
     min-width: 150px;
     margin: 0px;
 }
+
 .mcr-movielist {
     width: 100%;
-    border:0;
-    padding:0px;
+    border: 0;
+    padding: 0;
     margin-top: 0.625em;
 }
+
 .mcr-movielist td {
     font-size: 1.250em;
     padding: 0px 15px 15px 0px;
     vertical-align: top;
 }
+
 .mcr-movielist tr:nth-of-type(2n) {
     background: none;
 }
+
 .mcr-movielist-header {
     padding-right: 10px;
     font-weight: bold;
     font-size: 1.6em;
 }
+
 .mcr-movielist-header-active {
     text-decoration: underline;
 }
@@ -206,6 +218,7 @@ a, a:hover, a:focus {
 .footer-link {
     margin: 0;
 }
+
 .nav-main-element {
     font-family: 'Roboto Condensed', Arial;
     font-weight: bold;
@@ -267,13 +280,12 @@ a, a:hover, a:focus {
 
 .mcl-contentarea-movie-text {
     font-size: 1.25em;
-    /* line-height: 1.188em; */
     font-family: 'Roboto Condensed', Arial;
     font-weight: 300;
-    /* padding-bottom: 1.5em;*/
+	height: 130px;
 }
 
-.mcl-contentarea-movie-text a{ 
+.mcl-contentarea-movie-text a { 
     color: black;
 }
 
@@ -282,10 +294,11 @@ a, a:hover, a:focus {
     font-size: 1em;
     font-weight: 300;
 }
+
 .mcl-contentarea-details-gallery {
     margin-bottom: 1em;
-    width:300px;
-    height:175px;
+    width: 300px;
+    height: 175px;
 }
 
 .mcl-contentarea-details-gallery ul {
@@ -294,30 +307,34 @@ a, a:hover, a:focus {
 
 .mcl-content-tickets {
     font-weight: 300;
-    clear:both;
-    overflow:hidden;
-    width:100%;
+    clear: both;
+    overflow: hidden;
+    width: 100%;
     margin-bottom: 0.812em;
 }
+
 .mcl-content-tickets-box {
-    float:left;
+    float: left;
     width: 3em;
     margin-right: 0.188em;
-    margin-bottom:0.313em;
+    margin-bottom: 0.313em;
 }
+
 .mcl-content-tickets-box-date {
     border: 1px solid black;
     border-bottom: 0px;
     text-align: center;
     padding: 2px;
 }
+
 .mcl-content-tickets-box-buy {
     border: 1px solid black;
     padding: 2px;
     text-align: center;
 }
+
 .mcl-content-tickets-box-buy a {
-    color:black;
+    color: black;
 }
 
 /* gallery and slider */
@@ -330,10 +347,9 @@ a, a:hover, a:focus {
     padding: 3px;
     font-size: 1.5em;
 }
+
 .prev { float:left; }
 .next { float:right; }
-
-/* style defintions for ids */
 
 #mcl-contentarea {
     margin-bottom: 6em;
@@ -341,12 +357,12 @@ a, a:hover, a:focus {
 
 input#header-form-field-search {
     height: 21px;
-    padding:0px;
+    padding: 0px;
     border: 0px;
     background-image: url(../_img/icon_magnifyingglass.png);
     background-repeat: no-repeat;
     background-size: 17px;
-    background-position:left center;
+    background-position: left center;
     text-indent: 25px;
 }
 
@@ -355,22 +371,11 @@ input#header-form-field-search {
     bottom: 0;
     width: 100%;
     height: 48px;
-    background-color:white;
-    opacity:0.8;
+    background-color: white;
+    opacity: 0.8;
     z-index: 10000;
 }
 
-
-/* styles for testing */
-.saturate { opacity: 0.7; -moz-opacity: 0.7; filter:chroma(color=#DDBB99); }
-.grayscale {-webkit-filter: grayscale(100%);}
-.contrast {-webkit-filter: contrast(160%);}
-.brightness {-webkit-filter: brightness(0.25);}
-.blur {-webkit-filter: blur(3px);}
-.invert {-webkit-filter: invert(100%);}
-.sepia {-webkit-filter: sepia(70%);}
-.huerotate {-webkit-filter: hue-rotate(180deg);}
-.rss.opacity {-webkit-filter: opacity(50%);}
 .border-no-left { border-left: 0px;}
     
 ::-webkit-input-placeholder { /* WebKit browsers */
@@ -388,7 +393,6 @@ input#header-form-field-search {
    color: black;
 }
 
-
 /* main site flip */
 .back-title { font-size: 2.5em; line-height: 1.2em; text-align: center; }
 .back-subtitle { font-size: 1.5em; line-height: 1.3em; text-align: center; }
@@ -398,6 +402,7 @@ input#header-form-field-search {
     width: 25.5em;
     height: 16em;
 }
+
 .img-panel .front {
     background: none;
     position: absolute;
@@ -418,11 +423,13 @@ input#header-form-field-search {
     -webkit-transition: all .0s ease-in-out;
     transition: all .0s ease-in-out;
 }
+
 .img-panel.flip .front {
     z-index: 900;
     -webkit-transform: rotateY(180deg);
     -moz-transform: rotateY(180deg);
 }
+
 .img-panel .back {
     position: absolute;
     top: 0;
@@ -442,6 +449,7 @@ input#header-form-field-search {
     -webkit-transition: all .0s ease-in-out;
     transition: all .0s ease-in-out;
 }
+
 .img-panel.flip .back {
     z-index: 1000;
     -webkit-transform: rotateX(0deg) rotateY(0deg);
@@ -452,21 +460,26 @@ input#header-form-field-search {
 .back {
     min-height: 16em;
 }
+
 .back p {
     text-align: center;
     margin-bottom: 0;   
 }
+
 .back p:first-child {
     margin-bottom: 0.3em;   
 }
+
 .back p:last-child {
     margin-bottom: 0;   
 }
+
 .back table {
     background: none;
     border: 0;
     margin-bottom: 0;
-} 
+}
+
 .back td {
     vertical-align: middle;
     height: 16em;
@@ -512,9 +525,9 @@ input#header-form-field-search {
 }
 
 .mcl-content-tickets-description {
-    clear:both;
-    overflow:hidden;
-    width:100%;
+    clear: both;
+    overflow: hidden;
+    width: 100%;
     line-height: 1.5;
     font-size: 0.85rem;
     font-weight: 300;
