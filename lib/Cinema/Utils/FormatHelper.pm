@@ -183,4 +183,25 @@ sub convert_to_youtube_watch_url {
 		return (0, $url);
 	}
 };
+
+sub end_of_cinema_week {
+	my $day = DateTime->now();
+	my $day_of_week = $day->day_of_week;
+	
+	# monday
+	if ( $day_of_week eq 1 ) {
+		$day->add(days => 4 - $day_of_week); 
+	} 
+	# tuesday, wednesday or thursday
+	elsif ( $day_of_week ge 2 and $day_of_week le 4) {
+		$day->add(days => 4 - $day_of_week + 7); 
+	}
+	# friday, saturday or sunday
+	else {
+		$day->add(days => 7 - ($day_of_week - 4));
+	}
+	return $day;
+}
+
+
 1;

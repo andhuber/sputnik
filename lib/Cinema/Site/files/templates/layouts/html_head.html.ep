@@ -36,4 +36,5 @@
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
 <script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
 <script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
+<script src="<%== url_for('/js/programSidebar.js') %>"></script>
 % end
