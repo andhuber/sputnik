@@ -1,8 +1,8 @@
 %== javascript url_for('/js/search_filter.js')
-%== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js') 
+%== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
 <script type="text/javascript">
 $(function() {
-	$('.3dots').dotdotdot({
+	$('.dots3').dotdotdot({
 		after: 'a.readmore'
 	});
 });
@@ -12,21 +12,21 @@ $(function() {
 	<div class='medium-5 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>
 	</div>
-	<div class="medium-7 columns"> 
+	<div class="medium-7 columns">
 			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/movie/'.$movie->id) %>">
 			<%= $movie->get_title %>
 		</a></p>
 		<p class="mcl-contentarea-movie-subtitle">
 			<%= $movie->country %> <%= $movie->year %>
 			% if ( $movie->genre ) {
-				| <%= $movie->genre %> 
+				| <%= $movie->genre %>
 			% }
 			% if ( $movie->director ) {
-				| R: <%= $movie->director %> 
+				| R: <%= $movie->director %>
 			% }
 			| <%= $movie->version %>
 		</p>
-		<p class="mcl-contentarea-movie-text 3dots">
+		<p class="mcl-contentarea-movie-text dots3">
 			<%= $movie->get_description %>
 			<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><strong>mehr</strong></a>
 		</p>
