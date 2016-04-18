@@ -556,3 +556,7 @@ input#header-form-field-search {
 .content a:hover {
 	text-decoration: underline;
 }
+
+.filter-reset {
+	padding-left: 1.5em;
+}
