@@ -28,7 +28,9 @@ $(function() {
 		</p>
 		<p class="mcl-contentarea-movie-text dots3">
 			<%= $movie->get_description %>
-			<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><strong>mehr</strong></a>
+			% if ( $movie->is_linkable ) {
+				<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><strong>mehr</strong></a>
+			% } 
 		</p>
 	</div>
 </div>

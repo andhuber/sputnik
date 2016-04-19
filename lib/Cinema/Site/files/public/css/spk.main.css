@@ -362,7 +362,7 @@ input#header-form-field-search {
     height: 21px;
     padding: 0px;
     border: 0px;
-    background-image: url(../_img/icon_magnifyingglass.png);
+    /*background-image: url(../_img/icon_magnifyingglass.png);*/
     background-repeat: no-repeat;
     background-size: 17px;
     background-position: left center;
@@ -380,21 +380,6 @@ input#header-form-field-search {
 }
 
 .border-no-left { border-left: 0px;}
-
-::-webkit-input-placeholder { /* WebKit browsers */
-    color: black;
-}
-:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
-   color:   black;
-   opacity: 1;
-}
-::-moz-placeholder { /* Mozilla Firefox 19+ */
-   color:   black;
-   opacity: 1;
-}
-:-ms-input-placeholder { /* Internet Explorer 10+ */
-   color: black;
-}
 
 /* main site flip */
 .back-title { font-size: 2.5em; line-height: 1.2em; text-align: center; }

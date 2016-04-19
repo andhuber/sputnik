@@ -61,7 +61,6 @@ has programService => sub {
 	new Cinema::Service::ProgramService( dbi => shift->dbi );
 };
 
-
 # This method will run once at server start
 sub startup {
 	my $self = shift;
@@ -141,6 +140,8 @@ sub startup {
 	$r->post('/contact')->to('homepage#send_contact');
 	$r->get('/logout')->to('admin#logout');
 	$r->route('/login')->via( 'GET', 'POST' )->to('admin#login');
+
+	$r->get('/search')->to('homepage#search');
 
 	$r->get('/show/:url')->to('pages#show');
 

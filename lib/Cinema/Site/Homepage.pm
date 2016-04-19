@@ -1,6 +1,11 @@
 package Cinema::Site::Homepage;
 use Mojo::Base 'Mojolicious::Controller';
 use Cinema::Utils::Validators;
+use Cinema::Service::SearchService;
+
+has searchService => sub {
+	new Cinema::Service::SearchService( dbi => shift->app->dbi );
+};
 
 # This action will render the main index page
 sub index {
@@ -22,6 +27,13 @@ sub index {
 	return $self->render();
 }
 
+sub search {
+	my $self = shift;
+	my $param = $self->req->query_params->param('search');
+	my $moviesList = $self->searchService->list_movies($param);
+	$self->stash( list => $moviesList );
+	return $self->render(template => 'program/view_current_movies');
+}
 
 # This action will render the impressum page
 sub impressum {

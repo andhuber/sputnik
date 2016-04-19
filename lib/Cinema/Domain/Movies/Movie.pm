@@ -30,6 +30,7 @@ has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
 has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
 has language => ( is => 'rw', isa => 'Maybe[Str]' );
 has base_movie_id => ( is => 'rw', isa => 'Int', required => 0 );
+has is_linkable => ( is => 'rw', isa => 'Int', default => 1 );
 
 # for json return - be able to add object with image-mata infos
 has images  => ( is => 'rw', isa => 'ArrayRef[Item]', default => sub { [] } );
