@@ -395,54 +395,17 @@ input#header-form-field-search {
     background: none;
     position: absolute;
     top: 0;
-    z-index: 900;
     width: inherit;
     height: inherit;
     text-align: center;
-    -webkit-transform: rotateX(0deg) rotateY(0deg);
-    -webkit-transform-style: preserve-3d;
-    -webkit-backface-visibility: hidden;
-    -moz-transform: rotateX(0deg) rotateY(0deg);
-    -moz-transform-style: preserve-3d;
-    -moz-backface-visibility: hidden;
-    -o-transition: all .0s ease-in-out;
-    -ms-transition: all .0s ease-in-out;
-    -moz-transition: all .0s ease-in-out;
-    -webkit-transition: all .0s ease-in-out;
-    transition: all .0s ease-in-out;
-}
-
-.img-panel.flip .front {
-    z-index: 900;
-    -webkit-transform: rotateY(180deg);
-    -moz-transform: rotateY(180deg);
 }
 
 .img-panel .back {
     position: absolute;
     top: 0;
-    z-index: 2100;
     background-color: #fff;
     display: table;
     border: 1px solid black;
-    -webkit-transform: rotateY(-180deg);
-    -webkit-transform-style: preserve-3d;
-    -webkit-backface-visibility: hidden;
-    -moz-transform: rotateY(-180deg);
-    -moz-transform-style: preserve-3d;
-    -moz-backface-visibility: hidden;
-    -o-transition: all .0s ease-in-out;
-    -ms-transition: all .0s ease-in-out;
-    -moz-transition: all .0s ease-in-out;
-    -webkit-transition: all .0s ease-in-out;
-    transition: all .0s ease-in-out;
-}
-
-.img-panel.flip .back {
-    z-index: 1000;
-    -webkit-transform: rotateX(0deg) rotateY(0deg);
-    -moz-transform: rotateX(0deg) rotateY(0deg);
-    vertical-align: center;
 }
 
 .back {

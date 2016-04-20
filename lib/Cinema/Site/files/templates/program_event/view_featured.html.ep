@@ -12,7 +12,7 @@
 				<div class="front">
 					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
 				</div>
-				<div class="back">
+				<div class="back hide">
 					<div class="img-back-text">
 					<p class="back-title" style="max-height: 160px;overflow: hidden;"><%= $page->title %></p>
 					</div>
@@ -36,9 +36,9 @@
 <script type="text/javascript">
     $(document).ready(function(){
         $('.hover').hover(function(){
-            $(this).addClass('flip');
+            $(this).find('.back').removeClass('hide');
         },function(){
-            $(this).removeClass('flip');
+            $(this).find('.back').addClass('hide');
         });
     });
 </script>
