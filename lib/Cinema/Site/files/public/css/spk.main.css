@@ -43,7 +43,7 @@ a, a:hover, a:focus {
 /* style defintions for classes - small screens */
 @media only screen and (max-width: 40em) {
   .header {
-      height: 9em;
+      height: 7.5em;
       margin-bottom: 1em;
   }
 
@@ -81,6 +81,27 @@ a, a:hover, a:focus {
 	max-height: 130px;
 	margin-bottom: 1.5em;
   }
+  
+  input#header-form-field-search {
+  	margin-bottom: 0;
+  	height: 2.5em;
+  }
+  
+  #sputnik_logo {
+  	padding: 12px 2em 12px 12px;
+  }
+  
+  #search_nav {
+  	padding-top: 2em;
+  }
+  
+  #search {
+  	padding-right: 0.5em;
+  }
+  
+  #nav_small_menu {
+  	padding-left: 0.5em;
+  }
 }
 
 /* medium up screens */
@@ -103,6 +124,10 @@ a, a:hover, a:focus {
     width: 100%;
     position: relative;
     padding-left: 0;
+  }
+  
+  #sputnik_logo {
+  	padding: 12px;
   }
 
   #mcr-movielist {

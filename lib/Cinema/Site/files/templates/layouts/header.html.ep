@@ -1,26 +1,42 @@
 %= memorize header => begin 
-<!-- header container left -->
-<div class="small-10 medium-8 columns border-black header text-center" style="padding:12px;">
-    <a href="<%== url_for('/') %>">
-    	<img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik" width="230"/>
-    </a>
-</div>
-<!-- header container right -->
-<div class="small-2 columns border-black border-no-left header text-center show-for-small-only" style="padding-left:0;padding-right:0;">
-	<a id="nav_small_menu" href="#"> <i class="fi-list" style="font-size:4rem"></i></a>
-</div>	
-<div class="medium-4 columns border-black border-no-left header show-for-medium-up" style="padding-left:0;">
-    <span style="font-size:smaller;display:none;">
-    	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
-        030/ 694 11 47<br>
-        Mail an: postsputnik-kino.com</span>
-	<!-- header container right searchfield -->
-	<div style="margin-top:92.5px;margin-left:-1px;height:23px;width:104.8%" class="border-black">
-		<form style="margin-left:1px;" method="get" action="<%== url_for('/search') %>">
-			<input type="text" style="background-image:url('<%== url_for('/images/fi-magnifying-glass.svg'); %>')"
-				placeholder="Titel, Regisseur, Schauspieler" id="header-form-field-search" name="search">
-		</form>
+<div class="row header">
+	<!-- header container left -->
+	<div id="sputnik_logo" class="small-8 medium-8 columns border-black header text-center">
+	    <a href="<%== url_for('/') %>">
+	    	<img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik" width="230"/>
+	    </a>
+	</div>
+	<!-- header container right -->
+	<div id="search_nav" class="small-4 columns border-black border-no-left header text-center show-for-small-only">
+		<a id="search" href="#"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
+		<a id="nav_small_menu" href="#"> <i class="fi-list" style="font-size:2rem"></i></a>
+	</div>
+	<div class="medium-4 columns border-black border-no-left header show-for-medium-up" style="padding-left:0;">
+	    <span style="font-size:smaller;display:none;">
+	    	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
+	        030/ 694 11 47<br>
+	        Mail an: postsputnik-kino.com</span>
+		<!-- header container right searchfield -->
+		<div style="margin-top:92.5px;margin-left:-1px;height:23px;width:104.8%" class="border-black">
+			<form style="margin-left:1px;" method="get" action="<%== url_for('/search') %>">
+				<input type="text" style="background-image:url('<%== url_for('/images/fi-magnifying-glass.svg'); %>')"
+					placeholder="Titel, Regisseur, Schauspieler" id="header-form-field-search" name="search">
+			</form>
+		</div>
 	</div>
 </div>
+<!-- search for mobile view -->
+<div class="row show-for-small-only">
+	<form "style="margin-left:1px;" method="get" action="<%== url_for('/search') %>">
+		<input id="search_small" type="text" placeholder="Titel, Regisseur, Schauspieler" id="header-form-field-search" 
+		name="search">
+	</form>
+</div>
+<script>
+$('#search_small').hide();
+$('#search').click(function() {
+	$('#search_small').toggle();
+});
+</script>
 <%= include 'layouts/nav_menu_main_static_small' %>
 % end
