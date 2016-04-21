@@ -43,7 +43,7 @@ a, a:hover, a:focus {
 /* style defintions for classes - small screens */
 @media only screen and (max-width: 40em) {
   .header {
-      height: 7.5em;
+      height: 8em;
       margin-bottom: 1em;
   }
 
