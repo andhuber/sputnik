@@ -7,6 +7,8 @@ use HTTP::Headers;
 use HTTP::Message;
 use Cinema::Service::ProgramService;
 use Cinema::Utils::FormatHelper qw(reformat_week_list html_to_pdf);
+use Mojo::Upload;
+use File::Copy;
 
 has programService => sub {
 	my $self = shift;
@@ -44,6 +46,46 @@ sub imageupload {
 	my $self = shift;
 	$self->stash( uploadUrl => $self->url_for('/members/cms/images') );
 	$self->render( template => 'admin/upload' );
+}
+
+sub flyerupload {
+	my $self = shift;
+	$self->stash( uploadUrl => $self->url_for('/members/cms/flyer') );
+	$self->render( template => 'admin/fileupload' );
+}
+
+sub save_flyer {
+	my $self = shift;
+	my $upload = $self->req->upload('file');
+	my $size = $upload->size;
+	
+	# file too big
+	if ($size gt $self->app->config->{'flyer'}->{'max_filesize'}) {
+		$self->render( json => 'Datei zu groß', status => 500);
+	} 
+	# date missing
+	elsif (!$self->param('date')) {
+		$self->render( json => 'Datum fehlt', status => 400);
+	} else {
+		my $date = DateTime->from_epoch( epoch => $self->param('date') / 1000 );
+		my $override = $self->param('override') ? 1 : 0;
+		my $dir = $self->app->config->{'flyer'}->{'upload_url'};
+		# create directory on disc
+		if (! -e $self->app->home->rel_dir($dir)) {
+			mkdir $self->app->home->rel_dir($dir);
+		}
+		# create name
+		$date->set_time_zone( 'Europe/Berlin' );
+		my $formatted_date = $date->day() . "." . $date->month() . "." . $date->year();
+		
+		my $file = $self->app->home->rel_dir($dir . $formatted_date . ".pdf");
+		
+		# check if file with same name exists
+		if (! -e $file || $override) {
+			$upload->move_to($file);
+		}
+		$self->render( json => "ok", status => 200);
+	}
 }
 
 sub im_export {

@@ -99,7 +99,7 @@ sub sort_movies {
 		}
 		# 5. cast contains keyword - column is not part of movie object so it cannot be checked
 		else {
-			$movies_hash{'F' . $counter} = $_;
+			$movies_hash{'E' . $counter} = $_;
 		}
 		$counter++;
 	}

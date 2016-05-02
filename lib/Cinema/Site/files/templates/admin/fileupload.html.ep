@@ -1,0 +1,49 @@
+% layout 'default';
+% title 'Admin - CMS - Bilderupload';
+
+%== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
+%== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload-ui.css')
+%== stylesheet url_for('/css/uploads/jquery.fileupload.css')
+%== javascript url_for('/js/uploads/jquery.ui.widget.js')
+%== javascript url_for('/js/uploads/load-image.all.min.js')
+%== javascript url_for('/js/uploads/canvas-to-blob.min.js')
+%== javascript url_for('/js/uploads/jquery.iframe-transport.js')
+%== javascript url_for('/js/uploads/jquery.fileupload.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-process.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
+%== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
+%== javascript url_for('/js/flyerUpload.js')
+
+<form id="fileupload" name="fileupload" method="post"
+	enctype="multipart/form-data" action="<%== $uploadUrl %>">
+	<div class="row">
+		<div class="small-4 columns">
+			<span class="btn btn-success fileinput-button"> <i
+				class="glyphicon glyphicon-plus"></i> <span>Datei auswählen</span>
+				<input id="fileupload" type="file" name="file">
+			</span>
+		</div>
+		
+		<div class="small-4 columns">
+			<span>Alte Datei überschreiben?</span> <input type="checkbox" id="override"
+				name="override" />
+		</div>
+		<div class="small-4 columns">
+			<span id="datepicker" class="btn btn-success fileinput-button">
+				<a id="date_display">Filmwoche wählen (Start)</a> 
+			</span> 
+		</div>
+		<input id="date" type="hidden" name="date">
+	</div>
+	<!-- The container for the uploaded files -->
+	<div id="files" class="files row"></div>
+</form>
+
+<div id="upload_cancel">
+	<div id="file_display"></div>
+	<div>
+		<button id="upload" class="button tiny"><i class="fi-upload"></i>&nbsp;Hochladen</button>
+		<button id="cancel" class="button tiny"><i class="fi-x"></i>&nbsp;Abbrechen</button>
+	</div>
+</div>

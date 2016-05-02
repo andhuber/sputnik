@@ -151,6 +151,7 @@ sub startup {
 	$auth_bridge->get('/admin/imageupload')->to('admin#imageupload');
 	$auth_bridge->get('/admin/export/next_week.pdf')->to('admin#export_program_pdf');
 	$auth_bridge->get('/admin/export/next_week_flyer')->to('admin#export_program_flyer');
+	$auth_bridge->get('/admin/flyerupload')->to('admin#flyerupload');
 	$auth_bridge->get('/admin/im-export')->to('admin#im_export');
 	$auth_bridge->get('/admin/defaultpage')->to('admin#list_default_pages');
 	$auth_bridge->post('/admin/defaultpage')->to('admin#edit_default_page');
@@ -200,6 +201,7 @@ sub startup {
 	$auth_bridge->get('/cms/images')->to('pages#getAllIds');
 	$auth_bridge->post('/cms/images')->to('pages#save_image');
 	$auth_bridge->delete('/cms/images/:id')->to('pages#delete');
+	$auth_bridge->post('/cms/flyer')->to('admin#save_flyer');
 
 	# movie edits
 	$auth_bridge->get('/movies')->to('program#list_movies');

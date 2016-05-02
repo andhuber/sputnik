@@ -533,3 +533,13 @@ input#header-form-field-search {
 .filter-reset {
 	padding-left: 1.5em;
 }
+
+#upload_cancel {
+	border: 1px solid black;
+	padding: 0.8em 0 0 0.8em;
+	margin-bottom: 1em;
+}
+
+#file_display {
+	margin-bottom: 1em;
+}
