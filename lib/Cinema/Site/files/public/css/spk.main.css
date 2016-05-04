@@ -91,6 +91,10 @@ a, a:hover, a:focus {
   	padding: 12px 2em 12px 12px;
   }
   
+  #sputnik_logo img {
+  	max-height: 80px;
+  }
+  
   #search_nav {
   	padding-top: 2em;
   }
