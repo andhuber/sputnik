@@ -476,41 +476,105 @@ sub updateMovieDetails {
 	my $artwork_url = $movie->{'image.artwork'};
 	my $featured_url = $movie->{'image.featured'};
 	
-	# version table first
-	my $params = {
-		duration_minutes => $duration,
-		updatable => 0,
-		is_featured => $is_featured
-	};
-	# todo - fix title handling
-	if (defined $title_version) {
-		$params->{title} = $title_version;
+	# get old values and check if anything changed.
+	my $movie_old = $self->get_movie_details($id);
+	
+	# only save if there are changes
+	my $is_different = $self->is_different($movie, $movie_old);
+	if ($is_different) {
+		# version table first
+		my $params = {
+			duration_minutes => $duration,
+			updatable => 0,
+			is_featured => $is_featured
+		};
+		# todo - fix title handling
+		if (defined $title_version) {
+			$params->{title} = $title_version;
+		}
+		else {
+			$params->{title} = $title;
+		}
+		$params->{description} = $desc_long; # later: $desc_version_long;
+		$params->{language} = $language if ($language);
+		$params->{version} = $version if ($version);
+	
+		$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
+		
+		# get movie id for base table and images
+		my $mid = $self->get_movie_id_for_movie_version($id);
+		
+		# movie base table afterwards
+		# not updated by now: title => $title, description => $desc_long
+		$self->dbi->update( { rating => $rating, genre => $genre, country => $country, year => $year, 
+					director => $director, trailer_link => $trailer, website => $website,
+					cast => $cast, duration_minutes => $duration, updatable => 0},
+		    table => 'movies',
+		    where => {'id' => $mid}
+		);
+		
+		# set new artwork/logo
+		$self->update_image(movie_id => $mid, url => $artwork_url, artwork => 1);
+		$self->update_image(movie_id => $mid, url => $featured_url, featured => 1);
+		# todo dito for featured
 	}
-	else {
-		$params->{title} = $title;
-	}
-	$params->{description} = $desc_long; # later: $desc_version_long;
-	$params->{language} = $language if ($language);
-	$params->{version} = $version if ($version);
+}
 
-	$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
+sub is_different {
+	my $self = shift;
+	my $new_movie = shift;
+	my $old_movie = shift;
 	
-	# get movie id for base table and images
-	my $mid = $self->get_movie_id_for_movie_version($id);
+	my $different = 0;
 	
-	# movie base table afterwards
-	# not updated by now: title => $title, description => $desc_long
-	$self->dbi->update( { rating => $rating, genre => $genre, country => $country, year => $year, 
-				director => $director, trailer_link => $trailer, website => $website,
-				cast => $cast, duration_minutes => $duration, updatable => 0},
-	    table => 'movies',
-	    where => {'id' => $mid}
-	);
+	my $newtitle = $new_movie->{'movie.title'};
+	my $oldtitle = $old_movie->{'title_version'};
+	my $newdesc = $new_movie->{'movie.desc'};
+	my $olddesc = $old_movie->{'desc_version_long'};
 	
-	# set new artwork/logo
-	$self->update_image(movie_id => $mid, url => $artwork_url, artwork => 1);
-	$self->update_image(movie_id => $mid, url => $featured_url, featured => 1);
-	# todo dito for featured
+	if ($newtitle ne $oldtitle) {
+		$different = 1;
+	}
+	elsif ($newdesc ne $olddesc) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.rating'} ne $old_movie->{'rating'}) {
+		$different = 1;	
+	}
+	elsif ($new_movie->{'movie.duration'} ne $old_movie->{'duration'}) {
+		$different = 1;
+	}	
+	elsif ($new_movie->{'movie.genre'} ne $old_movie->{'genre'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.country'} ne $old_movie->{'country'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.year'} ne $old_movie->{'year'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.director'} ne $old_movie->{'director'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.cast'} ne $old_movie->{'cast'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.featured'} ne $old_movie->{'is_featured'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.version'} ne $old_movie->{'version'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.language'} ne $old_movie->{'language'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.website'} ne $old_movie->{'website'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.trailer'} ne $old_movie->{'trailer'}) {
+		$different = 1;
+	}
+	return $different;
 }
 
 sub save_image_as_blob {

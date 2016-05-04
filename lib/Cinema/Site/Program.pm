@@ -383,12 +383,12 @@ sub save_movie {
 	my $jsondata = $self->req->json;
 
 	# todo data validieren
-	# ...
 	
 	$self->programService->updateMovieDetails( $id, $jsondata );
 	$self->render( json => {text=>'ok'} );
 }
 
+# saves external image with provided URL
 sub save_image {
 	my $self = shift;
 	my $id = $self->param('id');
@@ -423,6 +423,7 @@ sub delete_image {
 	$self->render(json => {text=>'ok'});
 }
 
+# uploads image from local machine
 sub upload_image {
 	my $self = shift;
 	my $mid = $self->param('id');
