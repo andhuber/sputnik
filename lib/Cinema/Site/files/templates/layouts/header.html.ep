@@ -28,14 +28,13 @@
 <!-- search for mobile view -->
 <div class="row show-for-small-only">
 	<form "style="margin-left:1px;" method="get" action="<%== url_for('/search') %>">
-		<input id="search_small" type="text" placeholder="Titel, Regisseur, Schauspieler" id="header-form-field-search" 
-		name="search">
+		<input id="search_small" type="text" placeholder="Titel, Regisseur, Schauspieler" name="search">
 	</form>
 </div>
 <script>
 $('#search_small').hide();
 $('#search').click(function() {
-	$('#search_small').toggle();
+	$('#search_small').toggle().focus().select();
 });
 </script>
 <%= include 'layouts/nav_menu_main_static_small' %>
