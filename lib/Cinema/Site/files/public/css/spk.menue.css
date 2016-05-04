@@ -22,7 +22,7 @@
 }
 
 #navi {
-    z-index: 1000;
+    z-index: 90;
     position: absolute;
 }
 #navi, #navi ul {
@@ -47,13 +47,13 @@
 #navi {
     position: absolute;
 }
-#navi li {   
-    border: 1px solid white; 
+#navi li {
+    border: 1px solid white;
     /* margin: 0 32px 0 0; */
 }
 #navi li:hover {
-    border: 1px solid #000; 
-    background-color: rgba(255, 255, 255, 0.9);   
+    border: 1px solid #000;
+    background-color: rgba(255, 255, 255, 0.9);
 }
 #navi ul li:hover {
     border: none;
