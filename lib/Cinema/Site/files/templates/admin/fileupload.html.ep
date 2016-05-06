@@ -47,3 +47,7 @@
 		<button id="cancel" class="button tiny"><i class="fi-x"></i>&nbsp;Abbrechen</button>
 	</div>
 </div>
+
+<hr/>
+<div id="flyers_heading">Flyer zum Download:</div>
+<div id="flyers"></div>

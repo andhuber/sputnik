@@ -69,14 +69,15 @@ sub save_flyer {
 	} else {
 		my $date = DateTime->from_epoch( epoch => $self->param('date') / 1000 );
 		my $override = $self->param('override') ? 1 : 0;
-		my $dir = $self->app->config->{'flyer'}->{'upload_url'};
+		my $dir = $self->app->config->{'flyer'}->{'upload_path'};
 		# create directory on disc
-		if (! -e $self->app->home->rel_dir($dir)) {
-			mkdir $self->app->home->rel_dir($dir);
+		my $abs_dir = $self->app->home->rel_dir($dir);
+		if (! -e $abs_dir) {
+			mkdir $abs_dir;
 		}
 		# create name
 		$date->set_time_zone( 'Europe/Berlin' );
-		my $formatted_date = $date->day() . "." . $date->month() . "." . $date->year();
+		my $formatted_date = $date->year() . "-" . $date->month() . "-" . $date->day();
 		
 		my $file = $self->app->home->rel_dir($dir . $formatted_date . ".pdf");
 		
@@ -86,6 +87,26 @@ sub save_flyer {
 		}
 		$self->render( json => "ok", status => 200);
 	}
+}
+
+sub get_uploaded_flyers {
+	my $self = shift;
+	my $dir = $self->app->home->rel_dir($self->app->config->{'flyer'}->{'upload_path'});
+	my $pub_dir = $dir;
+	$pub_dir =~ s/^.*public(.*$)/$1/;
+	my @flyers;
+	
+	if (-e $dir) {
+		opendir (DIR, $dir) or die $!;
+		while (readdir(DIR)) {
+			if(/\.pdf$/i) {
+				my $flyer = $pub_dir . '/' . $_;
+				push @flyers, $flyer;
+			}
+		}
+    } 
+    my @sorted_flyers = sort @flyers;
+    $self->render( json => \@sorted_flyers, status => 200);
 }
 
 sub im_export {

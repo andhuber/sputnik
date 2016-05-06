@@ -547,3 +547,7 @@ input#header-form-field-search {
 #file_display {
 	margin-bottom: 1em;
 }
+
+#flyers_heading {
+	font-weight: bold;
+}

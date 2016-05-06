@@ -39,7 +39,7 @@
    },
    "upload_path" : "files/upload/",
    "flyer": {
-   		"upload_url": "files/flyer/",
+   		"upload_path": "files/public/flyer/",
    		"max_filesize": 5000000
    },
    "cms" : {

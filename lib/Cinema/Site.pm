@@ -152,6 +152,7 @@ sub startup {
 	$auth_bridge->get('/admin/export/next_week.pdf')->to('admin#export_program_pdf');
 	$auth_bridge->get('/admin/export/next_week_flyer')->to('admin#export_program_flyer');
 	$auth_bridge->get('/admin/flyerupload')->to('admin#flyerupload');
+	$auth_bridge->get('/admin/flyerdisplay')->to('admin#get_uploaded_flyers');
 	$auth_bridge->get('/admin/im-export')->to('admin#im_export');
 	$auth_bridge->get('/admin/defaultpage')->to('admin#list_default_pages');
 	$auth_bridge->post('/admin/defaultpage')->to('admin#edit_default_page');
