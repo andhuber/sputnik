@@ -36,13 +36,9 @@ INSTALLATION OF PYTHON WEBSERVICE-IMPORTER
 
 The script needs Python 2.7 and the follwoing packages to be installed:
 
-<<<<<<< HEAD
 	apt-get install python-suds python-mysqldb python-tz
 
-=======
-	apt-get install python-suds python-mysqldb
-
->>>>>>> master
+	apt-get install poppler-utils
 
 USAGE DURING DEVELOPMENT
 

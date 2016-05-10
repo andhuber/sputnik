@@ -13,7 +13,7 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-process.js')
 %== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
-%== javascript url_for('/js/flyerUpload.js')
+%== javascript url_for('/js/flyerUpDownload.js')
 
 <form id="fileupload" name="fileupload" method="post"
 	enctype="multipart/form-data" action="<%== $uploadUrl %>">
@@ -49,5 +49,12 @@
 </div>
 
 <hr/>
-<div id="flyers_heading">Flyer zum Download:</div>
+
+<div id="flyers_heading">
+ 	<div class="heading">Flyer zum Download:</div>
+	<i class="fi-download"></i>
+	<a id="all" onclick="toggleYearSelection()">Alle Flyer</a>
+	<form id="flyers_from_year" method="post" action="<%= url_for('/members/admin/flyers_all_in_one') %>"></form>
+</div>
+<div id="error_msg"><%= stash "error_msg" %></div>
 <div id="flyers"></div>

@@ -548,6 +548,13 @@ input#header-form-field-search {
 	margin-bottom: 1em;
 }
 
-#flyers_heading {
+#flyers_heading .heading {
 	font-weight: bold;
+}
+#flyers_from_year input {
+	margin-right: 1em;
+} 
+
+#error_msg {
+	color: red;
 }

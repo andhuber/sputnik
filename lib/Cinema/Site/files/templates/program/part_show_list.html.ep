@@ -1,3 +1,5 @@
+<%= include 'program/flyer_download' %>
+
 % for my $day (@$list) {
   <div class="row">
     <div class="small-12 columns"><span class="mcl-contentarea-content-title"><%= $day->{'day'} %></span></div>
