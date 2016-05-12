@@ -50,16 +50,20 @@
         % if ( defined stash('shows') ) {
         <div class="mcl-content-tickets img-chg-opacity">
         %   for my $show (@{stash('shows')}) {
-            <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
-                <div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                <div class="mcl-content-tickets-box-buy">
         %     if ( $show->bookable ) {
-                	<a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a>
-        %     } else {
-        		&nbsp;
-        %     }
-        		</div>
-            </div>
+       		  <a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">
+            	<div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
+                	<div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
+                	<div class="mcl-content-tickets-box-buy">
+        %     		if ( $show->bookable ) {
+                		Ticket
+        %     		} else {
+        				&nbsp;
+        %     		}
+       				</div>
+            	</div>
+           	  </a>
+       	%     }
         %   }
         </div>
         %   if ( has_non_german_version( @{stash('shows')} ) ) {
