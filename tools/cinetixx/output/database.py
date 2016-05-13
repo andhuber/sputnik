@@ -294,7 +294,6 @@ class Database:
 			self.cur.execute( "UPDATE shows SET movie_id=%s, event_id=%s, start_time=%s, auditorium_id=%s, bookable=%s, cancelled=%s WHERE external_id=%s", 
 							( movie_id, event_id, show["start_time"].astimezone (pytz.utc), auditorium_id, 
 							  show["bookable"], show["cancelled"], show["external_id"] ) )
-			self.cur.execute( "UPDATE shows SET cancelled=0 WHERE cancelled is NULL" )
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 
