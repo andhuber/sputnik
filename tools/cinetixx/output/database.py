@@ -260,9 +260,9 @@ class Database:
 			# replace external with internal one
 			event_id = self.get_id_for_event(event_id)
 		try:
-			self.cur.execute( "INSERT INTO shows (external_id, movie_id, event_id, start_time, bookable, auditorium_id) VALUES(%s, %s, %s, %s, %s, %s)", 
+			self.cur.execute( "INSERT INTO shows (external_id, movie_id, event_id, start_time, bookable, auditorium_id, cancelled) VALUES(%s, %s, %s, %s, %s, %s, %s)", 
 							( show["external_id"], movie_id, event_id, show["start_time"].astimezone (pytz.utc),
-							  show.get("bookable"), auditorium_id ) )
+							  show.get("bookable"), auditorium_id ), 0 )
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
@@ -294,6 +294,7 @@ class Database:
 			self.cur.execute( "UPDATE shows SET movie_id=%s, event_id=%s, start_time=%s, auditorium_id=%s, bookable=%s, cancelled=%s WHERE external_id=%s", 
 							( movie_id, event_id, show["start_time"].astimezone (pytz.utc), auditorium_id, 
 							  show["bookable"], show["cancelled"], show["external_id"] ) )
+			self.cur.execute( "UPDATE shows SET cancelled=0 WHERE cancelled is NULL" )
 		except MySQLdb.Error, message:
 			print "error: " + str( message[0] )
 			raise 

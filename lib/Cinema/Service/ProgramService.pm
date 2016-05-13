@@ -21,7 +21,7 @@ sub list_movies {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
@@ -52,7 +52,7 @@ sub list_movies_short {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
@@ -102,7 +102,7 @@ sub list_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -181,7 +181,7 @@ sub list_distinct_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	
 	my $movie_model = $self->dbi->model('view_movies');
@@ -218,7 +218,7 @@ sub list_filtered_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $result = $self->dbi->select( 
 			column => 'distinct(movie_id)',
@@ -245,7 +245,7 @@ sub list_movies_for_all_events {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $self->dbi->select( 
@@ -296,7 +296,7 @@ sub _list_shows {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
@@ -751,7 +751,7 @@ sub list {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -794,7 +794,7 @@ sub item_show {
 	my $param = { 
 		showid => $sid
     };
-	$where->clause( ['and', 'shows.id = :showid', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.id = :showid', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -899,13 +899,13 @@ sub shows_for_movie {
 
 	# easier select, only movies for this language version
 	if ( ! $versions ) {
-		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
 				'shows.movie_id = :movieId'] );
 	}
 	else  {
 		# bit mor complex - need all movie_version ids from the corresponding base movie for
 		# all language, not only the one given as parameter
-		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
 				'movie_versions.movie_id  in (select m.id from movies m inner join movie_versions mv2 
 					on m.id=mv2.movie_id where mv2.id = :movieId)', ] );
 	}
@@ -944,7 +944,7 @@ sub shows_for_event {
 	my $param = { 
 		eventid => $eid
     };
-	$where->clause( ['and', 'shows.event_id = :eventid', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.event_id = :eventid', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -1064,7 +1064,7 @@ sub shows_featured {
 		if ( $needed > 0 ) {
 			
 			my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id), COUNT(DISTINCT(s.movie_id)) FROM `shows` s WHERE s.start_time>current_timestamp';
-			my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 AND cancelled is null ORDER BY id ASC';
+			my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 AND cancelled = 0 ORDER BY id ASC';
 			
 			$result = $self->dbi->execute($sql_min_max);
 			my $min_max = $result->fetch_one;

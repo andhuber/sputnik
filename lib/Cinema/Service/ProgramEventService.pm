@@ -44,7 +44,7 @@ sub list_public {
 		. ' FROM program_events INNER JOIN '
 		. '(SELECT s.id, s.movie_id, s.external_id, s.event_id, s.start_time, s.cancelled FROM shows s '
 		. ' WHERE s.event_id is not null AND s.start_time> :startDate) AS `shows` ON program_events.id=shows.event_id '
-		. 'WHERE program_events.public=1 AND shows.cancelled is null AND ' 
+		. 'WHERE program_events.public=1 AND shows.cancelled = 0 AND ' 
 		. '((program_events.start_time> :startDate and program_events.end_time is null) OR program_events.end_time> :startDate) '
 		. 'ORDER BY shows.start_time asc, program_events.start_time asc';
 	my $result = $self->dbi->execute( $sql, $param );
@@ -94,7 +94,7 @@ sub list {
 	my $param = { 
 		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
     };
-	$where->clause( [ 'or', ['and', 'program_events.start_time >= :startDate', 'shows.cancelled is null' , 
+	$where->clause( [ 'or', ['and', 'program_events.start_time >= :startDate', 'shows.cancelled = 0' , 
 			'program_events.end_time is null'], 'program_events.end_time > :startDate'] );
 	$where->param( $param );
 
