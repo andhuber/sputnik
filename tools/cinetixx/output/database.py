@@ -262,7 +262,7 @@ class Database:
 		try:
 			self.cur.execute( "INSERT INTO shows (external_id, movie_id, event_id, start_time, bookable, auditorium_id, cancelled) VALUES(%s, %s, %s, %s, %s, %s, %s)", 
 							( show["external_id"], movie_id, event_id, show["start_time"].astimezone (pytz.utc),
-							  show.get("bookable"), auditorium_id ), 0 )
+							  show.get("bookable"), auditorium_id, 0) )
 		except MySQLdb.IntegrityError, message:
 			errorcode = message[0] 
 			if errorcode == self.kmysqlduplicateentry:
