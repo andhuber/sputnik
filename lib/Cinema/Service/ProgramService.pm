@@ -21,7 +21,7 @@ sub list_movies {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
@@ -52,7 +52,7 @@ sub list_movies_short {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
@@ -102,7 +102,7 @@ sub list_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -181,7 +181,7 @@ sub list_distinct_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	
 	my $movie_model = $self->dbi->model('view_movies');
@@ -218,7 +218,7 @@ sub list_filtered_movies_long {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $result = $self->dbi->select( 
 			column => 'distinct(movie_id)',
@@ -245,7 +245,7 @@ sub list_movies_for_all_events {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $self->dbi->select( 
@@ -265,14 +265,6 @@ sub list_movies_for_all_events {
 			);
 	}
 	return @movieList;
-}
-
-sub list_shows_long {
-	my $self = shift;
-	my $start_date = shift;
-	my $end_date = shift;
-	my $show_model = $self->dbi->model('show');
-	return $self->_list_shows($start_date, $end_date, $show_model->columns_show_list);
 }
 
 sub list_shows_medium {
@@ -304,7 +296,7 @@ sub _list_shows {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select( 
@@ -484,41 +476,105 @@ sub updateMovieDetails {
 	my $artwork_url = $movie->{'image.artwork'};
 	my $featured_url = $movie->{'image.featured'};
 	
-	# version table first
-	my $params = {
-		duration_minutes => $duration,
-		updatable => 0,
-		is_featured => $is_featured
-	};
-	# todo - fix title handling
-	if (defined $title_version) {
-		$params->{title} = $title_version;
+	# get old values and check if anything changed.
+	my $movie_old = $self->get_movie_details($id);
+	
+	# only save if there are changes
+	my $is_different = $self->is_different($movie, $movie_old);
+	if ($is_different) {
+		# version table first
+		my $params = {
+			duration_minutes => $duration,
+			updatable => 0,
+			is_featured => $is_featured
+		};
+		# todo - fix title handling
+		if (defined $title_version) {
+			$params->{title} = $title_version;
+		}
+		else {
+			$params->{title} = $title;
+		}
+		$params->{description} = $desc_long; # later: $desc_version_long;
+		$params->{language} = $language if ($language);
+		$params->{version} = $version if ($version);
+	
+		$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
+		
+		# get movie id for base table and images
+		my $mid = $self->get_movie_id_for_movie_version($id);
+		
+		# movie base table afterwards
+		# not updated by now: title => $title, description => $desc_long
+		$self->dbi->update( { rating => $rating, genre => $genre, country => $country, year => $year, 
+					director => $director, trailer_link => $trailer, website => $website,
+					cast => $cast, duration_minutes => $duration, updatable => 0},
+		    table => 'movies',
+		    where => {'id' => $mid}
+		);
+		
+		# set new artwork/logo
+		$self->update_image(movie_id => $mid, url => $artwork_url, artwork => 1);
+		$self->update_image(movie_id => $mid, url => $featured_url, featured => 1);
+		# todo dito for featured
 	}
-	else {
-		$params->{title} = $title;
-	}
-	$params->{description} = $desc_long; # later: $desc_version_long;
-	$params->{language} = $language if ($language);
-	$params->{version} = $version if ($version);
+}
 
-	$self->dbi->update( $params, table => 'movie_versions', where => {id => $id} );
+sub is_different {
+	my $self = shift;
+	my $new_movie = shift;
+	my $old_movie = shift;
 	
-	# get movie id for base table and images
-	my $mid = $self->get_movie_id_for_movie_version($id);
+	my $different = 0;
 	
-	# movie base table afterwards
-	# not updated by now: title => $title, description => $desc_long
-	$self->dbi->update( { rating => $rating, genre => $genre, country => $country, year => $year, 
-				director => $director, trailer_link => $trailer, website => $website,
-				cast => $cast, duration_minutes => $duration, updatable => 0},
-	    table => 'movies',
-	    where => {'id' => $mid}
-	);
+	my $newtitle = $new_movie->{'movie.title'};
+	my $oldtitle = $old_movie->{'title_version'};
+	my $newdesc = $new_movie->{'movie.desc'};
+	my $olddesc = $old_movie->{'desc_version_long'};
 	
-	# set new artwork/logo
-	$self->update_image(movie_id => $mid, url => $artwork_url, artwork => 1);
-	$self->update_image(movie_id => $mid, url => $featured_url, featured => 1);
-	# todo dito for featured
+	if ($newtitle ne $oldtitle) {
+		$different = 1;
+	}
+	elsif ($newdesc ne $olddesc) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.rating'} ne $old_movie->{'rating'}) {
+		$different = 1;	
+	}
+	elsif ($new_movie->{'movie.duration'} ne $old_movie->{'duration'}) {
+		$different = 1;
+	}	
+	elsif ($new_movie->{'movie.genre'} ne $old_movie->{'genre'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.country'} ne $old_movie->{'country'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.year'} ne $old_movie->{'year'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.director'} ne $old_movie->{'director'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.cast'} ne $old_movie->{'cast'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.featured'} ne $old_movie->{'is_featured'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.version'} ne $old_movie->{'version'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.language'} ne $old_movie->{'language'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.website'} ne $old_movie->{'website'}) {
+		$different = 1;
+	}
+	elsif ($new_movie->{'movie.trailer'} ne $old_movie->{'trailer'}) {
+		$different = 1;
+	}
+	return $different;
 }
 
 sub save_image_as_blob {
@@ -695,7 +751,7 @@ sub list {
 		startDate => $start_date // $self->dbi->not_exists,
     	endDate => $end_date // $self->dbi->not_exists
     };
-	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -738,7 +794,7 @@ sub item_show {
 	my $param = { 
 		showid => $sid
     };
-	$where->clause( ['and', 'shows.id = :showid', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.id = :showid', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -843,13 +899,13 @@ sub shows_for_movie {
 
 	# easier select, only movies for this language version
 	if ( ! $versions ) {
-		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
 				'shows.movie_id = :movieId'] );
 	}
 	else  {
 		# bit mor complex - need all movie_version ids from the corresponding base movie for
 		# all language, not only the one given as parameter
-		$where->clause( ['and', 'shows.cancelled is null', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
 				'movie_versions.movie_id  in (select m.id from movies m inner join movie_versions mv2 
 					on m.id=mv2.movie_id where mv2.id = :movieId)', ] );
 	}
@@ -888,7 +944,7 @@ sub shows_for_event {
 	my $param = { 
 		eventid => $eid
     };
-	$where->clause( ['and', 'shows.event_id = :eventid', 'shows.cancelled is null'] );
+	$where->clause( ['and', 'shows.event_id = :eventid', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
 	my $show_model = $self->dbi->model('show');
@@ -1008,7 +1064,7 @@ sub shows_featured {
 		if ( $needed > 0 ) {
 			
 			my $sql_min_max = 'SELECT MIN(s.id), MAX(s.id), COUNT(DISTINCT(s.movie_id)) FROM `shows` s WHERE s.start_time>current_timestamp';
-			my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 AND cancelled is null ORDER BY id ASC';
+			my $sql_select = 'SELECT id, movie_id FROM `shows` WHERE id >= :RND AND start_time>current_timestamp AND movie_id>0 AND cancelled = 0 ORDER BY id ASC';
 			
 			$result = $self->dbi->execute($sql_min_max);
 			my $min_max = $result->fetch_one;

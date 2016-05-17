@@ -67,10 +67,15 @@ sub edit_item {
 	my $jsondata = $self->req->json;
 	
 	$self->app->log->info("editPost called, updating entry with id " . $id);
-	$self->app->pagesService->update($id, $jsondata);
-	$self->app->memorize->expire('nav_menu_main');
-	$self->app->memorize->expire('nav_footer');
-	$self->render(json => 'ok');
+	
+	my $updatedRow = $self->app->pagesService->update($id, $jsondata);
+	if($updatedRow != -1) {
+		$self->app->memorize->expire('nav_menu_main');
+		$self->app->memorize->expire('nav_footer');
+		$self->render(json => 'ok');
+	} else {
+		$self->render(text => "duplicate key entry", status => 409);
+	}
 }
 
 

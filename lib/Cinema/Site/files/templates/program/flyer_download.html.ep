@@ -1,0 +1,4 @@
+<div id="flyer_download">
+	<i class="fi-download"></i>
+	<a href="<%= url_for('/flyer/sputnik_programmflyer.pdf') %>" download>Programmflyer</a>
+</div>

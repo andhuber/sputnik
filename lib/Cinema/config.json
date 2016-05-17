@@ -38,6 +38,10 @@
       "mailer" : "local"
    },
    "upload_path" : "files/upload/",
+   "flyer": {
+   		"upload_path": "files/public/flyer/",
+   		"max_filesize": 5000000
+   },
    "cms" : {
       "page_start" : "/program/featured",
       "image_cache_max_age" : 86400,

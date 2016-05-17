@@ -6,9 +6,7 @@
 </head>
 <body>
     <!-- header -->
-    <div class="row header">
     <%= include 'layouts/header' %>
-    </div>  
    % if ( $self->is_user_authenticated ) {
     <%= include 'layouts/nav_menu_admin' %>
    % }

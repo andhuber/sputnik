@@ -6,6 +6,15 @@ use utf8;
 
 with 'Cinema::Domain::Movies::BaseObject';
 
+# change youtube links from http://youtu.be/... to http://www.youtube.com/watch?...
+my $_check_youtube_link = sub {
+	my ($self, $link, $old_link ) = @_;
+	if ($link =~ /youtu.be/) {
+		$link =~ s/youtu.be\//www.youtube.com\/watch\?v=/;
+		$self->trailer($link);
+	}
+};
+
 has '+id' => ( required => 1 );
 has title_original => ( is => 'rw', isa => 'Maybe[Str]' );
 has title_version => ( is => 'rw', isa => 'Maybe[Str]' );
@@ -21,7 +30,7 @@ has rating => ( is => 'rw', isa => 'Str' );
 has duration => ( is => 'rw', isa => 'Int' );
 has duration_version => ( is => 'rw', isa => 'Maybe[Int]' );
 has genre => ( is => 'rw', isa => 'Maybe[Str]' );
-has trailer => ( is => 'rw', isa => 'Maybe[Str]' );
+has trailer => ( is => 'rw', isa => 'Maybe[Str]', trigger => $_check_youtube_link );
 has website => ( is => 'rw', isa => 'Maybe[Str]' );
 has producer  => ( is => 'rw', isa => 'Maybe[Str]' );
 has distributor  => ( is => 'rw', isa => 'Maybe[Str]' );
@@ -42,14 +51,14 @@ around BUILDARGS => sub {
 	my $orig  = shift;
 	my $class = shift;
 	my $args = $class->$orig(@_);
-	
+
 	#if ( my $testkey = each $args ) {
 	#	# either all are from db or nothing - no need to loop here
 	#	if ( CORE::index($testkey, '.') < 0 ) {
 	#		return $args;
-	#	}		
+	#	}
 	#}
-	# allow database hash with table name as prefix	
+	# allow database hash with table name as prefix
 	#for my $key (keys $args) {
 	#	if ( $key =~ /^movie\./ ) {
 	#		my $val = delete $args->{$key};
@@ -65,30 +74,30 @@ around BUILDARGS => sub {
 	}
 	return $args;
 };
-	
 
-# this method returns the version title if set, the field "title" otherwise 
+
+# this method returns the version title if set, the field "title" otherwise
 sub get_title {
 	my $self = shift;
 	return $self->title_version if ( $self->title_version );
 	return $self->title;
 }
 
-# this method returns the version description if set, the field "desc_long" otherwise 
+# this method returns the version description if set, the field "desc_long" otherwise
 sub get_description {
 	my $self = shift;
 	return $self->desc_version_long if ( $self->desc_version_long );
 	return $self->desc_long;
 }
 
-# this method returns the version short description if set, the field "short_desc" otherwise 
+# this method returns the version short description if set, the field "short_desc" otherwise
 sub get_short_description {
 	my $self = shift;
 	return $self->desc_version_short if ( $self->desc_version_short );
 	return $self->desc_short;
 }
 
-# this method returns the version duration if set, the field "duration" otherwise 
+# this method returns the version duration if set, the field "duration" otherwise
 sub get_duration {
 	my $self = shift;
 	return $self->duration_version if ( $self->duration_version );
@@ -99,7 +108,7 @@ sub get_image_for_version  {
 	my $self = shift;
 	my $len = scalar @{$self->image_url};
 	my $version = lc($self->version);
-	
+
 	if ( $len > 1 ) {
 		if ( $version =~ /engl/ || $version =~ /omu/ || $version =~ /ov/ ) {
 			return $self->image_url->[1];
@@ -185,11 +194,11 @@ sub set_database_hash {
 			$self->is_featured( $row->{$_} );
 		}
 	}
-} 
+}
 
 
 sub TO_JSON {
-	my $self = shift;	
+	my $self = shift;
 	return {'title' => $self->get_title,
 		'director' => $self->director,
 		'cast' => $self->cast,
@@ -208,7 +217,7 @@ sub TO_JSON {
 }
 
 sub TO_JSON_LONG {
-	my $self = shift;	
+	my $self = shift;
 	my $data = {'title' => $self->title,
 		'title_version' => $self->title_version,
 		'title_original' => $self->title_original,
@@ -242,7 +251,7 @@ sub TO_JSON_LONG {
 }
 
 sub TO_JSON_SHORTLIST {
-	my $self = shift;	
+	my $self = shift;
 	my $data = { title => $self->get_title };
 	if ( $self->director ) {
 		$data->{director} = $self->director;

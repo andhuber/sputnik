@@ -233,10 +233,20 @@ sub update {
 	my $body = $page->{"body"};
 	my $body_markdown = $page->{"body_markdown"};
 	
-	$self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
-	    table => 'pages',
-	    where => {id => $id},
-	);
+	try {
+		$self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+	    	table => 'pages',
+	    	where => {id => $id},
+			);
+	}
+	catch ($err) {
+		# return error 409 on duplicate key entry
+		my $msg = $err->{'message'};
+		if (index($msg, 'Duplicate entry') != -1) {
+			return -1;
+		}
+		warn "caught error: $err";
+	}
 }
 
 sub delete_item {

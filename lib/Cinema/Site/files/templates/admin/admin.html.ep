@@ -12,6 +12,7 @@
 		<!--a class="small button" href="<%== url_for('/members/admin/export/next_week.pdf') %>">Programm als PDF herunterladen</a-->
 		<a class="small button" target="_blank" href="<%== url_for('/members/admin/export/next_week_flyer') %>">Rohdaten für Programmflyer</a>
 		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
+		<a class="small button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
 	</div>
 	
 	<div class="panel">

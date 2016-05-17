@@ -7,6 +7,7 @@ $(function() {
 	});
 });
 </script>
+
 % for my $movie (@{$list}) {
 <div class="row movie" data-id="<%= $movie->id %>" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
 	<div class='medium-5 columns'>
