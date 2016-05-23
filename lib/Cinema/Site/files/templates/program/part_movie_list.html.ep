@@ -14,9 +14,13 @@ $(function() {
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>
 	</div>
 	<div class="medium-7 columns">
-			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/movie/'.$movie->id) %>">
-			<%= $movie->get_title %>
-		</a></p>
+		<p class="mcl-contentarea-movie-title">
+			% if ( $movie->is_linkable ) {
+				<a href="<%= url_for('/program/movie/'.$movie->id) %>"><%= $movie->get_title %></a>
+			% } else {
+				<%= $movie->get_title %>
+			% }
+		</p>
 		<p class="mcl-contentarea-movie-subtitle">
 			<%= $movie->country %> <%= $movie->year %>
 			% if ( $movie->genre ) {
