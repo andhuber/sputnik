@@ -10,10 +10,10 @@ use utf8;
 with 'Cinema::Domain::Movies::BaseObject';
 
 has start_time => ( is => 'rw', isa =>'Item', required => 0 );
-has datetime_start => (is => 'ro', isa=>'Item', lazy => 1, 
+has datetime_start => (is => 'ro', isa=>'Item', lazy => 1,
 				builder => '_build_datetime_start', init_arg => undef );
 has end_time => ( is => 'rw', isa =>'Item', required => 0 );
-has datetime_end => (is => 'ro', isa=>'Item', lazy => 1, 
+has datetime_end => (is => 'ro', isa=>'Item', lazy => 1,
 				builder => '_build_datetime_end', init_arg => undef );
 has duration_minutes => ( is => 'rw', isa => 'Int', required => 0, default => 0 );
 has public => ( is => 'rw', isa => 'Bool', default => 0 );
@@ -21,6 +21,8 @@ has updatable => ( is => 'rw', isa => 'Bool', default => 0 );
 has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 has primary_image => ( is => 'rw', isa => 'Int', required => 0 );
 has timezone => ( is => 'rw', isa => 'Item', required => 0);
+has language => ( is => 'rw', isa => 'Str', lazy => 1, default => '' );
+has is_linkable => ( is => 'rw', isa => 'Int', default => 1 );
 
 # liste mit allen zugeordneten Movies:
 has movies => ( is => 'rw', isa => 'ArrayRef[Int]', required => 0, default => sub {[]} );
@@ -35,12 +37,12 @@ around BUILDARGS => sub {
 	my $args = $class->$orig(@_);
 	my $rename = 1;
 	my $testkey;
-	
+
 	if ( defined($args) && ($testkey = each %{$args}) ) {
 		# either all are from db or nothing - no need to loop here
 		if ( CORE::index($testkey, '.') < 0 ) {
 			$rename = 0;
-		}		
+		}
 	}
 	# allow database hash with table name as prefix
 	if ( $rename ) {
@@ -63,7 +65,7 @@ around BUILDARGS => sub {
 
 sub _build_datetime_start {
 	my $self = shift;
-	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );	
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, $self->timezone->name() );
 	# TODO - konfigurierbar
 	$dt->set_locale('de_DE') if (defined $dt);
 	return $dt;
@@ -71,7 +73,7 @@ sub _build_datetime_start {
 
 sub _build_datetime_end {
 	my $self = shift;
-	my $dt = DateTime::Format::DateParse->parse_datetime( $self->end_time, $self->timezone->name() );	
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->end_time, $self->timezone->name() );
 	# TODO - konfigurierbar
 	$dt->set_locale('de_DE') if (defined $dt);
 	return $dt;
@@ -93,7 +95,7 @@ sub get_image_for_version  {
 	my $self = shift;
 	my $len = scalar @{$self->movies};
 	my $version = lc($self->version);
-	
+
 	if ( $len > 0 ) {
 		return $self->movies->[0]->get_image_for_version();
 	}
@@ -146,24 +148,24 @@ sub add_images_from_movies {
 		}
 		for my $url ( $_->image_url ) {
 			push @{$self->movie_images}, $url;
-		} 
+		}
 	};
 }
 
 
 sub TO_JSON {
-	my $self = shift;	
+	my $self = shift;
 	my $json = {'id' => $self->id, 'title' => $self->title,
 		'start_time' => $self->iso8601(), 'end_time' => $self->iso8601_end(),
 		'duration'=> $self->duration_minutes, 'description' => $self->description,
-		'primary_image' => $self->primary_image, 'external_id' => $self->external_id, 
+		'primary_image' => $self->primary_image, 'external_id' => $self->external_id,
 		'public'=> $self->public};
 	return $json;
 }
 
 
 sub _to_db_hash {
-	my $self = shift;	
+	my $self = shift;
 	return {'title' => $self->title, 'startTime' => $self->iso8601(),
 		'description' => $self->description, 'duration_minutes' => $self->duration_minutes,
 		'primary_image' => $self->primary_image, 'public'=> $self->public};

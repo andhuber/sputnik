@@ -37,7 +37,7 @@ has distributor  => ( is => 'rw', isa => 'Maybe[Str]' );
 has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
 has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
-has language => ( is => 'rw', isa => 'Maybe[Str]' );
+has language => ( is => 'rw', isa => 'Str', lazy => 1, default => '' );
 has base_movie_id => ( is => 'rw', isa => 'Int', required => 0 );
 has is_linkable => ( is => 'rw', isa => 'Int', default => 1 );
 
