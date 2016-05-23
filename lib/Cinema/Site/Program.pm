@@ -30,7 +30,7 @@ has eventService => sub {
 # this method lists all shows of the current week with their time, name and some
 # other meta-infos either as json or as html listing. Every Time a movie is shown
 # has its own entry.
-# There are no images or description texts of these movies. 
+# There are no images or description texts of these movies.
 sub view_current_week {
 	my $self = shift;
 
@@ -39,7 +39,7 @@ sub view_current_week {
 		'show program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list_shows_medium( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
-	
+
 	# Render template "program/view_current_week.html.ep" with message
 	# program/view_current_week.rss.ep
 	# using program/view_current_week.json.ep does not work - encoding to utf-8 gets
@@ -58,12 +58,12 @@ sub view_current_week {
 
 # This methods lists all movies coming in the next days with some short meta informations
 # and an image as well as a teaser to the description text. There is one entry per movie
-# - it does not matter if the movie is shown one or multiple times. 
+# - it does not matter if the movie is shown one or multiple times.
 sub view_current_movies {
 	my $self = shift;
 
 	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
-	
+
 	if ( $self->stash('movies') eq 'all' ) {
 		$date_end = undef;
 		$self->app->log->debug( 'show program from ' . $date_now . ' (all)' ) if $self->app->log->is_debug;
@@ -72,7 +72,7 @@ sub view_current_movies {
 		$self->app->log->debug( 'show program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	}
 	my @movielist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
-	
+
 	# fetch events too if needed
 	if ( $self->stash('show_events') eq 'true' ) {
 		$self->app->log->debug( 'add events to show program list too' ) if $self->app->log->is_debug;
@@ -83,7 +83,7 @@ sub view_current_movies {
 			@movielist = sort { $a->get_title cmp $b->get_title } @eventlist;
 		}
 	}
-	
+
 	# remove hidden ones
 	my @keep = ();
 	while (@movielist) {
@@ -100,7 +100,7 @@ sub view_current_movies {
 sub view_filtered_movies {
 	my $self = shift;
 	my $date = $self->param('date');
-	
+
 	my $start_date = DateTime->from_epoch( epoch => $date / 1000 );
 	$start_date->set_time_zone( 'Europe/Berlin' );
 
@@ -110,10 +110,10 @@ sub view_filtered_movies {
     my $end_date = $start_date->clone->set( hour   => 23,
       										minute => 59,
       										second => 59 );
-	
+
 	my @movielist = $self->programService->list_filtered_movies_long( $start_date, $end_date );
 
-	$self->render(json => { ids => \@movielist } ); 
+	$self->render(json => { ids => \@movielist } );
 }
 
 sub tickets {
@@ -172,7 +172,7 @@ sub program_of_week_long {
 	foreach my $show (@movieList) {
 		push @{$json_data->{'movies'}}, $show->TO_JSON_LONG;
 	}
-	$self->render(json => $json_data ); 
+	$self->render(json => $json_data );
 }
 
 sub program_of_week_short {
@@ -183,12 +183,12 @@ sub program_of_week_short {
 	$self->app->log->debug(
 		'show short movie list from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 
-	my @movieList = $self->programService->list_movies_short( 
+	my @movieList = $self->programService->list_movies_short(
 			$date_now->truncate( to => 'day' ),
 			$date_end->truncate( to => 'day' ) );
 	my @reslist = reformat_week_list(@movieList);
 
-	$self->render(json => {title => "program of week - sputnik", list => \@reslist} ); 
+	$self->render(json => {title => "program of week - sputnik", list => \@reslist} );
 }
 
 
@@ -223,7 +223,7 @@ sub get_movie_comingsoon {
 	my $self = shift;
 	my $id = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
-	
+
 	my $preview = $self->previewService->get($id);
 	if (defined $preview) {
 		$self->_add_preview_image_urls($preview);
@@ -238,7 +238,7 @@ sub edit_movie_comingsoon {
 	my $self = shift;
 	my $id   = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
-	
+
 	my $count = -1;
 	my $data = $self->req->json;
 	if ( defined $data ) {
@@ -254,7 +254,7 @@ sub edit_movie_comingsoon {
 				$self->_add_preview_image_urls($oldData);
 				if ( $oldData->image_url eq $newData ) {
 					$newData->image_id( $oldData->image_id );
-					$newData->image_url('');				
+					$newData->image_url('');
 				}
 			}
 
@@ -262,7 +262,7 @@ sub edit_movie_comingsoon {
 			$self->render( json => {text=>'ok'} );
 		}
 		else {
-			$self->app->log->debug( 'edit movie preview request validation failed for '. 
+			$self->app->log->debug( 'edit movie preview request validation failed for '.
 					join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
 			$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 		}
@@ -289,7 +289,7 @@ sub create_movie_comingsoon {
 		}
 	}
 	else {
-		$self->app->log->debug( 'create movie preview request validation failed for '. 
+		$self->app->log->debug( 'create movie preview request validation failed for '.
 				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
@@ -299,7 +299,7 @@ sub delete_movie_comingsoon {
 	my $self = shift;
 	my $id   = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
-	
+
 	$self->app->log->info("delete comming-soon entry with id " . $id . " by " . $self->current_user );
 	my $count = $self->previewService->delete($id);
 	$self->render( json => {text=>'ok'} )
@@ -332,7 +332,7 @@ sub publish_movie_comingsoon {
 		my $jsondata = $self->req->json;
 		$doPublish = $jsondata-> {'publish'};
     }
-  
+
 	if($doPublish == 1) {
   		$self->app->log->info("publishing entry with id " . $id);
   		$self->previewService->publish($id);
@@ -340,7 +340,7 @@ sub publish_movie_comingsoon {
 		$self->app->log->info("unpublishing entry with id " . $id);
 		$self->previewService->unpublish($id);
 	}
-  
+
 	$self->render(json => {text=>'ok'});
 }
 
@@ -355,7 +355,7 @@ sub movie_set_featured {
 		my $jsondata = $self->req->json;
 		$doFeature = $jsondata-> {'featured'};
     }
-  
+
 	$self->app->log->info("setting movie as featured=$doFeature with id " . $id);
 	$self->programService->set_movie_field(movie_id => $id, featured => $doFeature);
 	$self->render(json => {text=>'ok'});
@@ -383,7 +383,7 @@ sub save_movie {
 	my $jsondata = $self->req->json;
 
 	# todo data validieren
-	
+
 	$self->programService->updateMovieDetails( $id, $jsondata );
 	$self->render( json => {text=>'ok'} );
 }
@@ -394,12 +394,12 @@ sub save_image {
 	my $id = $self->param('id');
 	my $jsondata = $self->req->json;
 
-	return $self->render( json => {message => 'missing params'}, status => 400 ) 
+	return $self->render( json => {message => 'missing params'}, status => 400 )
 		unless (defined $id && defined $jsondata->{'url'});
-	
+
 	# todo data validieren
 	# ...
-	
+
 	$self->programService->save_image( movie_version_id => $id, url => $jsondata->{'url'});
 	$self->render(json => {text=>'ok'});
 }
@@ -415,10 +415,10 @@ sub delete_image {
 	else {
 		$jsondata = $self->req->json;
 	}
-	
-	return $self->render( json => {message => 'missing params'}, status => 400 ) 
+
+	return $self->render( json => {message => 'missing params'}, status => 400 )
 		unless (defined $movie_id);
-	
+
 	$self->programService->delete_image( movie_version_id => $movie_id, %{$jsondata} );
 	$self->render(json => {text=>'ok'});
 }
@@ -427,7 +427,7 @@ sub delete_image {
 sub upload_image {
 	my $self = shift;
 	my $mid = $self->param('id');
-	
+
 	my $upload = $self->req->upload('files');
 	my $name = $upload->{'filename'};
 	my $size = $upload->size;
@@ -440,29 +440,29 @@ sub upload_image {
 		$upload->{'asset'}->{'cleanup'} = 1;
 		my $file_disc = $upload->{'asset'}->{'path'};
 		$self->render( json => {text=>"upload error"}, status => 500) unless ( defined $file_disc );
-		
+
 		# now read into our $file var
 		open IMAGE, "<", $file_disc;
 		binmode IMAGE;
 		my $size_read = 0;
-		my ($buf, $data, $n); 
+		my ($buf, $data, $n);
 		while (($n = read IMAGE, $data, 512) != 0) {
 			$file .= $data;
 			$size_read += $n;
 		}
 		close IMAGE;
 		$self->app->log->info( "image upload read bytes: $size_read, uploaded size: $size");
-		
+
 		$type = get_image_type($file_disc);
-	} 
+	}
 	else {
 		# image in-memory, need file to get type
 		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
 		$upload->move_to($tmpPath);
 		$type = get_image_type($tmpPath);
 		system "rm -rf $tmpPath";
-	}	
-	
+	}
+
 	if ( ! defined $type ) {
 		$self->render(json => {text=>'unsupported image type'}, status => 406);
 		return;
@@ -509,9 +509,9 @@ sub view_movie {
 	my $movie = $self->programService->item_movie($mid);
 	return $self->render( template => 'error404', status => 404) unless defined ($movie);
 	$self->stash( movie => $movie );
-	
-	my $show_events = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
-	if ( $show_events == 1 ) {
+
+	my $show_tickets = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
+	if ( $show_tickets == 1 ) {
 		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => 1 );
 		$self->stash( shows => \@shows );
 		$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
@@ -524,7 +524,7 @@ sub get_image {
 	my $mid  = $self->param('id');
 	my $image = $self->programService->item_image($mid);
 	return $self->render(text => "item not found", status => 404) unless defined ($image);
-	
+
 	my $max_age = $self->app->config->{'program'}->{'image_cache_max_age'};
 	$self->res->headers->cache_control('max-age=' . $max_age);
 	$self->res->headers->content_type( $image->{'mime'} );
@@ -536,7 +536,7 @@ sub get_image_thumb {
 	my $mid  = $self->param('id');
 	my $image = $self->programService->item_image($mid);
 	return $self->render(text => "item not found", status => 404) unless defined ($image);
-	
+
 	# Imager needs type without "image/" part...
 	my $type = $image->{'mime'};
 	$type =~ s/.+\/(.+)/$1/;
@@ -561,7 +561,7 @@ sub get_image_thumb {
 	if ( $img_altered ) {
 		$thumb->write( data => \$image->{'data'}, type => $type );
 	}
-	
+
 	# send to browser
 	my $max_age = $self->app->config->{'program'}->{'image_cache_max_age'};
 	$self->res->headers->cache_control('max-age=' . $max_age);
@@ -581,7 +581,7 @@ sub preview_week_movies {
 	$self->app->log->debug(
 		'preview program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list_distinct_movies_long( $date_now, $date_end );
-	
+
 	$self->stash( list => \@showlist );
 	$self->render()
 }
@@ -598,7 +598,7 @@ sub preview_week_shows {
 		'preview program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list( $date_now, $date_end );
 	my @reslist = reformat_week_list(@showlist);
-	
+
 	$self->stash( list => \@reslist );
 	$self->render()
 }
@@ -621,7 +621,7 @@ sub preview_details {
 		$movieList{$show->movie_id} = $show->movie;
 	}
 	my @movieList = (values %movieList);
-	
+
 	$self->stash( list => \@movieList );
 	$self->render();
 }
@@ -639,7 +639,7 @@ sub _get_dates_of_current_week {
 	elsif ( $self->app->config->{'program'}->{'use_fixed_week_day'} ) {
 		# program from now to next thursday -> use friday because end is exclusive
 		my $desired_day = $self->app->config->{'program'}->{'fix_week_day_number'} + 1;
-		
+
 		if ( $date_end->day_of_week < $desired_day ) {
 			# show next week too if max 2 days left
 			$numDays = 5 - $date_end->day_of_week;
@@ -655,7 +655,7 @@ sub _get_dates_of_current_week {
 		# use rolling week - everytime next 7 days
 		$date_end->add( days => 7 );
 	}
-	
+
 	return ($date_now, $date_end->truncate( to => 'day'))
 }
 
