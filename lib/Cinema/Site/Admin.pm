@@ -58,11 +58,11 @@ sub save_flyer {
 	my $self = shift;
 	my $upload = $self->req->upload('file');
 	my $size = $upload->size;
-	
+
 	# file too big
 	if ($size gt $self->app->config->{'flyer'}->{'max_filesize'}) {
 		$self->render( json => 'Datei zu groß', status => 500);
-	} 
+	}
 	# date missing
 	elsif (!$self->param('date')) {
 		$self->render( json => 'Datum fehlt', status => 400);
@@ -78,9 +78,9 @@ sub save_flyer {
 		# create name
 		$date->set_time_zone( 'Europe/Berlin' );
 		my $formatted_date = $date->strftime("%Y-%m-%d");
-		
+
 		my $file = $self->app->home->rel_dir($dir . $formatted_date . ".pdf");
-		
+
 		# check if file with same name exists
 		if (! -e $file || $override) {
 			$upload->move_to($file);
@@ -98,12 +98,12 @@ sub save_flyer {
 sub filter_flyers {
 	my $self = shift;
 	my $filter = shift;
-	
+
 	my $dir = $self->app->home->rel_dir($self->app->config->{'flyer'}->{'upload_path'});
 	my $pub_dir = $dir;
 	$pub_dir =~ s/^.*public(.*$)/$1/;
 	my @flyers;
-	
+
 	if (-e $dir) {
 		opendir (DIR, $dir) or die $!;
 		while (readdir(DIR)) {
@@ -112,7 +112,7 @@ sub filter_flyers {
 				push @flyers, $flyer;
 			}
 		}
-    } 
+    }
     my @sorted_flyers = sort @flyers;
     return @sorted_flyers;
 }
@@ -120,7 +120,7 @@ sub filter_flyers {
 sub get_uploaded_flyers {
 	my $self = shift;
 	my $filter = '^\d+[\w\-]*\.pdf$';
-	
+
 	my @flyers = $self->filter_flyers($filter);
     $self->render( json => \@flyers, status => 200);
 }
@@ -128,7 +128,7 @@ sub get_uploaded_flyers {
 sub flyers_all_in_one {
 	my $self = shift;
 	my $year = $self->req->param('year');
-	# create temporary directory to store combined flyer 
+	# create temporary directory to store combined flyer
 	my $tmp_dir = $self->app->home->rel_dir("/files/public/tmp/");
 	if (! -e $tmp_dir) {
 			mkdir $tmp_dir;
@@ -136,27 +136,27 @@ sub flyers_all_in_one {
 	# get all flyers from given year
 	my $filter = "^$year";
 	my @all_flyers = $self->filter_flyers($filter);
-	
+
 	# only combine pdfs if any exist
 	if(scalar @all_flyers > 0) {
 		# add absolute path to all flyers
 		foreach(@all_flyers) {
 			$_ = $self->app->home->rel_dir("/files/public/") . $_;
 		}
-		
+
 		# create destination for combined flyer
 		my $filename = "programmflyer_" . $year . "_" . localtime(time) . ".pdf";
 		my $dest_flyer = $tmp_dir . "/" . $filename;
 		push @all_flyers, $dest_flyer;
-		
+
 		# call pdfunite
 	    system("/usr/bin/pdfunite", @all_flyers) == 0
 	        or die "system /usr/bin/pdfunite @all_flyers failed: $?";
-	        
+
 		# set response headers to prompt download
 		$self->res->headers->content_type('application/pdf');
 		$self->res->headers->content_disposition("attachment; filename='" . $filename . "'");
-		
+
 		# provide public path
 		my $pub_dest_flyer = $dest_flyer;
 		$pub_dest_flyer =~ s/^.*public(.*$)/$1/;
@@ -222,8 +222,8 @@ sub export_program_flyer {
 	my $end = $dates[1];
 	# create list of start-dates for drop-down
 	my @startDates = (
-			$start->clone(), 
-			$start->clone()->add(days => -7), 
+			$start->clone(),
+			$start->clone()->add(days => -7),
 			$start->clone()->add(days => -14)
 	);
 
@@ -233,7 +233,7 @@ sub export_program_flyer {
 		$start = DateTime::Format::DateParse->parse_datetime($sdt, $self->timezone->name());
 		$end = $start->clone()->add(days => 7)->add( seconds => -1 );
 	}
-		
+
 	## second - get current show list
 	my @showList = $self->programService->list_shows_medium($start, $end);
 	my @reslist = reformat_week_list(@showList);
@@ -243,19 +243,22 @@ sub export_program_flyer {
 	# "real" movie object not useful there...
 	my %movieList;
 	for my $show (@showList) {
-		my $m = $movieList{$show->movie->base_movie_id};
-		if ($m) {
-			# add version to existing movie
-			$m->{version}->{$show->movie->version} = 1;
-		}
-		else {
-			# create new object
-			$m->{get_title} = $show->get_title_without_version($show->movie->version);
-			$m->{version}->{$show->movie->version} = 1;
-			$m->{year} = $show->movie->year;
-			$m->{country} = $show->movie->country;
-			$m->{director} = $show->movie->director;
-			$movieList{$show->movie->base_movie_id} = $m;
+		#  TODO special handling for events needed
+		if ($show->movie) {
+			my $m = $movieList{$show->movie->base_movie_id};
+			if ($m) {
+				# add version to existing movie
+				$m->{version}->{$show->movie->version} = 1;
+			}
+			else {
+				# create new object
+				$m->{get_title} = $show->get_title_without_version($show->movie->version);
+				$m->{version}->{$show->movie->version} = 1;
+				$m->{year} = $show->movie->year;
+				$m->{country} = $show->movie->country;
+				$m->{director} = $show->movie->director;
+				$movieList{$show->movie->base_movie_id} = $m;
+			}
 		}
 	}
 	my @movieList = (values %movieList);
@@ -265,16 +268,19 @@ sub export_program_flyer {
 	my @showOldList = $self->programService->list_shows_medium($start->clone()->add(days => -7), $start);
 	my %movieNewList = %movieList;
 	for my $show (@showOldList) {
-		delete( $movieNewList{$show->movie->base_movie_id} );
+		#  TODO special handling for events needed
+		if ($show->movie) {
+			delete( $movieNewList{$show->movie->base_movie_id} );
+		}
 	}
 	my @sortedNewList = sort {$a->{get_title} cmp $b->{get_title}} (values %movieNewList);
-	
+
 	## last - prepare rendering
 	$self->stash( list => \@reslist );
 	$self->stash( movies => \@sortedList );
 	$self->stash( newMovies => \@sortedNewList );
 	$self->stash( startDateList => \@startDates );
-	$self->stash( startDateSelected => $start );	
+	$self->stash( startDateSelected => $start );
 	$self->stash( fromDate => $start->dmy('.'), untilDate => $end->dmy('.') );
 
 	# render data
