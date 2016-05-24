@@ -1,4 +1,2 @@
-<div id="flyer_download">
-	<i class="fi-download"></i>
-	<a href="<%= url_for('/flyer/sputnik_programmflyer.pdf') %>" download>Programmflyer</a>
-</div>
+% use Cinema::Utils::HTMLHelper qw(create_program_download_link);
+%== create_program_download_link($c);

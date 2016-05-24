@@ -145,6 +145,20 @@ sub create_html_video_tag {
 	}
 }
 
+sub create_program_download_link {
+	my $c = shift;
+	my $html;
+	my $abs_dir = $c->app->home->rel_dir($c->app->config->{'flyer'}->{'upload_path'});
+	my $file = $abs_dir . '/sputnik_programmflyer.pdf';
+	if( -e $file ) {
+		$html = qq(<div id="flyer_download"><i class="fi-download"></i>\n) .
+		qq(<a href=') . $c->url_for('/flyer/sputnik_programmflyer.pdf') . qq(' download>Programmflyer</a></div>);
+	} else {
+		$html = '';
+	}
+	return $html;
+}
+
 sub convert_to_youtube_embeded_url {
 	my $url = shift;
 	if ( $url =~ /^http.*www\.youtube[\.\-]/ ) {
@@ -153,7 +167,7 @@ sub convert_to_youtube_embeded_url {
 			$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
 		}
 		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
-			# make shure youtube-nocookie is used as domain 
+			# make sure youtube-nocookie is used as domain 
 			$url =~ s/^(http.*www\.youtube)[\-\w]*(\.[a-zA-Z\.]+).*v=(\w+).*/$1-nocookie$2\/embed\/$3/;
 		}
 		return (1, $url);
