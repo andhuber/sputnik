@@ -57,54 +57,7 @@
 % }
 </div>
 
-<div id="imageEditor">
-	<hr/>
-	
-	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hier her:</p>
-	<%= include '/uploads/upload-form' %>
-	<%= include '/uploads/upload-js-templates' %> 
-	<script>	
-	$(function () {
-		'use strict';
-		var uploadForm = $('#fileupload');
-		uploadForm.attr('action', "<%== url_for('/members/program/images') %>");
-		uploadForm.fileupload({
-	        dataType: 'json',
-	        maxFileSize: 5000000,
-            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
-            context: $('#fileupload')[0]
-	    });
-        uploadForm.addClass('fileupload-processing');
-        $.ajax({
-            dataType: 'json',
-            context: $('#fileupload')[0]
-        }).always(function () {
-            $(this).removeClass('fileupload-processing');
-        }).done(function (result) {
-            $(this).fileupload('option', 'done')
-                .call(this, $.Event('done'), {result: result});
-        });
-        uploadForm.bind('fileuploaddone', function (e, data) {
-        	reloadImages();
-        }).bind('fileuploaddestroyed', function (e, data) {
-        	reloadImages();
-        });
-	});
-	</script>	
-	<div>ODER </div>
-	<div id="preview"></div>
- 	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
- 	<button class="button small" id="save-img" onclick="saveImage()">
-	    Speichern
-	</button>
-	<button class="button small" id="preview-img" onclick="preview()">
-	    Bildvorschau
-	</button>
- 	<button class="button small" onclick="closeEditor()">
-      	Abbrechen
- 	</button>
- 	<hr/>
-</div>
+%= include 'program/image_upload'
 
 <div id="editor">
 

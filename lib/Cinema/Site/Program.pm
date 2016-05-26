@@ -391,22 +391,27 @@ sub save_movie {
 # saves external image with provided URL
 sub save_image {
 	my $self = shift;
-	my $id = $self->param('id');
+	my $mid = $self->param('mid');
+	my $eid = $self->param('eid');
 	my $jsondata = $self->req->json;
 
 	return $self->render( json => {message => 'missing params'}, status => 400 )
-		unless (defined $id && defined $jsondata->{'url'});
+		unless (( defined $mid || defined $eid ) && defined $jsondata->{'url'});
 
 	# todo data validieren
 	# ...
-
-	$self->programService->save_image( movie_version_id => $id, url => $jsondata->{'url'});
+	if( defined $mid && $eid == undef ) {
+		$self->programService->save_image( movie_version_id => $mid, url => $jsondata->{'url'} );
+	} elsif( defined $eid && $mid == undef ) {
+		$self->programService->save_image( event_id => $eid, url => $jsondata->{'url'} );
+	}
 	$self->render(json => {text=>'ok'});
 }
 
 sub delete_image {
 	my $self = shift;
 	my $movie_id = $self->param('mid');
+	my $event_id = $self->param('eid');
 	my $image_id = $self->param('iid');
 	my $jsondata = {};
 	if ( defined $image_id ) {
@@ -417,16 +422,22 @@ sub delete_image {
 	}
 
 	return $self->render( json => {message => 'missing params'}, status => 400 )
-		unless (defined $movie_id);
+		unless (defined $movie_id || defined $event_id);
 
-	$self->programService->delete_image( movie_version_id => $movie_id, %{$jsondata} );
+	if( defined $movie_id && $event_id == undef ) {
+		$self->programService->delete_image( movie_version_id => $movie_id, %{$jsondata} );
+	} elsif( defined $event_id && $movie_id == undef ) {
+		$self->programService->delete_image( event_id => $event_id, %{$jsondata} );
+	}
+	
 	$self->render(json => {text=>'ok'});
 }
 
 # uploads image from local machine
 sub upload_image {
 	my $self = shift;
-	my $mid = $self->param('id');
+	my $mid = $self->param('mid');
+	my $eid = $self->param('eid');
 
 	my $upload = $self->req->upload('files');
 	my $name = $upload->{'filename'};
@@ -471,8 +482,15 @@ sub upload_image {
 	# prevent problems with reverse proxies - do not use absolute urls
 	# only save relative images as they are delivered from the same server as the html...
 	# the jquery file upload plugin is fine with this
-	my $image_id = $self->programService->save_image_as_blob(
+	my $image_id = undef;
+	if( defined $mid && $eid == undef ) {
+		$image_id = $self->programService->save_image_as_blob(
 			movie_version_id => $mid, file => $file, name => $name, type => $type, url => $self->url_for('/m-image')->to_string);
+	} elsif( defined $eid && $mid == undef ) {
+		$image_id = $self->programService->save_image_as_blob(
+			event_id => $eid, file => $file, name => $name, type => $type, url => $self->url_for('/m-image')->to_string);
+	}
+	
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [

@@ -210,10 +210,14 @@ sub startup {
 	$auth_bridge->get('/movies/:id')->to('program#edit_movie');
 	$auth_bridge->post('/movies/:id')->to('program#save_movie');
 	$auth_bridge->get('/movies/:id/images')->to('program#get_movie_images');
-	$auth_bridge->post('/movies/:id/images')->to('program#save_image');
+	$auth_bridge->post('/movies/:mid/images')->to('program#save_image');
+	$auth_bridge->post('/events/:eid/images')->to('program#save_image');
 	$auth_bridge->delete('/movies/:mid/images')->to('program#delete_image');
 	$auth_bridge->delete('/movies/:mid/images/:iid')->to('program#delete_image');
-	$auth_bridge->post('/movies/:id/images/upload')->to('program#upload_image');
+	$auth_bridge->delete('/events/:eid/images')->to('program#delete_image');
+	$auth_bridge->delete('/events/:eid/images/:iid')->to('program#delete_image');
+	$auth_bridge->post('/movies/:mid/images/upload')->to('program#upload_image');
+	$auth_bridge->post('/events/:eid/images/upload')->to('program#upload_image');
 	$auth_bridge->put('/movies/:id/featured/:featured')->to(controller => 'program', action => 'movie_set_featured' );
 
 	$auth_bridge->get('/program/preview/list-movies')->to('program#preview_week_movies');

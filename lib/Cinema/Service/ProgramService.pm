@@ -590,8 +590,12 @@ sub save_image_as_blob {
 	}; 
 	if (defined $args{movie_id} ) {
 		$params->{movie_id} = $args{movie_id};
+	} 
+	# either movie_version_id or event_id is set in Program controller, the other is undef
+	elsif( defined $args{event_id} && $args{movie_version_id} == undef ) {
+		$params->{event_id} = $args{event_id};
 	}
-	else {
+	elsif( defined $args{movie_version_id} && $args{event_id} == undef ) {
 		my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
 		return undef unless (defined $mid);
 		$params->{movie_id} = $mid;
@@ -658,17 +662,20 @@ sub save_image {
 	my $self = shift;
 	my (%args) = @_;
 	
-	return undef unless (defined $args{url} && (defined $args{movie_id} || defined $args{movie_version_id}));
+	return undef unless (defined $args{url} && 
+		(defined $args{movie_id} || defined $args{movie_version_id} || defined $args{event_id}));
 	
 	my $last_id;
 	my $params = { link_url => $args{url} };
 	if (defined $args{movie_id} ) {
 		$params->{movie_id} = $args{movie_id};
 	}
-	else {
+	elsif (defined $args{movie_version_id}) {
 		my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
 		return undef unless (defined $mid);
 		$params->{movie_id} = $mid;
+	} elsif (defined $args{event_id}) {
+		$params->{event_id} = $args{event_id};
 	}
 	try {
 		my $image_model = $self->dbi->model('movie_image');
@@ -694,13 +701,16 @@ sub delete_image {
 			$params->{id} = $args{id};
 		}
 		else {
-			if( $args{movie_id} ) {
+			if( $args{movie_id} && !$args{event_id} ) {
 				$params->{movie_id} = $args{movie_id};	
 			}
-			if ( $args{movie_version_id} ) {
+			elsif ( $args{movie_version_id} && !$args{event_id} ) {
 				my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
 				return undef unless (defined $mid);
 				$params->{movie_id} = $mid;
+			}
+			elsif( $args{event_id} && !($args{movie_version_id} || $args{movie_id}) ) {
+				$params->{event_id} = $args{event_id};
 			}
 			$params->{link_url} = $args{url};
 		}
