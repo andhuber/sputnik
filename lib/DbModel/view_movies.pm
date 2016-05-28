@@ -16,6 +16,8 @@ has columns_image =>  sub { [ {movie_images => ['movie_id', 'is_artwork', 'is_fe
 
 has columns_image_binary =>  sub { [ {movie_images => ['movie_id', 'image', 'mimetype']} ]};
 
+has columns_image_binary_event =>  sub { [ {movie_images => ['event_id', 'image', 'mimetype']} ]};
+
 has columns_show_list => sub { [ {view_movies => ['movie_versions__id', 'movie_versions__version']},
 		{auditorium => [ 'name' ]},
 		{shows => ['id', 'movie_id', 'start_time']} ]};

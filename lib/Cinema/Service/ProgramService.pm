@@ -410,7 +410,6 @@ sub get_movie_images {
 	return $ret;
 }
 
-
 # this method fetches the base movie only, no special version
 sub get_base_movie_details {
 	my $self = shift;
@@ -591,14 +590,14 @@ sub save_image_as_blob {
 	if (defined $args{movie_id} ) {
 		$params->{movie_id} = $args{movie_id};
 	} 
-	# either movie_version_id or event_id is set in Program controller, the other is undef
-	elsif( defined $args{event_id} && $args{movie_version_id} == undef ) {
-		$params->{event_id} = $args{event_id};
-	}
-	elsif( defined $args{movie_version_id} && $args{event_id} == undef ) {
+	elsif( defined $args{movie_version_id} && !$args{event_id} ) {
 		my $mid = $self->get_movie_id_for_movie_version($args{movie_version_id});
 		return undef unless (defined $mid);
 		$params->{movie_id} = $mid;
+	}
+	# either movie_version_id or event_id is set in Program controller, the other is undef
+	elsif( defined $args{event_id} && !$args{movie_version_id} && !$args{movie_id} ) {
+		$params->{event_id} = $args{event_id};
 	}
 
 	try {
@@ -612,8 +611,7 @@ sub save_image_as_blob {
 		else {
 			$args{url} .= '/' . $last_id;
 		}
-		$image_model->update({link_url => $args{url}}, where => {id => $last_id}
-	);
+		$image_model->update({link_url => $args{url}}, where => {id => $last_id});
 	} 
 	catch ($err) {
 		warn "caught error: $err";

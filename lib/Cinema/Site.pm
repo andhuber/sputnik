@@ -210,6 +210,7 @@ sub startup {
 	$auth_bridge->get('/movies/:id')->to('program#edit_movie');
 	$auth_bridge->post('/movies/:id')->to('program#save_movie');
 	$auth_bridge->get('/movies/:id/images')->to('program#get_movie_images');
+	$auth_bridge->get('/events/:id/images')->to('program_event#get_event_images');
 	$auth_bridge->post('/movies/:mid/images')->to('program#save_image');
 	$auth_bridge->post('/events/:eid/images')->to('program#save_image');
 	$auth_bridge->delete('/movies/:mid/images')->to('program#delete_image');

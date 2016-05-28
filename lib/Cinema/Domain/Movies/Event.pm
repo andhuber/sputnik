@@ -30,6 +30,8 @@ has shows => ( is => 'rw', isa => 'ArrayRef[Item]', required => 0, default => su
 has movie_images => ( is => 'rw', isa => 'ArrayRef[Str]', required => 0, default => sub {[]} );
 has movie_logos => ( is => 'rw', isa => 'ArrayRef[Str]', required => 0, default => sub {[]} );
 
+# for json return - be able to add object with image-mata infos
+has images  => ( is => 'rw', isa => 'ArrayRef[Item]', default => sub { [] } );
 
 around BUILDARGS => sub {
 	my $orig  = shift;
@@ -159,7 +161,8 @@ sub TO_JSON {
 		'start_time' => $self->iso8601(), 'end_time' => $self->iso8601_end(),
 		'duration'=> $self->duration_minutes, 'description' => $self->description,
 		'primary_image' => $self->primary_image, 'external_id' => $self->external_id,
-		'public'=> $self->public};
+		'public'=> $self->public,
+		'images' => $self->images};
 	return $json;
 }
 

@@ -15,122 +15,6 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-validate.js')
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
-<script type="text/javascript">
-
-var editPanel;
-var currentId = 0;
-
-$( document ).ready(function() {
-	editPanel = $('#editor');
-	editPanel.css('display','none');
-	
-	// add click handlers to buttons
-	saveButton = $('#save-md');
-	cancelButton = $('#cancel-md');
-	
-	$('#imageEditor').css('display', 'none');
-});
-
-function clearPreview() {
-	$('#editor input').val('');
-	$('#editor textarea').val('');
-	$('.adm-error-input, .adm-error').empty();
-	$('#imageEditor').hide();
-	//removeImagePreview();
-}
-
-function editEvent(id) {
-	currentId = id;
-	// add editor to respective div 
-	var editId = '#edit' + currentId;
-	editPanel.appendTo($(editId));
-	clearPreview();
-	getEditData();
-	
-	// prepare for image preview
-	$('#imageEditor :input').val('');
-    editPanel.slideDown(400);
-}
-  
-// put correct values in all fields
-function getEditData() {
-	var url = $.appBaseUrl + 'members/program/events/' + currentId;
-	$.ajax({
-		url: url
-		}).success(function(data) {
-			$('#preview').empty();
-			//displayImages(data);
-			
-			$('#title').val(data['title']);
-			$('#description').val(data['description']);
-			$('#start_time').val(data['start_time']);
-			$('#end_time').val(data['end_time']);
-			$('#duration').val(data['duration']);
-	});
-}
-
-function cancelEvent() {
-	editPanel.slideUp(400);
-	currentId = 0;	
-}
-
-function saveEvent() {
-	data = {};
-    data['title'] = $('#title').val();
-    data['duration'] = $('#duration').val();
-    data['description'] = $('#description').val();
-
-	$.ajax({
-		url: $.appBaseUrl + 'members/program/events/' + currentId,
-		type: 'PUT',
-		data: JSON.stringify(data),
-		dataType: 'json'
-		}).success(function(data) {
-			alert('Eintrag erfolgreich gespeichert');
-			console.log('function save, success callback');
-			editPanel.slideUp(600);
-			editPanel.remove();
-			location.reload();
-		}).fail(function(jqXHR) {
-			console.log('function save, error callback');
-			if (jqXHR.status == 400) {
-				var errmsg = jqXHR.responseJSON['messages'];
-				$('.adm-error-input, .adm-error').empty();
-				for (var key in errmsg) {
-					if (errmsg.hasOwnProperty(key)) {
-						$('#error_' + key).text(errmsg[key]);
-					}
-				}
-			}
-			else {
-				alert("Fehler beim Speichern des Eintrages \n"
-						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
-			}
-		});
-}
-
-// 1 - publish, 0 - unpublish
-function publish(id, publish) {
-	$.ajax({
-		url: $.appBaseUrl + 'members/program/events/' + id + '/publish/' + publish,
-		type: 'PUT'
-		}).success(function(data) {
-			var a = $('#ad' + id.toString() + ' a')[0];
-			if(publish == 1) {
-				alert('Eintrag erfolgreich veröffentlicht');
-				a.setAttribute('title', 'Veröffentlicht');
-				a.setAttribute('href', 'javascript:publish(' + id + ',0)');
-				$('#ad' + id.toString() + ' i')[0].setAttribute('class', 'fi-check');
-			} else {
-				alert('Eintrag erfolgreich zurückgezogen');
-				a.setAttribute('title', 'Versteckt');
-				a.setAttribute('href', 'javascript:publish(' + id + ',1)');
-				$('#ad' + id.toString() + ' i')[0].setAttribute('class', 'fi-x-circle');
-			}
-	});
-}
-</script>
-
 <div class="admin">
 <h3>Alle zukünftigen Events:</h3>
 
@@ -199,10 +83,12 @@ function publish(id, publish) {
 </div>
 
 <div id="editor">
-
-  <div class="row">
+   <div class="row">
   	<div class="medium-12 columns">
-  	<label>Logo</label><ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
+  	<fieldset>
+    	<legend>Filmbilder</legend>
+    	<ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
+  	</fieldset>
   	</div>
   </div>
   <div class="row">
@@ -238,6 +124,17 @@ function publish(id, publish) {
   <button class="small" id="cancel-md" onclick="cancelEvent()">
       Abbrechen
   </button>
+</div>
 
+<div id="deleteImagesModal" class="reveal-modal" data-reveal>
+	<h3>Bilder löschen</h3>
+	<fieldset>
+		<ol id="deleteImageList" class="medium-block-grid-5"></ol>
+	</fieldset>
+	<button class="small" onclick="deleteSelectedImages()"> Löschen </button>
+	<button class="small" onclick="cancelDeleteImages()"> Abbrechen </button>
+	<a class="close-reveal-modal">&#215;</a>
 </div>
 </div>
+
+%== javascript url_for('/js/eventsEdit.js') 

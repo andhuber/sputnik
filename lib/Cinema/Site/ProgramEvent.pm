@@ -188,6 +188,13 @@ sub publish_event {
 	}
 }
 
+sub get_event_images {
+	my $self = shift;
+	my $id = $self->param('id');
+
+	my $event = $self->eventService->get_event_images($id);
+	$self->render( json => $event );
+}
 
 sub _get_version_string {
 	my $self = shift;

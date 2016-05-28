@@ -134,8 +134,24 @@ sub get {
 		my $row;		
 		while ( $row = $movies->fetch_hash ) {
 			push @{$event->movies}, $row->{'movies_for_event.movie_id'};
-		}		
-	}			
+		}	
+		#
+		my $image_model = $self->dbi->model('movie_image');
+		my $resImg = $image_model->select(
+			column => $image_model->columns_image_for_event,
+			where => {'movie_images.event_id' => $eid, 'movie_images.is_deleted' => 0});
+	
+		my $rowImg;
+		while ( $rowImg = $resImg->fetch_hash ) {
+			foreach (keys %{$rowImg}) {
+				my $val = delete $rowImg->{$_};
+				$_ =~ s/^movie_images\.//;
+				$rowImg->{$_} = $val;
+			}
+			delete $rowImg->{'event_id'};
+			push @{$event->images}, $rowImg;
+		}	
+	}		
 	return $event;
 }
 
@@ -167,6 +183,32 @@ sub modify {
 		$result = $self->dbi->execute( $sql, $params );
 	} 
 	return $result;
+}
+
+sub get_event_images {
+	my $self = shift;
+	my $id = shift;
+	
+	my $image_model = $self->dbi->model('movie_image');
+	my $resImg = $image_model->select(
+			column => $image_model->columns_image_for_event,
+			where => {'movie_images.event_id' => $id, 'movie_images.is_deleted' => 0} );
+	
+	my $ret = {
+		images => []
+	};
+	
+	my $rowImg;
+	while ( $rowImg = $resImg->fetch_hash ) {
+		foreach (keys %{$rowImg}) {
+			my $val = delete $rowImg->{$_};
+			$_ =~ s/^movie_images\.//;
+			$rowImg->{$_} = $val;
+		}
+		delete $rowImg->{'event_id'};
+		push @{$ret->{images}}, $rowImg;
+	}
+	return $ret;
 }
 
 __PACKAGE__->meta->make_immutable;

@@ -363,17 +363,17 @@ sub movie_set_featured {
 
 sub edit_movie {
 	my $self = shift;
-	my $id   = $self->param('id');
+	my $id = $self->param('id');
 
-	my $movie  = $self->programService->get_movie_details($id);
+	my $movie = $self->programService->get_movie_details($id);
 	$self->render( json => $movie->TO_JSON_LONG );
 }
 
 sub get_movie_images {
 	my $self = shift;
-	my $id   = $self->param('id');
+	my $id = $self->param('id');
 
-	my $movie   = $self->programService->get_movie_images($id);
+	my $movie = $self->programService->get_movie_images($id);
 	$self->render( json => $movie );
 }
 
@@ -400,9 +400,9 @@ sub save_image {
 
 	# todo data validieren
 	# ...
-	if( defined $mid && $eid == undef ) {
+	if( defined $mid && !$eid ) {
 		$self->programService->save_image( movie_version_id => $mid, url => $jsondata->{'url'} );
-	} elsif( defined $eid && $mid == undef ) {
+	} elsif( defined $eid && !$mid ) {
 		$self->programService->save_image( event_id => $eid, url => $jsondata->{'url'} );
 	}
 	$self->render(json => {text=>'ok'});
@@ -424,9 +424,9 @@ sub delete_image {
 	return $self->render( json => {message => 'missing params'}, status => 400 )
 		unless (defined $movie_id || defined $event_id);
 
-	if( defined $movie_id && $event_id == undef ) {
+	if( defined $movie_id && !$event_id ) {
 		$self->programService->delete_image( movie_version_id => $movie_id, %{$jsondata} );
-	} elsif( defined $event_id && $movie_id == undef ) {
+	} elsif( defined $event_id && !$movie_id ) {
 		$self->programService->delete_image( event_id => $event_id, %{$jsondata} );
 	}
 	
@@ -482,14 +482,20 @@ sub upload_image {
 	# prevent problems with reverse proxies - do not use absolute urls
 	# only save relative images as they are delivered from the same server as the html...
 	# the jquery file upload plugin is fine with this
+	my %params = (
+		file => $file, 
+		name => $name, 
+		type => $type, 
+		url => $self->url_for('/m-image')->to_string
+	);
 	my $image_id = undef;
-	if( defined $mid && $eid == undef ) {
-		$image_id = $self->programService->save_image_as_blob(
-			movie_version_id => $mid, file => $file, name => $name, type => $type, url => $self->url_for('/m-image')->to_string);
-	} elsif( defined $eid && $mid == undef ) {
-		$image_id = $self->programService->save_image_as_blob(
-			event_id => $eid, file => $file, name => $name, type => $type, url => $self->url_for('/m-image')->to_string);
+	if( defined $mid && !$eid ) {
+			$params{movie_version_id} = $mid;
+	} elsif( defined $eid && !$mid ) {
+			$params{event_id} = $eid;
 	}
+	$image_id = $self->programService->save_image_as_blob(%params);
+	
 	
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
