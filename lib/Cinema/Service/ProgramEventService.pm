@@ -79,6 +79,8 @@ sub list_public {
 				version => $row->{'version'},
 				timezone => $self->timezone );
 		push @{$event->shows}, $show;
+		
+		$self->_get_images_for_event( $event );
 	}
 	return @eventList;
 }
@@ -135,11 +137,18 @@ sub get {
 		while ( $row = $movies->fetch_hash ) {
 			push @{$event->movies}, $row->{'movies_for_event.movie_id'};
 		}	
-		#
-		my $image_model = $self->dbi->model('movie_image');
+		
+		$self->_get_images_for_event( $event );
+	}		
+	return $event;
+}
+sub _get_images_for_event {
+	my $self = shift;
+	my $event = shift;
+	my $image_model = $self->dbi->model('movie_image');
 		my $resImg = $image_model->select(
 			column => $image_model->columns_image_for_event,
-			where => {'movie_images.event_id' => $eid, 'movie_images.is_deleted' => 0});
+			where => {'movie_images.event_id' => $event->id, 'movie_images.is_deleted' => 0});
 	
 		my $rowImg;
 		while ( $rowImg = $resImg->fetch_hash ) {
@@ -150,9 +159,8 @@ sub get {
 			}
 			delete $rowImg->{'event_id'};
 			push @{$event->images}, $rowImg;
-		}	
-	}		
-	return $event;
+		}
+		return $event;	
 }
 
 sub update {

@@ -95,16 +95,11 @@ sub iso8601_end {
 # wrapper for movie object methods
 sub get_image_for_version  {
 	my $self = shift;
-	my $len = scalar @{$self->movies};
-	my $version = lc($self->version);
+	my $len = scalar @{$self->images};
 
+	# temporary solution: add first image
 	if ( $len > 0 ) {
-		return $self->movies->[0]->get_image_for_version();
-	}
-	else {
-		if ( scalar @{$self->movie_images} > 0 ) {
-			return $self->movie_images->[0];
-		}
+		return $self->images->[0]{link_url};
 	}
 }
 
