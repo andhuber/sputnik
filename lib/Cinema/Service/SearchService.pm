@@ -66,6 +66,7 @@ sub list_movies {
 		}
 		push @movieList, $movie;
 	}
+	# events
 	
 	@movieList = $self->sort_movies($keyword, \@movieList);
 	

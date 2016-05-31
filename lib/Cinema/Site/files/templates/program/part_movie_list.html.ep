@@ -1,5 +1,7 @@
 %== javascript url_for('/js/search_filter.js')
 %== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
+% use Cinema::Utils::RoutingHelper qw(create_link);
+
 <script type="text/javascript">
 $(function() {
 	$('.dots3').dotdotdot({
@@ -16,7 +18,7 @@ $(function() {
 	<div class="medium-7 columns">
 		<p class="mcl-contentarea-movie-title">
 			% if ( $movie->is_linkable ) {
-				<a href="<%= url_for('/program/movie/'.$movie->id) %>"><%= $movie->get_title %></a>
+				<a href="<%== create_link($movie, $c) %>"><%= $movie->get_title %></a>
 			% } else {
 				<%= $movie->get_title %>
 			% }
@@ -27,14 +29,14 @@ $(function() {
 				| <%= $movie->genre %>
 			% }
 			% if ( $movie->director ) {
-				| R: <%= $movie->director %>
+				| R: <%= $movie->director %> |
 			% }
-			| <%= $movie->version %>
+			<%= $movie->version %>
 		</p>
 		<p class="mcl-contentarea-movie-text dots3">
 			<%= $movie->get_description %>
 			% if ( $movie->is_linkable ) {
-				<a href="<%= url_for('/program/movie/'.$movie->id) %>" class="readmore"><strong>mehr</strong></a>
+				<a href="<%== create_link($movie, $c) %>" class="readmore"><strong>mehr</strong></a>
 			% } 
 		</p>
 	</div>
