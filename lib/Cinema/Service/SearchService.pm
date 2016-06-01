@@ -4,8 +4,14 @@ use Moose; #does use strict; use warnings; for you
 use namespace::autoclean;
 
 use Cinema::Domain::Movies::Show;
+use Cinema::Service::ProgramEventService;
 
 extends 'Cinema::Service::BaseMovieService';
+
+has eventService => ( is => 'ro', isa => 'Item', lazy => 1,
+				default => 
+					sub { 	my $self = shift;
+							new Cinema::Service::ProgramEventService( dbi => $self->dbi ) } );
 
 sub list_movies {
 	my $self = shift;
@@ -67,6 +73,53 @@ sub list_movies {
 		push @movieList, $movie;
 	}
 	# events
+	$where = $self->dbi->where(
+		clause => ['or', ':title{like}', ':description{like}'],
+		param => {title => $search_string, description => $search_string}
+		);
+	$result = $self->dbi->select( 
+			table => 'program_events',
+			where => $where
+			);
+	while ($row = $result->fetch_hash) {
+		my $event = new Cinema::Domain::Movies::Event(
+				id => $row->{'id'},
+				title => $row->{'title'},
+				desc_version => $row->{'description'}
+		);
+		if (!$row->{'image_url'}) {
+			$self->eventService->_get_images_for_event( $event );
+		}
+		push @movieList, $event;
+	}
+	# movies for event
+	my $model = $self->dbi->model('events');
+	$where = $self->dbi->where(
+		clause => ['or', 'view_movies.movies__title like :title', 
+						'view_movies.movies__original_title like :title', 
+						'view_movies.movie_versions__title like :title',
+						'view_movies.movies__director like :director', 
+						'view_movies.movies__cast like :cast'],
+		param => {'title' => $search_string, 
+			'director' => $search_string,
+			'cast' => $search_string}
+		);
+	$result = $model->select( 
+			column => $model->columns_event_list,
+			where => $where,
+			append => 'group by program_events.id'
+			);
+	while ($row = $result->fetch_hash) {
+		my $event = new Cinema::Domain::Movies::Event(
+				id => $row->{'program_events.id'},
+				title => $row->{'program_events.title'},
+				desc_version => $row->{'program_events.description'}
+		);
+		if (!$row->{'image_url'}) {
+			$self->eventService->_get_images_for_event( $event );
+		}
+		push @movieList, $event;
+	}
 	
 	@movieList = $self->sort_movies($keyword, \@movieList);
 	
