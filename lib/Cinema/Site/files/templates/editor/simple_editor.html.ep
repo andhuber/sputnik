@@ -7,7 +7,7 @@
 %== javascript url_for('/js/he.js') 
 %== javascript url_for('/js/to-markdown.js') 
 
-<div id="editor">
+<div id="simple_editor">
 <div class="wmd-panel">
 
   <div id="markdown-wrapper" class="row">

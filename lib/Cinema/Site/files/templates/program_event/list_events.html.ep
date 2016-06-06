@@ -113,17 +113,12 @@
   </div>
   <div class="row">
   	<div class="medium-12 columns">
-    	<label>Text</label><textarea id="description" rows="10"></textarea>
+    	<label>Text</label>
+    	%= include '/editor/simple_editor'
 		<div id="error_description" class="adm-error-input"></div>
 	</div>
   </div>
-  
-  <button class="small" id="save-md" onclick="saveEvent()">
-      Speichern
-  </button>
-  <button class="small" id="cancel-md" onclick="cancelEvent()">
-      Abbrechen
-  </button>
+ 
 </div>
 
 <div id="deleteImagesModal" class="reveal-modal" data-reveal>
