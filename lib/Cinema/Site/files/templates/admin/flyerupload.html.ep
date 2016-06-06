@@ -18,21 +18,26 @@
 <form id="fileupload" name="fileupload" method="post"
 	enctype="multipart/form-data" action="<%== $uploadUrl %>">
 	<div class="row">
-		<div class="small-4 columns">
-			<span class="btn btn-success fileinput-button"> <i
-				class="glyphicon glyphicon-plus"></i> <span>Datei auswählen</span>
+		<div class="small-3 columns">
+			<button class="small button success fileinput-button">
+			    <i class="fi-plus"></i> <span>Datei auswählen</span>
 				<input id="fileupload" type="file" name="file">
-			</span>
-		</div>
-		
-		<div class="small-4 columns">
-			<span>Alte Datei überschreiben?</span> <input type="checkbox" id="override"
-				name="override" />
+			</button>
 		</div>
 		<div class="small-4 columns">
-			<span id="datepicker" class="btn btn-success fileinput-button">
-				<a id="date_display">Filmwoche wählen (Start)</a> 
-			</span> 
+			<button id="datepicker" class="small button">
+				<a id="date_display">Filmwoche wählen (Start)</a>
+			</button>
+		</div>
+		<div class="small-5 columns">
+		    <div class="switch round small" style="padding-top: 7px;">
+		        <span style="position: absolute; padding: 2px 0 0 60px">Alte Datei überschreiben?</span>
+			    <input type="checkbox" id="override" name="override" />
+			    <label for="override">
+                  <span class="switch-on">ON</span>
+                  <span class="switch-off">OFF</span>
+                </label>
+			</div>
 		</div>
 		<input id="date" type="hidden" name="date">
 	</div>

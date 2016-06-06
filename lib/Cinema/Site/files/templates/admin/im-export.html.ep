@@ -8,6 +8,7 @@
 	<h4>Datenimport</h4>
 	<hr/>
 	<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
+	<a class="small button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
 </div>
 
 <div class="panel">
