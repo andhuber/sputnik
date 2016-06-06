@@ -8,28 +8,14 @@
 %== javascript url_for('/js/to-markdown.js') 
 
 <div id="simple_editor">
-<div class="wmd-panel">
+	<div class="wmd-panel">
 
-  <div id="markdown-wrapper" class="row">
-	  <div id="wmd-button-bar"></div>
-	  <textarea class="wmd-input" id="wmd-input"></textarea>
-	  <div id="wmd-preview" class="page-contents mcl-contentarea-content"></div>
-  </div>
-  
-  <div id="button-panel" class="row">
-  	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
-      <button class="small" id="cancel-md" onclick="cancel()"> Abbrechen </button>
-  </div>
-</div>
+	  <div id="markdown-wrapper">
+		  <div id="wmd-button-bar"></div>
+		  <textarea class="wmd-input" id="wmd-input"></textarea>
+		  <div id="wmd-preview" class="page-contents mcl-contentarea-content"></div>
+	  </div>
+	  
+	</div>
 <hr/>
-</div>
-
-<a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
-<div id="myModal" class="reveal-modal" data-reveal>
-  <a class="close-reveal-modal">&#215;</a>
- <fieldset >
-	<ol id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ol>
-</fieldset>
-  <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
-</div>
 </div>

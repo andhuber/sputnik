@@ -118,6 +118,13 @@
 		<div id="error_description" class="adm-error-input"></div>
 	</div>
   </div>
+  
+  <div class="row">
+	<div id="button-panel" class="medium-12 columns">
+  	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
+      <button class="small" id="cancel-md" onclick="cancel()"> Abbrechen </button>
+  	</div>
+  </div>
  
 </div>
 

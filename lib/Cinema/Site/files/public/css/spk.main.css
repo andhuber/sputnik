@@ -558,3 +558,7 @@ input#header-form-field-search {
 #error_msg {
 	color: red;
 }
+
+#imagePreview {
+	margin-bottom: 2em;
+}
