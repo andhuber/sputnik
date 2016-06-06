@@ -32,7 +32,7 @@
     </div>
     <div class="medium-7 columns">
         <p class="mcl-contentarea-movie-title"><%= $event->title %></p>
-        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $event->description %></p>
+        <div class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%== $event->description %></div>
         
         % if ( (scalar @{$movies}) > 0 ) {
         <p>Filmübersicht:</p>

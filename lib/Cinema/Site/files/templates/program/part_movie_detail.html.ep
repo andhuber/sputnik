@@ -71,7 +71,7 @@
             | R: <%= $movie->director %><br>
 			% }
 		    </p>
-            <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
+            <div class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%== $movie->get_description %></div>
 			% if ( $movie->website ) {
 			<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
 			% }

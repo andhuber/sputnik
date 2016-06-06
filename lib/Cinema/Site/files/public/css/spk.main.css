@@ -311,10 +311,21 @@ a, a:hover, a:focus {
     font-size: 1.25em;
     font-family: 'Roboto Condensed', Arial;
     font-weight: 300;
+    margin-bottom: 1.25rem;
 }
 
 .mcl-contentarea-movie-text.dots3 {
 	height: 130px;
+}
+
+.mcl-contentarea-movie-text p {
+    font-size: 1em;
+    font-family: 'Roboto Condensed', Arial;
+    font-weight: 300;
+}
+
+.mcl-contentarea-movie-text p:last-child {
+    margin-bottom: 0;
 }
 
 .mcl-contentarea-movie-text a {

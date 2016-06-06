@@ -33,12 +33,12 @@ $(function() {
 			% }
 			<%= $movie->version %>
 		</p>
-		<p class="mcl-contentarea-movie-text dots3">
-			<%= $movie->get_description %>
+		<div class="mcl-contentarea-movie-text dots3">
+			<%== $movie->get_description %>
 			% if ( $movie->is_linkable ) {
 				<a href="<%== create_link($movie, $c) %>" class="readmore"><strong>mehr</strong></a>
 			% } 
-		</p>
+		</div>
 	</div>
 </div>
 % }

@@ -17,7 +17,7 @@
 		% elsif ( $movie->logo_url ) {
     	    <p><img src="<%= $movie->logo_url %>" alt="Filmplakat" class="mcl-image-list" style="min-width:50%"></p>
 		% }
-        <p class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%= $movie->get_description %></p>
+        <div class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%== $movie->get_description %></div>
 		% if ( $movie->trailer )  {
 			<p class="mcl-contentarea-movie-text" ><a href="<%= Cinema::Utils::FormatHelper::convert_to_youtube_watch_url($movie->trailer) %>" target="_blank">Filmtrailer auf YouTube &gt;&gt;&gt;</a></p>
 		% }

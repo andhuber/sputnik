@@ -19,12 +19,12 @@
 			| <%= $page->date_from %> 
 			% }
 		</p>
-		<p class="mcl-contentarea-movie-text">
-			<%= $page->description %>
+		<div class="mcl-contentarea-movie-text">
+			<%== $page->description %>
 			% if ( $page->link_url ) {
 			<p class="mcl-contentarea-movie-text" ><a href="<%= $page->link_url %>" target="_blank">Zur Webseite &gt;&gt;&gt;</a></p>
 			% }
-		</p>
+		</div>
 	</div>
 </div>
 % }

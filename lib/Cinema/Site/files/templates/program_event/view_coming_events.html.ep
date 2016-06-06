@@ -4,7 +4,7 @@
 %== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
 <script type="text/javascript">
 $(function() {
-	$('.3dots').dotdotdot({
+	$('.dots3').dotdotdot({
 		after: 'a.readmore'
 	});
 });
@@ -22,10 +22,10 @@ $(function() {
 			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/event/'.$event->id) %>">
 			<%= $event->title %>
 		</a></p>
-		<p class="mcl-contentarea-movie-text 3dots" style="max-height: 180px;">
-			<%= $event->description %>
+		<div class="mcl-contentarea-movie-text dots3" style="max-height: 180px;">
+			<%== $event->description %>
 			<a href="<%= url_for('/program/event/'.$event->id) %>" class="readmore"><b>mehr</b></a>
-		</p>
+		</div>
 	</div>
 </div>
 % }
