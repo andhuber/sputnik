@@ -56,7 +56,12 @@ my $builder = Module::Build->new(
   configure_requires => {
     'Module::Build' => 0.38,
   },
-
+  build_requires => {
+  	# perl side of intellij debugger of perl (camelcade) plugin
+  	# useless with eclipse epic or other tools
+  	'Devel::Camelcadedb' => '1.6.1.2'
+  },
+  
   share_dir => 'lib/Cinema/Site/files',
 
   meta_merge => {
