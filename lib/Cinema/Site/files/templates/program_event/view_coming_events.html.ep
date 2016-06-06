@@ -22,7 +22,7 @@ $(function() {
 			<p class="mcl-contentarea-movie-title"><a href="<%= url_for('/program/event/'.$event->id) %>">
 			<%= $event->title %>
 		</a></p>
-		<div class="mcl-contentarea-movie-text dots3" style="max-height: 180px;">
+		<div class="mcl-contentarea-movie-text dots3">
 			<%== $event->description %>
 			<a href="<%= url_for('/program/event/'.$event->id) %>" class="readmore"><b>mehr</b></a>
 		</div>
