@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 __author__ = 'stefan'
 
+from console_log import eprint
 from suds.client import Client
 from suds.sax.element import Element
 from suds.sax.attribute import Attribute
@@ -162,7 +163,7 @@ class WebserviceQuery:
 						elif person.CastTypeKey == 'ACT':
 							movie["cast"].append(person_name)
 				except AttributeError as ae:
-					print 'Cinetixx unable to supply correct data: ' + str(ae.args)
+					eprint( 'Cinetixx unable to supply correct data: ' + str(ae.args) )
 		# end of MovieDetails.DTORMovie[0]
 
 		movie["description_short"] = ""
@@ -231,7 +232,7 @@ class WebserviceQuery:
 		m_version = {}
 		
 		if not hasattr( eventInfo, '_EventId' ):
-			print 'MISSING _EVENTID FOR GetEventIformation: ' + str(eventId)
+			eprint( 'MISSING _EVENTID FOR GetEventIformation: ' + str(eventId) )
 			self.dumpXmlToFile('GetEventInformation_' + str(eventId) + '.txt', eventInfo, True)
 			return None
 		
@@ -259,7 +260,7 @@ class WebserviceQuery:
 
 		if hasattr( eventInfo, 'Language' ) and eventInfo.Language:
 			m_version["language"] = eventInfo.Language.strip()
-			print self.safe_str(m_version["language"])
+			print( self.safe_str(m_version["language"]) )
 			if(m_version["language"] == "english/german"):
 				m_version["language"] = "Deutsch, Englisch"
 		else:
@@ -330,7 +331,7 @@ class WebserviceQuery:
 	# tested ok
 	def get_shows_for_period( self, startDate, noDays ):
 		endDate = startDate + datetime.timedelta( days=noDays )
-		print "query ws for shows from %s until %s" % (str(startDate), str(endDate))
+		print( "query ws for shows from %s until %s" % (str(startDate), str(endDate)) )
 		result = self.client.service.GetShowsForCinema( cinemaId=self.get_cinema_id(), dateFrom=startDate, dateUntil=endDate )
 		self.dumpXmlToFile('GetShowsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
 		shows = [ ]
@@ -363,10 +364,10 @@ class WebserviceQuery:
 						# skip rest of data, not needed
 					# found unicode in lang_version: e.g. "Englisch/Französisch" - str() does not work there!
 					# http://code.activestate.com/recipes/466341-guaranteed-conversion-to-unicode-or-byte-string/
-					print "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), self.safe_str(show["lang_version"]))
+					print( "got show: sid=%s, mid=%s, start=%s, langver=%s" % (str(show["external_id"]), str(show["movie_id"]), str(show["start_time"]), self.safe_str(show["lang_version"])) )
 					shows.append( show )
 				except Exception as e:
-					print "ERROR checking movie with id %s:" % (str(show["movie_id"])), e
+					eprint( "ERROR checking movie with id %s:" % (str(show["movie_id"])), e )
 		return shows
 
 	def get_show_information( self, showId ):

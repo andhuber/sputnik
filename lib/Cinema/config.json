@@ -63,7 +63,7 @@
       "cinema-city" : "Berlin",
       "url" : "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
       "namespace" : "https://webservice.cinetixx.de",
-      "script" : "../../../tools/cinetixx/import.py"
+      "script" : "../../../tools/cinetixx/cinema_import.py"
    },
    "news" : {
       "max_published" : 10

@@ -1,0 +1,214 @@
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
+from console_log import eprint
+from cinetixx.importer import CinetixxImport
+from output.database import Database
+import datetime 
+import argparse
+import logging
+import config
+import json
+import sys
+
+class Main:
+
+    def __init__(self, args):
+        if args.config_file:
+            #print 'use config file: ' + str(args.config_file[0])
+            self.load_config(args.config_file[0])
+
+        self.importer = CinetixxImport(config.webservice)
+        self.output = Database(config.db)
+        self.sputnikId = self.importer.get_cinema_id()
+        eprint("Hallo Welt")
+
+    def insert_all_auditoriums( self ):
+        was_open = True
+        if not self.output.is_open():
+            self.output.open()
+            was_open = False
+
+        auditorium_list = self.importer.get_cinema_data()
+        for auditorium in auditorium_list:
+            self.output.insert_auditorium( auditorium )
+
+        if not was_open:
+            self.output.close()
+
+    def insert_program( self, startDate, noDays ):
+        was_open = True
+        if not self.output.is_open():
+            self.output.open()
+            was_open = False
+
+        # get all events for given period
+        result = self.importer.get_program_for_period(startDate, noDays)
+        # get details for each sub list
+        # first  - movie base informations
+        for movie in result['movies']:
+            try:
+                movie_id = self.output.get_id_for_movie(movie['external_id'])
+                if movie_id:
+                    # this one exists, try to update
+                    self.output.update_movie(movie)
+                else:
+                    movie_id = self.output.insert_movie(movie)
+                for image in movie["Images"]:
+                    if movie_id:
+                        try:
+                            self.output.insert_movie_image(image, movie_id)
+                        except:
+                            eprint( "Error inserting image for movie with internal id %: %" % (movie_id, sys.exc_info()[0]) )
+            except:
+                eprint( "Error inserting movie %: %" % (movie['external_id'], sys.exc_info()[0]) )
+
+        # second - movie_versions
+        for mv in result['movie_versions']:
+            try:
+                mv_id = self.output.get_id_for_movie_version(mv['external_id'])
+                if mv_id:
+                    # this one exists, try to update
+                    self.output.update_movie_version(mv)
+                else:
+                    mv_id = self.output.insert_movie_version(mv)
+            except:
+                eprint( "Error inserting movie version %: %" % (mv_id, sys.exc_info()[0]) )
+
+        # now all events
+        for ev in result['events']:
+            try:
+                ev_id = self.output.get_id_for_event(ev['external_id'])
+                if ev_id:
+                    # this one exists, try to update
+                    self.output.update_event(ev)
+                else:
+                    ev_id = self.output.insert_event(ev)
+                # add all submovies to cross table - this may contain movie_ids and no movie_verson_ids!
+                # create versions as needed
+                if not 'movie_version_ids' in ev:
+                    ev['movie_version_ids'] = []
+                if 'movie_ids' in ev:
+                    for mid in ev['movie_ids']:
+                        # already created before?
+                        old_mv = self.output.get_id_for_movie_version(mid)
+                        if old_mv:
+                            ev['movie_version_ids'].append(mid)
+                            continue
+
+                        list = self.output.get_movie_version_for_movie(mid)
+                        if list:
+                            # check all versions for best fit
+                            item_found = False
+                            for item in list:
+                                if item[2] == ev.get('version'):
+                                    item_found = True
+                                    ev['movie_version_ids'].append(item[0])
+                                    break
+                            if not item_found:
+                                new_mv = self.create_movie_version_from_event(ev, mid)
+                                ev['movie_version_ids'].append(mid)
+                        else:
+                            # create new from event data
+                            new_mv = self.create_movie_version_from_event(ev, mid)
+                            ev['movie_version_ids'].append(mid)
+
+                self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
+            except:
+                eprint( "Error getting event %: %" % (ev['external_id'], sys.exc_info()[0]) )
+
+        # last: shows referencing them all
+        # need to check for deleted shows as this is not available from import
+        current_shows = self.output.get_all_current_shows()
+
+        for show in result['shows']:
+            try:
+                show_id = self.output.get_id_for_show(show['external_id'])
+                if show_id:
+                    # this one exists, try to update
+                    self.output.update_show(show)
+                    # and remove from current
+                    for c_show in current_shows:
+                        if show['external_id'] == c_show['external_id']:
+                            current_shows.remove(c_show)
+                            break
+                else:
+                    show_id = self.output.insert_show(show)
+            except:
+                eprint( "Error getting show %: %" % (show['external_id'], sys.exc_info()[0]) )
+
+        # all shows in current list have no new version / must be cancelled
+        for show in current_shows:
+            try:
+                self.output.cancel_show(show['external_id'])
+            except:
+                eprint( "Error cancelling show %: %" % (show['external_id'], sys.exc_info()[0]) )
+
+        if not was_open:
+            self.output.close()
+
+    def insert_all( self, startDate, noDays ):
+        self.output.open()
+        self.insert_all_auditoriums()
+        self.insert_program( startDate, noDays )
+        self.output.close( )
+
+    def load_config(self, config_file):
+        #print '** old config:'
+        #print config.db
+        #print config.webservice
+        json_data = json.load(config_file)
+        #print '** json file read:'
+        #print json_data
+        if json_data.get('db'):
+            for key in json_data.get('db'):
+                config.db[key] = json_data['db'][key]
+        if json_data.get('movie-import'):
+            for key in json_data.get('movie-import'):
+                config.webservice[key] = json_data['movie-import'][key]
+        #print '** new config:'
+        #print config.db
+        #print config.webservice
+
+    def create_movie_version_from_event(self, ev, mid):
+        movie = self.output.get_movie(mid)
+        if not movie:
+            eprint( "movie not found for movie_id %s, event_id %s - %s" % mid, ev['external_id'], ev['title'] )
+            return None
+        new_mv = {}
+        new_mv['external_id'] = mid
+        new_mv['movie_ids'] = [ mid ]
+        new_mv['language'] = ev.get('language')
+        new_mv['version'] = ev.get('version')
+        new_mv['title'] = movie.get('title')
+        self.output.insert_movie_version(new_mv)
+        return new_mv
+
+logging.basicConfig(level=logging.WARN)
+logging.getLogger('suds.client').setLevel(logging.CRITICAL)
+
+parser = argparse.ArgumentParser(
+    description='query cinetixx webservice and import new program data into local database.')
+parser.add_argument('-c', '--config', dest='config_file',
+                   nargs=1, type=argparse.FileType('r'),
+                   help='json config file for connecion data (default config.py)')
+parser.add_argument('daycount', type=int, default=10,
+                   help='number of days into future to import (default 10)')
+
+# let params overwrite it
+try:
+    args = parser.parse_args()
+    main = Main(args)
+
+    startDate = datetime.datetime.now( )
+    days = args.daycount
+    #print 'using no days: ', days
+    # now start import
+    #startDate = startDate + datetime.timedelta( days=2 )
+    print( "%s import started" % str(datetime.datetime.now()) )
+    main.insert_program( startDate, days )
+    print( "%s import finished" % str(datetime.datetime.now()) )
+except Exception as e:
+    eprint( "Exec Error({0}): {1}".format(
+                                    e.errno if hasattr(e, 'errno') else 0,
+                                    e.message if hasattr(e, 'message') and e.message else str(e)) )
