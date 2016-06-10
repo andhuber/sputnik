@@ -21,7 +21,6 @@ class Main:
         self.importer = CinetixxImport(config.webservice)
         self.output = Database(config.db)
         self.sputnikId = self.importer.get_cinema_id()
-        eprint("Hallo Welt")
 
     def insert_all_auditoriums( self ):
         was_open = True

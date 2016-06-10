@@ -33,7 +33,7 @@ sub updateDB {
 		$config .= " " . $self->app->config_file;
 	}
 	open(EXEC, '-|',
-		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10")
+		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10 2>&1")
 	  or $output = "can't execute script: $!";
 
 	while ( my $line = <EXEC> ) {
