@@ -1,19 +1,19 @@
 		<div class="mcl-content-tickets-description img-chg-opacity">
 		    <table class="mcl-content-tickets-description">
 		        <tbody><tr>
-		            <td>&nbsp;</td>
+		            <td style="width:1.2rem">&nbsp;</td>
 		            <td>dF = <b>d</b>eutsche <b>F</b>assung (German version)</td>
 		        </tr>
 		        <tr>
-		            <td><img src="<%== url_for('/images/icon_sprache_omu_full.png') %>" alt="Icon Sprache OmU" width="11"></td>
+		            <td><img src="<%== url_for('/images/icon_sprache_omu_full.png') %>" alt="Icon Sprache OmU"></td>
 		            <td>= OmU = <b>O</b>riginalfassung <b>m</b>it (deutschen) <b>U</b>ntertiteln (Original version with German subtitles)</td>
 		        </tr>
 		        <tr>
-		            <td><img src="<%== url_for('/images/icon_sprache_ov_full.png') %>" alt="Icon Sprache OV" width="11"></td>
+		            <td><img src="<%== url_for('/images/icon_sprache_ov_full.png') %>" alt="Icon Sprache OV"></td>
 		            <td>= OV = <b>O</b>riginal<b>v</b>ersion (Original Version)</td>
 		        </tr>
 		        <tr>
-		            <td><img src="<%== url_for('/images/icon_sprache_omeu_full.png') %>" alt="Icon Sprache_OmenglU" width="11"></td>
+		            <td><img src="<%== url_for('/images/icon_sprache_omeu_full.png') %>" alt="Icon Sprache_OmenglU"></td>
 		            <td>= OmeU = <b>O</b>riginalfassung <b>m</b>it <b>e</b>nglischen <b>U</b>ntertiteln (Original version with English subtitles)</td>
 		        </tr>
 		    </tbody></table>
