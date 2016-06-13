@@ -39,6 +39,7 @@ sub updateDB {
 	while ( my $line = <EXEC> ) {
 		$output .= $line;
 	}
+	close(EXEC);
 	$self->render( json => $output );
 }
 
