@@ -9,7 +9,7 @@ with 'Cinema::Domain::Movies::BaseObject';
 # change youtube links from http://youtu.be/... to http://www.youtube.com/watch?...
 my $_check_youtube_link = sub {
 	my ($self, $link, $old_link ) = @_;
-	if ($link =~ /youtu.be/) {
+	if (defined $link && $link =~ /youtu.be/) {
 		$link =~ s/youtu.be\//www.youtube.com\/watch\?v=/;
 		$self->trailer($link);
 	}
