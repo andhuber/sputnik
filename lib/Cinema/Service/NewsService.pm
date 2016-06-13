@@ -39,9 +39,9 @@ sub insert {
 			table => 'news');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch ($err) {
+	catch {
 		# error in $_
-		warn "caught error: $err";
+		warn "caught error: $@";
 	}
 	return $last_id;
 }

@@ -176,13 +176,13 @@ sub insert {
 		    table => 'pages');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	}
-	catch ($err) {
+	catch {
 		# return error 409 on duplicate key entry
-		my $msg = $err->{'message'};
+		my $msg = $@->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $err";
+		warn "caught error: $@";
 	}
 	  
 	# insert entry in displayorder table, default: at end of list  
@@ -239,13 +239,13 @@ sub update {
 	    	where => {id => $id},
 			);
 	}
-	catch ($err) {
+	catch {
 		# return error 409 on duplicate key entry
-		my $msg = $err->{'message'};
+		my $msg = $@->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $err";
+		warn "caught error: $@";
 	}
 }
 

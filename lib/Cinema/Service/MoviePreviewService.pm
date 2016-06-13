@@ -56,8 +56,8 @@ sub insert {
 		$self->dbi->insert($data->_to_db_hash, table => 'movie_previews');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 	return $last_id;
 }
@@ -72,8 +72,8 @@ sub edit {
 			table => 'movie_previews', 
 			where => { id => $data->id });
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 	return $count;
 }
@@ -99,8 +99,8 @@ sub reorder {
 			++$idx;
 		}
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 		return 0;
 	}
 	return 1;

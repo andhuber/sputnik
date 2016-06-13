@@ -49,8 +49,8 @@ sub insert {
 			table => 'cms_image');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 	return $last_id;
 }

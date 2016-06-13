@@ -613,8 +613,8 @@ sub save_image_as_blob {
 		}
 		$image_model->update({link_url => $args{url}}, where => {id => $last_id});
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 	return $last_id;
 }
@@ -680,8 +680,8 @@ sub save_image {
 		$image_model->insert($params);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 	return $last_id;
 }
@@ -741,8 +741,8 @@ sub delete_image {
 			}
 		}
 	}
-	catch ($err) {
-		warn "caught error: $err";
+	catch {
+		warn "caught error: $@";
 	}
 }
 

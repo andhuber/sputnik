@@ -94,13 +94,13 @@ sub create {
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 		$user->user_id($last_id);
 	} 
-	catch ($err) {
+	catch {
 		# return error 409 on duplicate key entry
-		my $msg = $err->{'message'};
+		my $msg = $@->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $err";
+		warn "caught error: $@";
 	}
 	return $last_id;
 } 
@@ -119,9 +119,9 @@ sub edit {
 			id => $user->user_id
 		);
 	} 
-	catch ($err) {
+	catch {
 		# error in $_
-		warn "caught error: $err";
+		warn "caught error: $@";
 	}
 	return $result;
 } 
