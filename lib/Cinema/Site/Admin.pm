@@ -61,7 +61,7 @@ sub save_flyer {
 	my $size = $upload->size;
 
 	# file too big
-	if ($size gt $self->app->config->{'flyer'}->{'max_filesize'}) {
+	if ($size > $self->app->config->{'flyer'}->{'max_filesize'}) {
 		$self->render( json => 'Datei zu groß', status => 500);
 	}
 	# date missing
