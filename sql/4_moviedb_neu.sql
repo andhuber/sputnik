@@ -412,7 +412,7 @@ DROP TABLE IF EXISTS `reservation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reservation` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(45) NOT NULL,
   `email` varchar(45) NOT NULL,
   `phone` varchar(45) DEFAULT NULL,
@@ -421,7 +421,7 @@ CREATE TABLE `reservation` (
   `show_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_reservation_show1` (`show_id`),
-  CONSTRAINT `fk_reservation_show1` FOREIGN KEY (`show_id`) REFERENCES `show` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  CONSTRAINT `fk_reservation_show1` FOREIGN KEY (`show_id`) REFERENCES `shows` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -433,7 +433,7 @@ DROP TABLE IF EXISTS `reservationforseat`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reservationforseat` (
-  `reservation_id` int(11) NOT NULL,
+  `reservation_id` bigint(20) NOT NULL,
   `seat_id` int(11) NOT NULL,
   KEY `fk_reservationForSeat_reservation1` (`reservation_id`),
   KEY `fk_reservationForSeat_seat1` (`seat_id`),
