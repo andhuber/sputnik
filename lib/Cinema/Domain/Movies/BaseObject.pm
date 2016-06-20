@@ -1,5 +1,7 @@
 package Cinema::Domain::Movies::BaseObject;
 
+use strict;
+use warnings;
 use Moose::Role;
 
 has id => ( is => 'rw', isa => 'Int', required => 0 );

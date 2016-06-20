@@ -115,6 +115,7 @@ sub get_image_for_version  {
 		}
 	}
 	return $self->image_url->[0] if ( $self->image_url );
+	return '';
 }
 
 # the parameter is an hash-ref from database select where the keys are 'table.column'
