@@ -34,7 +34,7 @@ has eventService => sub {
 sub view_current_week {
 	my $self = shift;
 
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	my ($date_now, $date_end) = $self->_get_dates_of_remaining_week();
 	$self->app->log->debug(
 		'show program from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 	my @showlist = $self->programService->list_shows_medium( $date_now, $date_end );
@@ -62,7 +62,7 @@ sub view_current_week {
 sub view_current_movies {
 	my $self = shift;
 
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	my ($date_now, $date_end) = $self->_get_dates_of_remaining_week();
 
 	if ( $self->stash('movies') eq 'all' ) {
 		$date_end = undef;
@@ -143,7 +143,7 @@ sub tickets {
 sub list_movies {
 	my $self = shift;
 
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	my ($date_now, $date_end) = $self->_get_dates_of_remaining_week();
 	$self->app->log->debug('show movies from ' . $date_now ) if $self->app->log->is_debug;
 
 	my @movies = $self->programService->list_movies( $date_now );
@@ -159,7 +159,7 @@ sub list_movies {
 sub program_of_week_long {
 	my $self = shift;
 
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week();
+	my ($date_now, $date_end) = $self->_get_dates_of_remaining_week();
 	$self->app->log->debug(
 		'show long movie list from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 
@@ -179,7 +179,7 @@ sub program_of_week_short {
 	my $self = shift;
 	my $days = $self->param('days');
 	# days can be undef - ok for method call
-	my ($date_now, $date_end) = $self->_get_dates_of_current_week($days);
+	my ($date_now, $date_end) = $self->_get_dates_of_remaining_week($days);
 	$self->app->log->debug(
 		'show short movie list from ' . $date_now . ' to ' . $date_end ) if $self->app->log->is_debug;
 
@@ -650,8 +650,7 @@ sub preview_details {
 	$self->render();
 }
 
-
-sub _get_dates_of_current_week {
+sub _get_dates_of_remaining_week {
 	my $self = shift;
 	my $numDays = shift;
 	my $date_now = DateTime->today();

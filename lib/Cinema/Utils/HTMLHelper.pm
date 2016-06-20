@@ -1,6 +1,8 @@
 package Cinema::Utils::HTMLHelper;
 
 use parent ("Exporter");
+use strict;
+use warnings;
 #use PDF::WebKit;
 our @EXPORT_OK = ('create_program_download_link', 'create_html_video_tag');
 
@@ -33,15 +35,37 @@ sub create_html_video_tag {
 
 sub create_program_download_link {
 	my $c = shift;
-	my $html;
 	my $abs_dir = $c->app->home->rel_dir($c->app->config->{'flyer'}->{'upload_path'});
-	my $file = $abs_dir . '/sputnik_programmflyer.pdf';
-	if( -e $file ) {
-		$html = qq(<div id="flyer_download"><i class="fi-download"></i>\n) .
-		qq(<a href=') . $c->url_for('/flyer/sputnik_programmflyer.pdf') . qq(' download>Programmflyer</a></div>);
-	} else {
-		$html = '';
+	my $html = '';
+
+	# calculate closest Thursday - depending on current day of week
+	my $shift_day = 2; # Tuesday is shift day
+	my $start_date = $c->app->_get_closest_thursday( $shift_day )->set_time_zone( 'Europe/Berlin' );
+
+	# check if a flyer for current week exists
+	my $flyer_name = $start_date->strftime("%Y-%m-%d") . ".pdf";
+	my $flyer_path = $abs_dir . "/" . $flyer_name;
+
+	if( -e $flyer_path ) {
+		$html = Cinema::Utils::HTMLHelper::_generate_flyer_download_html( $c, $flyer_name );
 	}
+	# or the week before
+	else {
+		$start_date->add( days => -7);
+		$flyer_name = $start_date->strftime("%Y-%m-%d") . ".pdf";
+		$flyer_path = $abs_dir . "/" . $flyer_name;
+		if ( -e $flyer_path ) {
+			$html = Cinema::Utils::HTMLHelper::_generate_flyer_download_html( $c, $flyer_name );
+		}
+	}
+	return $html;
+}
+
+sub _generate_flyer_download_html {
+	my $c = shift;
+	my $filename = shift;
+	my $flyer_url =  $c->url_for("/flyer/$filename");
+	my $html = qq(<div id="flyer_download"><a href=') . $flyer_url . qq(' download><i class="fi-download"></i>&nbsp;Programmflyer</a></div>);
 	return $html;
 }
 

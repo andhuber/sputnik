@@ -86,12 +86,6 @@ sub save_flyer {
 		if (! -e $file || $override) {
 			$upload->move_to($file);
 		}
-		# check if date is within the next 5 days from today, if yes store as "sputnik_programmflyer.pdf"
-		my $today = DateTime->today();
-		if ($date > $today && $today->add(days => 4) >= $date) {
-			my $current_flyer = $self->app->home->rel_dir($dir . "sputnik_programmflyer.pdf");
-			copy $file, $current_flyer;
-	    }
 		$self->render( json => "ok", status => 200);
 	}
 }
@@ -177,7 +171,7 @@ sub im_export {
 sub export_program_pdf {
 	my $self = shift;
 
-	my @dates = _dates_of_next_week();
+	my @dates = _get_cinema_week_from_next_thursday();
 	my $start = $dates[0];
 	my $end = $dates[1];
 
@@ -218,7 +212,7 @@ sub export_program_flyer {
 	my $self = shift;
 
 	## first - create date list
-	my @dates = _dates_of_next_week();
+	my @dates = _get_cinema_week_from_next_thursday();
 	my $start = $dates[0];
 	my $end = $dates[1];
 	# create list of start-dates for drop-down
@@ -305,7 +299,7 @@ sub _dates_of_current_week {
 }
 
 # workaround for wednesdays where cinetixx does not reveal any future program items
-sub _dates_of_next_week {
+sub _get_cinema_week_from_next_thursday {
 	my $self = shift;
 	my $date_start = DateTime->today();
 

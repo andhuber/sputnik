@@ -365,6 +365,26 @@ sub _to_abs {
   return $dir;
 }
 
+# TUE, WED -> next Thursday, all other days -> last Thursday
+sub _get_closest_thursday {
+	my $self = shift;
+	my $shift_day = shift // 2;
+	my $date = DateTime->today();
+
+	my $current_day = $date->day_of_week();
+	my $thursday = 4;
+
+	# current day is before shift day: modify index in order for algorithm to work correctly
+	if ( $current_day < $shift_day ) {
+		$current_day += 7;
+	}
+	# go forward / back to closest Thursday
+	if ( $current_day != $thursday ) {
+		my $difference = $thursday - $current_day;
+		$date->add( days => ( $difference ) );
+	}
+	return $date;
+}
 
 #$ENV{MOJO_BASE_DEBUG} = 1;
 #$ENV{DBIX_CUSTOM_DEBUG} = 1;
