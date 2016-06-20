@@ -73,3 +73,8 @@
 .movie_feature {
 	margin-left: 10px;
 }
+
+/* increase size of file input to surrounding button */
+.button input[type="file"] {
+    height: 100%;
+}
