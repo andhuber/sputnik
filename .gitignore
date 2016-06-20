@@ -1,12 +1,15 @@
 /_build
 /.settings
-/log
 /.includepath
 /.project
 /.pydevproject
-/perl5
+/.idea
 *.pyc
+*.iml
 /Build
+/blib
+/log
+/perl5
 /lib/Cinema/Site/files/upload/*
 /lib/Cinema/Site/files/templates/version.html.ep
 /tools/cinetixx/xx_*.txt
