@@ -489,10 +489,14 @@ sub upload_image {
 		url => $self->url_for('/m-image')->to_string
 	);
 	my $image_id = undef;
-	if( defined $mid && !$eid ) {
-			$params{movie_version_id} = $mid;
-	} elsif( defined $eid && !$mid ) {
-			$params{event_id} = $eid;
+	my $delete_url = '';
+	if ( defined $mid && !$eid ) {
+		$params{movie_version_id} = $mid;
+		$delete_url = $self->url_for('/members/movies/'. $mid .'/images/' . $image_id);
+	}
+	elsif ( defined $eid && !$mid ) {
+		$params{event_id} = $eid;
+		$delete_url = $self->url_for('/members/events/'. $eid .'/images/' . $image_id)
 	}
 	$image_id = $self->programService->save_image_as_blob(%params);
 	
@@ -505,7 +509,7 @@ sub upload_image {
 			  "name" => $name,
 			  "type" => $type,
 			  "size" => $size,
-			  "deleteUrl" => $self->url_for('/members/movies/'. $mid .'/images/' . $image_id),
+			  "deleteUrl" => $delete_url,
 			  "deleteType" => "DELETE" }
 			]});
 	}

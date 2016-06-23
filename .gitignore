@@ -1,11 +1,14 @@
 /_build
 /.settings
+/blib/
 /log
+/.idea/
 /.includepath
 /.project
 /.pydevproject
 /perl5
 *.pyc
+*.iml
 /Build
 /lib/Cinema/Site/files/upload/*
 /lib/Cinema/Site/files/templates/version.html.ep
