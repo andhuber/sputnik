@@ -1,28 +1,32 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from console_log import eprint
-from cinetixx.importer import CinetixxImport
-from output.database import Database
-import datetime 
+import datetime
 import argparse
 import logging
 import config
 import json
 import sys
 
+from console_log import eprint, safe_str
+from cinetixx.importer import CinetixxImport
+from output.database import Database
+
+__version__ = '0.9'
+
+
 class Main:
 
     def __init__(self, args):
         if args.config_file:
-            #print 'use config file: ' + str(args.config_file[0])
+            # print 'use config file: ' + str(args.config_file[0])
             self.load_config(args.config_file[0])
 
         self.importer = CinetixxImport(config.webservice)
         self.output = Database(config.db)
         self.sputnikId = self.importer.get_cinema_id()
 
-    def insert_all_auditoriums( self ):
+    def insert_all_auditoriums(self):
         was_open = True
         if not self.output.is_open():
             self.output.open()
@@ -30,19 +34,19 @@ class Main:
 
         auditorium_list = self.importer.get_cinema_data()
         for auditorium in auditorium_list:
-            self.output.insert_auditorium( auditorium )
+            self.output.insert_auditorium(auditorium)
 
         if not was_open:
             self.output.close()
 
-    def insert_program( self, startDate, noDays ):
+    def insert_program(self, start_date, no_days):
         was_open = True
         if not self.output.is_open():
             self.output.open()
             was_open = False
 
         # get all events for given period
-        result = self.importer.get_program_for_period(startDate, noDays)
+        result = self.importer.get_program_for_period(start_date, no_days)
         # get details for each sub list
         # first  - movie base informations
         for movie in result['movies']:
@@ -58,9 +62,9 @@ class Main:
                         try:
                             self.output.insert_movie_image(image, movie_id)
                         except:
-                            eprint( "Error inserting image for movie with internal id %: %" % (movie_id, sys.exc_info()[0]) )
+                            eprint("Error inserting image for movie with internal id %s: %s" % (movie_id, sys.exc_info()[0]))
             except:
-                eprint( "Error inserting movie %: %" % (movie['external_id'], sys.exc_info()[0]) )
+                eprint("Error inserting movie %s: %s" % (movie['external_id'], sys.exc_info()[0]))
 
         # second - movie_versions
         for mv in result['movie_versions']:
@@ -72,7 +76,7 @@ class Main:
                 else:
                     mv_id = self.output.insert_movie_version(mv)
             except:
-                eprint( "Error inserting movie version %: %" % (mv_id, sys.exc_info()[0]) )
+                eprint("Error inserting movie version %s: %s" % (mv_id, sys.exc_info()[0]))
 
         # now all events
         for ev in result['events']:
@@ -85,7 +89,7 @@ class Main:
                     ev_id = self.output.insert_event(ev)
                 # add all submovies to cross table - this may contain movie_ids and no movie_verson_ids!
                 # create versions as needed
-                if not 'movie_version_ids' in ev:
+                if 'movie_version_ids' not in ev:
                     ev['movie_version_ids'] = []
                 if 'movie_ids' in ev:
                     for mid in ev['movie_ids']:
@@ -114,7 +118,7 @@ class Main:
 
                 self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
             except:
-                eprint( "Error getting event %: %" % (ev['external_id'], sys.exc_info()[0]) )
+                eprint("Error getting event %s: %s" % (ev['external_id'], sys.exc_info()[0]))
 
         # last: shows referencing them all
         # need to check for deleted shows as this is not available from import
@@ -134,52 +138,53 @@ class Main:
                 else:
                     show_id = self.output.insert_show(show)
             except:
-                eprint( "Error getting show %: %" % (show['external_id'], sys.exc_info()[0]) )
+                eprint("Error getting show %s: %s" % (show['external_id'], sys.exc_info()[0]))
 
         # all shows in current list have no new version / must be cancelled
         for show in current_shows:
             try:
                 self.output.cancel_show(show['external_id'])
             except:
-                eprint( "Error cancelling show %: %" % (show['external_id'], sys.exc_info()[0]) )
+                eprint("Error cancelling show %s: %s" % (show['external_id'], sys.exc_info()[0]))
 
         if not was_open:
             self.output.close()
 
-    def insert_all( self, startDate, noDays ):
+    def insert_all(self, start_date, no_days):
         self.output.open()
         self.insert_all_auditoriums()
-        self.insert_program( startDate, noDays )
-        self.output.close( )
+        self.insert_program(start_date, no_days)
+        self.output.close()
 
     def load_config(self, config_file):
-        #print '** old config:'
-        #print config.db
-        #print config.webservice
+        # print '** old config:'
+        # print config.db
+        # print config.webservice
         json_data = json.load(config_file)
-        #print '** json file read:'
-        #print json_data
+        # print '** json file read:'
+        # print json_data
         if json_data.get('db'):
             for key in json_data.get('db'):
                 config.db[key] = json_data['db'][key]
         if json_data.get('movie-import'):
             for key in json_data.get('movie-import'):
                 config.webservice[key] = json_data['movie-import'][key]
-        #print '** new config:'
-        #print config.db
-        #print config.webservice
+        # print '** new config:'
+        # print config.db
+        # print config.webservice
 
     def create_movie_version_from_event(self, ev, mid):
         movie = self.output.get_movie(mid)
         if not movie:
-            eprint( "movie not found for movie_id %s, event_id %s - %s" % mid, ev['external_id'], ev['title'] )
+            eprint("movie not found for movie_id %s, event_id %s - %s" % (mid, ev['external_id'], ev['title']))
             return None
-        new_mv = {}
-        new_mv['external_id'] = mid
-        new_mv['movie_ids'] = [ mid ]
-        new_mv['language'] = ev.get('language')
-        new_mv['version'] = ev.get('version')
-        new_mv['title'] = movie.get('title')
+        new_mv = {
+            'external_id': mid,
+            'movie_ids': [mid],
+            'language': ev.get('language'),
+            'version': ev.get('version'),
+            'title': movie.get('title')
+        }
         self.output.insert_movie_version(new_mv)
         return new_mv
 
@@ -199,15 +204,15 @@ try:
     args = parser.parse_args()
     main = Main(args)
 
-    startDate = datetime.datetime.now( )
+    startDate = datetime.datetime.now()
     days = args.daycount
-    #print 'using no days: ', days
+    # print 'using no days: ', days
     # now start import
-    #startDate = startDate + datetime.timedelta( days=2 )
-    print( "%s import started" % str(datetime.datetime.now()) )
+    # startDate = startDate + datetime.timedelta( days=2 )
+    print("%s import started" % str(datetime.datetime.now()))
     main.insert_program( startDate, days )
-    print( "%s import finished" % str(datetime.datetime.now()) )
+    print("%s import finished" % str(datetime.datetime.now()))
 except Exception as e:
-    eprint( "Exec Error({0}): {1}".format(
-                                    e.errno if hasattr(e, 'errno') else 0,
-                                    e.message if hasattr(e, 'message') and e.message else str(e)) )
+    eprint("Exec Error({0}): {1}".format(
+        e.errno if hasattr(e, 'errno') else 0,
+        safe_str(e.message) if hasattr(e, 'message') and e.message else safe_str(e)))

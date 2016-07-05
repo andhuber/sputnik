@@ -1,25 +1,30 @@
 #!/usr/bin/python
-from console_log import eprint
-import cinetixx.wsquery
 import datetime
 import sys
 
+from cinetixx.wsquery import WebserviceQuery
+from console_log import eprint
+
+__version__ = '0.2'
+
+
 class CinetixxImport:
-    def __init__( self, config ):
+    def __init__(self, config):
         self.config = config
         self.debug = config.get('debug')
-        self.webservice = cinetixx.wsquery.WebserviceQuery(config)
+        self.webservice = WebserviceQuery(config)
 
-    def get_cinema_id( self ):
+    def get_cinema_id(self):
         return self.webservice.get_cinema_id()
 
-    def get_cinema_data( self ):
+    def get_cinema_data(self):
         return self.webservice.get_all_auditoriums()
 
-    def get_program_for_period( self, start_date, no_days ):
-        ret = {}
-        ret["shows"] = self.webservice.get_shows_for_period(start_date, no_days)
-        print( "%s got shows from webservice: %s" % (str(datetime.datetime.now()), len(ret["shows"])) )
+    def get_program_for_period(self, start_date, no_days):
+        ret = {
+            "shows": self.webservice.get_shows_for_period(start_date, no_days)
+        }
+        print("%s got shows from webservice: %s" % (str(datetime.datetime.now()), len(ret["shows"])))
 
         movie_versions = {}
         movies = {}
@@ -32,14 +37,14 @@ class CinetixxImport:
             try:
                 mv_id = show["event"]
                 show["movie_id"] = mv_id
-                if not mv_id in movie_versions:
-                    movieInfo = self.webservice.get_movie_version(mv_id)
-                    if movieInfo:
-                        movie_versions[ mv_id ] = movieInfo
+                if mv_id not in movie_versions:
+                    movie_info = self.webservice.get_movie_version(mv_id)
+                    if movie_info:
+                        movie_versions[mv_id] = movie_info
             except:
-                eprint( "Error getting movie version for show %: %" % (show["id"], sys.exc_info()[0]) )
+                eprint("Error getting movie version for show %s: %s" % (show["id"], sys.exc_info()[0]))
 
-        print( "%s got different movie_versions from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)) )
+        print("%s got different movie_versions from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)))
 
         # now get unique list of referenced movies from our movie_versions
         # and check if a movie_version is an event instead (=contains many movies)
@@ -50,7 +55,7 @@ class CinetixxImport:
             del_list = []
             list = mv["movie_ids"]
             for mid in list:
-                if not mid in movies:
+                if mid not in movies:
                     try:
                         movie_data = self.webservice.get_movie_information(mid)
                         if not (movie_data.get('title') == 'DUMMY' and movie_data.get('country') == ''):
@@ -58,7 +63,7 @@ class CinetixxImport:
                         else:
                             del_list.append(mid)
                     except:
-                        eprint( "Error getting movie version for movie %: %" % (mid, sys.exc_info()[0]) )
+                        eprint("Error getting movie version for movie %s: %s" % (mid, sys.exc_info()[0]))
             for i in del_list:
                 mv["movie_ids"].remove(i)
 
@@ -66,7 +71,7 @@ class CinetixxImport:
             if len(list) == 0 or len(list) > 1:
                 events[mv["external_id"]] = mv
 
-        print( "%s got different movies from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)) )
+        print("%s got different movies from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)))
 
         # fix lists - replace movie_version with the event if needed
         for show in ret["shows"]:
@@ -82,7 +87,7 @@ class CinetixxImport:
         ret["events"] = events.values()
 
         dtnow = str(datetime.datetime.now())
-        print( "%s events created from movie versions: %s" % (dtnow, str(len(ret["events"]))) )
-        print( "%s webservice queries finished" % dtnow )
+        print("%s events created from movie versions: %s" % (dtnow, str(len(ret["events"]))))
+        print("%s webservice queries finished" % dtnow)
 
         return ret
