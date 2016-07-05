@@ -1,6 +1,7 @@
 use Test::More tests => 24;
 use config_helper;
 use DateTime;
+use 5.010;
 
 use_ok( 'Cinema::Service::ProgramService' );
 use_ok( 'Cinema::Domain::Movies::Movie' );
