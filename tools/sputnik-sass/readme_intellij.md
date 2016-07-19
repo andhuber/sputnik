@@ -2,7 +2,7 @@
 
 * Ruby Dev Paket installieren (oder entsprechend lokaler Ruby Version passendes DEV Paket)
   ```bash
-  apt-get install ruby21-dev
+  apt-get install ruby2.1-dev
   ```
 * aktuelle Versionen von "bundler" und "compass" gibt es nur in debian testing,
 somit manuelle Installtion (siehe nächster Schritt)
@@ -53,3 +53,55 @@ mitbekommt.
 Nach dem Öffnen zeigt IntelliJ ein Popup mit HInweis auf SCSS-Lint, das da aktivieren.
 Im Dialogfenster dann lediglich den Pfad auswählen (/usr/local/bin/scss-lint), Rest
 kann so bleiben.
+
+
+
+#### Alternative - IntelliJ Config Files
+
+Im .idea Verzeichnis Datei watcherTasks.xml anlegen mit folgendem Inhalt:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectTasksOptions">
+    <TaskOptions isEnabled="true">
+      <option name="arguments" value="--no-cache --compass -I bower_components/foundation/scss --update scss/$FileName$:css/$FileNameWithoutExtension$.css" />
+      <option name="checkSyntaxErrors" value="true" />
+      <option name="description" value="Compiles .scss files into .css files" />
+      <option name="exitCodeBehavior" value="ERROR" />
+      <option name="fileExtension" value="scss" />
+      <option name="immediateSync" value="false" />
+      <option name="name" value="SCSS" />
+      <option name="output" value="$FileParentDir$/css" />
+      <option name="outputFilters">
+        <array />
+      </option>
+      <option name="outputFromStdout" value="false" />
+      <option name="program" value="/usr/local/bin/scss" />
+      <option name="scopeName" value="Project Files" />
+      <option name="trackOnlyRoot" value="false" />
+      <option name="workingDir" value="$FileParentDir$" />
+      <envs />
+    </TaskOptions>
+    <TaskOptions isEnabled="true">
+      <option name="arguments" value="--no-cache --compass -I bower_components/foundation/scss --update scss/$FileName$:css/$FileNameWithoutExtension$.min.css --style compressed" />
+      <option name="checkSyntaxErrors" value="true" />
+      <option name="description" value="Compiles .scss files into .css files" />
+      <option name="exitCodeBehavior" value="ERROR" />
+      <option name="fileExtension" value="scss" />
+      <option name="immediateSync" value="false" />
+      <option name="name" value="SCSS Minified" />
+      <option name="output" value="$FileParentDir$/css" />
+      <option name="outputFilters">
+        <array />
+      </option>
+      <option name="outputFromStdout" value="false" />
+      <option name="program" value="/usr/local/bin/scss" />
+      <option name="scopeName" value="Project Files" />
+      <option name="trackOnlyRoot" value="false" />
+      <option name="workingDir" value="$FileParentDir$" />
+      <envs />
+    </TaskOptions>
+  </component>
+</project>
+```
