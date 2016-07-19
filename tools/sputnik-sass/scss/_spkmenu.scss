@@ -1,0 +1,72 @@
+.nav-show-sputnik:hover {
+  cursor: url('/images/icon_sputnik_small.png'), auto;
+}
+
+#navi {
+  background-color: rgba(255, 255, 255, 0.75);
+  position: absolute;
+  z-index: 90;
+
+  a {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 2px 10px 7px 11px;
+    text-align: left;
+    width: 100%;
+
+    &:link,
+    &:visited {
+      text-decoration: none;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul {
+    li {
+      border: medium none;
+      clear: both;
+      margin: 0;
+
+      a {
+        font-size: 1.35em;
+      }
+    }
+  }
+
+  li {
+    border: 1px solid white;
+    float: left;
+
+    ul {
+      display: none;
+      width: auto;
+    }
+  }
+
+  li:hover ul {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #000;
+    display: block;
+  }
+
+  .nav-no-click:hover {
+    cursor: default;
+    text-decoration: none;
+  }
+}
+
+@media only screen and (min-width: 40.063em) {
+  .no-padding-left {
+    padding-left: 0;
+  }
+}
+
+#navi, #navi ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
