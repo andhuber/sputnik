@@ -5700,6 +5700,8 @@ a:focus {
     background-color: #FFFFFF;
     padding: 0 5px 10px 0;
     vertical-align: top; }
+    .mcl-content-tickets-description td img {
+      max-width: 12px; }
 
 #search_filters {
   font-size: .8rem;

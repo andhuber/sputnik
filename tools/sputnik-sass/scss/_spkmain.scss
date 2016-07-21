@@ -637,6 +637,10 @@ a:focus {
     background-color: $white;
     padding: 0 5px 10px 0;
     vertical-align: top;
+
+    img {
+      max-width: 12px;
+    }
   }
 }
 
