@@ -1,9 +1,8 @@
-%== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
-%== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
-
 <div id="search_filters" class="small-8 columns">
+    %== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
+    %== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
 	<ul class="tabs right" data-tab>
-	  <li class="tab-title text-left"><a id="tab-panel1" href="#panel1">Datum</a></li>
+	  <li class="tab-title text-left"><a id="tab-panel1" href="#panel1">Datum</a><span id="tab-panel1-span"></span></li>
 	  <li class="tab-title text-center"><a href="#panel2">Sprache</a></li>
 	  <li class="tab-title text-right"><a href="#panel3">Fassung</a></li>
 	</ul>
