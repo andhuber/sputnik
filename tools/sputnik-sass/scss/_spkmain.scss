@@ -1,8 +1,20 @@
 // this file is for user defined settings. foundation.css must not be modified */
 // overwrite foundation stuff
 
+// all active and hovered tabs (search filter, program tabs) are underlined
+.tabs dd.active > a,
+.tabs .tab-title.active > a {
+  text-decoration: underline;
+}
+
+.tabs dd > a:hover,
+.tabs .tab-title > a:hover {
+  text-decoration: underline;
+}
+
+
+
 #tabPrgDays .mcr-movielist-header a {
-  background-color: #fff;
   font-size: 1.25rem;
   padding: 0 5px 0 0;
 }
@@ -20,10 +32,6 @@
   font-size: 1.4em;
   font-weight: bold;
   padding-right: 10px;
-
-  &.active a {
-    text-decoration: underline;
-  }
 
   a:hover {
     background-color: $black;
@@ -75,7 +83,7 @@
 }
 
 //  mcr = main-content-right
-//    mcl = main-content-left
+//  mcl = main-content-left
 
 .cb {
   clear: both;
@@ -119,7 +127,7 @@ a:focus {
   line-height: 2rem;
 }
 
-// style defintions for classes - small screens
+// style definitions for classes - small screens
 @media only screen and (max-width: 40em) {
   .header {
     height: 7rem;
@@ -262,6 +270,10 @@ a:focus {
 
 .footer-right {
   padding-right: 1px;
+}
+
+.footer-left {
+  font-weight: normal;
 }
 
 .footer-text {
@@ -566,8 +578,6 @@ a:focus {
 }
 
 
-
-
 .img-panel h1,
 .img-panel h2,
 .img-panel h3,
@@ -630,21 +640,23 @@ a:focus {
   }
 }
 
-#search_filters .tab-title > a {
-  background-color: $white;
-  font-weight: 600;
-  padding: 5px 0;
-  width: 80px;
+#search_filters {
+  font-size: .8rem;
+  font-weight: normal;
+
+  .tab-title {
+    > a {
+      font-weight: 600;
+      padding: 5px 0;
+      width: 80px;
+    }
+  }
+
+  > .tabs-content > .content {
+    padding-top: .25em;
+  }
 }
 
-#search_filters .tab-title > a:hover,
-#search_filters .tab-title.active > a {
-  text-decoration: underline;
-}
-
-#search_filters > .tabs-content > .content {
-  padding-top: .25em;
-}
 
 .content a.active,
 .content a:hover {

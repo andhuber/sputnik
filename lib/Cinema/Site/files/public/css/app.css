@@ -3713,14 +3713,14 @@ table {
     .tabs dd > a,
     .tabs .tab-title > a {
       display: block;
-      background-color: #EFEFEF;
+      background-color: #FFFFFF;
       color: #222222;
       font-family: "Roboto Condensed", "Helvetica Neue", Helvetica, sans-serif;
       font-size: 1rem;
       padding: 1rem 2rem; }
       .tabs dd > a:hover,
       .tabs .tab-title > a:hover {
-        background-color: #e1e1e1; }
+        background-color: #FFFFFF; }
     .tabs dd.active > a,
     .tabs .tab-title.active > a {
       background-color: #FFFFFF;
@@ -5219,8 +5219,15 @@ th.hide-for-touch {
   font-style: normal;
   font-weight: 700;
   src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"), url("/css/roboto/RobotoCondensed-Bold-webfont.eot?#iefix") format("embedded-opentype"), url("/css/roboto/RobotoCondensed-Bold-webfont.woff") format("woff"), url("/css/roboto/RobotoCondensed-Bold-webfont.ttf") format("truetype"), url("/css/roboto/RobotoCondensed-Bold-webfont.svg#roboto_condensedbold") format("svg"), url("/css/roboto/RobotoCondensed-Bold-webfont.eot"); }
+.tabs dd.active > a,
+.tabs .tab-title.active > a {
+  text-decoration: underline; }
+
+.tabs dd > a:hover,
+.tabs .tab-title > a:hover {
+  text-decoration: underline; }
+
 #tabPrgDays .mcr-movielist-header a {
-  background-color: #fff;
   font-size: 1.25rem;
   padding: 0 5px 0 0; }
 
@@ -5236,8 +5243,6 @@ th.hide-for-touch {
   font-size: 1.4em;
   font-weight: bold;
   padding-right: 10px; }
-  .mcr-movielist-header.active a {
-    text-decoration: underline; }
   .mcr-movielist-header a:hover {
     background-color: #000000;
     text-decoration: underline; }
@@ -5417,8 +5422,14 @@ a:focus {
 .footer-right {
   padding-right: 1px; }
 
+.footer-left {
+  font-weight: normal; }
+
 .footer-text {
-  margin-left: 30px; }
+  font-size: .8rem;
+  font-weight: normal;
+  margin-left: 30px;
+  vertical-align: text-top; }
 
 .footer-social {
   border-right: 1px solid #000000;
@@ -5690,18 +5701,15 @@ a:focus {
     padding: 0 5px 10px 0;
     vertical-align: top; }
 
-#search_filters .tab-title > a {
-  background-color: #FFFFFF;
-  font-weight: 600;
-  padding: 5px 0;
-  width: 80px; }
-
-#search_filters .tab-title > a:hover,
-#search_filters .tab-title.active > a {
-  text-decoration: underline; }
-
-#search_filters > .tabs-content > .content {
-  padding-top: .25em; }
+#search_filters {
+  font-size: .8rem;
+  font-weight: normal; }
+  #search_filters .tab-title > a {
+    font-weight: 600;
+    padding: 5px 0;
+    width: 80px; }
+  #search_filters > .tabs-content > .content {
+    padding-top: .25em; }
 
 .content a.active,
 .content a:hover {

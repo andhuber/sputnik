@@ -5693,18 +5693,18 @@ a:focus {
     padding: 0 5px 10px 0;
     vertical-align: top; }
 
-#search_filters .tab-title > a {
-  background-color: #FFFFFF;
-  font-weight: 600;
-  padding: 5px 0;
-  width: 80px; }
-
-#search_filters .tab-title > a:hover,
-#search_filters .tab-title.active > a {
-  text-decoration: underline; }
-
-#search_filters > .tabs-content > .content {
-  padding-top: .25em; }
+#search_filters {
+  font-size: .8px; }
+  #search_filters .tab-title > a {
+    background-color: #FFFFFF;
+    font-weight: 600;
+    padding: 5px 0;
+    width: 80px; }
+  #search_filters .tab-title > a:hover,
+  #search_filters .tab-title .active > a {
+    text-decoration: underline; }
+  #search_filters > .tabs-content > .content {
+    padding-top: .25em; }
 
 .content a.active,
 .content a:hover {
