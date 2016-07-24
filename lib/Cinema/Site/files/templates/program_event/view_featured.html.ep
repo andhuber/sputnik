@@ -10,7 +10,7 @@
 			<a href="<%== $page->link_url %>">
 			<div class="flip flip-mouseover">
 				<div class="front">
-					<img src="<%== url_for($page->image_url) %>" alt="1" class="mcl-contentarea-main-gallery">
+					<img src="<%== url_for($page->image_url) %>" onerror="fixMissingFeaturedMovie(this)" alt="1" class="mcl-contentarea-main-gallery">
 				</div>
 				<div class="back hide">
 					<div class="img-back-text">
@@ -41,4 +41,11 @@
             $(this).find('.back').addClass('hide');
         });
     });
+
+    function fixMissingFeaturedMovie(img) {
+        var parent = $(img).parent();
+        var text = parent.siblings().find('.img-back-text').clone();
+        parent.find('img').remove();
+        parent.append(text);
+    }
 </script>

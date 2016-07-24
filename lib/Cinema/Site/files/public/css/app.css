@@ -5622,11 +5622,14 @@ a:focus {
 
 .img-panel .front {
   background: none;
-  height: inherit;
   position: absolute;
   text-align: center;
-  top: 0;
-  width: inherit; }
+  top: 0; }
+  .img-panel .front > .img-back-text {
+    height: inherit;
+    width: inherit; }
+  .img-panel .front .back-title {
+    margin-bottom: 0; }
 .img-panel .back {
   background-color: #FFFFFF;
   border: 1px solid #000000;

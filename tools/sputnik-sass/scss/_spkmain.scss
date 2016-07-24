@@ -533,11 +533,21 @@ a:focus {
 .img-panel {
   .front {
     background: none;
-    height: inherit;
+    //height: inherit;
     position: absolute;
     text-align: center;
     top: 0;
-    width: inherit;
+    //width: inherit;
+
+    // specials to cover missing featured picture
+    > .img-back-text {
+      height: inherit;
+      width: inherit;
+    }
+
+    .back-title {
+      margin-bottom: 0;
+    }
   }
 
   .back {
