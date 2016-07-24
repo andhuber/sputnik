@@ -505,8 +505,9 @@ a:focus {
 
 // main site flip
 .back-title {
-  font-size: 2.5em;
-  line-height: 1.2em;
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 2.4rem;
   text-align: center;
 }
 
@@ -525,8 +526,8 @@ a:focus {
 .back,
 .img-panel,
 .mcl-contentarea-main-gallery {
-  height: 16em;
-  width: 25.5em;
+  height: 13rem;
+  width: 20.625rem;
 }
 
 .img-panel {
@@ -540,16 +541,21 @@ a:focus {
   }
 
   .back {
-    background-color: $black;
+    background-color: $white;
     border: 1px solid $black;
     display: table;
     position: absolute;
     top: 0;
   }
+
+  .hide {
+    display: none;
+    visibility: hidden;
+  }
 }
 
 .back {
-  min-height: 16em;
+  min-height: 13rem;
 
   p {
     margin-bottom: 0;

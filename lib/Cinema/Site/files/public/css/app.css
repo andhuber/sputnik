@@ -5599,8 +5599,9 @@ a:focus {
   border-right: 0; }
 
 .back-title {
-  font-size: 2.5em;
-  line-height: 1.2em;
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 2.4rem;
   text-align: center; }
 
 .back-subtitle {
@@ -5616,8 +5617,8 @@ a:focus {
 .back,
 .img-panel,
 .mcl-contentarea-main-gallery {
-  height: 16em;
-  width: 25.5em; }
+  height: 13rem;
+  width: 20.625rem; }
 
 .img-panel .front {
   background: none;
@@ -5627,14 +5628,17 @@ a:focus {
   top: 0;
   width: inherit; }
 .img-panel .back {
-  background-color: #000000;
+  background-color: #FFFFFF;
   border: 1px solid #000000;
   display: table;
   position: absolute;
   top: 0; }
+.img-panel .hide {
+  display: none;
+  visibility: hidden; }
 
 .back {
-  min-height: 16em; }
+  min-height: 13rem; }
   .back p {
     margin-bottom: 0;
     text-align: center; }
