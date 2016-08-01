@@ -26,6 +26,6 @@
 </form>
 <div class="row">
   <div class="small-12 columns">
-  <a href="<%== url_for('/') %>">click here</a> to go back to main page
+  <a href="<%== url_for('/') %>">click here to go back to main page</a>
   </div>
 </div>

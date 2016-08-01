@@ -3713,14 +3713,14 @@ table {
     .tabs dd > a,
     .tabs .tab-title > a {
       display: block;
-      background-color: #EFEFEF;
+      background-color: #FFFFFF;
       color: #222222;
       font-family: "Roboto Condensed", "Helvetica Neue", Helvetica, sans-serif;
       font-size: 1rem;
       padding: 1rem 2rem; }
       .tabs dd > a:hover,
       .tabs .tab-title > a:hover {
-        background-color: #e1e1e1; }
+        background-color: #FFFFFF; }
     .tabs dd.active > a,
     .tabs .tab-title.active > a {
       background-color: #FFFFFF;
@@ -5219,8 +5219,15 @@ th.hide-for-touch {
   font-style: normal;
   font-weight: 700;
   src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"), url("/css/roboto/RobotoCondensed-Bold-webfont.eot?#iefix") format("embedded-opentype"), url("/css/roboto/RobotoCondensed-Bold-webfont.woff") format("woff"), url("/css/roboto/RobotoCondensed-Bold-webfont.ttf") format("truetype"), url("/css/roboto/RobotoCondensed-Bold-webfont.svg#roboto_condensedbold") format("svg"), url("/css/roboto/RobotoCondensed-Bold-webfont.eot"); }
+.tabs dd.active > a,
+.tabs .tab-title.active > a {
+  text-decoration: underline; }
+
+.tabs dd > a:hover,
+.tabs .tab-title > a:hover {
+  text-decoration: underline; }
+
 #tabPrgDays .mcr-movielist-header a {
-  background-color: #fff;
   font-size: 1.25rem;
   padding: 0 5px 0 0; }
 
@@ -5236,8 +5243,6 @@ th.hide-for-touch {
   font-size: 1.4em;
   font-weight: bold;
   padding-right: 10px; }
-  .mcr-movielist-header.active a {
-    text-decoration: underline; }
   .mcr-movielist-header a:hover {
     background-color: #000000;
     text-decoration: underline; }
@@ -5420,6 +5425,9 @@ a:focus {
 .footer-right {
   padding-right: 1px; }
 
+.footer-left {
+  font-weight: normal; }
+
 .footer-text {
   font-size: .8rem;
   font-weight: normal;
@@ -5594,8 +5602,9 @@ a:focus {
   border-right: 0; }
 
 .back-title {
-  font-size: 2.5em;
-  line-height: 1.2em;
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 2.4rem;
   text-align: center; }
 
 .back-subtitle {
@@ -5611,25 +5620,31 @@ a:focus {
 .back,
 .img-panel,
 .mcl-contentarea-main-gallery {
-  height: 16em;
-  width: 25.5em; }
+  height: 13rem;
+  width: 20.625rem; }
 
 .img-panel .front {
   background: none;
-  height: inherit;
   position: absolute;
   text-align: center;
-  top: 0;
-  width: inherit; }
+  top: 0; }
+  .img-panel .front > .img-back-text {
+    height: inherit;
+    width: inherit; }
+  .img-panel .front .back-title {
+    margin-bottom: 0; }
 .img-panel .back {
-  background-color: #000000;
+  background-color: #FFFFFF;
   border: 1px solid #000000;
   display: table;
   position: absolute;
   top: 0; }
+.img-panel .hide {
+  display: none;
+  visibility: hidden; }
 
 .back {
-  min-height: 16em; }
+  min-height: 13rem; }
   .back p {
     margin-bottom: 0;
     text-align: center; }
@@ -5695,19 +5710,18 @@ a:focus {
     background-color: #FFFFFF;
     padding: 0 5px 10px 0;
     vertical-align: top; }
+    .mcl-content-tickets-description td img {
+      max-width: 12px; }
 
-#search_filters .tab-title > a {
-  background-color: #FFFFFF;
-  font-weight: 600;
-  padding: 5px 0;
-  width: 80px; }
-
-#search_filters .tab-title > a:hover,
-#search_filters .tab-title.active > a {
-  text-decoration: underline; }
-
-#search_filters > .tabs-content > .content {
-  padding-top: .25em; }
+#search_filters {
+  font-size: .8rem;
+  font-weight: normal; }
+  #search_filters .tab-title > a {
+    font-weight: 600;
+    padding: 5px 0;
+    width: 80px; }
+  #search_filters > .tabs-content > .content {
+    padding-top: .25em; }
 
 .content a.active,
 .content a:hover {
