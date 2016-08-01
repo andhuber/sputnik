@@ -32,7 +32,6 @@
 }
 
 .mcl-contentarea-submovie-title {
-  // line-height: 1.188em;
   font-size: 1.25em;
   font-weight: 400;
   padding-top: .5em;
@@ -194,6 +193,10 @@ a:focus {
     margin-top: 1.25em;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  .no-padding-left {
+    padding-left: 0;
   }
 
   .featured-row {

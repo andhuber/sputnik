@@ -1,25 +1,25 @@
 %= memorize nav_menu_main => begin 
             <div class="no-padding show-for-medium-up" style="width:100%;">
                 <ul id="navi" class="medium-12 columns">
-                    <div style="margin: 0 4em 0 0;float:left;padding:0;">
+                    <div class="menu-main-column" style="margin-right:3.3rem">
                         <li>
                             <a href="<%== url_for('/') %>">Home</a>
                         </li>
                     </div>
-                    <div style="margin: 0 3em 0 0;float:left;padding:0;">
+                    <div class="menu-main-column" style="margin-right:2.3rem">
                         <li>
-                            <a href="#" style="width:120px" class="nav-no-click">Filme</a>
-                            <ul>
+                            <a href="#" style="width:128px" class="nav-no-click">Filme</a>
+                            <ul class="main-sub-menu">
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                                 <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
                                 <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
                             </ul>
                         </li>
                     </div>
-                    <div style="float:left;padding:0;margin:0 1em 0 0;">
+                    <div class="menu-main-column" style="margin-right:.5rem">
                         <li>
-                             <a href="#" style="width:158px" class="nav-no-click">Events</a>
-                             <ul>
+                             <a href="#" style="width:168px" class="nav-no-click">Events</a>
+                             <ul class="main-sub-menu">
                                  <li><a href="<%== url_for('/program/events') %>">Specials</a></li-->
                                  <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
                                  <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
@@ -28,10 +28,10 @@
                              </ul>
                         </li>
                     </div>
-                    <div style="margin-right: 0;float:left;padding:0;margin:0;">
+                    <div class="menu-main-column">
                         <li>
-                            <a href="#" class="nav-show-sputnik" style="text-decoration: none;">Sputnik</a>
-                            <ul>
+                            <a href="#" class="nav-show-sputnik" style="width:176px;text-decoration: none;">Sputnik</a>
+                            <ul class="main-sub-menu">
                                 <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
                                 <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
                                 <li><a href="<%== url_for('/show/contact') %>" class="nav-show-sputnik">Kontakt + Preise</a></li>
