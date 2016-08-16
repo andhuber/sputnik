@@ -78,3 +78,7 @@
 .button input[type="file"] {
     height: 100%;
 }
+
+#updateLog {
+    font-size: 0.75rem;
+}

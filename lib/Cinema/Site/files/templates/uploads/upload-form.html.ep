@@ -1,35 +1,37 @@
 <form id="fileupload" name="fileupload" method="post" enctype="multipart/form-data" action="<%== $uploadUrl %>">
 	<div class="row fileupload-buttonbar">
-		<!-- The fileinput-button span is used to style the file input field as button -->
-		<span class="button success fileinput-button">
-		    <i class="fi-plus"></i>
-		    <span>Add files...</span>
-		    <input type="file" name="files" multiple>
-		</span>
-		<button type="submit" class="small primary start">
-		    <i class="fi-upload"></i>
-		    <span>Start upload</span>
-		</button>
-		<button type="reset" class="small warning cancel">
-		    <i class="fi-x"></i>
-		    <span>Cancel upload</span>
-		</button>
-		<button type="button" class="small warning delete">
-		    <i class="fi-trash"></i>
-		    <span>Delete</span>
-		</button>
-		<input type="checkbox" class="toggle">
-		<!-- The global file processing state -->
-		<span class="fileupload-process"></span>
-           <!-- The global progress state -->
-           <div class="fileupload-progress fade">
+	    <div class="medium-12 columns">
+            <!-- The fileinput-button span is used to style the file input field as button -->
+            <span class="button success fileinput-button">
+                <i class="fi-plus"></i>
+                <span>Add files...</span>
+                <input type="file" name="files" multiple>
+            </span>
+            <button type="submit" class="small primary start">
+                <i class="fi-upload"></i>
+                <span>Start upload</span>
+            </button>
+            <button type="reset" class="small warning cancel">
+                <i class="fi-x"></i>
+                <span>Cancel upload</span>
+            </button>
+            <button type="button" class="small warning delete">
+                <i class="fi-trash"></i>
+                <span>Delete</span>
+            </button>
+            <input type="checkbox" class="toggle">
+            <!-- The global file processing state -->
+            <span class="fileupload-process"></span>
+            <!-- The global progress state -->
+            <div class="fileupload-progress fade">
                <!-- The global progress bar -->
                <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100">
                    <div class="progress-bar progress-bar-success" style="width:0%;"></div>
                </div>
                <!-- The extended global progress state -->
                <div class="progress-extended">&nbsp;</div>
-           </div>
+            </div>
+        </div>
     </div>
 	<!-- The table listing the files available for upload/download -->
 	<table role="presentation" class="table table-striped"><tbody class="files"></tbody></table>
