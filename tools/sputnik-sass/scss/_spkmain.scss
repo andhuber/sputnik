@@ -174,11 +174,8 @@ a:focus {
   }
 
   #header-form-field-search {
-    // width/float needed because of spk.form.css included sometimes
-    float: unset;
     height: 2.5em;
     margin-bottom: 0;
-    width: 100%;
   }
 
   #sputnik_logo {
@@ -487,14 +484,17 @@ a:focus {
 }
 
 #header-form-field-search {
+  // width/float needed because of spk.form.css included sometimes
   background-position: left center;
   background-repeat: no-repeat;
   background-size: 17px;
   border: 0;
+  float: unset;
   font-size: .8rem;
   height: 21px;
   padding: 0;
   text-indent: 25px;
+  width: 100%;
 }
 
 #footer {
