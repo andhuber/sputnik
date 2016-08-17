@@ -173,9 +173,12 @@ a:focus {
     max-height: 130px;
   }
 
-  input#header-form-field-search {
+  #header-form-field-search {
+    // width/float needed because of spk.form.css included sometimes
+    float: unset;
     height: 2.5em;
     margin-bottom: 0;
+    width: 100%;
   }
 
   #sputnik_logo {

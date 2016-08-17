@@ -5347,9 +5347,11 @@ a:focus {
     margin-bottom: 1.5em;
     max-height: 130px; }
 
-  input#header-form-field-search {
+  #header-form-field-search {
+    float: unset;
     height: 2.5em;
-    margin-bottom: 0; }
+    margin-bottom: 0;
+    width: 100%; }
 
   #sputnik_logo {
     padding: 12px 2em 12px 12px; }
