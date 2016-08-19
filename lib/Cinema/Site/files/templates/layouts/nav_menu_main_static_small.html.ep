@@ -1,6 +1,6 @@
 %= memorize nav_menu_main_small => begin
 	<div id="nav_main_small_bg"></div> 
-	<div id="nav_main_small" class="border-black"> 
+	<div id="nav_main_small">
 	    <ul id="nav_small_ul" class="side-nav">
             <li>
                 <a href="<%== url_for('/') %>">Home</a>
@@ -9,6 +9,8 @@
             <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
             <li><a href="<%== url_for('/program/coming-soon') %>">demnächst im Programm</a></li>
             <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
+            <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
+            <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
             <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
             <li><a href="<%== url_for('/show/history') %>">Geschichte</a></li>
             <li><a href="<%== url_for('/show/mietbar') %>">Sputnik Mietbar</a></li>

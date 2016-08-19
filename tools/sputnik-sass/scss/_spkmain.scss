@@ -113,17 +113,21 @@ a:focus {
 
 #nav_small_ul  {
   background-color: rgba(220, 220, 220, 0.95);
+  padding: 5px 15px;
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 5px;
+  top: 5px;
   width: 200px;
   z-index: 9000;
 }
 
 #nav_small_ul > li > a {
   color: $black;
-  font-size: 1rem;
+  font-size: .9rem;
+  font-weight: normal;
   line-height: 2rem;
+  padding: 20px 0;
+
 }
 
 // style definitions for classes - small screens
