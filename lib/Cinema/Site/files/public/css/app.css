@@ -5310,13 +5310,13 @@ a:focus {
   top: 5px;
   width: 200px;
   z-index: 9000; }
-
-#nav_small_ul > li > a {
-  color: #000000;
-  font-size: .9rem;
-  font-weight: normal;
-  line-height: 2rem;
-  padding: 20px 0; }
+  #nav_small_ul > li {
+    list-style: none; }
+    #nav_small_ul > li > a {
+      color: #000000;
+      font-weight: normal;
+      line-height: 2.2rem;
+      padding: 20px 0; }
 
 @media only screen and (max-width: 40em) {
   .header {
