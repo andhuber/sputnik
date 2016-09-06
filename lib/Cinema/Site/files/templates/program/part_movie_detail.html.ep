@@ -55,9 +55,7 @@
             </div>
         %   }
         </div>
-        %   if ( has_non_german_version( @{stash('shows')} ) ) {
-        %=    include 'program/div_version_descriptions'
-        %   }
+        %=  include 'program/div_version_descriptions'
         % }
     </div>
     <div class="medium-7 columns img-chg-opacity">
