@@ -108,7 +108,7 @@ sub filter_flyers {
 			}
 		}
     }
-    my @sorted_flyers = sort @flyers;
+    my @sorted_flyers = sort {$b cmp $a} @flyers;
     return @sorted_flyers;
 }
 
