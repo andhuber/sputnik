@@ -20,8 +20,8 @@
                         <li>
                              <a href="#" style="width:174px" class="nav-no-click">Events</a>
                              <ul class="main-sub-menu">
-                                 <li><a href="<%== url_for('/program/events') %>">Specials</a></li-->
-                                 <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
+                                 <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
+                                 <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
                                  <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
                                  <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
                                  <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>

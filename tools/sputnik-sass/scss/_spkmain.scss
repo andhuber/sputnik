@@ -125,15 +125,17 @@ a:focus {
   top: 5px;
   width: 200px;
   z-index: 9000;
-}
 
-#nav_small_ul > li > a {
-  color: $black;
-  font-size: .9rem;
-  font-weight: normal;
-  line-height: 2rem;
-  padding: 20px 0;
+  > li {
+    list-style: none;
 
+    > a {
+      color: $black;
+      font-weight: normal;
+      line-height: 2.2rem;
+      padding: 20px 0;
+    }
+  }
 }
 
 // style definitions for classes - small screens
