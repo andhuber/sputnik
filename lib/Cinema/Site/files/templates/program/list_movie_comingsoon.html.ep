@@ -17,7 +17,7 @@
 %== javascript url_for('/js/uploads/jquery.fileupload-ui.js')
 
 <div class="admin">
-<button class="small button" id="new-movie-preview" onclick="javascript:showPreviewNew();">
+<button class="small button" id="new-movie-preview" onclick="showPreviewNew();">
 	<i class="fi-plus glyph-list"></i> Neue Vorschau
 </button>
 <div id="preview-new" hidden="hidden">
@@ -29,14 +29,16 @@
 <p>Die Reihenfolge der Previews kann per Drag-N-Drop verändert werden.</p>
 
 <ul id="preview-list" class="no-bullet">
-	% for my $p (@$list) {
+	% while (my $p = each @$list) {
 	<li id="ad<%== $p->id %>">
 	%   if ( $p->published ) {
 	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
 	%   } else {
 	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Versteckt"><i class="fi-x-circle"></i></a>
 	%   }
-	<%= $p->title %> <i class="fi-play-video glyph-list-right"> <%= $p->date_from %> </i> 
+    <%= $p->title %> <i class="fi-play-video glyph-list-right"> <%= $p->date_from %> </i>
+    <a href="javascript:moveEntry(<%== $p->id %>, -1);" title="Bearbeiten"><i class="fi-arrow-up glyph-list glyph-list-right"></i></a>
+	<a href="javascript:moveEntry(<%== $p->id %>, 1);" title="Bearbeiten"><i class="fi-arrow-down glyph-list glyph-list-right"></i></a>
 	<a href="javascript:editEntry(<%== $p->id %>);" title="Bearbeiten"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
 	<a href="javascript:deleteEntry(<%== $p->id %>);" class="glyph-list-right" title="Löschen"><i class="fi-trash"></i></a>
 	
@@ -99,27 +101,28 @@
 			<script type="text/javascript">	
 			$(function () {
 				'use strict';
+				var fup = $('#fileupload');
 				var fupUrl = $.appBaseUrl + 'members/cms/images';
 				document.fileupload.action = fupUrl;
-				$('#fileupload').fileupload({
+				fup.fileupload({
 			        dataType: 'json',
 			        maxFileSize: 5000000,
 			        maxNumberOfFiles: 1,
 		            acceptFileTypes: /(\.|\/)(gif|jpe?g|png)$/i,
 		            url: fupUrl,
-		            context: $('#fileupload')[0]
+		            context: fup[0]
 			    });
-		        $('#fileupload').addClass('fileupload-processing');
+		        fup.addClass('fileupload-processing');
 		        $.ajax({
 		            dataType: 'json',
-		            context: $('#fileupload')[0]
+		            context: fup[0]
 		        }).always(function () {
 		            $(this).removeClass('fileupload-processing');
 		        }).done(function (result) {
 		            $(this).fileupload('option', 'done')
 		                .call(this, $.Event('done'), {result: result});
 		        });
-		        $('#fileupload').bind('fileuploaddone', function (e, data) {
+		        fup.bind('fileuploaddone', function (e, data) {
 		        	try {
 		        		var files = data.result.files;
 		        		var id = files[0].url.replace(/^.*\/(\w+)$/, '$1');
