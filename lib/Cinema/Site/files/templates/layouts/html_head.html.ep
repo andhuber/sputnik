@@ -4,13 +4,13 @@
 <meta name="revisit-after" content="1 day">
 <meta name="author" content="Sputnik Kino | Andrea Stosiek">
 <meta name="audience" content="all">
-<meta name="keywords" content="Kino Programmkino Spuntik Film Programm unabhängig">
+<meta name="keywords" content="Kino Programmkino Sputnik Film Programm unabhängig Kreuzberg Neukölln Tempelhof">
 <meta name="description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
 <meta name="creation_date" content="<%== DateTime->now()->ymd() %>">
 
 <meta name="DC.title" content="Sputnik Kino - Berlins höchstes Programmkino">
 <meta name="DC.creator" content="Sputnik Kino | Andrea Stosiek">
-<meta name="DC.subject" content="Kino Programmkino Spuntik Film Programm unabhängig">
+<meta name="DC.subject" content="Kino Programmkino Sputnik Film Programm unabhängig Kreuzberg Neukölln Tempelhof">
 <meta name="DC.description" content="Das höchste Kino Berlins! In den Höfen am Südstern, im 5. Stock mit Blick über Kreuzberg! Filme in 2 Kinosälen, Konzerte, Lesungen, Parties, Open Screening, Vermietungen u.v.m.">
 <meta name="DC.publisher" content="Sputnik Kino | Andrea Stosiek">
 <meta name="DC.contributor" content="Sputnik Kino | Andrea Stosiek">
