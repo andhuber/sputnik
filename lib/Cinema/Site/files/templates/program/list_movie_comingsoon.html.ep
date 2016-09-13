@@ -29,7 +29,7 @@
 <p>Die Reihenfolge der Previews kann per Drag-N-Drop verändert werden.</p>
 
 <ul id="preview-list" class="no-bullet">
-	% while (my $p = each @$list) {
+    % for my $p (@$list) {
 	<li id="ad<%== $p->id %>">
 	%   if ( $p->published ) {
 	<a href="javascript:publishEntry(<%== $p->id %>);" class="glyph-list" title="Veröffentlicht"><i class="fi-check"></i></a>
