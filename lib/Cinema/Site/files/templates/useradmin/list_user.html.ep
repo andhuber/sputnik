@@ -11,7 +11,7 @@
 <div id="userList">
 % for my $user (@$list) {
 <div id="ad<%== $user->{'user_id'} %>">
-	<%== $user->{'login'} %> (<%== $user->{'fullname'} %>)
+	<%= $user->{'login'} %> (<%= $user->{'fullname'} %>)
 	% if ($user->{'is_admin'}) {
 	<em class="glyph-list">Admin</em> 
 	% }

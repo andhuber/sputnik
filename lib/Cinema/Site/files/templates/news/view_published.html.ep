@@ -8,8 +8,8 @@
 % 	if( $news->{'published'} ) {
 		<hr/>
 		<div>
-		<h4><%== $news->{'title'} %>
-		<small>(<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)</small></h4>
+		<h4><%= $news->{'title'} %>
+		<small>(<%= $news->{'author'} %>, <%= $news->{'created_time'} %>)</small></h4>
 		<%== $news->{'body'} %>
 		<br/>
 		</div>

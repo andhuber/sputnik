@@ -20,7 +20,7 @@
 	% } else {
 	<a href="javascript:publish(<%== $news->{'id'} %>, 1)" title="Versteckt" class="glyph-list"><i class="fi-x-circle"></i></a>
 	% }
-	<%== $news->{'title'} %> (<%== $news->{'author'} %>, <%= $news->{'created_time'} %>)
+	<%= $news->{'title'} %> (<%= $news->{'author'} %>, <%= $news->{'created_time'} %>)
 	&nbsp;
 	<a href="javascript:edit(<%== $news->{'id'} %>)"><i class="fi-page-edit"></i></a>
 	&nbsp;

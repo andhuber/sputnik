@@ -28,7 +28,7 @@
 </div>
 <div id="movieList">
 % for my $movie (@$movies) {
-	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
+	<div id="ad<%== $movie->id %>"><%= $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	% if ( $movie->is_featured == 1 ) {
 	<span class="movie_feature label round info">--- Startseite ---</span>	
@@ -46,7 +46,7 @@
 
 <div id="movieList">
 % for my $movie (@$event_movies) {
-	<div id="ad<%== $movie->id %>"><%== $movie->get_title %>
+	<div id="ad<%== $movie->id %>"><%= $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	% if ( $movie->is_featured ) {
 	<span class="movie_feature label round info">--- Startseite ---</span>	
