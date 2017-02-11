@@ -3,7 +3,7 @@
 
 <div class="row">
     <div class="medium-5 columns">
-        <div class="mcl-contentarea-details-gallery normal" >
+        <div class="mcl-contentarea-details-gallery normal" stype="overflow: hidden; width: 100%; height: 177px;">
         	% if (scalar @{$event->images} > 0) {
         	<img src="<%== $event->get_image_for_version %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
 	        % } else {
