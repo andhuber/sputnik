@@ -21,8 +21,20 @@ fi
 
 # check if optional "environment" directory exists and apply all files found in there
 # as environment variables for the server process
-if [ -d "environment" -a "$ENV_DIR" != "" ]; then
-    SLURM="envdir environment $SLURM"
+# --> envdir does not work with persl FINDBIN which mojo internal uses
+#if [ -d "environment" -a "$ENV_DIR" != "" ]; then
+#    SLURM="envdir environment $SLURM"
+#fi
+if [ -d "environment" ]; then
+    cd environment
+    for f in *; do
+        if [[ -f $f ]]; then
+            # $f is a file
+            echo "found file $f"
+            export "$f=$(cat $f)"
+        fi
+    done
+    cd ..
 fi
 
 PERL5LIB=$P5_DIR:$NATIVE_DIR:$PERL5LIB $SLURM script/cinema_site $PARAMS

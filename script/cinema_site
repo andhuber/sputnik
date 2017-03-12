@@ -2,12 +2,15 @@
 
 use strict;
 use warnings;
+use Cwd qw<realpath>;
+use File::Basename;
 
-use FindBin;
-BEGIN { 
-	unshift @INC, "$FindBin::Bin/../lib";
+BEGIN {
+	my $scriptdir =  dirname(File::Spec->rel2abs( realpath($0) )) ;
+
+	unshift @INC, "$scriptdir/../lib";
 	
-	my $dep_dir = "$FindBin::Bin/../perl5/lib/perl5";
+	my $dep_dir = "$scriptdir/../perl5/lib/perl5";
 	my @add_dirs = <$dep_dir/*linux-gnu*>;
 	
 	unshift @INC, $dep_dir;
