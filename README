@@ -17,7 +17,15 @@ into its own user-directory (e.g. ~/perl5)
 
 	cd <project-dir>
 	perl Build.PL
+	# either:
+	cpanm -l perl5 --notest Linux::Smaps
 	./Build installdeps --cpan_client 'cpanm -l perl5'
+    # or:
+	./Build installdeps --cpan_client 'cpanm -l perl5 --notest'
+    
+The installation for Linux::Smaps fails because the test tries to read smaps for Process Id 1,
+which is only allowed for "root". Therefore installing it as normal user skipping tests.
+It would be better if there where an Debian perl packages...
 
 Now this path (<project-dir>/perl5) can be added to the shell environment variable PERL5LIB or
 set within the eclipse project or server startup script:

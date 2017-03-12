@@ -3,6 +3,7 @@ use Mojo::Base 'Mojolicious';
 use Mojolicious::Plugin::Authentication;
 use Mojolicious::Plugin::Notifications::Humane;
 use Mojolicious::Plugin::Mail;
+use Mojolicious::Plugin::SizeLimit;
 
 use File::Basename 'dirname';
 use File::Spec::Functions qw'catdir rel2abs';
@@ -96,9 +97,27 @@ sub startup {
 	# Documentation browser under "/perldoc"
 	#$self->plugin('PODRenderer');
 	$self->plugin(
-		'Notifications' => { 'Humane' => { base_class => 'jackedup' } } );
+		'Notifications' => { 'Humane' => { base_class => 'jackedup' } }
+	);
 	$self->plugin('Memorize');
 	$self->configure_mail_plugin();
+
+	# for production: limit memory used before task is replaced by new one
+	if ($ENV{HYPNOTOAD_APP}) {
+		if ($ENV{HYPNOTOAD_SIZELIMIT}) {
+			$self->app->log->info( "using max-size plugin with $ENV{HYPNOTOAD_SIZELIMIT}" );
+			$self->plugin('SizeLimit', max_unshared_size => $ENV{HYPNOTOAD_SIZELIMIT});
+		}
+		# alternativ way to configure some hypnotoad settings like number of worker threads
+		if ($ENV{HYPNOTOAD_WORKERS}) {
+			$self->app->log->info( "setting hypnotoad workers to $ENV{HYPNOTOAD_WORKERS}" );
+			$self->config->{hypnotoad}->{workers} = $ENV{HYPNOTOAD_WORKERS};
+		}
+		if ($ENV{HYPNOTOAD_ACCEPTS}) {
+			$self->app->log->info( "setting hypnotoad accepts to $ENV{HYPNOTOAD_ACCEPTS}" );
+			$self->config->{hypnotoad}->{accepts} = $ENV{HYPNOTOAD_ACCEPTS};
+		}
+	}
 
 	# Router
 	# =========================================
