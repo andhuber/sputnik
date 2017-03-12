@@ -326,7 +326,7 @@ sub login {
 	my $name = $self->param('name');
 	my $pass = $self->param('pass');
 	my $from = $self->param('from');
-	$from = url_for('/') unless defined $from;
+	$from = $self->url_for('/') unless defined $from;
 
 	# Render template "homepage/login.html.ep" with message
 	# send login flash (later)
