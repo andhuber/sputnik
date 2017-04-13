@@ -278,10 +278,12 @@ CREATE TABLE `movie_images` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `unq_movie_images_external` (`external_id`),
   KEY `idx_movie_images__url` (`link_url`),
-  KEY `fk_image_movie2` (`movie_id`),
+  KEY `fk_image_movie2` (`movie_id` ASC, `is_deleted` ASC),
+  KEY `fk_image_events_idx` (`event_id` ASC, `is_deleted` ASC),
   CONSTRAINT `fk_image_movie2` FOREIGN KEY (`movie_id`) REFERENCES `movies` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=87251 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
 
 --
 -- Table structure for table `program_events`
@@ -305,6 +307,7 @@ CREATE TABLE `program_events` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `external` (`external_id`),
   KEY `fk_events_price1` (`price_id`),
+  KEY `idx_events_times` (`start_time` DESC, `end_time` DESC, `public` ASC),
   CONSTRAINT `fk_events_price1` FOREIGN KEY (`price_id`) REFERENCES `price` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -354,6 +357,7 @@ CREATE TABLE `shows` (
   KEY `fk_shows_movie1` (`movie_id`),
   KEY `fk_shows_festival1` (`festival_id`),
   KEY `fk_shows_price1` (`price_id`),
+  KEY `idx_shows_start_time` (`start_time` ASC, `cancelled` ASC),
   CONSTRAINT `fk_auditorium2` FOREIGN KEY (`auditorium_id`) REFERENCES `auditorium` (`id`) ON DELETE SET NULL ON UPDATE SET NULL,
   CONSTRAINT `fk_shows_event1` FOREIGN KEY (`event_id`) REFERENCES `program_events` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_shows_festival1` FOREIGN KEY (`festival_id`) REFERENCES `program_festivals` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,

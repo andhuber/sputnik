@@ -31,8 +31,8 @@ CREATE TABLE `displayorder` (
   `order_main` int(11) DEFAULT '0',
   `order_footer` int(11) DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `page` (`page_id`),
-  CONSTRAINT `page` FOREIGN KEY (`page_id`) REFERENCES `pages` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `fk_page` (`page_id` ASC, `order_footer` ASC),
+  CONSTRAINT `fk_page` FOREIGN KEY (`page_id`) REFERENCES `pages` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
