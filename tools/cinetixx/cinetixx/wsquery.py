@@ -161,7 +161,10 @@ class WebserviceQuery:
                     if hasattr(person, 'FirstName'):
                         person_name = person.FirstName.strip()
                     if hasattr(person, 'Name'):
-                        person_name += " " + person.Name.strip()
+                        if person_name:
+                            person_name += " " + person.Name.strip()
+                        else:
+                            person_name = person.Name.strip()
 
                     if person_name:
                         if person.CastTypeKey == 'DIR':
