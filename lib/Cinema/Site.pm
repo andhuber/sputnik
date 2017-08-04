@@ -124,21 +124,29 @@ sub startup {
 	# public routes
 	my $r = $self->routes;
 
-	# private routes - auth needed
+	# private routes - auth needed, role does not matter (user/admin)
 	my $auth_bridge = $r->under('/members' => sub {
 			my $self = shift;
 			$self->app->log->info( 'protected ressource called, user has auth: '
 				  . $self->is_user_authenticated );
+
+			if ($self->req->is_secure) {
+				$self->session(secure => 1);
+			}
 			$self->redirect_to( '/login?from=' . $self->req->url ) and return 0
 			  unless ( $self->is_user_authenticated );
 			return 1;
 		}
 	);
-	# private routes - auth needed
+	# private routes - auth needed as admin
 	my $admin_bridge = $r->under('/members' => sub {
 			my $self = shift;
 			$self->app->log->info( 'protected admin ressource called, user has auth: '
 				  . $self->current_user->is_admin() );
+
+			if ($self->req->is_secure) {
+				$self->session(secure => 1);
+			}
 			if ( $self->is_user_authenticated ) {
 				if (!$self->current_user->is_admin()) {
 					$self->render(template => 'error403', status => 403);
@@ -319,23 +327,23 @@ sub init_app_dirs {
 
 	# Switch to installable home directory
 	print "Basedir: " . catdir( dirname(__FILE__), 'Site' ) . "\n";
-	$self->home->parse( catdir( dirname(__FILE__), 'Site' ) );
+	#$self->home->parse( catdir( dirname(__FILE__), 'Site' ) );
 
 	# Switch to installable "public" directory
-	my $public = $self->home->rel_dir('files/public');
+	my $public = $self->home->rel_file('files/public');
 	$self->static->paths->[0] =
 	  -d $public ? $public : catdir( dist_dir('Cinema-Site'), 'public' );
 
 	# Switch to installable "templates" directory
-	my $templates = $self->home->rel_dir('files/templates');
+	my $templates = $self->home->rel_file('files/templates');
 	$self->renderer->paths->[0] =
 	  -d $templates
 	  ? $templates
 	  : catdir( dist_dir('Cinema-Site'), 'templates' );
 
 	# check if upload dir exists, if not make it
-	if ( !-d $self->home->rel_dir('files/upload/') ) {
-		mkdir( $self->home->rel_dir('files/upload/') );
+	if ( !-d $self->home->rel_file('files/upload/') ) {
+		mkdir( $self->home->rel_file('files/upload/') );
 	}
 }
 
@@ -379,7 +387,7 @@ sub load_config {
 sub _to_abs {
   my ($self, $dir) = @_;
   unless ( File::Spec->file_name_is_absolute( $dir ) ) {
-    $dir = $self->home->rel_dir( $dir );
+    $dir = $self->home->rel_file( $dir );
   }
   return $dir;
 }

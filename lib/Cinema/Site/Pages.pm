@@ -276,7 +276,7 @@ sub save_image {
 	} 
 	else {
 		# image in-memory, need file to get type
-		my $tmpPath = $self->app->home->rel_dir('files/upload/' . $name);
+		my $tmpPath = $self->app->home->rel_file('files/upload/' . $name);
 		$upload->move_to($tmpPath);
 		$type = get_image_type($tmpPath);
 		system "rm -rf $tmpPath";

@@ -39,7 +39,7 @@ sub view_coming_events {
 	my $self = shift;
 
 	my $date_now = DateTime->today(); #->add( days => -3 );
-	$self->app->log->debug('show events from ' . $date_now ) if $self->app->log->is_debug;
+	$self->app->log->debug('show events from ' . $date_now ) if $self->app->log->is_level('debug');
 	my @eventlist = $self->eventService->list_public( $date_now );
 
 	if ( scalar(@eventlist) == 0 ) {
@@ -62,7 +62,7 @@ sub view_coming_events {
 sub view_event {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->app->log->debug( 'event details for event ' . $id ) if $self->app->log->is_debug;
+	$self->app->log->debug( 'event details for event ' . $id ) if $self->app->log->is_level('debug');
 
 	my $event = $self->eventService->get($id);
 	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
@@ -83,7 +83,7 @@ sub view_event {
 sub view_featured {
 	my $self = shift;
 	my $count = $self->app->config->{'program'}->{'max_featured_movies'} // 6;
-	$self->app->log->debug( 'show featured shows: ' . $count ) if $self->app->log->is_debug;
+	$self->app->log->debug( 'show featured shows: ' . $count ) if $self->app->log->is_level('debug');
 
 	my @show_list = $self->programService->shows_featured($count);
 	my @reslist;
@@ -127,7 +127,7 @@ sub list_events {
 sub get_event {
 	my $self = shift;
 	my $id = $self->param('id');
-	$self->app->log->debug( 'get event details for event ' . $id ) if $self->app->log->is_debug;
+	$self->app->log->debug( 'get event details for event ' . $id ) if $self->app->log->is_level('debug');
 
 	my $event = $self->eventService->get($id);
 	return $self->render( template => 'error404', status => 404 ) unless ( defined $event );
@@ -167,7 +167,7 @@ sub save_event {
 	}
 	else {
 		$self->app->log->debug( 'edit movie preview request validation failed for '.
-				join(':', keys(%{$vres->messages_to_hash})) ) if $self->app->log->is_debug;
+				join(':', keys(%{$vres->messages_to_hash})) ) if $self->app->log->is_level('debug');
 		$self->render( json => { messages => $vres->messages_to_hash}, status => 400 );
 	}
 }

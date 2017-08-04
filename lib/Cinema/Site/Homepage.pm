@@ -107,7 +107,7 @@ sub send_contact {
 	}
 	else {
 		$self->app->log->debug( 'contact request validation failed for '. 
-				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
+				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_level('debug');
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }
@@ -135,7 +135,7 @@ sub newsletter_subscribe {
 	}
 	else {
 		$self->app->log->debug( 'newsletter subscribe validation failed for '. 
-				join(':', keys( %{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
+				join(':', keys( %{$vresult->messages_to_hash})) ) if $self->app->log->is_level('debug');
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }
@@ -163,7 +163,7 @@ sub newsletter_unsubscribe {
 	}
 	else {
 		$self->app->log->debug( 'newsletter unsubscribe validation failed for '. 
-				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_debug;
+				join(':', keys(%{$vresult->messages_to_hash})) ) if $self->app->log->is_level('debug');
 		$self->render( json => { messages => $vresult->messages_to_hash}, status => 400 );
 	}
 }

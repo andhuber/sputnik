@@ -1,5 +1,7 @@
 package Cinema::Utils::DbHelper;
 
+use strict;
+use warnings;
 use DBIx::Custom;
 
 our @EXPORT_OK = ( "get_db_handle" );
@@ -24,7 +26,7 @@ sub get_db_handle {
 		
 		# TODO change to 'fixup' as default, only inserts with 'ping'
 		$dbi->connector->mode('ping');	# possible: fixup (fastest), ping (safe+slower)
-		$dbi->dbi_option( $dbiopt );
+		$dbi->default_option( $dbiopt );
 		$dbi->include_model('DbModel');
 		#dbi->include_model('Cinema::DbModel');
 	}

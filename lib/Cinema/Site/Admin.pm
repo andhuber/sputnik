@@ -72,7 +72,7 @@ sub save_flyer {
 		my $override = $self->param('override') ? 1 : 0;
 		my $dir = $self->app->config->{'flyer'}->{'upload_path'};
 		# create directory on disc
-		my $abs_dir = $self->app->home->rel_dir($dir);
+		my $abs_dir = $self->app->home->rel_file($dir);
 		if (! -e $abs_dir) {
 			mkdir $abs_dir;
 		}
@@ -80,7 +80,7 @@ sub save_flyer {
 		$date->set_time_zone( 'Europe/Berlin' );
 		my $formatted_date = $date->strftime("%Y-%m-%d");
 
-		my $file = $self->app->home->rel_dir($dir . $formatted_date . ".pdf");
+		my $file = $self->app->home->rel_file($dir . $formatted_date . ".pdf");
 
 		# check if file with same name exists
 		if (! -e $file || $override) {
@@ -94,7 +94,7 @@ sub filter_flyers {
 	my $self = shift;
 	my $filter = shift;
 
-	my $dir = $self->app->home->rel_dir($self->app->config->{'flyer'}->{'upload_path'});
+	my $dir = $self->app->home->rel_file($self->app->config->{'flyer'}->{'upload_path'});
 	my $pub_dir = $dir;
 	$pub_dir =~ s/^.*public(.*$)/$1/;
 	my @flyers;
@@ -124,7 +124,7 @@ sub flyers_all_in_one {
 	my $self = shift;
 	my $year = $self->req->param('year');
 	# create temporary directory to store combined flyer
-	my $tmp_dir = $self->app->home->rel_dir("/files/public/tmp/");
+	my $tmp_dir = $self->app->home->rel_file("/files/public/tmp/");
 	if (! -e $tmp_dir) {
 			mkdir $tmp_dir;
 	}
@@ -136,7 +136,7 @@ sub flyers_all_in_one {
 	if(scalar @all_flyers > 0) {
 		# add absolute path to all flyers
 		foreach(@all_flyers) {
-			$_ = $self->app->home->rel_dir("/files/public/") . $_;
+			$_ = $self->app->home->rel_file("/files/public/") . $_;
 		}
 
 		# create destination for combined flyer
@@ -397,7 +397,7 @@ sub edit_default_page {
 		$jsondata->{'page_start'} =~ s/^\s+|\s+$//g;
 		if ( $jsondata->{'page_start'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
 			if ( $jsondata->{'page_start'} ne $self->app->config->{'cms'}->{'page_start'} ) {
-				$self->app->log->debug("set new start page to: " . $jsondata->{'page_start'}) if $self->app->log->is_debug;
+				$self->app->log->debug("set new start page to: " . $jsondata->{'page_start'}) if $self->app->log->is_level('debug');
 				$self->app->config->{'cms'}->{'page_start'} = $jsondata->{'page_start'};
 				$changed = 1;
 			}
@@ -410,7 +410,7 @@ sub edit_default_page {
 		$jsondata->{'page_impressum'} =~ s/^\s+|\s+$//g;
 		if ( $jsondata->{'page_impressum'} =~ /^\/[a-zA-Z\-_0-9\/]*$/ ) {
 			if ( $jsondata->{'page_impressum'} ne $self->app->config->{'cms'}->{'page_impressum'} ) {
-				$self->app->log->debug("set new impressum page to: " . $jsondata->{'page_impressum'}) if $self->app->log->is_debug;
+				$self->app->log->debug("set new impressum page to: " . $jsondata->{'page_impressum'}) if $self->app->log->is_level('debug');
 				$self->app->config->{'cms'}->{'page_impressum'} = $jsondata->{'page_impressum'};
 				$changed = 1;
 			}

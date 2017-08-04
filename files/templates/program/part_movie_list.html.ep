@@ -11,6 +11,7 @@ $(function() {
 </script>
 
 % for my $movie (@{$list}) {
+% dumper {'curren_movie' => $movie};
 <div class="row movie" data-id="<%= $movie->id %>" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
 	<div class='medium-5 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version %>"/>

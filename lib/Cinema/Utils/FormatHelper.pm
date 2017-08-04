@@ -148,7 +148,7 @@ sub create_html_video_tag {
 sub create_program_download_link {
 	my $c = shift;
 	my $html;
-	my $abs_dir = $c->app->home->rel_dir($c->app->config->{'flyer'}->{'upload_path'});
+	my $abs_dir = $c->app->home->rel_file($c->app->config->{'flyer'}->{'upload_path'});
 	my $file = $abs_dir . '/sputnik_programmflyer.pdf';
 	if( -e $file ) {
 		$html = qq(<div id="flyer_download"><i class="fi-download"></i>\n) .

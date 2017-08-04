@@ -17,7 +17,7 @@ sub get_title {
 
 sub get_description {
 	my $self = shift;
-	return $self->description;
+	return $self->description ? $self->description : "";
 }
 
 

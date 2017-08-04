@@ -87,14 +87,14 @@ sub get_title {
 sub get_description {
 	my $self = shift;
 	return $self->desc_version_long if ( $self->desc_version_long );
-	return $self->desc_long;
+	return $self->desc_long ? $self->desc_long : "";
 }
 
 # this method returns the version short description if set, the field "short_desc" otherwise
 sub get_short_description {
 	my $self = shift;
 	return $self->desc_version_short if ( $self->desc_version_short );
-	return $self->desc_short;
+	return $self->desc_short ? $self->desc_short : "";
 }
 
 # this method returns the version duration if set, the field "duration" otherwise

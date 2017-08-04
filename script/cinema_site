@@ -6,6 +6,7 @@ use Cwd qw<realpath>;
 use File::Basename;
 
 BEGIN {
+	require File::Spec;
 	my $scriptdir =  dirname(File::Spec->rel2abs( realpath($0) )) ;
 
 	unshift @INC, "$scriptdir/../lib";

@@ -35,7 +35,7 @@ sub create_html_video_tag {
 
 sub create_program_download_link {
 	my $c = shift;
-	my $abs_dir = $c->app->home->rel_dir($c->app->config->{'flyer'}->{'upload_path'});
+	my $abs_dir = $c->app->home->rel_file($c->app->config->{'flyer'}->{'upload_path'});
 	my $html = '';
 
 	# calculate closest Thursday - depending on current day of week
