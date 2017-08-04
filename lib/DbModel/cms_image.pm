@@ -1,6 +1,8 @@
 
 #package Cinema::DbModel::news;
 package DbModel::cms_image;
+use strict;
+use warnings;
 use DbModel -base;
 #use Cinema::DbModel -base;
 

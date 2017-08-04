@@ -1,5 +1,7 @@
 #package Cinema::DbModel::news;
 package DbModel::movies;
+use strict;
+use warnings;
 use DbModel -base;
 #use Cinema::DbModel -base;
 

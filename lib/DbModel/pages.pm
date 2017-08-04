@@ -1,4 +1,6 @@
 package DbModel::pages;
+use strict;
+use warnings;
 use DbModel -base;
 
 has table => 'pages';

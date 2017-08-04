@@ -877,7 +877,7 @@ sub item_image {
 	my $image_model = $self->dbi->model('movie_image');
 	my $result = $image_model->select(
 			column => $image_model->columns_image_binary,
-			id => $iid,
+			where => { $image_model->primary_key => $iid},
 			reuse => $self->queries );
 	
 	my %image;
