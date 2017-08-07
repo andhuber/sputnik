@@ -354,7 +354,8 @@ sub login {
 	$self->notify(success => 'Welcome ' . $self->current_user->fullname . '!');
 	$self->app->log->info("login auth ok - shall redirect? $from");
 	$from = '/' unless defined $from;
-	$self->redirect_to($from);
+	$self->stash( fromUrl => $from );
+	$self->render( template => 'redirect' );
 }
 
 sub logout {
