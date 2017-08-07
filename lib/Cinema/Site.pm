@@ -119,6 +119,8 @@ sub startup {
 		}
 	}
 
+	$self->sessions->cookie_name('mojo')->default_expiration(3600);
+
 	# Router
 	# =========================================
 	# public routes
@@ -129,9 +131,11 @@ sub startup {
 			my $self = shift;
 			$self->app->log->info( 'protected ressource called, user has auth: '
 				  . $self->is_user_authenticated );
-			$self->redirect_to( '/login?from=' . $self->req->url ) and return 0
-			  unless ( $self->is_user_authenticated );
-			return 1;
+			return 1 if ( $self->is_user_authenticated );
+
+            $self->app->sessions->secure(1) if ( $self->req->is_secure );
+            $self->redirect_to( '/login?from=' . $self->req->url );
+            return 0;
 		}
 	);
 	# private routes - auth needed
@@ -146,6 +150,7 @@ sub startup {
 				}
 			}
 			else {
+				$self->app->sessions->secure(1) if ( $self->req->is_secure );
 				$self->redirect_to( '/login?from=' . $self->req->url );
 				return 0;
 			}
