@@ -6,13 +6,20 @@ use utf8;
 
 with 'Cinema::Domain::Movies::BaseObject';
 
-# change youtube links from http://youtu.be/... to http://www.youtube.com/watch?...
 my $_check_youtube_link = sub {
 	my ($self, $link, $old_link ) = @_;
-	if (defined $link && $link =~ /youtu.be/) {
-		$link =~ s/youtu.be\//www.youtube.com\/watch\?v=/;
-		$self->trailer($link);
+	my $changed = 0;
+	# remove feature=youtu.be parameter from url
+	if (defined $link && $link =~ /feature=youtu.be/) {
+		$link =~ s/&?feature=youtu\.be//;
+		$changed = 1;
 	}
+	# change youtube links from http://youtu.be/... to http://www.youtube.com/watch?...
+	if (defined $link && $link =~ /\/\/youtu.be/) {
+		$link =~ s/youtu.be\//www.youtube.com\/watch\?v=/;
+		$changed = 1;
+	}
+	$self->trailer($link) if ($changed);
 };
 
 has '+id' => ( required => 1 );
