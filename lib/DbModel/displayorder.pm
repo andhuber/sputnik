@@ -1,4 +1,7 @@
 package DbModel::displayorder;
+
+use strict;
+use warnings;
 use DbModel -base;
 
 has table => 'displayorder';

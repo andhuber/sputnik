@@ -1,5 +1,9 @@
 #package Cinema::DbModel::news;
 package DbModel::movie_previews;
+
+use strict;
+use strict;
+use warnings;
 use DbModel -base;
 #use Cinema::DbModel -base;
 
