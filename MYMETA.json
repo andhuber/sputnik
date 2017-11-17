@@ -4,7 +4,7 @@
       "Stefan Seide"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Module::Build version 0.421",
+   "generated_by" : "Module::Build version 0.4218",
    "license" : [
       "perl_5"
    ],
@@ -27,7 +27,7 @@
       },
       "configure" : {
          "requires" : {
-            "Module::Build" : "0.38"
+            "Module::Build" : 0.38
          }
       },
       "runtime" : {
@@ -42,7 +42,7 @@
             "DateTime::TimeZone" : "0",
             "DateTime::TimeZone::SystemV" : "0",
             "DateTime::TimeZone::Tzfile" : "0",
-            "EV" : "4.0",
+            "EV" : ">= 4.0",
             "Email::Valid" : "0.190",
             "File::Copy::Recursive" : "0",
             "File::Next" : "0",
@@ -64,7 +64,7 @@
             "Mojolicious::Plugin::SizeLimit" : "0",
             "Moose" : "0",
             "Net::DNS" : "0",
-            "Net::DNS::Native" : "0.15",
+            "Net::DNS::Native" : ">= 0.15",
             "PDF::FromHTML" : "0",
             "String::Util" : "1.23",
             "Term::Prompt" : "0",
@@ -168,5 +168,6 @@
          "url" : "https://git.trilobyte-se.de/git/kino/sputnik-website.git"
       }
    },
-   "version" : "0.1"
+   "version" : "0.1",
+   "x_serialization_backend" : "JSON::PP version 2.27203"
 }

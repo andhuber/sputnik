@@ -17,6 +17,10 @@ into its own user-directory (e.g. ~/perl5)
 
 	cd <project-dir>
 	perl Build.PL
+
+	# installation of explicit old mojolicious version
+	cpanm -l perl5 https://cpan.metacpan.org/authors/id/D/DB/DBOOK/Mojolicious-6.12.tar.gz
+
 	# either:
 	cpanm -l perl5 --notest Linux::Smaps
 	./Build installdeps --cpan_client 'cpanm -l perl5'
