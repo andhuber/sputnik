@@ -71,7 +71,7 @@ sub auth_login {
 
 sub count {
 	my $self = shift;
-	my $result = $self->dbi->model('users')->count();
+	my $result = $self->dbi->model('users')->select(column => ['count(*)'])->value;
 	return $result;
 } 
 
@@ -94,13 +94,13 @@ sub create {
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 		$user->user_id($last_id);
 	} 
-	catch {
+	catch ($err) {
 		# return error 409 on duplicate key entry
-		my $msg = $@->{'message'};
+		my $msg = $err->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $@";
+		warn "caught error: $err";
 	}
 	return $last_id;
 } 
@@ -116,12 +116,11 @@ sub edit {
 				is_author => $user->is_author,
 				is_admin => $user->is_admin,
 			},
-			id => $user->user_id
+			where => { $self->dbi->model('users')->primary_key => $user->user_id }
 		);
 	} 
-	catch {
-		# error in $_
-		warn "caught error: $@";
+	catch ($err) {
+		warn "caught error: $err";
 	}
 	return $result;
 } 
@@ -134,7 +133,9 @@ sub delete {
 	my $count = $self->count();
 	return 0 if ( $count <= 1 );
 	
-	my $result = $self->dbi->model('users')->delete( id => $user_id );
+	$self->dbi->model('users')->delete(
+		where => { $self->dbi->model('users')->primary_key => $user_id }
+	);
 	return 1;
 } 
 
@@ -144,7 +145,7 @@ sub change_password {
 
 	my $result = $self->dbi->model('users')->update(
 			{ password => $user->password },
-			where => { user_id => $user->user_id } 
+			where => { $self->dbi->model('users')->primary_key => $user->user_id }
 	);
 	return 1;	
 } 
