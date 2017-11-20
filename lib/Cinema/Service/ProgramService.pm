@@ -31,7 +31,7 @@ sub list_movies {
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
-		push @movieList, new Cinema::Domain::Movies::Movie(
+		push @movieList, Cinema::Domain::Movies::Movie->new(
 				id => $row->{'view_movies.movie_versions__id'},
 				title => $row->{'view_movies.movie_versions__title'},
 				is_featured => $row->{'view_movies.movie_versions__is_featured'}

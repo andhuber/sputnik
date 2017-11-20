@@ -8,10 +8,16 @@ use Cinema::Service::ProgramEventService;
 
 extends 'Cinema::Service::BaseMovieService';
 
-has eventService => ( is => 'ro', isa => 'Item', lazy => 1,
-				default => 
-					sub { 	my $self = shift;
-							new Cinema::Service::ProgramEventService( dbi => $self->dbi ) } );
+has eventService => (
+		is => 'ro',
+		isa => 'Item',
+		lazy => 1,
+		default => sub {
+			my $self = shift;
+			Cinema::Service::ProgramEventService->new( dbi => $self->dbi )
+		}
+	);
+
 
 sub list_movies {
 	my $self = shift;
@@ -39,7 +45,7 @@ sub list_movies {
 			
 	my $row;
 	while ($row = $result->fetch_hash) {
-		my $movie = new Cinema::Domain::Movies::Movie(
+		my $movie = Cinema::Domain::Movies::Movie->new(
 				id => $row->{'view_movies.movie_versions__id'},
 				title => $row->{'view_movies.movie_versions__title'}
 		);
@@ -58,7 +64,7 @@ sub list_movies {
 			where => $where
 			);
 	while ($row = $result->fetch_hash) {
-		my $movie = new Cinema::Domain::Movies::Movie(
+		my $movie = Cinema::Domain::Movies::Movie->new(
 				id => $row->{'id'},
 				title => $row->{'title'},
 				desc_version => $row->{'description'},
@@ -82,7 +88,7 @@ sub list_movies {
 			where => $where
 			);
 	while ($row = $result->fetch_hash) {
-		my $event = new Cinema::Domain::Movies::Event(
+		my $event = Cinema::Domain::Movies::Event->new(
 				id => $row->{'id'},
 				title => $row->{'title'},
 				desc_version => $row->{'description'}
@@ -110,7 +116,7 @@ sub list_movies {
 			append => 'group by program_events.id'
 			);
 	while ($row = $result->fetch_hash) {
-		my $event = new Cinema::Domain::Movies::Event(
+		my $event = Cinema::Domain::Movies::Event->new(
 				id => $row->{'program_events.id'},
 				title => $row->{'program_events.title'},
 				desc_version => $row->{'program_events.description'}

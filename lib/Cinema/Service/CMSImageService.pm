@@ -15,10 +15,9 @@ sub get {
 	my $id = shift;
 	return undef unless defined $id;
 	
-	my $where = $self->dbi->where;
-	$where->clause("id=$id");
-	
-	my $result = $self->dbi->model('cms_image')->select(where => $where);
+	my $result = $self->dbi->model('cms_image')->select(
+		where => { $self->dbi->model('cms_image')->primary_key => $id }
+	);
 	my $row = $result->fetch_hash_one;
 	if (defined $row) {
 		return new Cinema::Domain::CMSImage($row);
@@ -49,8 +48,8 @@ sub insert {
 			table => 'cms_image');
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch {
-		warn "caught error: $@";
+	catch ($err) {
+		warn "caught error: $err";
 	}
 	return $last_id;
 }
@@ -103,11 +102,9 @@ sub checkComingSoon {
 	my $self = shift;
 	my $id = shift;
 	
-	my $where = $self->dbi->where;
-	$where->clause("image_id=$id");
-	my $result = $self->dbi->model('movie_previews')->select( 
+	my $result = $self->dbi->model('movie_previews')->select(
 			column => 'title',
-			where =>  $where
+			where => { image_id => $id }
 	);
 	my @list;
 	my $row;

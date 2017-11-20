@@ -1,11 +1,10 @@
 package Cinema::Service::UserService;
 
-use TryCatch;
 use Moose; #does use strict; use warnings; for you
-use DBIx::Custom;
 
 use Cinema::Domain::User;
-use namespace::autoclean; 
+use namespace::autoclean;
+use TryCatch;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 
@@ -37,7 +36,7 @@ sub get {
 				where => { login => $args{'login'} } );
 	}
 	elsif ( defined $args{'user_id'} ) {
-		$result = $self->dbi->model('users')->select( 
+		$result = $self->dbi->model('users')->select(
 				where => { user_id => $args{'user_id'} } );
 	}
 	else {
@@ -71,9 +70,8 @@ sub auth_login {
 
 sub count {
 	my $self = shift;
-	my $result = $self->dbi->model('users')->select(column => ['count(*)'])->value;
-	return $result;
-} 
+	return $self->dbi->model('users')->select(column => ['count(*)'])->value;
+}
 
 sub create {
 	my $self = shift;

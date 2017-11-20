@@ -1,6 +1,5 @@
 package Cinema::Service::NewsService;
 
-use DBIx::Custom;
 use Moose; #does use strict; use warnings; for you
 
 use Cinema::Domain::NewsEntry;
@@ -14,10 +13,10 @@ has dbi => ( is => 'rw', isa => 'Item', required => 1 );
 sub show {
 	my $self = shift;
 	my $id = shift;
-	my $where = $self->dbi->where;
-	$where->clause("id=$id");
-	
-	my $result = $self->dbi->model('news')->select(where => $where);
+
+	my $result = $self->dbi->model('news')->select(
+		where => {$self->dbi->model('news')->primary_key => $id}
+	);
 	my $row = $result->fetch_hash_one;
 
 	return $row;
@@ -35,13 +34,13 @@ sub insert {
 	my $last_id = 0;
 	
 	try {
-		$self->dbi->insert({title => $title, author => $author, body => $body, body_markdown => $body_markdown}, 
-			table => 'news');
+		$self->dbi->model('news')->insert(
+			{title => $title, author => $author, body => $body, body_markdown => $body_markdown}
+		);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch {
-		# error in $_
-		warn "caught error: $@";
+	catch ($err){
+		warn "caught error: $err";
 	}
 	return $last_id;
 }
@@ -57,10 +56,11 @@ sub update {
 	my $body = $pieceOfNews->{"body"};
 	my $body_markdown = $pieceOfNews->{"body_markdown"};
 	my $timestamp = DateTime->now(time_zone=>'local');
-	
-	my $count = $self->dbi->update({title => $title, author => $author, body => $body, , body_markdown => $body_markdown, modified_time => $timestamp},
-	    table => 'news',
-	    where => {id => $id},
+
+	my $table = $self->dbi->model('news');
+	my $count = $table->update(
+		{title => $title, author => $author, body => $body, , body_markdown => $body_markdown, modified_time => $timestamp},
+	    where => {$table->primary_key => $id},
 	);
 	return $count;
 }
@@ -69,10 +69,8 @@ sub update {
 sub delete {
 	my $self = shift;
 	my $id = shift;
-	my $count = $self->dbi->delete(
-    	table => 'news',
-    	where => {id => $id},
-	);
+	my $table = $self->dbi->model('news');
+	my $count = $table->delete( where => {$table->primary_key => $id} );
 	return $count;
 }
 
@@ -139,10 +137,9 @@ sub _toggle_publish_flag {
 	my $self = shift;
 	my $id = shift;
 	my $publish = shift;
-	my $count = $self->dbi->update({published => $publish},
-	    table => 'news',
-	    where => {id => $id},
-	);
+
+	my $table = $self->dbi->model('news');
+	my $count = $table->update( {published => $publish}, where => {$table->primary_key => $id} );
 	return $count;
 }
 

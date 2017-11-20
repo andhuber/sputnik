@@ -14,16 +14,16 @@ use Imager;
 
 has programService => sub {
 	my $self = shift;
-	new Cinema::Service::ProgramService( dbi => $self->app->dbi );
+	Cinema::Service::ProgramService->new( dbi => $self->app->dbi );
 };
 
 has previewService => sub {
-	new Cinema::Service::MoviePreviewService( dbi => shift->app->dbi );
+	Cinema::Service::MoviePreviewService->new( dbi => shift->app->dbi );
 };
 
 has eventService => sub {
 	my $self = shift;
-	new Cinema::Service::ProgramEventService( dbi => $self->app->dbi );
+	Cinema::Service::ProgramEventService->new( dbi => $self->app->dbi );
 };
 
 

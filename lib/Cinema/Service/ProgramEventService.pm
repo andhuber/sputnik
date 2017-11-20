@@ -146,21 +146,21 @@ sub _get_images_for_event {
 	my $self = shift;
 	my $event = shift;
 	my $image_model = $self->dbi->model('movie_image');
-		my $resImg = $image_model->select(
-			column => $image_model->columns_image_for_event,
-			where => {'movie_images.event_id' => $event->id, 'movie_images.is_deleted' => 0});
-	
-		my $rowImg;
-		while ( $rowImg = $resImg->fetch_hash ) {
-			foreach (keys %{$rowImg}) {
-				my $val = delete $rowImg->{$_};
-				$_ =~ s/^movie_images\.//;
-				$rowImg->{$_} = $val;
-			}
-			delete $rowImg->{'event_id'};
-			push @{$event->images}, $rowImg;
+	my $resImg = $image_model->select(
+		column => $image_model->columns_image_for_event,
+		where => {'movie_images.event_id' => $event->id, 'movie_images.is_deleted' => 0});
+
+	my $rowImg;
+	while ( $rowImg = $resImg->fetch_hash ) {
+		foreach (keys %{$rowImg}) {
+			my $val = delete $rowImg->{$_};
+			$_ =~ s/^movie_images\.//;
+			$rowImg->{$_} = $val;
 		}
-		return $event;	
+		delete $rowImg->{'event_id'};
+		push @{$event->images}, $rowImg;
+	}
+	return $event;
 }
 
 sub update {

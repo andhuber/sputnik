@@ -24,7 +24,7 @@ sub list {
 sub list_published {
 	my $ self = shift;
 	my $result = $self->dbi->model('movie_previews')->select(
-			where => "published=1", 
+			where => { published => 1 },
 			append => 'order by view_order asc, title asc');
 	my $row;
 	my @list;
@@ -39,7 +39,9 @@ sub get {
 	my $id = shift;
 	return undef unless defined $id;
 	
-	my $result = $self->dbi->model('movie_previews')->select(where => { id => $id });
+	my $result = $self->dbi->model('movie_previews')->select(
+		where => { $self->dbi->model('movie_previews')->primary_key => $id }
+	);
 	my $row = $result->fetch_hash_one;
 	if (defined $row) {
 		return new Cinema::Domain::Movies::MoviePreview($row);
@@ -53,11 +55,11 @@ sub insert {
 	my $last_id;
 	
 	try {
-		$self->dbi->insert($data->_to_db_hash, table => 'movie_previews');
+		$self->dbi->model('movie_previews')->insert($data->_to_db_hash);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	} 
-	catch {
-		warn "caught error: $@";
+	catch ($err) {
+		warn "caught error: $err";
 	}
 	return $last_id;
 }
@@ -68,12 +70,13 @@ sub edit {
 	my $count = 0;
 	
 	try {
-		$count = $self->dbi->update( $data->_to_db_hash, 
-			table => 'movie_previews', 
-			where => { id => $data->id });
+		$count = $self->dbi->model('movie_previews')->update(
+			$data->_to_db_hash,
+			where => { $self->dbi->model('movie_previews')->primary_key => $data->id }
+		);
 	} 
-	catch {
-		warn "caught error: $@";
+	catch ($err) {
+		warn "caught error: $err";
 	}
 	return $count;
 }
@@ -82,9 +85,8 @@ sub delete {
 	my $self = shift;
 	my $id = shift;
 	
-	my $count = $self->dbi->delete(
-    	table => 'movie_previews',
-    	where => {id => $id},
+	my $count = $self->dbi->model('movie_previews')->delete(
+    	where => {self->dbi->model('movie_previews')->primary_key => $id},
 	);
 	return $count;
 }
@@ -99,8 +101,8 @@ sub reorder {
 			++$idx;
 		}
 	} 
-	catch {
-		warn "caught error: $@";
+	catch ($err) {
+		warn "caught error: $err";
 		return 0;
 	}
 	return 1;
@@ -121,9 +123,9 @@ sub _toggle_publish_flag {
 	my $self = shift;
 	my $id = shift;
 	my $publish = shift;
-	my $count = $self->dbi->update({published => $publish},
-	    table => 'movie_previews',
-	    where => {id => $id},
+	my $count = $self->dbi->model('movie_previews')->update(
+		{published => $publish},
+	    where => {$self->dbi->model('movie_previews')->primary_key => $id},
 	);
 	return $count;
 }

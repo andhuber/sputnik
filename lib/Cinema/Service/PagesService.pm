@@ -34,7 +34,8 @@ sub getByUrl {
 sub getById {
 	my $self = shift;
 	my $id = shift;
-	my $result = $self->dbi->model('pages')->select(where => {id => $id} );
+	my $table = $self->dbi->model('pages');
+	my $result = $table->select(where => {$table->primary_key => $id} );
 	return $result->fetch_hash_one;
 }
 
@@ -170,19 +171,19 @@ sub insert {
 	my $last_id = 0;
 
 	try {
-		$self->dbi->insert(
+		$self->dbi->model('pages')->insert(
 			{ title => $page->{"title"}, url => $page->{"url"}, body => $page->{"body"},
-			  body_markdown => $page->{"body_markdown"} },
-		    table => 'pages');
+			  body_markdown => $page->{"body_markdown"} }
+		);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
 	}
-	catch {
+	catch ($err) {
 		# return error 409 on duplicate key entry
-		my $msg = $@->{'message'};
+		my $msg = $err->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $@";
+		warn "caught error: $err";
 	}
 	  
 	# insert entry in displayorder table, default: at end of list  
@@ -234,19 +235,20 @@ sub update {
 	my $body_markdown = $page->{"body_markdown"};
 	
 	try {
-		my $count = $self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
-	    	table => 'pages',
-	    	where => {id => $id},
+		my $table = $self->dbi->model('pages');
+		my $count = $table->update(
+			{title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+	    	where => {$table->primary_key => $id},
 			);
 		return $count;
 	}
-	catch {
+	catch ($err){
 		# return error 409 on duplicate key entry
-		my $msg = $@->{'message'};
+		my $msg = $err->{'message'};
 		if (index($msg, 'Duplicate entry') != -1) {
 			return -1;
 		}
-		warn "caught error: $@";
+		warn "caught error: $err";
 	}
 }
 
@@ -258,28 +260,22 @@ sub delete_item {
 	$self->delete_item_from_menu_order($id);
 	
 	# delete page
-	$self->dbi->delete(
-    	table => 'pages',
-    	where => {id => $id},
-  );
+	my $table = $self->dbi->model('pages');
+	$table->delete( where => {$table->primary_key => $id} );
 }
 
 sub publish {
 	my $self = shift;
 	my $id = shift;
-	$self->dbi->update({published => 1},
-	    table => 'pages',
-	    where => {id => $id},
-	);
+	my $table = $self->dbi->model('pages');
+	$table->update( {published => 1}, where => {$table->primary_key => $id} );
 }
 
 sub unpublish {
 	my $self = shift;
 	my $id = shift;
-	$self->dbi->update({published => 0},
-	    table => 'pages',
-	    where => {id => $id},
-	);
+	my $table = $self->dbi->model('pages');
+	$table->update( {published => 0}, where => {$table->primary_key => $id} );
 }
 
 sub delete_item_from_menu_order {
@@ -384,10 +380,10 @@ sub set_menu_footer {
 	my $count;
 	my $i = 0;
 	while ( $i < @new_list ) {
-		$count = $table->update({order_footer => $i+1}, where => {page_id => $new_list[$i]});
+		$count = $table->update( {order_footer => $i+1}, where => {page_id => $new_list[$i]} );
 			
 		if ($count == 0) {
-			$count = $table->insert({order_footer => $i+1, page_id => $new_list[$i]});
+			$count = $table->insert( {order_footer => $i+1, page_id => $new_list[$i]} );
 		}
 		$i = $i + 1;
 	}
