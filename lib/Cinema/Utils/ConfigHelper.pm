@@ -1,8 +1,10 @@
 package Cinema::Utils::ConfigHelper;
 
+use strict;
+use warnings;
 use File::Copy;
 use JSON;
-use Mojo::Util qw(decode encode slurp spurt);
+use Mojo::Util qw(decode encode);
 
 # get anonymous hasref with default configuration if nothing other can be found
 sub get_default_config() {
