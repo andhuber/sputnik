@@ -149,7 +149,7 @@ class Database:
     def update_event(self, event):
         try:
             is_upd = 1
-            self.cur.execute("SELECT updatable FROM `program_events` WHERE external_id=%s", event["external_id"])
+            self.cur.execute("SELECT updatable FROM `program_events` WHERE external_id=%s" % event["external_id"])
             row = self.cur.fetchone()
             if self.cur.rowcount > 0:
                 is_upd = row[0]
@@ -174,7 +174,7 @@ class Database:
             return self.get_id_for_event(event["external_id"])
 
     def get_id_for_event(self, external_id):
-        self.cur.execute("SELECT id FROM `program_events` WHERE external_id = %s", external_id)
+        self.cur.execute("SELECT id FROM `program_events` WHERE external_id = %s" % external_id)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
             return row[0]
@@ -182,14 +182,14 @@ class Database:
             return None
 
     def insert_event_movies(self, event_id, movies):
-        self.cur.execute("DELETE from movies_for_event WHERE event_id=%s", event_id)
+        self.cur.execute("DELETE from movies_for_event WHERE event_id=%s" % event_id)
         for movie in movies:
             if isinstance(movie, dict):
                 ext_id = movie['external_id']
             else:
                 ext_id = movie
             try:
-                self.cur.execute("INSERT INTO movies_for_event (event_id, movie_id) VALUES (%s, (SELECT id FROM movie_versions WHERE external_id=%s))",
+                self.cur.execute("INSERT INTO movies_for_event (event_id, movie_id) VALUES (%s, (SELECT id FROM movie_versions WHERE external_id=%s))" %
                                  (event_id, ext_id))
             except MySQLdb.Error, message:
                 eprint("error: adding movie %s to event %s: %s" % (str(ext_id), str(event_id), safe_str(message[0])))
@@ -232,7 +232,7 @@ class Database:
             print ("image with id " + str(image["external_id"]) + " successfully updated")
 
     def get_id_for_show(self, external_id):
-        self.cur.execute("SELECT id FROM shows WHERE external_id = %s", external_id)
+        self.cur.execute("SELECT id FROM shows WHERE external_id = %s" % external_id)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
                 return row[0]
@@ -292,7 +292,7 @@ class Database:
             print ("show with id " + str(show["external_id"]) + " successfully updated")
 
     def get_id_for_movie(self, external_id):
-        self.cur.execute("SELECT id FROM movies WHERE external_id = %s", external_id)
+        self.cur.execute("SELECT id FROM movies WHERE external_id = %s" % external_id)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
             return row[0]
@@ -300,7 +300,7 @@ class Database:
             return None
 
     def get_movie(self, external_id):
-        self.cur.execute("SELECT id, title FROM movies WHERE external_id = %s", external_id)
+        self.cur.execute("SELECT id, title FROM movies WHERE external_id = %s" % external_id)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
             return dict(zip(['id', 'title'], row))
@@ -308,7 +308,7 @@ class Database:
             return None
 
     def get_id_for_movie_version(self, external_id):
-        self.cur.execute("SELECT id FROM movie_versions WHERE external_id = %s", external_id)
+        self.cur.execute("SELECT id FROM movie_versions WHERE external_id = %s" % external_id)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
             return row[0]
@@ -316,7 +316,7 @@ class Database:
             return None
 
     def get_id_for_auditoriumName(self, name):
-        self.cur.execute("SELECT id FROM auditorium WHERE name = %s", name)
+        self.cur.execute("SELECT id FROM auditorium WHERE name = '%s'" % name)
         row = self.cur.fetchone()
         if self.cur.rowcount > 0:
             return row[0]
@@ -324,7 +324,7 @@ class Database:
             return None
 
     def get_movie_version_for_movie(self, external_id):
-        self.cur.execute("SELECT mv.id, mv.language, mv.version FROM movie_versions mv JOIN movie m ON m.id=mv.movie_id WHERE m.external_id = %s", external_id)
+        self.cur.execute("SELECT mv.id, mv.language, mv.version FROM movie_versions mv JOIN movie m ON m.id=mv.movie_id WHERE m.external_id = %s" % external_id)
         rows = self.cur.fetchall()
         if self.cur.rowcount > 0:
             return rows
@@ -351,7 +351,7 @@ class Database:
         return result
 
     def cancel_show(self, extid):
-        self.cur.execute("UPDATE shows set cancelled=1 WHERE external_id=%s", extid)
+        self.cur.execute("UPDATE shows set cancelled=1 WHERE external_id=%s" % extid)
         return
 
     def open(self):

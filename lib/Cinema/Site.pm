@@ -47,27 +47,27 @@ has dbi => sub {
 };
 
 has userService => sub {
-	new Cinema::Service::UserService( dbi => shift->dbi );
+	Cinema::Service::UserService->new( dbi => shift->dbi );
 };
 
 has pagesService => sub {
-	new Cinema::Service::PagesService( dbi => shift->dbi );
+	Cinema::Service::PagesService->new( dbi => shift->dbi );
 };
 
 has cmsImageService => sub {
-	new Cinema::Service::CMSImageService( dbi => shift->dbi );
+	Cinema::Service::CMSImageService->new( dbi => shift->dbi );
 };
 
 has programService => sub {
-	new Cinema::Service::ProgramService( dbi => shift->dbi );
+	Cinema::Service::ProgramService->new( dbi => shift->dbi );
 };
 
 # This method will run once at server start
 sub startup {
 	my $self = shift;
 
-	$self->load_config;
 	$self->init_app_dirs();
+	$self->load_config;
 
 	# Authentication - uses UserService to check/load user
 	# lazy load UserService
@@ -327,24 +327,19 @@ sub init_app_dirs {
 
 	# Switch to installable home directory
 	print "Basedir: " . catdir( dirname(__FILE__), 'Site' ) . "\n";
-	#$self->home->parse( catdir( dirname(__FILE__), 'Site' ) );
 
 	# Switch to installable "public" directory
 	my $public = $self->home->rel_file('files/public');
 	$self->static->paths->[0] =
-	  -d $public ? $public : catdir( dist_dir('Cinema-Site'), 'public' );
+	  -d $public ? $public : catdir( dirname(__FILE__), 'Site', 'files', 'public' );
 
 	# Switch to installable "templates" directory
 	my $templates = $self->home->rel_file('files/templates');
 	$self->renderer->paths->[0] =
-	  -d $templates
-	  ? $templates
-	  : catdir( dist_dir('Cinema-Site'), 'templates' );
+	  -d $templates ? $templates : catdir( dirname(__FILE__), 'Site', 'files', 'templates' );
 
 	# check if upload dir exists, if not make it
-	if ( !-d $self->home->rel_file('files/upload/') ) {
-		mkdir( $self->home->rel_file('files/upload/') );
-	}
+	$self->home->rel_dir('files/upload/')->make_path;
 }
 
 sub load_config {

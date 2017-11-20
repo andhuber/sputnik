@@ -1,5 +1,6 @@
 #package Cinema::DbModel::news;
 package DbModel::movie_versions;
+
 use strict;
 use warnings;
 use DbModel -base;

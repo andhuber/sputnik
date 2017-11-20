@@ -1,5 +1,6 @@
 #package Cinema::DbModel::news;
 package DbModel::users;
+
 use strict;
 use warnings;
 use DbModel -base;

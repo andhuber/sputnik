@@ -1,5 +1,8 @@
 package DbModel;
 #package Cinema::DbModel;
+
+use strict;
+use warnings;
 use DBIx::Custom::Model -base;
 
 
