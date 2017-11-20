@@ -116,8 +116,8 @@ sub edit {
 sub create {
 	my $self = shift;
 	my $jsondata = $self->req->json;
-	if(defined $self->user) {
-		$jsondata->{"author"} = $self->user->fullname;
+	if(defined $self->current_user) {
+		$jsondata->{"author"} = $self->current_user->fullname;
 	}
 	else {
 		$jsondata->{"author"} = 'Cheffe';

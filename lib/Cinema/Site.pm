@@ -119,6 +119,8 @@ sub startup {
 		}
 	}
 
+	$self->sessions->cookie_name('mojo')->default_expiration(3600);
+
 	# Router
 	# =========================================
 	# public routes
@@ -325,21 +327,21 @@ sub configure_mail_plugin {
 sub init_app_dirs {
 	my $self = shift;
 
-	# Switch to installable home directory
-	print "Basedir: " . catdir( dirname(__FILE__), 'Site' ) . "\n";
+	# all folders are now directly within the project dir (same level as script or lib folder)
+	print "Basedir: " . $self->home->detect('Cinema::Site') . "\n";
 
-	# Switch to installable "public" directory
+	# <project_dir>/files/public if exists, otherwise lib/Cinema/Site/files/public
 	my $public = $self->home->rel_file('files/public');
 	$self->static->paths->[0] =
-	  -d $public ? $public : catdir( dirname(__FILE__), 'Site', 'files', 'public' );
+	  -d $public ? $public : catdir(dirname(__FILE__), 'Site', 'files', 'public');
 
-	# Switch to installable "templates" directory
+	#"templates" dir same as public one
 	my $templates = $self->home->rel_file('files/templates');
 	$self->renderer->paths->[0] =
-	  -d $templates ? $templates : catdir( dirname(__FILE__), 'Site', 'files', 'templates' );
+	  -d $templates ? $templates : catdir(dirname(__FILE__), 'Site', 'files', 'templates' );
 
 	# check if upload dir exists, if not make it
-	$self->home->rel_dir('files/upload/')->make_path;
+	$self->home->rel_file('files/upload/')->make_path;
 }
 
 sub load_config {

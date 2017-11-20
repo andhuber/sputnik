@@ -234,10 +234,11 @@ sub update {
 	my $body_markdown = $page->{"body_markdown"};
 	
 	try {
-		$self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
+		my $count = $self->dbi->update({title => $title, url => $url, body => $body, body_markdown => $body_markdown},
 	    	table => 'pages',
 	    	where => {id => $id},
 			);
+		return $count;
 	}
 	catch {
 		# return error 409 on duplicate key entry
