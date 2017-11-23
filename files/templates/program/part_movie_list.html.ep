@@ -1,6 +1,8 @@
 %== javascript url_for('/js/search_filter.js')
 %== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
 % use Cinema::Utils::RoutingHelper qw(create_link);
+% use HTML::Strip;
+% my $hs = HTML::Strip->new(auto_reset => 1);
 
 <script type="text/javascript">
 $(function() {
@@ -35,7 +37,7 @@ $(function() {
 			<%= $movie->version %>
 		</p>
 		<div class="mcl-contentarea-movie-text dots3">
-			<%== $movie->get_description %>
+			<%== $hs->parse($movie->get_description) %>
 			% if ( $movie->is_linkable ) {
 				<a href="<%== create_link($movie, $c) %>" class="readmore"><strong>mehr</strong></a>
 			% } 

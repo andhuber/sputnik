@@ -42,6 +42,7 @@ my $builder = Module::Build->new(
     'DateTime::TimeZone::SystemV' => 0,
     'DateTime::TimeZone::Tzfile' => 0,
     'HTML::Restrict' => '2.2.2',
+    'HTML::Strip' => '2.10',
     'HTML::Tidy' => 0,
     'Email::Valid' => '0.190',
     'Authen::SASL' => '2.15',
