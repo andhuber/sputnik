@@ -3,7 +3,6 @@ package Cinema::Service::ProgramEventService;
 use Moose;
 use namespace::autoclean;
 use utf8;
-use DBIx::Custom;
 use DateTime;
 use DateTime::TimeZone;
 
@@ -21,10 +20,11 @@ sub list_public {
 	my $start_date = shift;
 	$start_date = (DateTime->today()->add(days => -14)) unless defined $start_date;
 	my @eventList;
-	
-	my $param = { 
-		startDate => [$start_date, $start_date, $start_date] // $self->dbi->not_exists,
+
+	my $param = {
+		startDate => [$start_date, $start_date, $start_date]
     };
+
 	# this does not sort on show.starttime - its sorted on event.starttime :-((
 	#my $where = $self->dbi->where();
 	#$where->clause( ['and', 
@@ -92,11 +92,11 @@ sub list {
 	$start_date = (DateTime->today()->add(days => -14)) unless defined $start_date;
 	my @eventList;
 	
+	my $param = {
+		startDate => [$start_date, $start_date]
+	};
 	my $where = $self->dbi->where();
-	my $param = { 
-		startDate => [$start_date, $start_date] // $self->dbi->not_exists,
-    };
-	$where->clause( [ 'or', ['and', 'program_events.start_time >= :startDate', 'shows.cancelled = 0' , 
+	$where->clause( [ 'or', ['and', 'program_events.start_time >= :startDate', 'shows.cancelled = 0' ,
 			'program_events.end_time is null'], 'program_events.end_time > :startDate'] );
 	$where->param( $param );
 

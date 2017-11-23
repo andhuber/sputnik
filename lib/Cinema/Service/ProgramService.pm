@@ -14,15 +14,20 @@ sub list_movies {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @movieList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
+
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_movies_title,
@@ -45,15 +50,20 @@ sub list_movies_short {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @movieList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
+
 	my $movie_model = $self->dbi->model('view_movies');
 	my $result = $movie_model->select( 
 			column => $movie_model->columns_show_list_short,
@@ -95,19 +105,23 @@ sub list_movies_long {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @showList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#   # the // operator test if left-hand side is defined, otherwise returns right-hand side
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	# the // operator test if left-hand side is defined, otherwise returns right-hand side
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
-	$where->param( $param );	
+	$where->param( $param );
 	
 	my $show_model = $self->dbi->model('show');
-	my $movie_model = $self->dbi->model('view_movies');
-	my $result = $show_model->select( 
+	my $result = $show_model->select(
 			column => $show_model->detail_column,
 			where => $where,
 			append => ' order by shows.start_time asc, auditorium.name desc' );
@@ -174,13 +188,17 @@ sub list_distinct_movies_long {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @movieList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	# the // operator tests if left-hand side is defined, otherwise returns right-hand side
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	
@@ -212,12 +230,17 @@ sub list_filtered_movies_long {
 	my $self = shift;
 	my $start_date = shift;
 	my $end_date = shift;
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $result = $self->dbi->select( 
@@ -238,13 +261,17 @@ sub list_movies_for_all_events {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @movieList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $movie_model = $self->dbi->model('view_movies');
@@ -292,10 +319,15 @@ sub _list_shows {
 	
 	my $where = $self->dbi->where();
 	
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+# needs fixed DBIx-Custom 0.42 for mariadb
+#	my $param = {
+#		startDate => $start_date // $self->dbi->not_exists,
+#		endDate => $end_date // $self->dbi->not_exists
+#	};
+
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );
 	my $show_model = $self->dbi->model('show');
@@ -752,13 +784,17 @@ sub list {
 	my $start_date = shift;
 	my $end_date = shift;
 	my @showList;
-	
+
+	my $param = {};
+	$param->{startDate} = $start_date if defined $start_date;
+	$param->{endDate} = $end_date if defined $end_date;
+	# needs fixed DBIx-Custom 0.42 for mariadb
+	#	my $param = {
+	#		startDate => $start_date // $self->dbi->not_exists,
+	#		endDate => $end_date // $self->dbi->not_exists
+	#	};
+
 	my $where = $self->dbi->where();
-	# the // operator test if left-hand side is defined, otherwise returns right-hand side
-	my $param = { 
-		startDate => $start_date // $self->dbi->not_exists,
-    	endDate => $end_date // $self->dbi->not_exists
-    };
 	$where->clause( ['and', 'shows.start_time >= :startDate', 'shows.start_time <= :endDate', 'shows.cancelled = 0'] );
 	$where->param( $param );	
 	
@@ -1149,7 +1185,7 @@ sub get_versions_for_movie {
 	my $mid = shift;
 	my $args = shift;
 	
-	# TODO  -stimmt nicht mehr nach db umbau
+	# TODO - stimmt nicht mehr nach db umbau
 	my $sql;
 	my @versions;
 	if ( $args->{'distinct'} ) {
