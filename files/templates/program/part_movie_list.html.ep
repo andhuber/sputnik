@@ -1,6 +1,7 @@
 %== javascript url_for('/js/search_filter.js')
 %== javascript url_for('/js/dotdotdot/jquery.dotdotdot.min.js')
 % use Cinema::Utils::RoutingHelper qw(create_link);
+% use Cinema::Utils::HTMLHelper qw(schemaorg_split schemaorg_span);
 % use HTML::Strip;
 % my $hs = HTML::Strip->new(auto_reset => 1);
 
@@ -13,34 +14,34 @@ $(function() {
 </script>
 
 % for my $movie (@{$list}) {
-% dumper {'curren_movie' => $movie};
-<div class="row movie" data-id="<%= $movie->id %>" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>">
+% dumper {'current_movie' => $movie};
+<div class="row movie" data-id="<%= $movie->id %>" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>" itemscope itemtype="http://schema.org/Movie">
 	<div class='medium-5 columns'>
-		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version // '' %>"/>
+		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version // '' %>" itemprop="image"/>
 	</div>
 	<div class="medium-7 columns">
 		<p class="mcl-contentarea-movie-title">
 			% if ( $movie->is_linkable ) {
-				<a href="<%== create_link($movie, $c) %>"><%= $movie->get_title %></a>
+                <a href="<%== create_link($movie, $c) %>" itemprop="url"><%== schemaorg_span('name', $movie->get_title) %></a>
 			% } else {
-				<%= $movie->get_title %>
+                <%== schemaorg_span('name', $movie->get_title) %>
 			% }
 		</p>
 		<p class="mcl-contentarea-movie-subtitle">
-			<%= $movie->country %> <%= $movie->year %>
+            <%== schemaorg_split('countryOfOrigin', $movie->country) %> <%== schemaorg_span('datePublished', $movie->year) %>
 			% if ( $movie->genre ) {
-				| <%= $movie->genre %>
+				| <%== schemaorg_split('genre', $movie->genre) %>
 			% }
 			% if ( $movie->director ) {
-				| R: <%= $movie->director %> |
+				| R: <%== schemaorg_split('director', $movie->director) %> |
 			% }
-			<%= $movie->version %>
+            <%== schemaorg_span('inLanguage', $movie->version) %>
 		</p>
 		<div class="mcl-contentarea-movie-text dots3">
-			<%== $hs->parse($movie->get_description) %>
+			<span itemprop="description"><%== $hs->parse($movie->get_description) %></span>
 			% if ( $movie->is_linkable ) {
-				<a href="<%== create_link($movie, $c) %>" class="readmore"><strong>mehr</strong></a>
-			% } 
+				<a href="<%== create_link($movie, $c) %>" itemprop="url" class="readmore"><strong>mehr</strong></a>
+			% }
 		</div>
 	</div>
 </div>

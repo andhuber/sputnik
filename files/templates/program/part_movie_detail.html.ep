@@ -1,53 +1,58 @@
 % use Cinema::Utils::CSSHelper qw(css_class_for_movie_version has_non_german_version);
-% use Cinema::Utils::HTMLHelper qw(create_html_video_tag);
+% use Cinema::Utils::HTMLHelper qw(create_html_video_tag schemaorg_split schemaorg_span);
 %== javascript url_for('/js/unslider/unslider.min.js')
-<div class="row show-for-medium-up">
+<div class="row show-for-medium-up" itemscope itemtype="http://schema.org/Movie">
     <div class="medium-5 columns">
     	<div style="height:180px;max-height:180px;">
         <div class="mcl-contentarea-details-gallery normal">
 		% if ( $movie->image_url ) {
 			<ul>
         %   foreach ( @{$movie->image_url} ) {
-            <li><img src="<%= $_ %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');"></li>
+            <li><img src="<%= $_ %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image"></li>
 		%   }
 			</ul>
 		% }
 		% elsif ( $movie->logo_url ) {
-            <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');">
+            <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image">
 		% }
         </div>
         </div>
         <div class="mcl-contentarea-details-info img-chg-opacity">
 			% if ( $movie->genre ) {
-            <b>Genre:</b> <%= $movie->genre %><br>
+            <b>Genre:</b> <%== schemaorg_split('genre', $movie->genre) %><br>
 			% }
 			% if ( $movie->cast ) {
-            <b>Darsteller:</b> <%= $movie->cast %><br>
+            <b>Darsteller:</b> <%== schemaorg_split('actor', $movie->cast) %><br>
 			% }
 			% if ( $movie->director ) {
-            <b>Regie:</b> <%= $movie->director %><br>
+            <b>Regie:</b> <%== schemaorg_split('director', $movie->director) %><br>
 			% }
 			% if ( $movie->country ) {
-            <b>Land:</b> <%= $movie->country %><br>
+            <b>Land:</b> <%== schemaorg_split('countryOfOrigin', $movie->country) %><br>
 			% }
 			% if ( $movie->year ) {
-            <b>Jahr:</b> <%= $movie->year %><br>
+            <b>Jahr:</b> <time itemprop="datePublished"><%= $movie->year %></time><br>
 			% }
 			% if ( $movie->duration ) {
-            <b>Länge:</b> <%= $movie->get_duration %> Min<br>
+            <b>Länge:</b> <time itemprop="duration" content="PT<%= $movie->get_duration %>M"><%= $movie->get_duration %></time> Min<br>
 			% }
 			% if ( $movie->rating ) {
-            <b>FSK:</b> <%= $movie->rating %><br>
+            <b>FSK:</b> <%== schemaorg_span('contentRating', $movie->rating) %><br>
 			% }
         </div>
         % if ( defined stash('shows') ) {
         <div class="mcl-content-tickets img-chg-opacity">
         %   for my $show (@{stash('shows')}) {
-            <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
-                <div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
+            <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>" itemprop="subjectOf" itemscope itemtype="http://schema.org/ScreeningEvent">
+                <meta itemprop="name" content="<%= $movie->get_title %>">
+                <div class="mcl-content-tickets-box-date">
+                    <time itemprop="startDate" content="<%= $show->iso8601 %>"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></time>
+                </div>
                 <div class="mcl-content-tickets-box-buy">
         %     if ( $show->bookable ) {
-                	<a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">Ticket</a>
+                    <span itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                	<a href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url"><%== schemaorg_span('itemOffered', 'Ticket') %></a>
+                    </span>
         %     } else {
         		&nbsp;
         %     }
@@ -59,9 +64,9 @@
         % }
     </div>
     <div class="medium-7 columns img-chg-opacity">
-            <p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
+            <p class="mcl-contentarea-movie-title" itemprop="name"><%= $movie->get_title %></p>
             <p class="mcl-contentarea-movie-subtitle">
-            <%= $movie->country %> <%= $movie->year %>
+            <%= $movie->country %>  <%= $movie->year %>
 			% if ( $movie->genre ) {
             | <%= $movie->genre %>
 			% }
@@ -69,17 +74,17 @@
             | R: <%= $movie->director %><br>
 			% }
 		    </p>
-            <div class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%== $movie->get_description %></div>
+            <div class="mcl-contentarea-movie-text" style="line-height: 1.5;" itemprop="description"><%== $movie->get_description %></div>
 			% if ( $movie->website ) {
-			<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
+			<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank" itemprop="sameAs">Webseite zum Film &gt;&gt;&gt;</a></p>
 			% }
 			% if ( $movie->trailer )  {
-			<div class="resize-video normal">
+			<div class="resize-video normal" itemprop="trailer">
 			%== create_html_video_tag($movie->trailer)
 			</div>
 			% }
     </div>
-</div> 
+</div>
 <script type="text/javascript">
 function resizeImage(thisID) {
     var id = thisID.replace(/\s+/g,'');
@@ -108,7 +113,7 @@ $(function() {
     	gallery.unslider({
 	        speed: 1000,
 	    	delay: 5000,
-	    	keys: true,  
+	    	keys: true,
 	    	dots: false,
 	    	fluid: true
 	    });

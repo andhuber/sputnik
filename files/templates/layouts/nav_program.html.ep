@@ -1,6 +1,7 @@
+% use Cinema::Utils::HTMLHelper qw(schemaorg_span);
 % my $num_days = $self->app->config->{'program'}->{'nav_program_days'} || 4;
 % my $end_of_season = Cinema::Utils::FormatHelper::end_of_cinema_week();
-% my @movies = $self->app->programService->list_shows_short( 
+% my @movies = $self->app->programService->list_shows_short(
 %		DateTime->now()->truncate( to => 'day' ),
 %		$end_of_season->truncate( to => 'day' )
 %		);
@@ -11,7 +12,7 @@
 % my $list_length = scalar @reslist;
 % for (my $i = 0; $i < $list_length; $i++) {
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
-%     # add '<' and '>' to switch between days visible 
+%     # add '<' and '>' to switch between days visible
 %     if ( $i > 0 && ($i % $num_days) == 0 ) {
 	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" role="presentational">
 		<div aria-selected="false" role="tab" onclick="$.programSidebar.navProgramNext(<%= $i %>)"> &gt; </div>
@@ -27,22 +28,28 @@
 % }
 </ul>
 <!-- main content right timetable -->
-<div class="tabs-content lmcr-movielist">
+<div class="tabs-content lmcr-movielist" itemscope itemtype="http://schema.org/MovieTheater">
+  <meta itemprop="name" content="Sputnik Kino">
+  <meta itemprop="address" content="Hasenheide 54, 10967 Berlin">
+  <meta itemprop="telephone" content="+49-30-6941147">
+
 % for (my $i = 0; $i < scalar @reslist; $i++) {
 	<table class="mcr-movielist content <%== 'active' if ($i == 0) %> <%== 'hide' if ($i > 3) %>" role="tabpanel" id="panelPrg<%== $i %>"
 		aria-hidden="<%== 'false' if ($i == 0) %><%== 'true' if ($i != 0) %>">
 %   for my $show (@{$reslist[$i]->{'movies'}}) {
-		<tr><td><%== $show->get_time %></td><td>
+		<tr itemprop="event" itemscope itemtype="http://schema.org/ScreeningEvent" >
+		<td><time itemprop="startDate" datetime="<%= $show->iso8601 %>"><%== $show->get_time %></time></td>
+		<td>
 		% if ( $show->movie ) {
 			% if ( $show->movie->is_featured < 0 ) {
-			<%= $show->movie->get_title %>
+			<%== schemaorg_span('name', $show->movie->get_title) %>
 			% } else {
-			<a href="<%== url_for('/program/movie/'.$show->movie_id) %>"><%= $show->movie->get_title %>
+            <a href="<%== url_for('/program/movie/'.$show->movie_id) %>" itemprop="url"><%== schemaorg_span('name', $show->movie->get_title) %></a>
 			% }
 		% } else {
-			<a href="<%== url_for('/program/event/'.$show->event_id) %>"><%= $show->event->title %>
+            <a href="<%== url_for('/program/event/'.$show->event_id) %>" itemprop="url"><%== schemaorg_span('name', $show->event->title) %></a>
 		% }
-		</a></td></tr>
+		</td></tr>
 %   }
 	</table>
 % }

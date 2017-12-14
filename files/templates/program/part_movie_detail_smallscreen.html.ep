@@ -1,72 +1,82 @@
 % use Cinema::Utils::CSSHelper qw(css_class_for_movie_version has_non_german_version);
-<div class="row show-for-small-only">
+% use Cinema::Utils::HTMLHelper qw(schemaorg_split schemaorg_span);
+<div class="row show-for-small-only" itemscope itemtype="http://schema.org/Movie">
 	<div class="small-12 columns">
-    	<p class="mcl-contentarea-movie-title"><%= $movie->get_title %></p>
+    	<p class="mcl-contentarea-movie-title" itemprop="name"><%= $movie->get_title %></p>
         <p class="mcl-contentarea-movie-subtitle">
         <%= $movie->country %> <%= $movie->year %>
-		% if ( $movie->genre ) {
+% if ( $movie->genre ) {
         | <%= $movie->genre %>
-		% }
-		% if ( $movie->director ) {
+% }
+% if ( $movie->director ) {
         | R: <%= $movie->director %><br>
-		% }
+% }
 	    </p>
-		% if ( $movie->image_url ) {
-	        <p><img src="<%= @{$movie->image_url}[0] %>" alt="Filmbild" class="mcl-image-list"></p>
-		% }
-		% elsif ( $movie->logo_url ) {
-    	    <p><img src="<%= $movie->logo_url %>" alt="Filmplakat" class="mcl-image-list" style="min-width:50%"></p>
-		% }
-        <div class="mcl-contentarea-movie-text" style="line-height: 1.5;"><%== $movie->get_description %></div>
-		% if ( $movie->trailer )  {
-			<p class="mcl-contentarea-movie-text" ><a href="<%= Cinema::Utils::FormatHelper::convert_to_youtube_watch_url($movie->trailer) %>" target="_blank">Filmtrailer auf YouTube &gt;&gt;&gt;</a></p>
-		% }
-		% if ( $movie->website ) {
-			<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank">Webseite zum Film &gt;&gt;&gt;</a></p>
-		% }
+% if ( $movie->image_url ) {
+	    <p><img src="<%= @{$movie->image_url}[0] %>" alt="Filmbild" class="mcl-image-list" itemprop="image"></p>
+% }
+% elsif ( $movie->logo_url ) {
+    	<p><img src="<%= $movie->logo_url %>" alt="Filmplakat" class="mcl-image-list" style="min-width:50%" itemprop="image"></p>
+% }
+        <div class="mcl-contentarea-movie-text" style="line-height: 1.5;" itemprop="description"><%== $movie->get_description %></div>
+% if ( $movie->trailer )  {
+		<p class="mcl-contentarea-movie-text" ><a href="<%= Cinema::Utils::FormatHelper::convert_to_youtube_watch_url($movie->trailer) %>" target="_blank" itemprop="trailer">Filmtrailer auf YouTube &gt;&gt;&gt;</a></p>
+% }
+% if ( $movie->website ) {
+		<p class="mcl-contentarea-movie-text" ><a href="<%= $movie->website %>" target="_blank" itemprop="sameAs">Webseite zum Film &gt;&gt;&gt;</a></p>
+% }
         <div class="mcl-contentarea-details-info">
-			% if ( $movie->genre ) {
-            <b>Genre:</b> <%= $movie->genre %><br>
-			% }
-			% if ( $movie->cast ) {
-            <b>Darsteller:</b> <%= $movie->cast %><br>
-			% }
-			% if ( $movie->director ) {
-            <b>Regie:</b> <%= $movie->director %><br>
-			% }
-			% if ( $movie->country ) {
-            <b>Land:</b> <%= $movie->country %><br>
-			% }
-			% if ( $movie->year ) {
-            <b>Jahr:</b> <%= $movie->year %><br>
-			% }
-			% if ( $movie->duration ) {
-            <b>Länge:</b> <%= $movie->get_duration %> Min<br>
-			% }
-			% if ( $movie->rating ) {
-            <b>FSK:</b> <%= $movie->rating %><br>
-			% }
+% if ( $movie->genre ) {
+            <b>Genre:</b> <%== schemaorg_split('genre', $movie->genre) %><br>
+% }
+% if ( $movie->cast ) {
+            <b>Darsteller:</b> <%== schemaorg_split('actor', $movie->cast) %><br>
+% }
+% if ( $movie->director ) {
+            <b>Regie:</b> <%== schemaorg_split('director', $movie->director) %><br>
+% }
+% if ( $movie->country ) {
+            <b>Land:</b> <%== schemaorg_split('countryOfOrigin', $movie->country) %><br>
+% }
+% if ( $movie->year ) {
+            <b>Jahr:</b> <time itemprop="datePublished"><%= $movie->year %></time><br>
+% }
+% if ( $movie->duration ) {
+            <b>Länge:</b> <time itemprop="duration" content="PT<%= $movie->get_duration %>M"><%= $movie->get_duration %></time> Min<br>
+% }
+% if ( $movie->rating ) {
+            <b>FSK:</b> <%== schemaorg_span('contentRating', $movie->rating) %><br>
+% }
         </div>
-        % if ( defined stash('shows') ) {
+% if ( defined stash('shows') ) {
         <div class="mcl-content-tickets img-chg-opacity">
-        %   for my $show (@{stash('shows')}) {
-        %     if ( $show->bookable ) {
-       		  <a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">
-            	<div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
-                	<div class="mcl-content-tickets-box-date"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></div>
-                	<div class="mcl-content-tickets-box-buy">
-        %     		if ( $show->bookable ) {
-                		Ticket
-        %     		} else {
-        				&nbsp;
-        %     		}
-       				</div>
-            	</div>
-           	  </a>
-       	%     }
-        %   }
-        </div>
-        %=  include 'program/div_version_descriptions'
-        % }
+%     for my $show (@{stash('shows')}) {
+          <span itemprop="subjectOf" itemscope itemtype="http://schema.org/ScreeningEvent">
+            <meta itemprop="name" content="<%= $movie->get_title %>">
+%         if ( $show->bookable ) {
+            <a href="<%= url_for( '/program/tickets/' . $show->external_id) %>">
+%         }
+              <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>">
+              	<div class="mcl-content-tickets-box-date">
+              	  <time itemprop="startDate" content="<%= $show->iso8601 %>"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></time>
+                </div>
+%         if ( $show->bookable ) {
+                <span itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                  <link href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url">
+                  <div class="mcl-content-tickets-box-buy" itemprop="itemOffered">Ticket</div>
+                </span>
+%         }
+%         else {
+                &nbsp;
+%         }
+           	  </div>
+%         if ( $show->bookable ) {
+           	</a>
+%         }
+        </span>
+%     }
+      </div>
+%=      include 'program/div_version_descriptions'
+% }
     </div>
-</div> 
+</div>

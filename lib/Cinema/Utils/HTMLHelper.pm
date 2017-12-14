@@ -4,19 +4,20 @@ use parent ("Exporter");
 use strict;
 use warnings;
 #use PDF::WebKit;
-our @EXPORT_OK = ('create_program_download_link', 'create_html_video_tag');
+use HTML::Escape qw/escape_html/;
+our @EXPORT_OK = ('create_program_download_link', 'create_html_video_tag', 'schemaorg_split', 'schemaorg_span');
 
 sub create_html_video_tag {
 	my $url = shift;
 	# convert normal youtube links to version with "erweiterter Datenschutz"
-	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
+	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/;
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		# create alternative watch url for non-iframes
 		my $mid = $url;
 		$mid =~ s/.*embed\/(\w+)\/?.*/$1/;
 		return qq(
 <iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
-<p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+<p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
 	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
@@ -25,7 +26,7 @@ sub create_html_video_tag {
 		$mid =~ s/.*v=(\w+).*/$1/;
 		return qq(
 <iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
-<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
 	else {
@@ -59,6 +60,17 @@ sub create_program_download_link {
 		}
 	}
 	return $html;
+}
+
+
+sub schemaorg_split {
+	my $schema = shift;
+	return join(', ', map { "<span itemprop=\"$schema\">".escape_html($_).'</span>' } split(/,/, shift));
+}
+
+sub schemaorg_span {
+	my $schema = shift;
+	return "<span itemprop=\"$schema\">".escape_html(shift).'</span>';
 }
 
 sub _generate_flyer_download_html {

@@ -1,38 +1,40 @@
 <%= include 'program/flyer_download' %>
-
+<span itemscope itemtype="http://schema.org/MovieTheater">
+  <meta itemprop="name" content="Sputnik Kino">
+  <meta itemprop="address" content="Hasenheide 54, 10967 Berlin">
+  <meta itemprop="telephone" content="+49-30-6941147">
 % for my $day (@$list) {
   <div class="row">
     <div class="small-12 columns"><span class="mcl-contentarea-content-title"><%= $day->{'day'} %></span></div>
   </div>
   % for my $show (@{$day->{'movies'}}) {
-   <div class="row">
-     <span class='small-2 large-1 columns mcl-contentarea-content-text'><%= $show->get_time() %></span>
-     <span class='small-2 small-push-8 large-2 large-push-9 columns text-right  mcl-contentarea-content-text'><%= $show->kino %></span>
-     <span class='small-8 small-pull-2 large-9 large-pull-2 columns'>
+   <div class="row" itemprop="event" itemscope itemtype="http://schema.org/ScreeningEvent">
+     <meta itemprop="name" content="<%= $show->get_title %>">
+     <span class="small-2 large-1 columns mcl-contentarea-content-text"><time itemprop="startDate" datetime="<%= $show->iso8601 %>"><%= $show->get_time() %></time></span>
+     <span class="small-2 small-push-8 large-2 large-push-9 columns text-right mcl-contentarea-content-text"><%= $show->kino %></span>
+     <span class="small-8 small-pull-2 large-9 large-pull-2 columns" itemprop="workPresented" itemscope itemtype="http://schema.org/Movie">
      % if ( $show->event || $show->movie->is_featured >= 0 ) {
      %   if ( $show->event ) {
-     <a href="<%= url_for('/program/event/'.$show->event->id) %>">
-     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span><br/>
-	 %   } else {     	
-     <a href="<%= url_for('/program/movie/'.$show->movie->id) %>">
-     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span><br/>
-     Regie: <%= $show->movie->director %>
+     <a href="<%= url_for('/program/event/'.$show->event->id) %>" itemprop="url">
+     <span class="mcl-contentarea-content-text" itemprop="name"><%= $show->get_title %></span><br/>
+	 %   } else {
+     <a href="<%= url_for('/program/movie/'.$show->movie->id) %>" itemprop="url">
+     <span class="mcl-contentarea-content-text" itemprop="name"><%= $show->get_title %></span><br/>
+     Regie: <%== schemaorg_split('director', $show->movie->director) %>
      %     if ( $show->movie->country ) {
-       - <%= $show->movie->country %>
+       - <%== schemaorg_split('countryOfOrigin', $show->movie->country) %>
      %     }
      %     if ( $show->movie->year ) {
-       - <%= $show->movie->year %>
+       - <time itemprop="datePublished"><%= $show->movie->year %></time>
      %     }
      %   }
      </a>
      % } else {
-     <span class='mcl-contentarea-content-text'><%= $show->get_title %></span>
-     % }
-     </span> 
+     <span class="mcl-contentarea-content-text" itemprop="name"><%= $show->get_title %></span>
+    % }
+     </span>
    </div>
   % }
   	<hr />
 % }
-
-
-
+</span>

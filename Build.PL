@@ -9,7 +9,7 @@ my $builder = Module::Build->new(
   dist_author => 'Stefan Seide',
   license => 'perl',
   dist_abstract => 'website for cinemas',
-  
+
   requires => {
     'perl' => '5.10.1',
     'Moose' => 0,
@@ -36,11 +36,12 @@ my $builder = Module::Build->new(
     'File::Copy::Recursive' => 0,
     'File::Next' => 0,
     'List::Util' => 0,
-    'String::Util' => '1.23', 
+    'String::Util' => '1.23',
     'DateTime::Format::DateParse' => '0.05',
     'DateTime::TimeZone' => 0,
     'DateTime::TimeZone::SystemV' => 0,
     'DateTime::TimeZone::Tzfile' => 0,
+    'HTML::Escape' => 0,
     'HTML::Restrict' => '2.2.2',
     'HTML::Strip' => '2.10',
     'HTML::Tidy' => 0,
@@ -65,7 +66,7 @@ my $builder = Module::Build->new(
   	# useless with eclipse epic or other tools
   	'Devel::Camelcadedb' => '1.6.1.2'
   },
-  
+
   share_dir => 'lib/Cinema/Site/files',
 
   meta_merge => {
