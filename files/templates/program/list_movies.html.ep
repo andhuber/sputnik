@@ -31,10 +31,10 @@
 	<div id="ad<%== $movie->id %>"><%= $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	% if ( $movie->is_featured == 1 ) {
-	<span class="movie_feature label round info">--- Startseite ---</span>	
+	<span class="movie_feature label round info">--- Startseite ---</span>
 	% }
 	% if ( $movie->is_featured == -1 ) {
-	<span class="movie_feature label round warning">--- Versteckt ---</span>	
+	<span class="movie_feature label round warning">--- Versteckt ---</span>
 	% }
 	<div id="edit<%== $movie->id %>"></div>
 	<br/>
@@ -49,7 +49,7 @@
 	<div id="ad<%== $movie->id %>"><%= $movie->get_title %>
 	<a href="javascript:edit(<%== $movie->id %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 	% if ( $movie->is_featured ) {
-	<span class="movie_feature label round info">--- Startseite ---</span>	
+	<span class="movie_feature label round info">--- Startseite ---</span>
 	% }
 	<div id="edit<%== $movie->id %>"></div>
 	<br/>
@@ -75,22 +75,34 @@
     	<legend>spezielle Filmbilder - per Drag-And-Drop von oben hier hin ziehen</legend>
     	<ul class="medium-block-grid-3">
     	<li class="text-center">
-			<div style="border:1" id="dropArtwork" ondrop="dropImgArtwork(event)" ondragover="allowDrop(event)">
+			<div style="border:1" id="dropArtwork" ondrop="dropImgSpecial('dropArtwork', 'imgArtwork', event)" ondragover="allowDrop(event)">
 			<span>Filmplakat (Hochformat)</span> <a href="javascript:deleteImgSpecial('dropArtwork');"> ( <i class="fi-trash"></i> ) </a><br/>
 			<img src="" id="imgArtwork" width="100px" height="50px"/>
 			</div>
 		</li>
     	<li class="text-center">
-			<div style="border-width:1px" id="dropFeatured" ondrop="dropImgFeatured(event)" ondragover="allowDrop(event)">
+			<div style="border-width:1px" id="dropFeatured" ondrop="dropImgSpecial('dropFeatured', 'imgFeatured', event)" ondragover="allowDrop(event)">
 			<span>Featured Bild (Startseite)</span> <a href="javascript:deleteImgSpecial('dropFeatured');"> ( <i class="fi-trash"></i> ) </a><br/>
 			<img src="" id="imgFeatured" width="100px" height="50px"/>
+			</div>
+		</li>
+    	<li class="text-center">
+			<div style="border-width:1px" id="dropMovieVersionImage" ondrop="dropImgSpecial('dropMovieVersionImage', 'imgMovieVersion', event)" ondragover="allowDrop(event)">
+			<span>Bild für Filmliste</span> <a href="javascript:deleteImgSpecial('dropMovieVersionImage');"> ( <i class="fi-trash"></i> ) </a><br/>
+			<img src="" id="imgMovieVersion" width="100px" height="50px"/>
+			</div>
+		</li>
+    	<li class="text-center">
+			<div style="border-width:1px" id="dropNonePlaceholder">
+			<span></span><br/>
+			<img src="" id="imgNone" width="100px" height="50px"/>
 			</div>
 		</li>
     	<li class="text-center">
 			<button class="small info" id="setFeatured" onclick="setAsFeatured()"> Zur Startseite hinzufügen </button>
 			<input type="hidden" name="movie_featured" id="movie_featured" value="0"/>
 		</li>
-		</ul>  	
+		</ul>
   	</fieldset>
   	</div>
   </div>
@@ -150,7 +162,7 @@
     %= include '/editor/simple_editor'
 	</div>
   </div>
-  
+
   <div class="row">
 	<div id="button-panel" class="medium-12 columns">
   	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
@@ -171,4 +183,4 @@
 
 </div>
 
-%== javascript url_for('/js/moviesEdit.js') 
+%== javascript url_for('/js/moviesEdit.js')

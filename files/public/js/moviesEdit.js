@@ -11,12 +11,12 @@ var editor;
 $( document ).ready(function() {
 	editPanel = $('#editor');
 	editPanel.css('display','none');
-	
+
 	saveButton = $('#save-md');
 	cancelButton = $('#cancel-md');
-	
+
 	$('#imageEditor').css('display', 'none');
-	
+
 	converter = new Markdown.Converter();
 	editor = new Markdown.Editor(converter);
 	editor.run();
@@ -34,7 +34,7 @@ function edit(id) {
 	var editId = '#edit' + currentId;
 	editPanel.appendTo($(editId));
 	getEditData();
-	
+
 	// prepare for image preview
 	$('#imageEditor :input').val('');
    	editPanel.slideDown(400);
@@ -48,7 +48,7 @@ function getEditData() {
 		}).success(function(data) {
 			$('#preview').empty();
 			displayImages(data);
-			
+
 			// special until all fields are editable
 			if (data['title_version'] != null && data['title_version'].length > 0) {
 				$('#title').val(data['title_version']);
@@ -75,7 +75,7 @@ function getEditData() {
 			$('#movie_version').val(data['version']);
 			$('#movie_featured').val(data['is_featured']);
 			// toggle button to add/remove from startpage
-			if ( data['is_featured'] == 1) {
+			if ( data['is_featured'] === 1) {
 				// set
 				$('#setFeatured').removeClass('info').addClass('warning')
 						.text('Von Startseite entfernen');
@@ -90,9 +90,9 @@ function getEditData() {
 }
 
 function prepareEditor(data) {
-	// show given content in input textarea 
-	var html = $('#wmd-input').val();
-	$('#wmd-input').val(toMarkdown(html));
+	// show given content in input textarea
+	var wmdInput = $('#wmd-input');
+    wmdInput.val(toMarkdown(wmdInput.val()));
 	$('#markdown-wrapper').css('display', 'block');
   	editor.refreshPreview();
 }
@@ -107,43 +107,49 @@ function reloadImages() {
 }
 
 function displayImages(data) {
-	$('#images').empty();
+	var images = $('#images');
+	images.empty();
 	deleteImgSpecial('dropArtwork');
 	deleteImgSpecial('dropFeatured');
-	
-	// append images and new special images 
+    deleteImgSpecial('dropMovieVersionImage');
+
+	// append images and new special images
 	$.each(data['images'], function(index, value) {
 		// check logo and featured
-		if(value['is_artwork'] == 1) {
+		if (value['is_artwork'] === 1) {
 			var imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork', width: '100px'});
 			$('#dropArtwork img').replaceWith(imgA);
 		}
-		if(value['is_featured'] == 1) {
+		if (value['is_featured'] === 1) {
 			var imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured', width: '100px'});
 			$('#dropFeatured img').replaceWith(imgF);
 		}
-		
-		var img = $('<img />').attr({ 
+        if (value['is_version_image'] === 1) {
+            var imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion', width: '100px'});
+            $('#dropMovieVersionImage img').replaceWith(imgL);
+        }
+
+		var img = $('<img />').attr({
             'src': value['link_url'],
             'width': '100px',
             'draggable': true,
             'ondragstart': 'dragImg(event)'
         });
-		$('#images').append( $('<li>').append(img) );
+        images.append( $('<li>').append(img) );
 	});
 	// .. and link to add more
 	var addBtn = $('<button />', {
 		text: 'Neues Bild hinzufügen',
 		onclick: 'addImage()',
-		'class': 'small info' 
+		'class': 'small info'
 	});
 	var delBtn = $('<button />', {
 		text: 'Bilder löschen',
 		onclick: 'openDeleteImages()',
-		'class': 'small info' 
+		'class': 'small info'
 	});
 	var liAdd = $('<li>').append(addBtn, delBtn );
-	$('#images').append(liAdd);
+    images.append(liAdd);
 }
 
 function addImage() {
@@ -151,20 +157,20 @@ function addImage() {
 	imageUploadUrl = $.appBaseUrl + 'members/movies/' + currentId + '/images/upload';
 	$('#fileupload').attr('action', imageUploadUrl);
 	$('#save-img').css('display', 'none');
-	$('#imageEditor').prependTo($(editId));
-	$('#imageEditor').slideDown(400);
+	$('#imageEditor').prependTo($(editId)).slideDown(400);
 }
 
 function preview() {
-//  	TODO: check with regex if it is a valid url
-	if($('#image_url').val().length > 0) {
-		$('#preview').empty();
-		var src = $('#image_url').val();
+	// TODO: check with regex if it is a valid url
+	var imageUrl = $('#image_url').val();
+	if(imageUrl.length > 0) {
+		var preview = $('#preview');
+		preview.empty();
   		var previewImg = $('<img />').attr({
-            'src': src,
+            'src': imageUrl,
             'width': '200px'
         });
-  		$('#preview').append(previewImg);
+  		preview.append(previewImg);
   		$('#save-img').css('display', 'inline');
 	} else {
 		alert("Bitte URL eingeben!");
@@ -184,7 +190,7 @@ function closeEditor() {
 function saveImage() {
 	data = {};
     data['url'] = $('#image_url').val();
-    
+
     $.ajax({
 		url: $.appBaseUrl + 'members/movies/' + currentId + '/images',
 		type: 'POST',
@@ -200,8 +206,8 @@ function saveImage() {
 }
 
 function validateInputFields(data) {
-	if(data['movie.title'] == '' || data['movie.title'] == null ||
-			data['movie.duration'] == '' || data['movie.duration'] == null ) {
+	if(data['movie.title'] === '' || data['movie.title'] == null ||
+			data['movie.duration'] === '' || data['movie.duration'] == null ) {
 		alert('Die Felder mit Titel und Dauer dürfen nicht leer sein.');
 		return false;
 	} else {
@@ -213,6 +219,7 @@ function save() {
 	data = {};
 	data['image.artwork'] = $('#imgArtwork').attr('src');
 	data['image.featured'] = $('#imgFeatured').attr('src');
+    data['image.version'] = $('#imgMovieVersion').attr('src');
     data['movie.title'] = $('#title').val();
     data['movie.rating'] = $('#rating').val();
     data['movie.duration'] = $('#duration').val();
@@ -227,7 +234,7 @@ function save() {
     data['movie.language'] = $('#movie_language').val();
     data['movie.trailer'] = $('#trailer').val();
     data['movie.website'] = $('#website').val();
-    
+
 	if(validateInputFields(data)) {
 		$.ajax({
 			url: $.appBaseUrl + 'members/movies/' + currentId,
@@ -252,13 +259,13 @@ function cancel() {
 function setAsFeatured() {
 	var inp = $('#movie_featured');
 	var was_featured = inp.val();
-	
+
 	$.ajax({
-		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured==1 ? 0 : 1),
+		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured===1 ? 0 : 1),
 		type: 'PUT',
 		dataType: 'json'
 		}).success(function(data) {
-			if ( was_featured == 1) {
+			if ( was_featured === 1) {
 				// unset
 				$('#setFeatured').removeClass('warning').addClass('info')
 						.text('Zur Startseite hinzufügen');
@@ -287,13 +294,13 @@ function showDeleteImages() {
 	$.each($('#images img'), function(index, value) {
 		var url = value.getAttribute('src');
 		if (url.substring(0,4) === 'http' || url.substring(0,1) === '/') {
-			var check = $('<input>').attr({ 
+			var check = $('<input>').attr({
 	            'type': 'checkbox',
-	            'name': 'logo', 
+	            'name': 'logo',
 	            'value': url,
 	            'id': 'image_movie_check_' + index
 	        });
-			var img = $('<img />').attr({ 
+			var img = $('<img />').attr({
 	            'src': url,
 	            'width': '100px',
 	            'class': 'glyph-list'
@@ -314,7 +321,7 @@ function deleteSelectedImages() {
 			var check = this.getElementsByTagName('input')[0];
 			if ( check.checked ) {
 				promises.push( deleteImageByUrl(check.getAttribute('value')) );
-			} 
+			}
 		});
 
 		$.when.apply(undefined, promises).then(function() {
@@ -334,7 +341,7 @@ function deleteSelectedImages() {
 function deleteImageByUrl(url) {
 	var data = {};
     data['url'] = url;
-    
+
     return $.ajax({
 		url: $.appBaseUrl + 'members/movies/' + currentId + '/images',
 		type: 'DELETE',
@@ -366,25 +373,15 @@ function dragImg(ev) {
     ev.dataTransfer.setData("imgUrl", ev.target.src);
 }
 
-function dropImgArtwork(ev) {
-  ev.preventDefault();
-  var url = ev.dataTransfer.getData("imgUrl");
-  var img = $('<img />').attr({'src': url, 'id': 'imgArtwork', width: '100px'});
-  $('#dropArtwork img').replaceWith(img);
+function dropImgSpecial(dropId, imageId, ev) {
+    ev.preventDefault();
+    var url = ev.dataTransfer.getData("imgUrl");
+    var img = $('<img />').attr({'src': url, 'id': imageId, width: '100px'});
+    $('#' + dropId + ' img').replaceWith(img);
 }
 
-function dropImgFeatured(ev) {
-  ev.preventDefault();
-  var url = ev.dataTransfer.getData("imgUrl");
-//  $('#dropFeatured img').remove();
-  var img = $('<img />').attr({'src': url, 'id': 'imgFeatured', width: '100px'});
-  $('#dropFeatured img').replaceWith(img);
-//  ev.target.appendChild(img[0]);
-}
-
-function deleteImgSpecial(divId) {
+function deleteImgSpecial(dropId) {
   var img = $('<img />').attr({'src': '', 'id': 'imgArtwork', width: '100px', heigth: '50px'});
-  $('#' + divId + ' img').replaceWith(img);
+  $('#' + dropId + ' img').replaceWith(img);
 }
 
- 
