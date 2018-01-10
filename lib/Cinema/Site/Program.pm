@@ -429,7 +429,7 @@ sub delete_image {
 	} elsif( defined $event_id && !$movie_id ) {
 		$self->programService->delete_image( event_id => $event_id, %{$jsondata} );
 	}
-	
+
 	$self->render(json => {text=>'ok'});
 }
 
@@ -483,9 +483,9 @@ sub upload_image {
 	# only save relative images as they are delivered from the same server as the html...
 	# the jquery file upload plugin is fine with this
 	my %params = (
-		file => $file, 
-		name => $name, 
-		type => $type, 
+		file => $file,
+		name => $name,
+		type => $type,
 		url => $self->url_for('/m-image')->to_string
 	);
 	my $image_id = undef;
@@ -499,8 +499,8 @@ sub upload_image {
 		$delete_url = $self->url_for('/members/events/'. $eid .'/images/' . $image_id)
 	}
 	$image_id = $self->programService->save_image_as_blob(%params);
-	
-	
+
+
 	if ( defined $image_id ) {
 		# return complex json for file_upload widget
 		$self->render(json => {'files' => [
@@ -540,7 +540,7 @@ sub view_movie {
 
 	my $show_tickets = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
 	if ( $show_tickets == 1 ) {
-		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => 1 );
+		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => 0 );
 		$self->stash( shows => \@shows );
 		$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	}
