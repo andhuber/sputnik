@@ -43,7 +43,8 @@ has producer  => ( is => 'rw', isa => 'Maybe[Str]' );
 has distributor  => ( is => 'rw', isa => 'Maybe[Str]' );
 has logo_url  => ( is => 'rw', isa => 'Str' );
 has image_url  => ( is => 'rw', isa => 'ArrayRef[Str]', default => sub { [] } );
-has featured_image_url  => ( is => 'rw', isa => 'Maybe[Str]' );
+has image_featured_url  => ( is => 'rw', isa => 'Maybe[Str]' );
+has image_version_url  => ( is => 'rw', isa => 'Maybe[Str]' );
 has language => ( is => 'rw', isa => 'Str', lazy => 1, default => '' );
 has base_movie_id => ( is => 'rw', isa => 'Int', required => 0 );
 has is_linkable => ( is => 'rw', isa => 'Int', default => 1 );
@@ -116,6 +117,11 @@ sub get_image_for_version  {
 	my $len = scalar @{$self->image_url};
 	my $version = lc($self->version);
 
+	# first check if special image for this version is set
+	if ($self->image_version_url && length($self->image_version_url) > 0) {
+		return $self->image_version_url;
+	}
+	# fallback second for engl/omu etc.pp. or first for all other
 	if ( $len > 1 ) {
 		if ( $version =~ /engl/ || $version =~ /omu/ || $version =~ /ov/ ) {
 			return $self->image_url->[1];
@@ -250,7 +256,8 @@ sub TO_JSON_LONG {
 	if ( length($self->image_url) > 0 ) {
 		$data->{'logo'} = $self->logo_url;
 		$data->{'images'} = $self->image_url;
-		$data->{'featured'} = $self->featured_image_url;
+		$data->{'featured'} = $self->image_featured_url;
+		$data->{'version'} = $self->image_version_url;
 	};
 	if ( length($self->images) > 0 ) {
 		$data->{'images'} = $self->images;

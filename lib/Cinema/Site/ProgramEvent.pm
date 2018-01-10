@@ -102,8 +102,8 @@ sub view_featured {
 		my @versions = $self->programService->get_versions_for_movie($show->movie_id, {distinct => 1});
 		$page->lang( $self->_get_version_string(@versions) );   # todo - D/E etc in Wort uebersetzen
 		# manually choosen movies may have featured image, new randomly choosen not...
-		if ( $show->movie->featured_image_url ) {
-			$page->image_url( $show->movie->featured_image_url);
+		if ( $show->movie->image_featured_url ) {
+			$page->image_url( $show->movie->image_featured_url);
 		}
 		else {
 			$page->image_url( pop @{$show->movie->image_url});
