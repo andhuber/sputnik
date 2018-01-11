@@ -54,7 +54,9 @@ $(function(root) {
 		// show all days before up to previous arrow
 		var showDays = elem.prevUntil('.mcr-movielist-prev-next').removeClass('hide');
 		this.removeActiveTabs( showDays );
-		
+		// show '<' too if not at the start
+		showDays.last().prev('.mcr-movielist-prev-next').removeClass('hide');
+
 		this.addActiveTab( elem.removeClass('hide') );
 		this.addActivePanel( panel.removeClass('hide') );
 		// remove hidden attr from other panels currently available to display without next/prev

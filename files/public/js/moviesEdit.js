@@ -75,7 +75,7 @@ function getEditData() {
 			$('#movie_version').val(data['version']);
 			$('#movie_featured').val(data['is_featured']);
 			// toggle button to add/remove from startpage
-			if ( data['is_featured'] === 1) {
+			if ( data['is_featured'] == 1) {
 				// set
 				$('#setFeatured').removeClass('info').addClass('warning')
 						.text('Von Startseite entfernen');
@@ -116,15 +116,15 @@ function displayImages(data) {
 	// append images and new special images
 	$.each(data['images'], function(index, value) {
 		// check logo and featured
-		if (value['is_artwork'] === 1) {
+		if (value['is_artwork'] == 1) {
 			var imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork', width: '100px'});
 			$('#dropArtwork img').replaceWith(imgA);
 		}
-		if (value['is_featured'] === 1) {
+		if (value['is_featured'] == 1) {
 			var imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured', width: '100px'});
 			$('#dropFeatured img').replaceWith(imgF);
 		}
-        if (value['is_version_image'] === 1) {
+        if (value['is_version_image'] == 1) {
             var imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion', width: '100px'});
             $('#dropMovieVersionImage img').replaceWith(imgL);
         }
@@ -188,7 +188,7 @@ function closeEditor() {
 
 // saves external image with provided URL
 function saveImage() {
-	data = {};
+	var data = {};
     data['url'] = $('#image_url').val();
 
     $.ajax({
@@ -216,7 +216,7 @@ function validateInputFields(data) {
 }
 
 function save() {
-	data = {};
+	var data = {};
 	data['image.artwork'] = $('#imgArtwork').attr('src');
 	data['image.featured'] = $('#imgFeatured').attr('src');
     data['image.version'] = $('#imgMovieVersion').attr('src');
