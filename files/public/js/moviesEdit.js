@@ -261,11 +261,11 @@ function setAsFeatured() {
 	var was_featured = inp.val();
 
 	$.ajax({
-		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured===1 ? 0 : 1),
+		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured==1 ? 0 : 1),
 		type: 'PUT',
 		dataType: 'json'
 		}).success(function(data) {
-			if ( was_featured === 1) {
+			if ( was_featured == 1) {
 				// unset
 				$('#setFeatured').removeClass('warning').addClass('info')
 						.text('Zur Startseite hinzufügen');
