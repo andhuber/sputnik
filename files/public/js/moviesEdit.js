@@ -75,7 +75,7 @@ function getEditData() {
 			$('#movie_version').val(data['version']);
 			$('#movie_featured').val(data['is_featured']);
 			// toggle button to add/remove from startpage
-			if ( data['is_featured'] == 1) {
+			if (data['is_featured'] == 1) {
 				// set
 				$('#setFeatured').removeClass('info').addClass('warning')
 						.text('Von Startseite entfernen');
