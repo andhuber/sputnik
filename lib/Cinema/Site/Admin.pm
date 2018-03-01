@@ -85,8 +85,11 @@ sub save_flyer {
 		# check if file with same name exists
 		if (! -e $file || $override) {
 			$upload->move_to($file);
+			$self->render( json => "ok", status => 200);
 		}
-		$self->render( json => "ok", status => 200);
+		else {
+			$self->render( json => "Datei existiert bereíts", status => 400);
+		}
 	}
 }
 
