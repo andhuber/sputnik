@@ -1,4 +1,4 @@
-%= memorize nav_footer => begin 
+%= memorize nav_footer => begin
 % my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_footer);
 <!-- footer -->
 <div id="footer">
@@ -8,19 +8,19 @@
                 <div style="clear:both; overflow:hidden; height:23px;">
                     <span class="footer-social">
 						<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
-                        <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook" 
+                        <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook"
                             style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href=" https://www.flickr.com/photos/93581504@N02/" target="_blank">
-                        <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr" 
+                        <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr"
                             style="height:20px; padding:2px 3px 0 8px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://plus.google.com/110635148013333948890" target="_blank">
-                        <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus" 
+                        <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus"
                             style="height:20px;margin:0;vertical-align:top;padding:4px 0 0 5px;">
 						</a>
 					</span>
@@ -46,7 +46,7 @@
                 	<img src="<%== url_for('/images/logo_ECmedia-en-black.png') %>" alt="Logo European Cinemas" width="90">
                 </a></span>
                 <span class="footer-image"><a href="http://www.agkino.de/" target="_blank">
-                    <img src="<%== url_for('/images/logo_AgKino.gif') %>" alt="Logo Arbeitsgemeinschaft Kino" width="90">
+                    <img src="<%== url_for('/images/logo_AgKino.png') %>" alt="Logo Arbeitsgemeinschaft Kino" width="90">
                 </a></span>
                 <span class="footer-image"><a href="http://www.indiekino.de" target="_blank">
                     <img src="<%== url_for('/images/logo_indiekino_sw.png') %>" alt="Logo Indiekino Berlin" width="120">
