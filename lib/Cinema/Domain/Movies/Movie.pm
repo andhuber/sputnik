@@ -253,13 +253,13 @@ sub TO_JSON_LONG {
 		'version' => $self->version,
 		'is_featured' => $self->is_featured
 	};
-	if ( length($self->image_url) > 0 ) {
-		$data->{'logo'} = $self->logo_url;
+	if ( scalar(@{$self->image_url}) > 0 ) {
+		$data->{'image.artwork'} = $self->logo_url;
 		$data->{'images'} = $self->image_url;
-		$data->{'featured'} = $self->image_featured_url;
-		$data->{'version'} = $self->image_version_url;
+		$data->{'image.featured'} = $self->image_featured_url;
+		$data->{'image.version'} = $self->image_version_url;
 	};
-	if ( length($self->images) > 0 ) {
+	if ( scalar(@{$self->images}) > 0 ) {
 		$data->{'images'} = $self->images;
 	};
 	return $data;

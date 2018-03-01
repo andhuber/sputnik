@@ -1,17 +1,17 @@
 % layout 'minimal';
 % title 'Filmvorschau - Flyer';
-Auswahl der Filmwoche: 
+Auswahl der Filmwoche:
 <select id="dateSelect" size="1" onchange="reloadFlyerExport()">
 %for my $d (@$startDateList) {
-<option value="<%= $d->ymd('-') %>"><%= $d->dmy('.') %></option>	
+<option value="<%= $d->ymd('-') %>"><%= $d->dmy('.') %></option>
 %}
 </select>
 <script>
 	document.getElementById("dateSelect").value = "<%= $startDateSelected->ymd('-') %>";
 	function reloadFlyerExport() {
-		document.location.href = "<%== url_for('/members/admin/export/next_week_flyer') %>?start=" + 
+		document.location.href = "<%== url_for('/members/admin/export/next_week_flyer') %>?start=" +
 				document.getElementById("dateSelect").value;
-	}	
+	}
 </script>
 
 <h3>Programm der Woche vom <%= $fromDate %> bis <%= $untilDate %></h3>
@@ -21,7 +21,7 @@ Auswahl der Filmwoche:
     <td colspan="3"><h4><%= $day->{'day'} %></h4></td>
   </tr>
   % for my $show (@{$day->{'movies'}}) {
-  %   if ( $show->event || $show->movie->is_featured >= 0 ) {	
+  %   if ( $show->event || $show->movie->is_featured >= 0 ) {
    <tr>
      <td><%= $show->get_time() %></td>
      <td>
@@ -33,7 +33,7 @@ Auswahl der Filmwoche:
      % my $version = $show->version;
      % $version =~ s/^D$/DF/;
      % my $title = $show->get_title_without_version($version);
-	 	<%= $title %> (<%= $version %>)</a></td> 
+	 	<%= $title %> (<%= $version %>)</a></td>
      <td><%= $show->kino %></td>
    </tr>
   %   }
@@ -43,11 +43,11 @@ Auswahl der Filmwoche:
 
 <h3>Alle Filme</h3>
 % for my $movie (@$movies) {
-<%= $movie->{get_title} %> (<%= join(' + ', keys $movie->{version}) %>)</br>
+<%= $movie->{get_title} %> (<%= join(' + ', keys %{$movie->{version}}) %>)</br>
 % }
 
 <h3>Alle neuen Filme dieser Woche</h3>
 % for my $movie (@$newMovies) {
-<%= $movie->{get_title} %> (<%= join(' + ', keys $movie->{version}) %>) <%= $movie->{country} %> <%= $movie->{year} %>, R: <%= $movie->{director} %>  </br>
+<%= $movie->{get_title} %> (<%= join(' + ', keys %{$movie->{version}}) %>) <%= $movie->{country} %> <%= $movie->{year} %>, R: <%= $movie->{director} %>  </br>
 % }
 <br>
