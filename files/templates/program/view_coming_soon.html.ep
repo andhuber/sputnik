@@ -1,5 +1,6 @@
 % layout 'default';
 % title 'Sputnik Kino - Berlins höchstes Programmkino - Demnächst im Programm';
+% use Cinema::Utils::HTMLHelper qw(schemaorg_split schemaorg_span);
 %== stylesheet url_for('/css/foundation-icons.css')
 <span itemscope itemtype="http://schema.org/MovieTheater">
   <meta itemprop="name" content="Sputnik Kino">
@@ -17,7 +18,7 @@
 		<p class="mcl-contentarea-movie-title" itemprop="name"><%= $page->title %></p>
 		<p class="mcl-contentarea-movie-subtitle">
 %       if ( $page->lang ) {
-            <%= schemaorg_split('inLanguage', $page->lang) %>
+            <%== schemaorg_split('inLanguage', $page->lang) %>
 %       }
 %       if ( $page->date_from ) {
             | <%= $page->date_from %>
