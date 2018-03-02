@@ -1,4 +1,5 @@
 <%= include 'program/flyer_download' %>
+% use Cinema::Utils::HTMLHelper qw(schemaorg_split schemaorg_span);
 <span itemscope itemtype="http://schema.org/MovieTheater">
   <meta itemprop="name" content="Sputnik Kino">
   <meta itemprop="address" content="Hasenheide 54, 10967 Berlin">
