@@ -1,5 +1,5 @@
 ALTER TABLE `sputnik`.`movie_versions`
-ADD COLUMN   `version_image_id` BIGINT(20) NOT NULL DEFAULT '0' AFTER 'external_id';
+ADD COLUMN   `version_image_id` BIGINT(20) NOT NULL DEFAULT '0' AFTER `external_id`;
 
 DROP VIEW IF EXISTS `view_movies`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;

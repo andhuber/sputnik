@@ -17,10 +17,10 @@ sub iso8601_time {
 }
 
 sub get_image_type {
-	my $imgPath = shift;
+	my $imgPath = shift; # this is a ref, convert for image_type
 	
 	# convert type to format image/jpeg, image/gif, image/png
-	my $type = lc image_type($imgPath)->{file_type};
+	my $type = lc image_type(${$imgPath})->{file_type};
 	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
 		$type = 'image/jpeg';
 	} elsif($type eq 'png') {
