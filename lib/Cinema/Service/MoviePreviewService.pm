@@ -5,7 +5,7 @@ use Moose; #does use strict; use warnings; for you
 
 use Cinema::Domain::Movies::MoviePreview;
 use Cinema::Utils::DbHelper;
-use namespace::autoclean; 
+use namespace::autoclean;
 use TryCatch;
 
 has dbi => ( is => 'rw', isa => 'Item', required => 1 );
@@ -16,7 +16,7 @@ sub list {
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
-		push @list, new Cinema::Domain::Movies::MoviePreview($row); 
+		push @list, new Cinema::Domain::Movies::MoviePreview($row);
 	}
 	return @list;
 }
@@ -29,7 +29,7 @@ sub list_published {
 	my $row;
 	my @list;
 	while( $row = $result->fetch_hash ) {
-		push @list, new Cinema::Domain::Movies::MoviePreview($row); 
+		push @list, new Cinema::Domain::Movies::MoviePreview($row);
 	}
 	return @list;
 }
@@ -38,7 +38,7 @@ sub get {
 	my $self = shift;
 	my $id = shift;
 	return undef unless defined $id;
-	
+
 	my $result = $self->dbi->model('movie_previews')->select(
 		where => { $self->dbi->model('movie_previews')->primary_key => $id }
 	);
@@ -53,11 +53,11 @@ sub insert {
 	my $self = shift;
 	my $data = shift;
 	my $last_id;
-	
+
 	try {
 		$self->dbi->model('movie_previews')->insert($data->_to_db_hash);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
-	} 
+	}
 	catch ($err) {
 		warn "caught error: $err";
 	}
@@ -68,13 +68,13 @@ sub edit {
 	my $self = shift;
 	my $data = shift;
 	my $count = 0;
-	
+
 	try {
 		$count = $self->dbi->model('movie_previews')->update(
 			$data->_to_db_hash,
 			where => { $self->dbi->model('movie_previews')->primary_key => $data->id }
 		);
-	} 
+	}
 	catch ($err) {
 		warn "caught error: $err";
 	}
@@ -84,10 +84,16 @@ sub edit {
 sub delete {
 	my $self = shift;
 	my $id = shift;
-	
-	my $count = $self->dbi->model('movie_previews')->delete(
-    	where => {self->dbi->model('movie_previews')->primary_key => $id},
-	);
+	my $count = 0;
+
+	try {
+		$count = $self->dbi->model('movie_previews')->delete(
+			where => { $self->dbi->model('movie_previews')->primary_key => $id }
+		);
+	}
+	catch ($err) {
+		warn "caught error: $err";
+	}
 	return $count;
 }
 
@@ -100,7 +106,7 @@ sub reorder {
 			$table->update({view_order => $idx}, id => $_);
 			++$idx;
 		}
-	} 
+	}
 	catch ($err) {
 		warn "caught error: $err";
 		return 0;
