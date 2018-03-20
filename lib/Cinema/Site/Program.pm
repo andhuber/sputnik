@@ -300,7 +300,7 @@ sub delete_movie_comingsoon {
 	my $id   = $self->param('id');
 	return $self->render(json => {text=>'param missing'}, status => 400) unless defined $id;
 
-	$self->app->log->info("delete comming-soon entry with id " . $id . " by " . $self->current_user );
+	$self->app->log->info("delete comming-soon entry with id " . $id . " by " . $self->current_user->login );
 	my $count = $self->previewService->delete($id);
 	$self->render( json => {text=>'ok'} )
 }

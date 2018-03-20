@@ -114,40 +114,43 @@ function displayImages(data) {
     deleteImgSpecial('dropMovieVersionImage');
 
 	// append images and new special images
-	$.each(data['images'], function(index, value) {
-		// check logo and featured
-		if (value['is_artwork'] == 1) {
-			var imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork', width: '100px'});
-			$('#dropArtwork img').replaceWith(imgA);
-		}
-		if (value['is_featured'] == 1) {
-			var imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured', width: '100px'});
-			$('#dropFeatured img').replaceWith(imgF);
-		}
-        if (value['is_version_image'] == 1) {
-            var imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion', width: '100px'});
-            $('#dropMovieVersionImage img').replaceWith(imgL);
-        }
+    if (data['images'] != null) {
+        $.each(data['images'], function(index, value) {
+            // check logo and featured
+            if (value['is_artwork'] == 1) {
+                var imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork', width: '100px'});
+                $('#dropArtwork img').replaceWith(imgA);
+            }
+            if (value['is_featured'] == 1) {
+                var imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured', width: '100px'});
+                $('#dropFeatured img').replaceWith(imgF);
+            }
+            if (value['is_version_image'] == 1) {
+                var imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion', width: '100px'});
+                $('#dropMovieVersionImage img').replaceWith(imgL);
+            }
 
-		var img = $('<img />').attr({
-            'src': value['link_url'],
-            'width': '100px',
-            'draggable': true,
-            'ondragstart': 'dragImg(event)'
+            var img = $('<img />').attr({
+                'src': value['link_url'],
+                'width': '100px',
+                'draggable': true,
+                'ondragstart': 'dragImg(event)'
+            });
+            images.append($('<li>').append(img));
         });
-        images.append( $('<li>').append(img) );
-	});
+    }
+
 	// .. and link to add more
 	var addBtn = $('<button />', {
 		text: 'Neues Bild hinzufügen',
 		onclick: 'addImage()',
 		'class': 'small info'
 	});
-	var delBtn = $('<button />', {
-		text: 'Bilder löschen',
-		onclick: 'openDeleteImages()',
-		'class': 'small info'
-	});
+    var delBtn = $('<button />', {
+        text: 'Bilder löschen',
+        onclick: 'openDeleteImages()',
+        'class': 'small info'
+    });
 	var liAdd = $('<li>').append(addBtn, delBtn );
     images.append(liAdd);
 }
