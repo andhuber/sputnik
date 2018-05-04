@@ -1,0 +1,6 @@
+CREATE TABLE `newsletter_optin` (
+  email VARCHAR(255) NOT NULL,
+  uuid CHAR(36) NOT NULL,
+  created_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY(email, uuid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

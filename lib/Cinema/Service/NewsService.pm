@@ -3,7 +3,7 @@ package Cinema::Service::NewsService;
 use Moose; #does use strict; use warnings; for you
 
 use Cinema::Domain::NewsEntry;
-use namespace::autoclean; 
+use namespace::autoclean;
 use DateTime;
 use TryCatch;
 
@@ -32,13 +32,13 @@ sub insert {
 	my $body = $pieceOfNews->{"body"};
 	my $body_markdown = $pieceOfNews->{"body_markdown"};
 	my $last_id = 0;
-	
+
 	try {
 		$self->dbi->model('news')->insert(
 			{title => $title, author => $author, body => $body, body_markdown => $body_markdown}
 		);
 		$last_id = $self->dbi->select('last_insert_id()')->value;
-	} 
+	}
 	catch ($err){
 		warn "caught error: $err";
 	}
@@ -93,7 +93,7 @@ sub list {
 
 	my $limit = '';
 	my $where;
-	
+
 	if ( defined $args{'max'} ) {
 		$limit = ' limit ' . $args{'max'};
 	}
@@ -102,34 +102,89 @@ sub list {
 		$where->clause('published = :ispub');
 		$where->param( {ispub => $args{'published'}} );
 	}
-	
+
 	my $news_model = $self->dbi->model('news');
 	my $result = $news_model->select( where => $where, append => $limit);
 	my @newsList;
-	
+
 	# get result as an array
 	#while (my $row = $result->fetch) {
 	#	print "$row[0]: $row[1] / $row[2] / $row[3] / $row[4]\n";
 	#}
-	
+
 	# get result as an hash
 	my $row;
 	while ( $row = $result->fetch_hash ) {
 		# need conversion from db time <-> string
 		#my $news = new Cinema::Domain::NewsEntry($row);
 		#push @newsList, $news;
-		
+
 		push @newsList, $row;
 	}
-	
+
 	@newsList = sort { fetch_timestamp($b) cmp fetch_timestamp($a) } @newsList;
 	return @newsList;
-} 
+}
+
 
 sub fetch_timestamp {
 	my $obj = shift;
 	my $timestamp = $obj->{'modified_time'} // $obj->{'created_time'};
-	return $timestamp; 
+	return $timestamp;
+}
+
+
+sub newsletter_get {
+	my $self = shift;
+	my $entryIn = shift;
+
+	my $table = $self->dbi->model('newsletter_optin');
+	my $where = $self->dbi->where();
+	$where->clause('email = :email AND uuid = :uuid');
+	$where->param({email => $entryIn->email, uuid => $entryIn->uuid});
+
+	my $result = $table->select(where => $where);
+	if (my $row = $result->fetch_hash_one) {
+		return $row;
+	}
+	return 0;
+}
+
+
+sub newsletter_insert {
+	my $self = shift;
+	my $optinEntry = shift;
+
+	try {
+		my $table = $self->dbi->model('newsletter_optin');
+		$table->insert({
+			email => $optinEntry->email,
+			uuid  => $optinEntry->uuid,
+			created_time => $optinEntry->created_time
+		});
+	}
+	catch {
+		warn "caught error: $@";
+		return 0;
+	}
+	return 1;
+}
+
+sub newsletter_delete {
+	my $self = shift;
+	my $email = shift;
+	my $table = $self->dbi->model('newsletter_optin');
+	my $count = $table->delete( where => {email => $email} );
+	return $count;
+}
+
+sub newsletter_purge_old {
+	my $self = shift;
+	my $max_age = shift;
+
+	my $table = $self->dbi->model('newsletter_optin');
+	$self->dbi->execute('DELETE FROM ' . $table->table . ' WHERE ' .
+		$table->ctime . ' <= DATE_SUB(CURRENT_TIMESTAMP, INTERVAL ' . $max_age . ' SECOND)');
 }
 
 

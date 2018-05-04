@@ -111,7 +111,8 @@ requires:
   String::Util: '1.23'
   Term::Prompt: '0'
   TryCatch: '0'
-  Validator::Custom: '1.0'
+  UUID::Tiny: '1.04'
+  Validator::Custom: '1.0201'
   XML::Parser: '0'
   perl: v5.10.1
 resources:

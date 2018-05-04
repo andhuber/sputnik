@@ -49,7 +49,9 @@
    },
    "contact" : {
       "set_reply_to" : 1,
+      "optin_request_max_age" : 432000,
       "newsletter_subject" : "Newslettereintrag von Webseite",
+      "newsletter_optin_subject" : "Anmeldung zum Newsletter des Sputnik Kino",
       "mail_subject" : "Kontaktanfrage über Webseite",
       "mail_from" : "test_u@test.seide.st",
       "mail_to" : "test-kino@seide.st"

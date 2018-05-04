@@ -198,6 +198,7 @@ sub startup {
 
 	# newsletter with management
 	$r->post('newsletter/subscribe')->to('homepage#newsletter_subscribe');
+	$r->get('newsletter/optin')->to('homepage#newsletter_subscribe_optin');
 	$r->post('newsletter/unsubscribe')->to('homepage#newsletter_unsubscribe');
 
 	# setup all news route with auth for RESTful service
@@ -276,7 +277,7 @@ sub startup {
 	$r->get('/program')->to('program#view_current_week');
 	$r->get('/program/tickets')->to('program#tickets');
 	$r->get('/program/tickets/:showid')->to('program#tickets');
-	$r->get('/program/movies')->to(controller => 'program', action => 'view_current_movies', 
+	$r->get('/program/movies')->to(controller => 'program', action => 'view_current_movies',
 			movies => 'all', show_events => 'true' );
 	$r->get('/program/movies/week')->to(controller => 'program', action => 'view_current_movies');
 	$r->get('/program/show/:id')->to('program#view_show');

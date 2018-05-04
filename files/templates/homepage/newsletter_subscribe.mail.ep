@@ -1,3 +1,14 @@
-Die folgende Adresse mochte NEU im Newsletter eingetragen werden:
+Vielen Dank für die Registrierung zu unserem Newsletter auf der Webseite des Sputnik Kino Berlin (https://www.sputnik-kino.com).
 
-Email: <%== $email %>
+Um die Anmeldung zu bestätigen klicke bitte auf folgenden Link, um in Zukunft über unser Programm informiert zu werden.
+
+<%== $link %>
+
+Deine E-Mailadresse wird nur im Rahmen des Versandes des Newsletters verwendet und nicht an Dritte weiter gegeben.
+Wenn du den Newsletter wieder abbestellen willst, folge einfach den Information im Newsletter oder trage dich über
+unsere Homepage unter https://www.sputnik-kino.com/show/newsletter wieder aus.
+
+Wenn Du dich doch nicht registrieren willst, ignoriere diese E-Mail bitte.
+
+Vielen Dank,
+Sputnik Kino Berlin

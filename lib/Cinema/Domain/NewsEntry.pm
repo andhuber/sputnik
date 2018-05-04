@@ -16,15 +16,15 @@ has is_active => ( is => 'rw', isa => 'Bool', default => 1 );
 
 # the following two are unix timestamps
 # seconds are enough: '2014-07-31 12:50:00'
-has created_time => ( is => 'rw', isa => 'Int', 
-		default => sub { return time; } );
-has modified_time => ( is => 'rw', isa => 'Int', 
-		default => sub { return time; } );
+has created_time => ( is => 'rw', isa => 'Int',
+	default => sub { return time; } );
+has modified_time => ( is => 'rw', isa => 'Int',
+	default => sub { return time; } );
 
 
 sub get_created_db_timestamp {
 	my $self = shift;
-	return localtime($self->created_time)->strftime('%F %T'); 	
+	return localtime($self->created_time)->strftime('%F %T');
 }
 
 sub set_created_db_timestamp {
@@ -37,7 +37,7 @@ sub set_created_db_timestamp {
 
 sub get_modified_db_timestamp {
 	my $self = shift;
-	return localtime($self->modified_time)->strftime('%F %T'); 	
+	return localtime($self->modified_time)->strftime('%F %T');
 }
 
 sub set_modified_db_timestamp {

@@ -16,4 +16,13 @@ CREATE TABLE `news` (
   `body_markdown` text,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+DROP TABLE IF EXISTS `newsletter_optin`;
+CREATE TABLE `newsletter_optin` (
+  email VARCHAR(255) NOT NULL,
+  uuid CHAR(36) NOT NULL,
+  created_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY(email, uuid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 /*!40101 SET character_set_client = @saved_cs_client */;

@@ -2,6 +2,7 @@ package Cinema::Utils::Validators;
 
 use Validator::Custom;
 use Email::Valid;
+use UUID::Tiny ':std';
 
 # this validators are taken from the Constrain:Custom wiki at
 # https://github.com/yuki-kimoto/Validator-Custom/wiki/
@@ -20,17 +21,22 @@ sub valid_email_mx {
 	return Email::Valid->address(-address => $_[0], -mxcheck => 1) ? 1 : 0;
 }
 
+sub valid_uuid {
+	# syntax for new check function
+    #my ($vc, $value, $arg) = @_;
+    #return is_uuid_string($value);
+
+	# old constraint
+	return is_uuid_string($_[0]);
+};
 
 sub get_validator {
 	my $vc = Validator::Custom->new;
-	$vc->register_constraint(
-		email => \&Cinema::Utils::Validators::valid_email
-	);
-	$vc->register_constraint(
-		email_mx => \&Cinema::Utils::Validators::valid_email_mx
-	);
-	
-	return $vc; 
+	$vc->register_constraint( email => \&Cinema::Utils::Validators::valid_email );
+	$vc->register_constraint( email_mx => \&Cinema::Utils::Validators::valid_email_mx );
+	$vc->register_constraint( uuid => \&Cinema::Utils::Validators::valid_uuid);
+
+	return $vc;
 }
 
 1;

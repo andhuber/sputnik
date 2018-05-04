@@ -20,7 +20,7 @@ my $builder = Module::Build->new(
     'Mojolicious::Plugin::Authentication' => '1.32',
     'Mojolicious::Plugin::Mail' => '1.3',
     'Mojolicious::Plugin::SizeLimit' => 0,
-    'Validator::Custom' => '1.0',
+    'Validator::Custom' => '1.0201',
     'DBD::mysql' => 0,
     'DBI' => 0,
     'DBIx::Connector' => '0.56',
@@ -56,6 +56,7 @@ my $builder = Module::Build->new(
     'JSON' => 0,
     'PDF::FromHTML' => 0,
     #'PDF::WebKit' => 0,
+    'UUID::Tiny' => '1.04',
     'XML::Parser' => 0
   },
   configure_requires => {

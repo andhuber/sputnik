@@ -1,0 +1,11 @@
+% layout 'default';
+% title 'Anmeldung zum Newsletter';
+
+<h3>Newsletter des Sputnik Kino</h3>
+% if ($registerSuccess) {
+<p>Vielen Dank für die Anmeldung zu unserem Newsletter.</p>
+% }
+% else {
+<p>Leider konnte deine Email Adresse nicht in unserer Datenbank gefunden werden. Wenn die erste Registrierung schon
+zu lange her ist, dann registriere dich bitte erneut für den Newsletter und bestätige zeitnah mit dem Link in der E-Mail.</p>
+% }

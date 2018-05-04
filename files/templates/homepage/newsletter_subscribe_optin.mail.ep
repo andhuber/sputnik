@@ -1,0 +1,3 @@
+Die folgende Adresse mochte NEU im Newsletter eingetragen werden:
+
+Email: <%== $email %>
