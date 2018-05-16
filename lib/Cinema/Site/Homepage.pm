@@ -184,7 +184,7 @@ sub newsletter_subscribe_optin {
 	my $vemail = $self->_validate_email_param($form_params);
 	my $vuuid = $self->_validate_uuid_param($form_params);
 	# data validation
-	$self->app->log->info( 'request from newsletter subscribe form received' );
+	$self->app->log->info( 'request from newsletter optin mail received' );
 	if ( $vemail->is_ok && $vuuid->is_ok) {
 		my $entry = Cinema::Domain::NewsletterOptinEntry->new({
 			email => $vemail->data->{n_email},
@@ -208,20 +208,20 @@ sub newsletter_subscribe_optin {
 				subject => $app_conf->{'contact'}->{'newsletter_subject'}
 			};
 
-			$self->app->log->info( 'newsletter subscribe successful validated - sending mail with '
+			$self->app->log->info( 'newsletter optin successful validated - sending mail with '
 				. $app_conf->{'mail'}->{'mailer'} . '[for=' . $entry->email .']' );
 			my $mail = $self->mail( %{$mail_conf} );
 			$self->stash( registerSuccess => 1 );
 		}
 		else {
-			$self->app->log->debug( 'newsletter subscribe validation failed, no optin entry found for '.
+			$self->app->log->debug( 'newsletter optin validation failed, no optin entry found for '.
 				$entry->email ) if $self->app->log->is_level('debug');
 			$self->stash( registerSuccess => 0 );
 		}
 
 	}
 	else {
-		$self->app->log->debug( 'newsletter subscribe validation failed for '.
+		$self->app->log->debug( 'newsletter optin validation failed for '.
 				join(':', keys( %{$vemail->messages_to_hash})) ) if $self->app->log->is_level('debug');
 		$self->stash( registerSuccess => 0 );
 	}
