@@ -192,9 +192,14 @@ sub newsletter_subscribe_optin {
 		});
 		my $hasEntry = $self->newsService->newsletter_get($entry);
 		if ($hasEntry) {
+			my $now = DateTime->now->set_time_zone('Europe/Berlin');
 			# entry found in db, send mail to cinema and delete from db
 			$self->newsService->newsletter_delete($entry->email);
 			$self->stash( email => $entry->email );
+			$self->stash( optin_date => $now->ymd('-') . ' ' . $now->hms(':') );
+			$self->stash( optin_link => $self->req->url->to_abs->to_string );
+			$self->stash( optin_browser => $self->req->headers->user_agent );
+
 			$self->render_mail();
 
 			my $app_conf = $self->app->config;
@@ -258,8 +263,9 @@ sub _validate_email_param {
 
 	my $vc = Cinema::Utils::Validators::get_validator();
 	my $rules = $vc->create_rule;
-	$rules->require('n_email')->message('E-Mail muss angegeben werden (max 100 Zeichen)')
-		->check( 'trim', 'email', {length => [1, 200]} );
+	$rules->require('n_email')->message('E-Mail muss angegeben werden (max 200 Zeichen)')
+		->check( 'trim', 'email', {length => [1, 200]} )
+		->message('Bitte eine gültige E-Mail angegeben (max 200 Zeichen)');
 	return $vc->validate($form_params, $rules);
 }
 
@@ -269,8 +275,7 @@ sub _validate_uuid_param {
 
 	my $vc = Cinema::Utils::Validators::get_validator();
 	my $rules = $vc->create_rule;
-	$rules->require('uuid')->message('Keine gültige ID angegeben')
-		->check( 'trim', 'uuid' );
+	$rules->require('uuid')->check( 'trim', 'uuid' )->message('Keine gültige ID angegeben');
 	return $vc->validate($form_params, $rules);
 }
 

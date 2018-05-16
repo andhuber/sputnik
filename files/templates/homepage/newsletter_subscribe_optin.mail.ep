@@ -1,3 +1,7 @@
 Die folgende Adresse mochte NEU im Newsletter eingetragen werden:
 
 Email: <%== $email %>
+Datum der Anmeldebestätigung: <%== $optin_date %>
+
+Verwendeter Browser: <%== $optin_browser %>
+Link des Nutzers mit Bestätigung: <%== $optin_link %>
