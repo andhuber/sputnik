@@ -8,6 +8,7 @@
       "use_fixed_week_day" : 0,
       "nav_program_days" : 3,
       "tickets_in_movie_detail" : 1,
+      "tickets_all_language" : 1,
       "edit_preview_days" : 12,
       "fix_week_day_number" : 4,
       "image_cache_max_age" : 86400

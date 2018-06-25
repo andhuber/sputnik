@@ -539,8 +539,9 @@ sub view_movie {
 	$self->stash( movie => $movie );
 
 	my $show_tickets = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
+	my $all_tickets = $self->app->config->{'program'}->{'tickets_all_language'};
 	if ( $show_tickets == 1 ) {
-		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => 0 );
+		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => $all_tickets );
 		$self->stash( shows => \@shows );
 		$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	}
