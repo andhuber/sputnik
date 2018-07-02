@@ -215,17 +215,23 @@ class WebserviceQuery:
 
         movie["Images"] = []
         if hasattr(result, 'Images') and len(result.Images) > 0:
+            # only use first artwork, skip all other
+            hasArtwork = False
             for image in result.Images[0]:
                 img = {
                     "external_id": image._ImageId,
                     "link_url": image.Link,
                     "is_imported": 1
                 }
-                if image.Key == "WEB_ARTWORK":
+                if image.Key and image.Key.startswith("WEB_ARTWORK"):
                     img['is_artwork'] = 1
                 else:
                     img['is_artwork'] = 0
-                movie["Images"].append(img)
+
+                if img['is_artwork'] == 0 or not hasArtwork:
+                    movie["Images"].append(img)
+                    if img['is_artwork'] == 1:
+                        hasArtwork = True
 
         return movie
 
