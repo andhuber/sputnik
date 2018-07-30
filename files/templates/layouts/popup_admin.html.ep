@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/f5/css/foundation.min.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/app.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" />
+<!--link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" /-->
 <link rel="stylesheet" href="<%== url_for('/css/cinema.admin.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/webicons.css') %>" />
 <script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>

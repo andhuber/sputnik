@@ -13,9 +13,21 @@
 						</a>
 					</span>
                     <span class="footer-social">
-						<a href=" https://www.flickr.com/photos/93581504@N02/" target="_blank">
+						<a href="https://www.flickr.com/photos/93581504@N02/" target="_blank">
                         <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr"
-                            style="height:20px; padding:2px 3px 0 8px; margin:0; vertical-align:top;">
+                            style="height:20px; padding:2px 0 0 3px; margin:0; vertical-align:top;">
+						</a>
+					</span>
+                    <span class="footer-social">
+						<a href="https://www.instagram.com/sputnik_kino/" target="_blank">
+                        <img src="<%== url_for('/images/icon_instagram.png') %>" alt="icon instagram"
+                            style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
+						</a>
+					</span>
+                    <span class="footer-social">
+						<a href="https://twitter.com/Sputnik_Kino" target="_blank">
+                        <img src="<%== url_for('/images/icon_twitter.png') %>" alt="icon twitter"
+                            style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
