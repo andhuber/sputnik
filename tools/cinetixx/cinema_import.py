@@ -8,7 +8,7 @@ import config
 import json
 import sys
 
-from console_log import eprint, safe_str
+import console_log
 from cinetixx.importer import CinetixxImport
 from output.database import Database
 
@@ -62,9 +62,9 @@ class Main:
                         try:
                             self.output.insert_movie_image(image, movie_id)
                         except:
-                            eprint("Error inserting image for movie with internal id %s: %s" % (movie_id, sys.exc_info()[0]))
+                            console_log.eprint("Error inserting image for movie with internal id %s: %s" % (movie_id, sys.exc_info()[0]))
             except:
-                eprint("Error inserting movie %s: %s" % (movie['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error inserting movie %s: %s" % (movie['external_id'], sys.exc_info()[0]))
 
         # second - movie_versions
         for mv in result['movie_versions']:
@@ -76,7 +76,7 @@ class Main:
                 else:
                     mv_id = self.output.insert_movie_version(mv)
             except:
-                eprint("Error inserting movie version %s: %s" % (mv_id, sys.exc_info()[0]))
+                console_log.eprint("Error inserting movie version %s: %s" % (mv_id, sys.exc_info()[0]))
 
         # now all events
         for ev in result['events']:
@@ -118,7 +118,7 @@ class Main:
 
                 self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
             except:
-                eprint("Error getting event %s: %s" % (ev['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error getting event %s: %s" % (ev['external_id'], sys.exc_info()[0]))
 
         # last: shows referencing them all
         # need to check for deleted shows as this is not available from import
@@ -138,14 +138,14 @@ class Main:
                 else:
                     show_id = self.output.insert_show(show)
             except:
-                eprint("Error getting show %s: %s" % (show['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error getting show %s: %s" % (show['external_id'], sys.exc_info()[0]))
 
         # all shows in current list have no new version / must be cancelled
         for show in current_shows:
             try:
                 self.output.cancel_show(show['external_id'])
             except:
-                eprint("Error cancelling show %s: %s" % (show['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error cancelling show %s: %s" % (show['external_id'], sys.exc_info()[0]))
 
         if not was_open:
             self.output.close()
@@ -176,7 +176,7 @@ class Main:
     def create_movie_version_from_event(self, ev, mid):
         movie = self.output.get_movie(mid)
         if not movie:
-            eprint("movie not found for movie_id %s, event_id %s - %s" % (mid, ev['external_id'], ev['title']))
+            console_log.eprint("movie not found for movie_id %s, event_id %s - %s" % (mid, ev['external_id'], ev['title']))
             return None
         new_mv = {
             'external_id': mid,
@@ -202,10 +202,10 @@ parser.add_argument('daycount', type=int, default=10,
 # let params overwrite it
 try:
     args = parser.parse_args()
-    main = Main(args)
-
     startDate = datetime.datetime.now()
+    main = Main(args)
     days = args.daycount
+
     # print 'using no days: ', days
     # now start import
     # startDate = startDate + datetime.timedelta( days=2 )
@@ -213,6 +213,8 @@ try:
     main.insert_program( startDate, days )
     print("%s import finished" % str(datetime.datetime.now()))
 except Exception as e:
-    eprint("Exec Error({0}): {1}".format(
+    console_log.eprint("Exec Error({0}): {1}".format(
         e.errno if hasattr(e, 'errno') else 0,
-        safe_str(e.message) if hasattr(e, 'message') and e.message else safe_str(e)))
+        console_log.safe_str(e.message) if hasattr(e, 'message') and e.message else console_log.safe_str(e)))
+
+sys.exit(console_log.exit_error_code)
