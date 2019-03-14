@@ -67,6 +67,23 @@ or better (using morbo server with automatic recompile of html/perl):
 Now you can connect with the url given at the command line
 (http://127.0.0.1:3000)
 
+When Debugging with IntelliJ the `Devel::Camelcadedb` Perl module must be installed
+Version of this Module must fit the IntelliJ version used!
+
+Install latest version or specific version if older on is needed. The exact file
+name for installation can be found at CPAN Website (https://metacpan.org/pod/distribution/Devel-Camelcadedb/lib/Devel/Camelcadedb.pod)
+```bash
+cpanm -l perl5 Devel::Camelcadedb
+cpanm -l perl5 HURRICUP/Devel-Camelcadedb-v2018.3.0.tar.gz
+```
+
+Furthermore the server must be started with the following environment var to select the "select"
+libEv backend. With the standard poll backend "2" the debugger will get into endless loop with missing EV callback. 
+(values for flag: https://mojolicious.org/perldoc/Mojo/IOLoop)
+```bash
+LIBEV_FLAGS=1
+```
+
 
 SUPPORT AND DOCUMENTATION
 
