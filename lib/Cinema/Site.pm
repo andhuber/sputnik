@@ -129,7 +129,7 @@ sub startup {
 	# private routes - auth needed, role does not matter (user/admin)
 	my $auth_bridge = $r->under('/members' => sub {
 			my $self = shift;
-			$self->app->log->info( 'protected ressource called, user has auth: '
+			$self->app->log->debug( 'protected ressource called, user has auth: '
 				  . $self->is_user_authenticated );
 
 			if ($self->req->is_secure) {
@@ -143,7 +143,7 @@ sub startup {
 	# private routes - auth needed as admin
 	my $admin_bridge = $r->under('/members' => sub {
 			my $self = shift;
-			$self->app->log->info( 'protected admin ressource called, user has auth: '
+			$self->app->log->debug( 'protected admin ressource called, user has auth: '
 				  . $self->current_user->is_admin() );
 
 			if ($self->req->is_secure) {

@@ -80,7 +80,7 @@ sub list_movies {
 	}
 	# events
 	$where = $self->dbi->where(
-		clause => ['or', ':title{like}', ':description{like}'],
+		clause => ['and', 'end_time > current_timestamp', ['or', ':title{like}', ':description{like}']],
 		param => {title => $search_string, description => $search_string}
 		);
 	$result = $self->dbi->select( 
