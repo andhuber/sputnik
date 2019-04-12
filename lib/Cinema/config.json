@@ -9,6 +9,7 @@
       "nav_program_days" : 3,
       "tickets_in_movie_detail" : 1,
       "tickets_all_language" : 1,
+      "tickets_visible_after_start": 1800,
       "edit_preview_days" : 12,
       "fix_week_day_number" : 4,
       "image_cache_max_age" : 86400
@@ -22,7 +23,8 @@
       "database" : "sputnik",
       "host" : "localhost",
       "options" : {
-         "mysql_enable_utf8" : 1
+         "mysql_enable_utf8" : 1,
+         "mysql_init_command" : "SET time_zone = '+0:00'"
       },
       "user" : "sputnik"
    },

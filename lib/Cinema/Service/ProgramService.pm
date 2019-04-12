@@ -973,24 +973,26 @@ sub item_image {
 sub shows_for_movie {
 	my $self = shift;
 	my %args = @_;
-	my $mid = $args{'movie_id'} || die 'movie_id paramter missing';
+	my $mid = $args{'movie_id'} || die 'movie_id parameter missing';
 	my $versions = $args{'all_versions'} || 0;
+	my $seconds_in_past = $args{'seconds_in_past'} || 0;  # value in seconds
 
 	my $where = $self->dbi->where();
 	my $param = {
-		movieId => $mid
+		movieId => $mid,
+		secPast => $seconds_in_past
     };
 	$where->param( $param );
 
 	# easier select, only movies for this language version
 	if ( ! $versions ) {
-		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > DATE_SUB(current_timestamp, interval :secPast second)',
 				'shows.movie_id = :movieId'] );
 	}
 	else  {
 		# bit mor complex - need all movie_version ids from the corresponding base movie for
 		# all language, not only the one given as parameter
-		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > current_timestamp',
+		$where->clause( ['and', 'shows.cancelled = 0', 'shows.start_time > DATE_SUB(current_timestamp, interval :secPast second)',
 				'movie_versions.movie_id  in (select m.id from movies m inner join movie_versions mv2
 					on m.id=mv2.movie_id where mv2.id = :movieId)', ] );
 	}

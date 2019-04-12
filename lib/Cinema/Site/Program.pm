@@ -540,8 +540,10 @@ sub view_movie {
 
 	my $show_tickets = $self->app->config->{'program'}->{'tickets_in_movie_detail'};
 	my $all_tickets = $self->app->config->{'program'}->{'tickets_all_language'};
+    my $seconds_in_past = $self->app->config->{'program'}->{'tickets_visible_after_start'};
 	if ( $show_tickets == 1 ) {
-		my @shows = $self->programService->shows_for_movie( movie_id => $mid, all_versions => $all_tickets );
+		my @shows = $self->programService->shows_for_movie(movie_id => $mid, all_versions => $all_tickets,
+            seconds_in_past => => $seconds_in_past );
 		$self->stash( shows => \@shows );
 		$self->stash( shopUrl => $self->app->config->{'tickets'}->{'shopUrl'} );
 	}

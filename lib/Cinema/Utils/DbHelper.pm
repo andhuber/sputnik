@@ -9,9 +9,9 @@ our @EXPORT_OK = ( "get_db_handle" );
 sub get_db_handle {
 	my $config = shift;
 	my $dbi = shift;
-	
+
 	unless ( defined $dbi ) {
-		my $dsn = $config->{'db'}->{'driver'} 
+		my $dsn = $config->{'db'}->{'driver'}
 			.':database='. $config->{'db'}->{'database'}
 			.';host='. $config->{'db'}->{'host'};
 		$dbi = DBIx::Custom->connect(
@@ -23,7 +23,7 @@ sub get_db_handle {
 		my $dbiopt = $dbi->default_option;
 		$dbiopt->{'PrintError'} = 1;
 		$dbiopt->{'RaiseError'} = 0;
-		
+
 		# TODO change to 'fixup' as default, only inserts with 'ping'
 		$dbi->connector->mode('ping');	# possible: fixup (fastest), ping (safe+slower)
 		$dbi->default_option( $dbiopt );
