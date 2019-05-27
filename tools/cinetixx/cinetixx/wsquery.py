@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta
 from pytz import timezone
+import re
 
 from suds.client import Client
 from suds.sax.element import Element
@@ -10,7 +11,7 @@ from suds.sax.attribute import Attribute
 from console_log import eprint, safe_str
 
 __author__ = 'stefan'
-__version__ = '0.2'
+__version__ = '0.3'
 
 
 class WebserviceQuery:
@@ -206,12 +207,18 @@ class WebserviceQuery:
         movie["website"] = ""
         if hasattr(result, 'LinkMovieInfo') and result.LinkMovieInfo:
             if result.LinkMovieInfo[0:4] == 'http' and not result.LinkMovieInfo == 'http://n/a':
-                movie["website"] = result.LinkMovieInfo
+                if self.check_if_trailer_link(result.LinkMovieInfo):
+                    movie["trailer"] = result.LinkMovieInfo
+                else:
+                    movie["website"] = result.LinkMovieInfo
 
         # another location is MovieDetails.Link - check there too
         if not movie.get("website") and hasattr(aMovie, 'Link') and aMovie.Link:
             if aMovie.Link[0:4] == 'http' and not aMovie.Link == 'http://n/a':
-                movie["website"] = aMovie.Link
+                if self.check_if_trailer_link(aMovie.Link):
+                    movie["trailer"] = aMovie.Link
+                else:
+                    movie["website"] = aMovie.Link
 
         movie["Images"] = []
         if hasattr(result, 'Images') and len(result.Images) > 0:
@@ -234,6 +241,19 @@ class WebserviceQuery:
                         hasArtwork = True
 
         return movie
+
+    def check_if_trailer_link(selfself, url):
+        """ return true if this link points to an youtube url (probably a trailer than and no movie website
+        """
+        if not url:
+            return False
+        if re.compile(".+://(\w+.)?youtube\.(de|com)/.+").match(url):
+            return True
+        if re.compile(".+://youtu\.be/.+").match(url):
+            return True
+        if re.compile(".+://(\w+.)?vimeo\.(de|com)/.+").match(url):
+            return True
+        return False
 
     # returns movie and movie_version objects with all movie properties and images
     # tested ok

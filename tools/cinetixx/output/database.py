@@ -5,7 +5,7 @@ import pytz
 
 from console_log import eprint, safe_str
 
-__version__ = '0.2'
+__version__ = '0.3'
 
 
 class Database:
@@ -59,10 +59,10 @@ class Database:
         try:
             self.cur.execute("INSERT INTO movies (external_id, title, duration_minutes, rating, country, year, genre, " +
                     "description, description_short, distributor, director, cast, flag3D, flagDigital, website, " +
-                    "producer, original_title) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                    "producer, original_title, trailer_link) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
                     (movie["external_id"], movie["title"], movie["duration_minutes"], movie["rating"], movie["country"], movie["year"], genre,
                      movie["description"], movie["description_short"], movie["distributor"], director, cast, movie["flag3D"], movie["flagDigital"], movie["website"],
-                     movie.get("producer"), movie.get("original_title")))
+                     movie.get("producer"), movie.get("original_title"), movie["trailer"]))
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
@@ -81,10 +81,11 @@ class Database:
         try:
             self.cur.execute("UPDATE movies SET title=%s, original_title=%s, duration_minutes=%s, rating=%s, country=%s, " +
                     "year=%s, genre=%s, description=%s, description_short=%s, distributor=%s, director=%s, cast=%s, " +
-                    "flag3D=%s, flagDigital=%s, website=%s, producer=%s WHERE external_id=%s AND NOT updatable=0",
+                    "flag3D=%s, flagDigital=%s, website=%s, producer=%s, trailer_link=%s WHERE external_id=%s AND NOT updatable=0",
                     (movie["title"], movie.get("original_title"), movie["duration_minutes"], movie["rating"], movie["country"],
                      movie["year"], genre, movie["description"], movie["description_short"], movie["distributor"], director, cast,
-                     movie["flag3D"], movie["flagDigital"], movie["website"], movie.get("producer"), movie["external_id"]))
+                     movie["flag3D"], movie["flagDigital"], movie["website"], movie.get("producer"), movie["trailer"],
+                     movie["external_id"]))
         except MySQLdb.Error, message:
             eprint("error: " + safe_str(message[0]))
             raise
