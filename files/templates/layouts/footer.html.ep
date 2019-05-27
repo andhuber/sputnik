@@ -8,31 +8,31 @@
                 <div style="clear:both; overflow:hidden; height:23px;">
                     <span class="footer-social">
 						<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
-                        <img src="<%== url_for('/images/icon_facebook.png') %>" alt="icon facebook"
+                        <img src="<%== url_for('/images/icon_facebook.png') %>" title="Facebook" alt="icon facebook"
                             style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://www.flickr.com/photos/93581504@N02/" target="_blank">
-                        <img src="<%== url_for('/images/icon_flickr.png') %>" alt="icon flickr"
+                        <img src="<%== url_for('/images/icon_flickr.png') %>" title="Flickr" alt="icon flickr"
                             style="height:20px; padding:2px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://www.instagram.com/sputnik_kino/" target="_blank">
-                        <img src="<%== url_for('/images/icon_instagram.png') %>" alt="icon instagram"
+                        <img src="<%== url_for('/images/icon_instagram.png') %>" title="Instagram" alt="icon instagram"
                             style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://twitter.com/Sputnik_Kino" target="_blank">
-                        <img src="<%== url_for('/images/icon_twitter.png') %>" alt="icon twitter"
+                        <img src="<%== url_for('/images/icon_twitter.png') %>" title="Twitter" alt="icon twitter"
                             style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
-						<a href="https://plus.google.com/110635148013333948890" target="_blank">
-                        <img src="<%== url_for('/images/icon_GooglePlus.png') %>" alt="icon google glus"
+						<a href="https://google.de/search?q=Sputnik+Kino+Berlin" target="_blank">
+                        <img src="<%== url_for('/images/icon_google.png') %>" title="Google Suche" alt="Google Icon by Google Inc."
                             style="height:20px;margin:0;vertical-align:top;padding:4px 0 0 5px;">
 						</a>
 					</span>
