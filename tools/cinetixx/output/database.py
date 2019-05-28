@@ -57,12 +57,14 @@ class Database:
         director = ", ".join(movie["director"])
         cast = ", ".join(movie["cast"])
         try:
-            self.cur.execute("INSERT INTO movies (external_id, title, duration_minutes, rating, country, year, genre, " +
-                    "description, description_short, distributor, director, cast, flag3D, flagDigital, website, " +
-                    "producer, original_title, trailer_link) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                    (movie["external_id"], movie["title"], movie["duration_minutes"], movie["rating"], movie["country"], movie["year"], genre,
-                     movie["description"], movie["description_short"], movie["distributor"], director, cast, movie["flag3D"], movie["flagDigital"], movie["website"],
-                     movie.get("producer"), movie.get("original_title"), movie["trailer"]))
+            self.cur.execute("INSERT INTO movies (external_id, title, duration_minutes, rating, country, " +
+                    "year, genre, description, description_short, distributor, director, "
+                    "cast, flag3D, flagDigital, website, producer, original_title, trailer_link) " +
+                    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                    (movie["external_id"], movie["title"], movie["duration_minutes"], movie["rating"], movie["country"],
+                     movie["year"], genre, movie["description"], movie["description_short"], movie["distributor"], director,
+                     cast, movie["flag3D"], movie["flagDigital"], movie.get("website"), movie.get("producer"),
+                     movie.get("original_title"), movie.get("trailer")))
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
@@ -84,7 +86,7 @@ class Database:
                     "flag3D=%s, flagDigital=%s, website=%s, producer=%s, trailer_link=%s WHERE external_id=%s AND NOT updatable=0",
                     (movie["title"], movie.get("original_title"), movie["duration_minutes"], movie["rating"], movie["country"],
                      movie["year"], genre, movie["description"], movie["description_short"], movie["distributor"], director, cast,
-                     movie["flag3D"], movie["flagDigital"], movie["website"], movie.get("producer"), movie["trailer"],
+                     movie["flag3D"], movie["flagDigital"], movie.get("website"), movie.get("producer"), movie.get("trailer"),
                      movie["external_id"]))
         except MySQLdb.Error, message:
             eprint("error: " + safe_str(message[0]))
