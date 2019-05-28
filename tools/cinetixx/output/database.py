@@ -215,7 +215,6 @@ class Database:
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
-                print ("duplicate key error inserting image " + str(image["external_id"]) + ", updating instead")
                 row = self.update_movie_image(image, movie_id)
             else:
                 raise

@@ -296,7 +296,7 @@ class WebserviceQuery:
 
         if hasattr(eventInfo, 'Language') and eventInfo.Language:
             m_version["language"] = eventInfo.Language.strip()
-            print(safe_str(m_version["language"]))
+            #print(safe_str(m_version["language"]))
             if m_version["language"] == "english/german":
                 m_version["language"] = "Deutsch, Englisch"
         else:
