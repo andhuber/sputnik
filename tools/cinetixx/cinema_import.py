@@ -68,6 +68,11 @@ class Main:
 
         # second - movie_versions
         for mv in result['movie_versions']:
+            # fix - inconsistent cinetixx data
+            #  - short description to long
+            if mv['description_short'] and len(mv['description_short']) > 500:
+                mv['description_short'] = mv['description_short'][0:500]
+
             try:
                 mv_id = self.output.get_id_for_movie_version(mv['external_id'])
                 if mv_id:
@@ -76,7 +81,7 @@ class Main:
                 else:
                     mv_id = self.output.insert_movie_version(mv)
             except:
-                console_log.eprint("Error inserting movie version %s: %s" % (mv_id, sys.exc_info()[0]))
+                console_log.eprint("Error inserting movie version %s (external %s): %s" % (mv_id, mv['external_id'], sys.exc_info()[0] + sys.exc_info()[1]))
 
         # now all events
         for ev in result['events']:

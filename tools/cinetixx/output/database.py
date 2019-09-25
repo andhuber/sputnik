@@ -68,13 +68,13 @@ class Database:
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
-                print ("duplicate key error inserting movie " + str(movie["external_id"]) + ", updating instead")
+                #print ("duplicate key error inserting movie " + str(movie["external_id"]) + ", updating instead")
                 self.update_movie(movie)
             else:
                 raise
         else:
             row = str(self.cur.lastrowid)
-            print ("movie with id " + row + " successfully inserted " + str(movie["external_id"]))
+            print ("movie with id " + str(movie["external_id"]) + " (" + row + ") successfully inserted ")
 
     def update_movie(self, movie):
         genre = ", ".join(movie["genre"])
@@ -107,13 +107,13 @@ class Database:
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
-                print ("duplicate key error inserting movie " + str(movie["external_id"]) + ", updating instead")
+                #print ("duplicate key error inserting movie " + str(movie["external_id"]) + ", updating instead")
                 self.update_movie_image(movie)
             else:
                 raise
         else:
             row = str(self.cur.lastrowid)
-            print ("movie version with id " + row + " successfully inserted " + str(movie["external_id"]))
+            print ("movie version with id " + str(movie["external_id"]) + " (" + row + ") successfully inserted ")
 
     def update_movie_version(self, movie):
         try:
@@ -140,13 +140,13 @@ class Database:
         except MySQLdb.IntegrityError, message:
             errorcode = message[0]
             if errorcode == self.kmysqlduplicateentry:
-                print ("duplicate key error inserting event " + str(event["external_id"]) + ", updating instead")
+                #print ("duplicate key error inserting event " + str(event["external_id"]) + ", updating instead")
                 return self.update_event(event)
             else:
                 raise
         else:
             new_id = self.cur.lastrowid
-            print ("event with id " + str(new_id) + " successfully inserted")
+            print ("event with id " + str(event["external_id"]) + " (" + new_id + ") successfully inserted")
             return new_id
 
     def update_event(self, event):

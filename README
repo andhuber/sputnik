@@ -26,7 +26,7 @@ into its own user-directory (e.g. ~/perl5)
 	./Build installdeps --cpan_client 'cpanm -l perl5'
     # or:
 	./Build installdeps --cpan_client 'cpanm -l perl5 --notest'
-    
+
 The installation for Linux::Smaps fails because the test tries to read smaps for Process Id 1,
 which is only allowed for "root". Therefore installing it as normal user skipping tests.
 It would be better if there where an Debian perl packages...
@@ -46,7 +46,7 @@ Or inside Eclipse within the perl project:
 
 INSTALLATION OF PYTHON WEBSERVICE-IMPORTER
 
-The script needs Python 2.7 and the follwoing packages to be installed:
+The script needs Python 2.7 and the following packages to be installed:
 
 	apt-get install python-suds python-mysqldb python-tz
 
@@ -78,7 +78,7 @@ cpanm -l perl5 HURRICUP/Devel-Camelcadedb-v2018.3.0.tar.gz
 ```
 
 Furthermore the server must be started with the following environment var to select the "select"
-libEv backend. With the standard poll backend "2" the debugger will get into endless loop with missing EV callback. 
+libEv backend. With the standard poll backend "2" the debugger will get into endless loop with missing EV callback.
 (values for flag: https://mojolicious.org/perldoc/Mojo/IOLoop)
 ```bash
 LIBEV_FLAGS=1
