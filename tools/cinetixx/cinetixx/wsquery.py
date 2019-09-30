@@ -21,8 +21,8 @@ class WebserviceQuery:
             * login - username for webservice
             * password - password for webservice
             * namespace - soap xml namesapce for queries
-            * cinema-name - name of the cinema to import data from as known at the cinetixx webservice
-            * cinema-city - city of the cinema as set in cinetixx
+            * cinema_name - name of the cinema to import data from as known at the cinetixx webservice
+            * cinema_city - city of the cinema as set in cinetixx
             * debug - (optional) true to write query results to files
         """
         url = config['url']
@@ -34,8 +34,8 @@ class WebserviceQuery:
         reqsoap_attribute = Attribute('xmlns', config['namespace'])
         reqsoap_header.append(reqsoap_attribute)
         self.client.set_options(soapheaders=reqsoap_header)
-        self.cinema_name = config['cinema-name']
-        self.cinema_city = config['cinema-city']
+        self.cinema_name = config['cinema_name']
+        self.cinema_city = config['cinema_city']
         self.sputnikId = None
         self.debug = config.get('debug')
         if not config.get('timezone'):

@@ -26,9 +26,9 @@ sub updateDB {
 	# call python /tools/cinetixx/main.py here
 	# read path to script from config
 	my $output;
-	my $interpreter = $self->app->config->{'movie-import'}->{'interpreter'};
-	my $script = $self->app->config->{'movie-import'}->{'script'};
-	my $config = $self->app->config->{'movie-import'}->{'config-param'};
+	my $interpreter = $self->app->config->{'movie_import'}->{'interpreter'};
+	my $script = $self->app->config->{'movie_import'}->{'script'};
+	my $config = $self->app->config->{'movie_import'}->{'config_param'};
 	if ( defined $config && length($config) > 0 )  {
 		$config .= " " . $self->app->config_file;
 	}

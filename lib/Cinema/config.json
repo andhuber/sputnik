@@ -35,9 +35,9 @@
       "/home/stefan/workspaces/ws_misc/sputnik-website/static"
    ],
    "mail" : {
-      "smtp-server" : "mail.trilobyte-se.de",
-      "smtp-user" : "test_u@test.seide.st",
-      "smtp-pass" : "a",
+      "smtp_server" : "mail.trilobyte-se.de",
+      "smtp_user" : "test_u@test.seide.st",
+      "smtp_pass" : "a",
       "mailer" : "local"
    },
    "upload_path" : "files/upload/",
@@ -59,13 +59,13 @@
       "mail_from" : "test_u@test.seide.st",
       "mail_to" : "test-kino@seide.st"
    },
-   "movie-import" : {
+   "movie_import" : {
       "username" : "STBE_SERVICE_SSEIDE",
-      "cinema-name" : "Sputnik",
+      "cinema_name" : "Sputnik",
       "interpreter" : "python",
       "password" : "pw4c1n3t1xx!",
-      "config-param" : "-c",
-      "cinema-city" : "Berlin",
+      "config_param" : "-c",
+      "cinema_city" : "Berlin",
       "url" : "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
       "namespace" : "https://webservice.cinetixx.de",
       "script" : "tools/cinetixx/cinema_import.py"

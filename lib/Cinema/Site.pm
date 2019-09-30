@@ -312,9 +312,9 @@ sub configure_mail_plugin {
 
 		$self->log->info( 'configure external smtp server' );
 		$mail_conf->{how} = 'smtp';
-		$mail_conf->{howargs} = [ $self->config->{'mail'}->{'smtp-server'},
-				AuthUser => $self->config->{'mail'}->{'smtp-user'},
-				AuthPass => $self->config->{'mail'}->{'smtp-pass'} ];
+		$mail_conf->{howargs} = [ $self->config->{'mail'}->{'smtp_server'},
+				AuthUser => $self->config->{'mail'}->{'smtp_user'},
+				AuthPass => $self->config->{'mail'}->{'smtp_pass'} ];
 		if ($self->config->{'mail'}->{'smtp-port'}) {
 			push @{$mail_conf->{howargs}}, 'Port';
 			push @{$mail_conf->{howargs}}, $self->config->{'mail'}->{'smtp-port'};

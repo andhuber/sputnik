@@ -171,9 +171,9 @@ class Main:
         if json_data.get('db'):
             for key in json_data.get('db'):
                 config.db[key] = json_data['db'][key]
-        if json_data.get('movie-import'):
-            for key in json_data.get('movie-import'):
-                config.webservice[key] = json_data['movie-import'][key]
+        if json_data.get('movie_import'):
+            for key in json_data.get('movie_import'):
+                config.webservice[key] = json_data['movie_import'][key]
         # print '** new config:'
         # print config.db
         # print config.webservice
