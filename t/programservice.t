@@ -55,7 +55,7 @@ my @show_list = $srv->shows_for_movie(7);
 ok( @show_list, 'get all shows for an movie');
 
 my $count = 5;
-@show_list = $srv->shows_featured($count);
+@show_list = $srv->shows_featured($count, 0);
 is( (scalar @show_list), $count, 'get exact number of movies');
 
 my $movie_id = 50;

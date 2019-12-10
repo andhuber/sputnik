@@ -1113,16 +1113,21 @@ sub shows_featured {
 	my $self = shift;
 	my $max = shift;
 	$max = 6 unless defined $max;
+	my $cancelled = shift // 0;
 
 	my $needed = $max;
 	my %shows;
 	my $row;
 
 	# step 1: get all with flag "featured"
+	my $where = $self->dbi->where();
+	$where->clause( ['and', 'shows.start_time > current_timestamp', 'shows.cancelled <= :cancelled',
+		'view_movies.movie_versions__is_featured > 0'] );
+	$where->param({ cancelled => $cancelled });
 	my $show_model = $self->dbi->model('show');
 	my $result = $show_model->select(
 			column => $show_model->column_featured_page,
-			where => 'shows.start_time>current_timestamp AND view_movies.movie_versions__is_featured>0',
+			where => $where,
 			append => 'GROUP BY view_movies.movie_versions__id' );
 	while ( $row = $result->fetch_hash ) {
 		my $movie = new Cinema::Domain::Movies::Movie(

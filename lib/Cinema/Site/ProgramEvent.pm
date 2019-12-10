@@ -85,7 +85,7 @@ sub view_featured {
 	my $count = $self->app->config->{'program'}->{'max_featured_movies'} // 6;
 	$self->app->log->debug( 'show featured shows: ' . $count ) if $self->app->log->is_level('debug');
 
-	my @show_list = $self->programService->shows_featured($count);
+	my @show_list = $self->programService->shows_featured($count, 0);
 	my @reslist;
 
 	for my $show (@show_list) {
