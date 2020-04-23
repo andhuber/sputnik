@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use 5.10.1;
+use 5.18.0;
 use Module::Build;
 
 my $builder = Module::Build->new(
@@ -11,7 +11,7 @@ my $builder = Module::Build->new(
   dist_abstract => 'website for cinemas',
 
   requires => {
-    'perl' => '5.10.1',
+    'perl' => '5.18.0',
     'Moose' => 0,
     'TryCatch' => 0,
     'Mojolicious' => '>= 7.70',
@@ -19,7 +19,8 @@ my $builder = Module::Build->new(
     'Mojolicious::Plugin::Notifications' => '1.0',
     'Mojolicious::Plugin::Authentication' => '1.32',
     'Mojolicious::Plugin::Mail' => '1.3',
-    'Mojolicious::Plugin::SizeLimit' => 0,
+    # not working with current mojolicious
+    #'Mojolicious::Plugin::SizeLimit' => 0,
     'Validator::Custom' => '1.0201',
     'DBD::mysql' => 0,
     'DBI' => 0,
@@ -68,7 +69,7 @@ my $builder = Module::Build->new(
   	'Devel::Camelcadedb' => '1.6.1.2'
   },
 
-  share_dir => 'lib/Cinema/Site/files',
+  share_dir => 'files',
 
   meta_merge => {
     resources  => {

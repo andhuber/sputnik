@@ -3,7 +3,6 @@ use Mojo::Base 'Mojolicious';
 use Mojolicious::Plugin::Authentication;
 use Mojolicious::Plugin::Notifications::Humane;
 use Mojolicious::Plugin::Mail;
-use Mojolicious::Plugin::SizeLimit;
 
 use File::Basename 'dirname';
 use File::Spec::Functions qw'catdir rel2abs';
@@ -105,8 +104,10 @@ sub startup {
 	# for production: limit memory used before task is replaced by new one
 	if ($ENV{HYPNOTOAD_APP}) {
 		if ($ENV{HYPNOTOAD_SIZELIMIT}) {
-			$self->app->log->info( "using max-size plugin with $ENV{HYPNOTOAD_SIZELIMIT}" );
-			$self->plugin('SizeLimit', max_unshared_size => $ENV{HYPNOTOAD_SIZELIMIT});
+			#use Mojolicious::Plugin::SizeLimit;
+			#$self->app->log->info("using max-size plugin with $ENV{HYPNOTOAD_SIZELIMIT}");
+			#$self->plugin('SizeLimit', max_unshared_size => $ENV{HYPNOTOAD_SIZELIMIT});
+			#1;
 		}
 		# alternativ way to configure some hypnotoad settings like number of worker threads
 		if ($ENV{HYPNOTOAD_WORKERS}) {
