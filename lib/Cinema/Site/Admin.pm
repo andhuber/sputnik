@@ -32,6 +32,7 @@ sub updateDB {
 	if ( defined $config && length($config) > 0 )  {
 		$config .= " " . $self->app->config_file;
 	}
+	$self->app->log->info("EXEC with " . $interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10 2>&1");
 	open(EXEC, '-|',
 		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10 2>&1")
 	  or $output = "can't execute script: $!";
