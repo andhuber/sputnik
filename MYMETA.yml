@@ -63,6 +63,12 @@ provides:
     file: lib/DbModel/displayorder.pm
   DbModel::movie_image:
     file: lib/DbModel/movie_image.pm
+  DbModel::movie_previews:
+    file: lib/DbModel/movie_previews.pm
+  DbModel::movie_versions:
+    file: lib/DbModel/movie_versions.pm
+  DbModel::movies:
+    file: lib/DbModel/movies.pm
   DbModel::news:
     file: lib/DbModel/news.pm
   DbModel::pages:
