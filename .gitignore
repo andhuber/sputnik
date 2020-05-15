@@ -1,7 +1,7 @@
 /_build
 /.settings
 /blib/
-/log
+/log/*.log
 /.idea/
 /.includepath
 /.project
