@@ -76,5 +76,9 @@
    "hypnotoad": {
       "listen": ["http://localhost:3000"],
       "proxy": 1
+   },
+   "logging": {
+      "_file": "log/yadda.log",
+      "_level": "debug"
    }
 }

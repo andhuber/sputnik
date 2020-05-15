@@ -10,7 +10,8 @@ First - install cpan-minus and base database packages for perl via system packag
 	apt-get install cpanminus libdbi-perl libdbd-mysql-perl libdatetime-perl \
 		libdatetime-timezone-perl libdatetime-timezone-systemv-perl \
 		libdatetime-timezone-tzfile-perl libimager-perl \
-		libhtml-tidy-perl libxml-parser-perl
+		libhtml-tidy-perl libxml-parser-perl \
+        libppi-perl libppi-xs-perl libppi-html-perl
 
 Now install this module with all dependencies. These special dependencies should be installed
 into its own user-directory (e.g. ~/perl5)

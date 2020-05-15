@@ -20,7 +20,7 @@ use warnings;
 use utf8;
 
 # Every CPAN module needs a version
-our $VERSION = '0.1';
+our $VERSION = '0.2';
 
 # ====== class variables =========
 # base working dir, without lib directory etc.: .../sputnik-website/
@@ -67,6 +67,7 @@ sub startup {
 
 	$self->init_app_dirs();
 	$self->load_config;
+	$self->init_logging();
 
 	# Authentication - uses UserService to check/load user
 	# lazy load UserService
@@ -379,6 +380,19 @@ sub load_config {
 
 	if ( my $secrets = $app->config->{secrets} ) {
 		$app->secrets($secrets) if @$secrets;
+	}
+}
+
+# configue log file and level if set
+sub init_logging {
+	my $self = shift;
+	if ($self->config->{'logging'}) {
+		my $file = $self->config->{'logging'}->{'file'} || undef;
+		my $level = $self->config->{'logging'}->{'level'} || 'info';
+
+		if ($file) {
+			$self->app->log(Mojo::Log->new(path => $file, level => $level));
+		}
 	}
 }
 
