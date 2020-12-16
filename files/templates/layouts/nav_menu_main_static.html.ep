@@ -32,7 +32,7 @@
                         <li>
                             <a href="#" class="nav-show-sputnik" style="width:177px;text-decoration: none;">Sputnik</a>
                             <ul class="main-sub-menu">
-                                <li><a href="https://www.seedshirt.de/sputnik-kino" target="_blank" class="nav-show-sputnik">Shop</a></li>
+                                <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank" class="nav-show-sputnik">Shop</a></li>
                                 <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
                                 <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
                                 <li><a href="<%== url_for('/show/contact') %>" class="nav-show-sputnik">Kontakt + Preise</a></li>

@@ -8,7 +8,7 @@
             <li><a href="<%== url_for('/program/movies') %>">Filme aktuell</a></li>
             <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
             <li><a href="<%== url_for('/program/coming-soon') %>">demnächst im Programm</a></li>
-            <li><a href="https://www.seedshirt.de/sputnik-kino" target="_blank">Shop</a></li>
+            <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank">Shop</a></li>
             <!--li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li-->
             <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
             <!--li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
