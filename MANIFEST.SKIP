@@ -15,6 +15,7 @@
 \B\.project$
 \B\.pydevproject$
 \B\.settings$
+\b\.idea/
 
 # Avoid VMS specific MakeMaker generated files
 \bDescrip.MMS$
@@ -47,6 +48,7 @@
 \.tmp$
 \.#
 \.rej$
+\b_Deparsed_XSubs.pm$
 
 # Avoid OS-specific files/dirs
 # Mac OSX metadata
@@ -79,3 +81,7 @@
 
 # Avoid local perllib directory
 \bperl5/
+
+# Avoid tools config files
+\b.dockerignore$
+\b.eslintrc.json$
