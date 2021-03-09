@@ -1,15 +1,16 @@
 %= memorize nav_menu_main => begin
             <div class="no-padding show-for-medium-up" style="width:100%;">
                 <ul id="navi" class="medium-12 columns">
-                    <div class="menu-main-column" style="margin-right:3rem">
+                    <div class="menu-main-column" style="margin-right:2.7rem">
                         <li>
                             <a href="<%== url_for('/') %>">Home</a>
                         </li>
                     </div>
-                    <div class="menu-main-column" style="margin-right:2rem">
+                    <div class="menu-main-column" style="margin-right:0.8rem">
                         <li>
-                            <a href="#" style="width:130px" class="nav-no-click">Filme</a>
+                            <a href="#" style="width:155px" class="nav-no-click">Filme</a>
                             <ul class="main-sub-menu">
+                                <li><a href="https://indiekino-club.cinemalovers.de/de/home" target="_blank">Indiekinoclub</a></li>
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                                 <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
                                 <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
