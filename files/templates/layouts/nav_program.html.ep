@@ -1,6 +1,6 @@
 % use Cinema::Utils::HTMLHelper qw(schemaorg_span);
 % my $num_days = $self->app->config->{'program'}->{'nav_program_days'} || 4;
-% my $end_of_season = Cinema::Utils::FormatHelper::end_of_cinema_week();
+% my $end_of_season = Cinema::Utils::FormatHelper::end_of_cinema_week($c);
 % my @movies = $self->app->programService->list_shows_short(
 %		DateTime->now()->truncate( to => 'day' ),
 %		$end_of_season->truncate( to => 'day' )

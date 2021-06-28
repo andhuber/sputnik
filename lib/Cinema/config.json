@@ -7,6 +7,7 @@
       "max_featured_movies" : 6,
       "use_fixed_week_day" : 0,
       "nav_program_days" : 3,
+      "nav_add_extra_week": 1,
       "tickets_in_movie_detail" : 1,
       "tickets_all_language" : 1,
       "tickets_visible_after_start": 1800,
