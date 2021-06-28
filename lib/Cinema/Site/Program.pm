@@ -683,7 +683,7 @@ sub _get_dates_of_remaining_week {
 	}
 	else {
 		# use rolling week - everytime next 7 days
-		$date_end->add( days => 7 );
+		$date_end->add( days => 14 );
 	}
 
 	return ($date_now, $date_end->truncate( to => 'day'))
