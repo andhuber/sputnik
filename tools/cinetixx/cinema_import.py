@@ -48,7 +48,7 @@ class Main:
         # get all events for given period
         result = self.importer.get_program_for_period(start_date, no_days)
         # get details for each sub list
-        # first  - movie base informations
+        # first  - movie base information
         for movie in result['movies']:
             try:
                 movie_id = self.output.get_id_for_movie(movie['external_id'])
