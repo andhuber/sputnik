@@ -12,7 +12,7 @@
             <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank">Shop</a></li>
             <!--li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li-->
             <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
-            <!--li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li-->
+            <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
             <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
             <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
             <li><a href="<%== url_for('/show/history') %>">Geschichte</a></li>
