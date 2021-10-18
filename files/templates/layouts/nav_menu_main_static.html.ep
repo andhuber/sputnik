@@ -8,7 +8,7 @@
                     </div>
                     <div class="menu-main-column" style="margin-right:0.8rem">
                         <li>
-                            <a href="#" style="width:155px" class="nav-no-click">Filme</a>
+                            <a href="#" style="width:156px" class="nav-no-click">Filme</a>
                             <ul class="main-sub-menu">
                                 <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                                 <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
