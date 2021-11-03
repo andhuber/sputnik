@@ -12,10 +12,12 @@ import console_log
 from cinetixx.importer import CinetixxImport
 from output.database import Database
 
-__version__ = '0.9'
+__version__ = '1.0'
 
 
 class Main:
+
+    SHORT_DESCR_LENGTH = 500;
 
     def __init__(self, args):
         if args.config_file:
@@ -32,7 +34,7 @@ class Main:
             self.output.open()
             was_open = False
 
-        auditorium_list = self.importer.get_cinema_data()
+        auditorium_list = self.importer.get_cinema_data(self.sputnikId)
         for auditorium in auditorium_list:
             self.output.insert_auditorium(auditorium)
 
@@ -50,6 +52,9 @@ class Main:
         # get details for each sub list
         # first  - movie base information
         for movie in result['movies']:
+            if movie['description_short'] and len(movie['description_short']) > Main.SHORT_DESCR_LENGTH:
+                movie['description_short'] = movie['description_short'][0:Main.SHORT_DESCR_LENGTH-3] + '...'
+
             try:
                 movie_id = self.output.get_id_for_movie(movie['external_id'])
                 if movie_id:
@@ -62,16 +67,17 @@ class Main:
                         try:
                             self.output.insert_movie_image(image, movie_id)
                         except:
-                            console_log.eprint("Error inserting image for movie with internal id %s: %s" % (movie_id, sys.exc_info()[0]))
+                            console_log.eprint("Error inserting image for movie with internal id %s: %s %s" % (
+                            movie_id, sys.exc_info()[0], sys.exc_info()[1]))
             except:
-                console_log.eprint("Error inserting movie %s: %s" % (movie['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error inserting movie %s: %s %s" % (movie['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
 
         # second - movie_versions
         for mv in result['movie_versions']:
             # fix - inconsistent cinetixx data
             #  - short description to long
-            if mv['description_short'] and len(mv['description_short']) > 500:
-                mv['description_short'] = mv['description_short'][0:500]
+            if mv['description_short'] and len(mv['description_short']) > Main.SHORT_DESCR_LENGTH:
+                mv['description_short'] = mv['description_short'][0:Main.SHORT_DESCR_LENGTH-3] + '...'
 
             try:
                 mv_id = self.output.get_id_for_movie_version(mv['external_id'])
@@ -81,7 +87,8 @@ class Main:
                 else:
                     mv_id = self.output.insert_movie_version(mv)
             except:
-                console_log.eprint("Error inserting movie version %s (external %s): %s" % (mv_id, mv['external_id'], sys.exc_info()[0] + sys.exc_info()[1]))
+                console_log.eprint("Error inserting movie version %s (external %s): %s" % (
+                mv_id, mv['external_id'], sys.exc_info()[0] + sys.exc_info()[1]))
 
         # now all events
         for ev in result['events']:
@@ -92,7 +99,7 @@ class Main:
                     self.output.update_event(ev)
                 else:
                     ev_id = self.output.insert_event(ev)
-                # add all submovies to cross table - this may contain movie_ids and no movie_verson_ids!
+                # add all sub-movies to cross table - this may contain movie_ids and no movie_version_ids!
                 # create versions as needed
                 if 'movie_version_ids' not in ev:
                     ev['movie_version_ids'] = []
@@ -104,11 +111,11 @@ class Main:
                             ev['movie_version_ids'].append(mid)
                             continue
 
-                        list = self.output.get_movie_version_for_movie(mid)
-                        if list:
+                        version_list = self.output.get_movie_version_for_movie(mid)
+                        if version_list:
                             # check all versions for best fit
                             item_found = False
-                            for item in list:
+                            for item in version_list:
                                 if item[2] == ev.get('version'):
                                     item_found = True
                                     ev['movie_version_ids'].append(item[0])
@@ -123,7 +130,7 @@ class Main:
 
                 self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
             except:
-                console_log.eprint("Error getting event %s: %s" % (ev['external_id'], sys.exc_info()[0]))
+                console_log.eprint("Error getting event %s: %s %s" % (ev['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
 
         # last: shows referencing them all
         # need to check for deleted shows as this is not available from import
@@ -161,27 +168,21 @@ class Main:
         self.insert_program(start_date, no_days)
         self.output.close()
 
-    def load_config(self, config_file):
-        # print '** old config:'
-        # print config.db
-        # print config.webservice
+    @staticmethod
+    def load_config(config_file):
         json_data = json.load(config_file)
-        # print '** json file read:'
-        # print json_data
         if json_data.get('db'):
             for key in json_data.get('db'):
                 config.db[key] = json_data['db'][key]
         if json_data.get('movie_import'):
             for key in json_data.get('movie_import'):
                 config.webservice[key] = json_data['movie_import'][key]
-        # print '** new config:'
-        # print config.db
-        # print config.webservice
 
     def create_movie_version_from_event(self, ev, mid):
         movie = self.output.get_movie(mid)
         if not movie:
-            console_log.eprint("movie not found for movie_id %s, event_id %s - %s" % (mid, ev['external_id'], ev['title']))
+            console_log.eprint(
+                "movie not found for movie_id %s, event_id %s - %s" % (mid, ev['external_id'], ev['title']))
             return None
         new_mv = {
             'external_id': mid,
@@ -193,29 +194,31 @@ class Main:
         self.output.insert_movie_version(new_mv)
         return new_mv
 
+
 logging.basicConfig(level=logging.WARN)
 logging.getLogger('suds.client').setLevel(logging.CRITICAL)
 
 parser = argparse.ArgumentParser(
     description='query cinetixx webservice and import new program data into local database.')
 parser.add_argument('-c', '--config', dest='config_file',
-                   nargs=1, type=argparse.FileType('r'),
-                   help='json config file for connecion data (default config.py)')
-parser.add_argument('daycount', type=int, default=10,
-                   help='number of days into future to import (default 10)')
+                    nargs=1, type=argparse.FileType('r'),
+                    help='json config file for connection data (default config.py)')
+parser.add_argument('-d', '--days', dest='day_count',
+                    type=int,
+                    help='number of days into future to import (default from config file)')
 
 # let params overwrite it
 try:
     args = parser.parse_args()
     startDate = datetime.datetime.now()
     main = Main(args)
-    days = args.daycount
+    days = args.day_count or config.webservice["import_days"]  # exception if booth not set
 
     # print 'using no days: ', days
     # now start import
     # startDate = startDate + datetime.timedelta( days=2 )
     print("%s import started" % str(datetime.datetime.now()))
-    main.insert_program( startDate, days )
+    main.insert_program(startDate, days)
     print("%s import finished" % str(datetime.datetime.now()))
 except Exception as e:
     console_log.eprint("Exec Error({0}): {1}".format(

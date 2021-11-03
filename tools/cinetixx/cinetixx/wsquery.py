@@ -11,16 +11,16 @@ from suds.sax.attribute import Attribute
 from console_log import eprint, safe_str
 
 __author__ = 'stefan'
-__version__ = '0.3'
+__version__ = '0.4'
 
 
 class WebserviceQuery:
     def __init__(self, config):
-        """ webservice configuration with dict and the follwoing keys:
+        """ webservice configuration with dict and the following keys:
             * url - webservice base url
             * login - username for webservice
             * password - password for webservice
-            * namespace - soap xml namesapce for queries
+            * namespace - soap xml namespace for queries
             * cinema_name - name of the cinema to import data from as known at the cinetixx webservice
             * cinema_city - city of the cinema as set in cinetixx
             * debug - (optional) true to write query results to files
@@ -47,7 +47,7 @@ class WebserviceQuery:
         """
         if self.sputnikId is None:
             result = self.client.service.GetMandatorCinemas()
-            self.dumpXmlToFile('GetMandatorCinemas.txt', result)
+            self.dump_xml_to_file('GetMandatorCinemas.txt', result)
             for cinema in result.Cinemas.DTOCinemaExtended:
                 if 'City' in cinema and cinema.City == self.cinema_city:
                     if self.cinema_name in cinema.Name:
@@ -56,21 +56,21 @@ class WebserviceQuery:
         return self.sputnikId
 
     def auditoriums_for_cinema(self, cinema_id):
-        """ get an list with all auditoriums and their informations for an given cinema.
+        """ get an list with all auditoriums and their information for an given cinema.
             The id can be get from the method getCinemaId().
         """
         auditoriums = []
         result = self.client.service.GetAuditoriumsForCinema(cinemaId=cinema_id)
-        self.dumpXmlToFile('GetAuditoriumsForCinema_' + str(cinema_id) + '.txt', result)
+        self.dump_xml_to_file('GetAuditoriumsForCinema_' + str(cinema_id) + '.txt', result)
         for auditorium in result.AuditoriumInformationList.DTOAuditoriumInformation:
             auditoriums.append(auditorium._AuditoriumId)
         return auditoriums
 
     def auditorium_information(self, auditorium):
-        """ get all informations for an given auditorium id
+        """ get all information for an given auditorium id
         """
         result = self.client.service.GetAuditoriumInformation(auditoriumId=auditorium)
-        self.dumpXmlToFile('GetAuditoriumInformation_' + str(auditorium) + '.txt', result)
+        self.dump_xml_to_file('GetAuditoriumInformation_' + str(auditorium) + '.txt', result)
         auditorium_information = {
             "id": result._AuditoriumId,
             "name": result.Name
@@ -78,7 +78,7 @@ class WebserviceQuery:
         if result.SeatConfigurationList != "":
             auditorium_information["numberOfSeats"] = len(result.SeatConfigurationList.keys())
         else:
-            auditorium_information["numberOfSeats"] = ""
+            auditorium_information["numberOfSeats"] = 0
         if "SoundSystem" in result:
             auditorium_information["soundSystem"] = result.SoundSystem
         else:
@@ -87,7 +87,7 @@ class WebserviceQuery:
         return auditorium_information
 
     def get_all_auditoriums(self, cinema_id):
-        """ get an list with all auditoriums for a cinema with all informations from these
+        """ get an list with all auditoriums for a cinema with all information from these
             auditoriums.
             This method calls auditoriums_for_cinema() and auditorium_information()
         """
@@ -101,7 +101,7 @@ class WebserviceQuery:
         """ this method calls the ws method GetMovieInformation for an given movie id
         """
         result = self.client.service.GetMovieInformation(movieId=mid)
-        self.dumpXmlToFile('GetMovieInformation' + str(mid) + '.txt', result)
+        self.dump_xml_to_file('GetMovieInformation' + str(mid) + '.txt', result)
         movie = {
             "external_id": result._MovieId
         }
@@ -117,7 +117,6 @@ class WebserviceQuery:
             movie["original_title"] = aMovie.OriginalName.strip()
         else:
             movie["original_title"] = ""
-
 
         if hasattr(result, 'Duration'):
             movie["duration_minutes"] = result.Duration
@@ -223,7 +222,7 @@ class WebserviceQuery:
         movie["Images"] = []
         if hasattr(result, 'Images') and len(result.Images) > 0:
             # only use first artwork, skip all other
-            hasArtwork = False
+            has_artwork = False
             for image in result.Images[0]:
                 img = {
                     "external_id": image._ImageId,
@@ -235,10 +234,10 @@ class WebserviceQuery:
                 else:
                     img['is_artwork'] = 0
 
-                if img['is_artwork'] == 0 or not hasArtwork:
+                if img['is_artwork'] == 0 or not has_artwork:
                     movie["Images"].append(img)
                     if img['is_artwork'] == 1:
-                        hasArtwork = True
+                        has_artwork = True
 
         return movie
 
@@ -262,64 +261,64 @@ class WebserviceQuery:
             It does not call the GetMovieInformation method to query base movie data - this must be
             done manually for all movies needed (to not call getMovieInformation to often)
         """
-        eventInfo = self.client.service.GetEventInformation(eventId=event_id)
-        self.dumpXmlToFile('GetEventInformation_' + str(event_id) + '.txt', eventInfo)
+        event_info = self.client.service.GetEventInformation(eventId=event_id)
+        self.dump_xml_to_file('GetEventInformation_' + str(event_id) + '.txt', event_info)
 
         m_version = {}
 
-        if not hasattr(eventInfo, '_EventId'):
+        if not hasattr(event_info, '_EventId'):
             eprint('MISSING _EVENTID FOR GetEventIformation: ' + str(event_id))
-            self.dumpXmlToFile('GetEventInformation_' + str(event_id) + '.txt', eventInfo, True)
+            self.dump_xml_to_file('GetEventInformation_' + str(event_id) + '.txt', event_info, True)
             return None
 
-        m_version["external_id"] = eventInfo._EventId
+        m_version["external_id"] = event_info._EventId
 
-        if hasattr(eventInfo, 'Name') and eventInfo.Name:
-            m_version["title"] = eventInfo.Name.strip()
+        if hasattr(event_info, 'Name') and event_info.Name:
+            m_version["title"] = event_info.Name.strip()
         else:
             m_version["title"] = None
 
-        if hasattr(eventInfo, 'ShortName') and eventInfo.ShortName:
-            m_version["short_name"] = eventInfo.ShortName.strip()
+        if hasattr(event_info, 'ShortName') and event_info.ShortName:
+            m_version["short_name"] = event_info.ShortName.strip()
         else:
             m_version["short_name"] = None
 
-        if hasattr(eventInfo, 'Category1') and eventInfo.Category1:
-            m_version["category"] = eventInfo.Category1.strip()
+        if hasattr(event_info, 'Category1') and event_info.Category1:
+            m_version["category"] = event_info.Category1.strip()
         else:
             m_version["category"] = None
 
-        if hasattr(eventInfo, 'VersionType') and eventInfo.VersionType:
-            m_version["version"] = eventInfo.VersionType.strip()
+        if hasattr(event_info, 'VersionType') and event_info.VersionType:
+            m_version["version"] = event_info.VersionType.strip()
         else:
             m_version["version"] = None
 
-        if hasattr(eventInfo, 'Language') and eventInfo.Language:
-            m_version["language"] = eventInfo.Language.strip()
-            #print(safe_str(m_version["language"]))
+        if hasattr(event_info, 'Language') and event_info.Language:
+            m_version["language"] = event_info.Language.strip()
+            # print(safe_str(m_version["language"]))
             if m_version["language"] == "english/german":
                 m_version["language"] = "Deutsch, Englisch"
         else:
             m_version["language"] = None
 
-        if hasattr(eventInfo, 'Flag3D'):
-            m_version["flag3D"] = eventInfo.Flag3D
+        if hasattr(event_info, 'Flag3D'):
+            m_version["flag3D"] = event_info.Flag3D
         else:
             m_version["flag3D"] = None
 
-        if hasattr(eventInfo, 'FlagDigital'):
-            m_version["flagDigital"] = eventInfo.FlagDigital
+        if hasattr(event_info, 'FlagDigital'):
+            m_version["flagDigital"] = event_info.FlagDigital
         else:
             m_version["flagDigital"] = None
 
-        m_version["duration_minutes"] = eventInfo.Duration
-        m_version["start_time"] = self._set_timezone(eventInfo.DateFrom)
-        m_version["end_time"] = self._set_timezone(eventInfo.DateUntil)
+        m_version["duration_minutes"] = event_info.Duration
+        m_version["start_time"] = self._set_timezone(event_info.DateFrom)
+        m_version["end_time"] = self._set_timezone(event_info.DateUntil)
 
         m_version["description_short"] = None
         m_version["description"] = None
         tmp_text = ""
-        for text_tuple in eventInfo.TextList:
+        for text_tuple in event_info.TextList:
             for DTOText in text_tuple[1]:
                 if 'Text' in DTOText and not DTOText.Text == 'Dummy':
                     if DTOText.Type == "WEB_TEXT_1":
@@ -335,14 +334,14 @@ class WebserviceQuery:
             m_version["description"] = tmp_text
         m_version["description"] = m_version["description"].strip()
 
-        m_version["movie_ids"] = eventInfo.MovieIds[0]
+        m_version["movie_ids"] = event_info.MovieIds[0]
 
         return m_version
 
     def get_movies_for_period(self, start_date, no_days):
         end_date = start_date + timedelta(days=no_days)
         result = self.client.service.GetEventsForCinema(cinemaId=self.get_cinema_id(), dateFrom=start_date, dateUntil=end_date)
-        self.dumpXmlToFile('GetEventsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
+        self.dump_xml_to_file('GetEventsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
 
         events = []
 
@@ -355,7 +354,7 @@ class WebserviceQuery:
     def get_shows_for_event(self, event_id, start_date, no_days):
         end_date = start_date + timedelta(days=no_days)
         result = self.client.service.GetShowsForEvent(eventId=event_id, dateFrom=start_date, dateUntil=end_date)
-        self.dumpXmlToFile('GetShowsForEvent_' + str(event_id) + '.txt', result)
+        self.dump_xml_to_file('GetShowsForEvent_' + str(event_id) + '.txt', result)
 
         shows = []
         if result.Shows:
@@ -367,7 +366,7 @@ class WebserviceQuery:
         end_date = start_date + timedelta(days=no_days)
         print("query ws for shows from %s until %s" % (str(start_date), str(end_date)))
         result = self.client.service.GetShowsForCinema(cinemaId=self.get_cinema_id(), dateFrom=start_date, dateUntil=end_date)
-        self.dumpXmlToFile('GetShowsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
+        self.dump_xml_to_file('GetShowsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
         shows = [ ]
         if result.ShowInfoList:
             for entry in result.ShowInfoList[0]:
@@ -406,10 +405,10 @@ class WebserviceQuery:
 
     def get_show_information(self, showId):
         result = self.client.service.GetShowInformation(showId=showId)
-        self.dumpXmlToFile('GetShowInformation_' + str(showId) + '.txt', result)
+        self.dump_xml_to_file('GetShowInformation_' + str(showId) + '.txt', result)
         return result
 
-    def dumpXmlToFile(self, filename, xml_str, force_debug=False):
+    def dump_xml_to_file(self, filename, xml_str, force_debug=False):
         if force_debug or self.debug:
             f = open('xx_' + filename, 'w')
             f.write(str(xml_str))

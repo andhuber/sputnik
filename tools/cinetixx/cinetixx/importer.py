@@ -5,7 +5,7 @@ import sys
 from cinetixx.wsquery import WebserviceQuery
 from console_log import eprint
 
-__version__ = '0.2'
+__version__ = '0.3'
 
 
 class CinetixxImport:
@@ -17,8 +17,8 @@ class CinetixxImport:
     def get_cinema_id(self):
         return self.webservice.get_cinema_id()
 
-    def get_cinema_data(self):
-        return self.webservice.get_all_auditoriums()
+    def get_cinema_data(self, cinema_id):
+        return self.webservice.get_all_auditoriums(cinema_id)
 
     def get_program_for_period(self, start_date, no_days):
         ret = {
@@ -53,8 +53,8 @@ class CinetixxImport:
             # python cannot delete while in for loop
             # copy the elements and remove afterwards (as most of the time nothing is to delete...)
             del_list = []
-            list = mv["movie_ids"]
-            for mid in list:
+            id_list = mv["movie_ids"]
+            for mid in id_list:
                 if mid not in movies:
                     try:
                         movie_data = self.webservice.get_movie_information(mid)
@@ -68,7 +68,7 @@ class CinetixxImport:
                 mv["movie_ids"].remove(i)
 
             # now check for event
-            if len(list) == 0 or len(list) > 1:
+            if len(id_list) == 0 or len(id_list) > 1:
                 events[mv["external_id"]] = mv
 
         print("%s got different movies from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)))
