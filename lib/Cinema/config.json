@@ -63,9 +63,8 @@
    "movie_import" : {
       "username" : "STBE_SERVICE_SSEIDE",
       "cinema_name" : "Sputnik",
-      "interpreter" : "python",
+      "interpreter" : "python3",
       "password" : "pw4c1n3t1xx!",
-      "config_param" : "-c",
       "cinema_city" : "Berlin",
       "url" : "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
       "namespace" : "https://webservice.cinetixx.de",

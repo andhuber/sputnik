@@ -170,7 +170,8 @@ sub startup {
 	$r->get('/contact')->to('homepage#impressum');
 	$r->post('/contact')->to('homepage#send_contact');
 	$r->get('/logout')->to('admin#logout');
-	$r->route('/login')->via( 'GET', 'POST' )->to('admin#login');
+	$r->get('/login')->to('admin#login');
+	$r->post('/login')->to('admin#login');
 
 	$r->get('/search')->to('homepage#search');
 
@@ -349,7 +350,7 @@ sub init_app_dirs {
 
 sub load_config {
 	my $app = shift;
-
+	print "load config file " . $app->config_file . "\n";
 	$app->plugin( JSONConfig => {
 		file    => $app->config_file,
 		default => Cinema::Utils::ConfigHelper::get_default_config(),

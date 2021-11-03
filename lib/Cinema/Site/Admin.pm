@@ -28,17 +28,13 @@ sub updateDB {
 	my $output;
 	my $interpreter = $self->app->config->{'movie_import'}->{'interpreter'};
 	my $script = $self->app->config->{'movie_import'}->{'script'};
-	my $config = $self->app->config->{'movie_import'}->{'config_param'};
-	if ( defined $config && length($config) > 0 )  {
-		$config .= " " . $self->app->config_file;
-	}
-	$self->app->log->info("EXEC with " . $interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10 2>&1");
-	open(EXEC, '-|',
-		$interpreter ." " . $self->app->home . "/" . $script ." ". $config ." 10 2>&1")
-	  or $output = "can't execute script: $!";
+	my $execScript = $interpreter ." " . $self->app->home . "/" . $script ." -c " . $self->app->config_file . " 2>&1";
+	$self->app->log->info("EXEC with " . $execScript);
+	open(EXEC, '-|', $execScript) or $output = "can't execute script: $!";
 
 	while ( my $line = <EXEC> ) {
 		$output .= $line;
+		$self->app->log->debug("IMPORT: " . $line);
 	}
 	close(EXEC);
 	$self->render( json => $output );
