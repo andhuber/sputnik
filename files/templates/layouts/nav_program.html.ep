@@ -14,7 +14,7 @@
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
 %     # add '<' and '>' to switch between days visible
 %     if ( $i > 0 && ($i % $num_days) == 0 ) {
-	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" role="presentational">
+	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" style="padding-right:0" role="presentational">
 		<div aria-selected="false" role="tab" onclick="$.programSidebar.navProgramNext(<%= $i %>)"> &gt; </div>
 	</li>
 	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentational">
