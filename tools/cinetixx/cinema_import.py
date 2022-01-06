@@ -17,12 +17,12 @@ __version__ = '1.0'
 
 class Main:
 
-    SHORT_DESCR_LENGTH = 500;
+    SHORT_DESCR_LENGTH = 500
 
-    def __init__(self, args):
-        if args.config_file:
+    def __init__(self, classargs):
+        if classargs.config_file:
             # print 'use config file: ' + str(args.config_file[0])
-            self.load_config(args.config_file[0])
+            self.load_config(classargs.config_file[0])
 
         self.importer = CinetixxImport(config.webservice)
         self.output = Database(config.db)
@@ -68,9 +68,10 @@ class Main:
                             self.output.insert_movie_image(image, movie_id)
                         except:
                             console_log.eprint("Error inserting image for movie with internal id %s: %s %s" % (
-                            movie_id, sys.exc_info()[0], sys.exc_info()[1]))
+                                movie_id, sys.exc_info()[0], sys.exc_info()[1]))
             except:
-                console_log.eprint("Error inserting movie %s: %s %s" % (movie['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
+                console_log.eprint("Error inserting movie %s: %s %s" % (
+                    movie['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
 
         # second - movie_versions
         for mv in result['movie_versions']:
@@ -87,8 +88,8 @@ class Main:
                 else:
                     mv_id = self.output.insert_movie_version(mv)
             except:
-                console_log.eprint("Error inserting movie version %s (external %s): %s" % (
-                mv_id, mv['external_id'], sys.exc_info()[0] + sys.exc_info()[1]))
+                console_log.eprint("Error inserting movie version %s (external %s): %s %s" % (
+                    mv_id, mv['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
 
         # now all events
         for ev in result['events']:
@@ -130,7 +131,8 @@ class Main:
 
                 self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
             except:
-                console_log.eprint("Error getting event %s: %s %s" % (ev['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
+                console_log.eprint("Error getting event %s: %s %s" % (
+                    ev['external_id'], sys.exc_info()[0], sys.exc_info()[1]))
 
         # last: shows referencing them all
         # need to check for deleted shows as this is not available from import
