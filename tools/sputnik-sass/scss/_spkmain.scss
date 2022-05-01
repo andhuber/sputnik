@@ -234,7 +234,18 @@ a:focus {
   }
 
   #sputnik_logo {
+    // put peace sign to the left
+    background-image: url(/images/peace.png);
+    background-origin: content-box;
+    background-position-x: left;
+    background-repeat: no-repeat;
+    background-size: contain;
+    // normal logo padding
     padding: 12px;
+  }
+
+  #sputnik_logo img {
+    width: 230px;
   }
 
   .div-search-field {
