@@ -7,6 +7,7 @@
       "max_featured_movies" : 6,
       "use_fixed_week_day" : 0,
       "nav_program_days" : 3,
+      "nav_add_extra_week": 1,
       "tickets_in_movie_detail" : 1,
       "tickets_all_language" : 1,
       "tickets_visible_after_start": 1800,
@@ -53,18 +54,17 @@
    "contact" : {
       "set_reply_to" : 1,
       "optin_request_max_age" : 432000,
-      "newsletter_subject" : "Newslettereintrag von Webseite",
+      "newsletter_subject" : "Newslettereintrag von Webseite Sputnik Kino",
       "newsletter_optin_subject" : "Anmeldung zum Newsletter des Sputnik Kino",
-      "mail_subject" : "Kontaktanfrage über Webseite",
+      "mail_subject" : "Kontaktanfrage über Webseite des Sputnik Kino",
       "mail_from" : "test_u@test.seide.st",
       "mail_to" : "test-kino@seide.st"
    },
    "movie_import" : {
       "username" : "STBE_SERVICE_SSEIDE",
       "cinema_name" : "Sputnik",
-      "interpreter" : "python",
+      "interpreter" : "python3",
       "password" : "pw4c1n3t1xx!",
-      "config_param" : "-c",
       "cinema_city" : "Berlin",
       "url" : "http://service.cinetixx.de/CinemaWebService.asmx?WSDL",
       "namespace" : "https://webservice.cinetixx.de",
@@ -77,5 +77,9 @@
    "hypnotoad": {
       "listen": ["http://localhost:3000"],
       "proxy": 1
+   },
+   "logging": {
+      "_file": "log/yadda.log",
+      "_level": "debug"
    }
 }

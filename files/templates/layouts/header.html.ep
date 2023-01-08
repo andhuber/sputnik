@@ -3,7 +3,10 @@
 	<!-- header container left -->
 	<div id="sputnik_logo" class="small-8 medium-8 columns border-black header text-center">
 	    <a href="<%== url_for('/') %>">
-	    	<img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik" width="230"/>
+			<picture>
+				<source media="(max-width: 40.063em)" srcset="<%== url_for('/images/logo_spk_small.png') %>">
+				<img src="<%== url_for('/images/logo_spk_medium.png') %>" alt="logo_sputnik"/>
+			</picture>
 	    </a>
 	</div>
 	<!-- header container right -->
@@ -15,7 +18,7 @@
 	    <span style="font-size:smaller;display:none;">
 	    	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
 	        030/ 694 11 47<br>
-	        Mail an: postsputnik-kino.com</span>
+	        Mail an: post(at)sputnik-kino.com</span>
 		<!-- header container right searchfield -->
 		<div class="border-black border-no-left border-no-right div-search-field">
 			<form method="get" action="<%== url_for('/search') %>">

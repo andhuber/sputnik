@@ -10,7 +10,42 @@ First - install cpan-minus and base database packages for perl via system packag
 	apt-get install cpanminus libdbi-perl libdbd-mysql-perl libdatetime-perl \
 		libdatetime-timezone-perl libdatetime-timezone-systemv-perl \
 		libdatetime-timezone-tzfile-perl libimager-perl \
-		libhtml-tidy-perl libxml-parser-perl
+		libhtml-tidy-perl libxml-parser-perl \
+        libppi-perl libppi-xs-perl libppi-html-perl
+
+    apt-get install
+        libmodule-pluggable-perl
+        libclass-mix-perl
+        libhtml-escape-perl
+        libdevel-cycle-perl
+        libextutils-config-perl
+        libb-hooks-op-ppaddr-perl
+        libtask-weaken-perl
+        libextutils-helpers-perl
+        libnet-dns-native-perl
+        libtest-deep-perl
+        libalgorithm-diff-perl libhash-storediterator-perl libextutils-installpaths-perl
+        libtest-warnings-perl libcommon-sense-perl libsub-exporter-formethods-perl
+        libtest-nowarnings-perl libcanary-stability-perl libtest-sharedfork-perl
+        libclass-load-perl libimage-size-perl libtest-needs-perl libscope-guard-perl
+        libpdf-api2-perl libtest-memory-cycle-perl libpackage-stash-xs-perl
+        libhtml-strip-perl libclass-tiny-perl libtest-cleannamespaces-perl
+        libdata-dump-perl libimporter-perl libtext-diff-perl libmime-encwords-perl
+        libfile-next-perl libterm-prompt-perl libppi-perl libio-socket-socks-perl
+        libclass-accessor-lite-perl libtest-requires-perl libdbix-connector-perl
+        libdist-checkconflicts-perl libdatetime-format-dateparse-perl libtypes-serialiser-perl
+        libpackage-deprecationmanager-perl libdevel-overloadinfo-perl libsub-uplevel-perl
+        libimage-base-bundle-perl libcarp-clan-perl libdevel-globaldestruction-perl
+        libclass-load-xs-perl libgraphics-colornames-perl libscope-upper-perl
+        libtest-object-perl libev-perl libhook-lexwrap-perl libtest-simple-perl
+        libdevel-declare-perl libcrypt-eksblowfish-perl libmodule-build-tiny-perl
+        libjson-xs-perl libhtml-restrict-perl libterm-table-perl libdevel-partialdump-perl
+        libtest-warn-perl libimage-info-perl libtest-subcalls-perl libsub-info-perl
+        libtest-differences-perl libpdf-writer-perl libmodule-runtime-conflicts-perl
+        libtest2-suite-perl libmodule-build-pluggable-perl libtest-exception-perl
+        libtest-most-perl libmoose-perl libmoosex-types-perl libmoosex-types-structured-perl
+        libmodule-build-pluggable-ppport-perl libmoosex-traits-perl libmoosex-role-parameterized-perl
+        libparse-method-signatures-perl libtrycatch-perl
 
 Now install this module with all dependencies. These special dependencies should be installed
 into its own user-directory (e.g. ~/perl5)

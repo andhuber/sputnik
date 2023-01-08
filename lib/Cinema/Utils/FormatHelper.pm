@@ -18,7 +18,7 @@ sub iso8601_time {
 
 sub get_image_type {
 	my $imgPath = shift; # this is a ref, convert for image_type
-	
+
 	# convert type to format image/jpeg, image/gif, image/png
 	my $type = lc image_type(${$imgPath})->{file_type};
 	if(($type eq 'jpeg') or ($type eq 'jpg') or ($type eq 'jpe')) {
@@ -36,8 +36,8 @@ sub get_image_type {
 
 sub reformat_week_list {
 	my @showlist = @_;
-	
-	# reformat list to: 
+
+	# reformat list to:
 	# {day:'friday',movies:[m1, m2,...], day:'saturday', movies:[...]}
 	my @reslist;
 	my $cur_day = '';
@@ -67,7 +67,7 @@ sub reformat_week_list {
 
 	# and push last one
 	push(@reslist, $a_day) if (defined $a_day->{'day'});
-	return @reslist;	
+	return @reslist;
 }
 
 sub html_to_pdf {
@@ -81,7 +81,7 @@ sub html_to_pdf_module_fromhtml {
 	# simple pdf converter with basic features (no ccs support)
 	my $input = shift;
 	my $pdf = PDF::FromHTML->new( encoding => 'utf-8' );
-	
+
 	# load from a scalar reference:
 	$pdf->load_file(\$input);
 	# Perform the actual conversion:
@@ -92,7 +92,7 @@ sub html_to_pdf_module_fromhtml {
 	    LineHeight  => 11,
 	    Landscape   => 0,
 	);
-	 
+
 	# write to a scalar reference:
 	my $output;
 	return $pdf->write_file(\$output);
@@ -103,7 +103,7 @@ sub html_to_pdf_module_webkit {
 	# native executable with dependencies to QT5 libs and XServer
 	my $input = shift;
 	my $pdf = PDF::WebKit->new( \$input,
-			page_size => 'A4', 
+			page_size => 'A4',
 			orientation => 'Portrait',
 			encoding => 'utf-8' );
 	my $output = $pdf->to_pdf;
@@ -121,14 +121,14 @@ sub create_url {
 sub create_html_video_tag {
 	my $url = shift;
 	# convert normal youtube links to version with "erweiterter Datenschutz"
-	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
+	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/;
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		# create alternative watch url for non-iframes
 		my $mid = $url;
 		$mid =~ s/.*embed\/(\w+)\/?.*/$1/;
 		return qq(
 <iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
-<p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+<p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
 	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
@@ -137,7 +137,7 @@ sub create_html_video_tag {
 		$mid =~ s/.*v=(\w+).*/$1/;
 		return qq(
 <iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
-<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>	
+<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
 	else {
@@ -164,10 +164,10 @@ sub convert_to_youtube_embeded_url {
 	if ( $url =~ /^http.*www\.youtube[\.\-]/ ) {
 		if ( $url =~ /\/embed\/.*$/ ) {
 			# already right version - just check for nocookie domain ("erweiterter Datenschutz")
-			$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/; 
+			$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/;
 		}
 		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
-			# make sure youtube-nocookie is used as domain 
+			# make sure youtube-nocookie is used as domain
 			$url =~ s/^(http.*www\.youtube)[\-\w]*(\.[a-zA-Z\.]+).*v=(\w+).*/$1-nocookie$2\/embed\/$3/;
 		}
 		return (1, $url);
@@ -183,7 +183,7 @@ sub convert_to_youtube_watch_url {
 	if ( $url =~ /^http.*www\.youtube[\.\-]/ ) {
 		if ( $url =~ /\/embed\/.*$/ ) {
 			# remove nocookie if needed, convert movie id to watch
-			$url =~ s/^(.*)\/embed\/(.*)/$1\/watch?v=$2/; 
+			$url =~ s/^(.*)\/embed\/(.*)/$1\/watch?v=$2/;
 			$url =~ s/(.*)-nocookie(.*)/$1$2/ if $url =~ /nocookie/;
 		}
 		elsif ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
@@ -199,20 +199,25 @@ sub convert_to_youtube_watch_url {
 };
 
 sub end_of_cinema_week {
+	my $self = shift;
 	my $day = DateTime->now();
 	my $day_of_week = $day->day_of_week;
-	
+
 	# monday
 	if ( $day_of_week eq 1 ) {
-		$day->add(days => 4 - $day_of_week); 
-	} 
+		$day->add(days => 4 - $day_of_week);
+	}
 	# tuesday, wednesday or thursday
 	elsif ( $day_of_week ge 2 and $day_of_week le 4) {
-		$day->add(days => 4 - $day_of_week + 7); 
+		$day->add(days => 4 - $day_of_week + 7);
 	}
 	# friday, saturday or sunday
 	else {
 		$day->add(days => 7 - ($day_of_week - 4));
+	}
+	# quick fix - preview two weeks into future (add one additional week here)
+	if ($self->app->config->{'program'}->{'nav_add_extra_week'}) {
+		$day->add(days => 7);
 	}
 	return $day;
 }

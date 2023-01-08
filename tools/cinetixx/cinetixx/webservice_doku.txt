@@ -1,8 +1,8 @@
 Voraussetzungen:
 ===============
-es muss Python (>=2.7) und Python SUDS installiert sein:
+es muss Python (>=3.5) und Python SUDS installiert sein:
 '''
-apt-get install python python-suds 
+apt-get install python3 python3-mysqldb python3-suds python3-tz
 '''
 
 Verwendung:
@@ -45,7 +45,7 @@ sowie bisher drei Methoden für das Auslesen von Objekten aus dem Webservice und
 1. insertAllAuditoriums( ) - speichert alle Kinosäle des Sputnik
 2. insertAllMovies( startDate, noDays ) - speichert alle Filme im gegebenen Zeitraum im Sputnik
 					- sowie die URLs aller Bilder zum jeweiligen Film
-					- hat ein Event mehr als einen Film, wird er auch in unserem Universum als Event verbucht 
+					- hat ein Event mehr als einen Film, wird er auch in unserem Universum als Event verbucht
 						und entsprechend in die Datenbank gespeichert
 3. insertAllShows( startDate, noDays ) - speichert alle Shows im gegebenen Zeitraum im Sputnik und ordnet diese vorher Film und Kinosaal zu
 !!! Achtung: hierfür muss der Film bereits über das Event angelegt sein !!!

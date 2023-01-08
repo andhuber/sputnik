@@ -3,7 +3,6 @@ use Mojo::Base 'Mojolicious';
 use Mojolicious::Plugin::Authentication;
 use Mojolicious::Plugin::Notifications::Humane;
 use Mojolicious::Plugin::Mail;
-use Mojolicious::Plugin::SizeLimit;
 
 use File::Basename 'dirname';
 use File::Spec::Functions qw'catdir rel2abs';
@@ -21,7 +20,7 @@ use warnings;
 use utf8;
 
 # Every CPAN module needs a version
-our $VERSION = '0.1';
+our $VERSION = '0.2';
 
 # ====== class variables =========
 # base working dir, without lib directory etc.: .../sputnik-website/
@@ -68,6 +67,7 @@ sub startup {
 
 	$self->init_app_dirs();
 	$self->load_config;
+	$self->init_logging();
 
 	# Authentication - uses UserService to check/load user
 	# lazy load UserService
@@ -105,8 +105,10 @@ sub startup {
 	# for production: limit memory used before task is replaced by new one
 	if ($ENV{HYPNOTOAD_APP}) {
 		if ($ENV{HYPNOTOAD_SIZELIMIT}) {
-			$self->app->log->info( "using max-size plugin with $ENV{HYPNOTOAD_SIZELIMIT}" );
-			$self->plugin('SizeLimit', max_unshared_size => $ENV{HYPNOTOAD_SIZELIMIT});
+			#use Mojolicious::Plugin::SizeLimit;
+			#$self->app->log->info("using max-size plugin with $ENV{HYPNOTOAD_SIZELIMIT}");
+			#$self->plugin('SizeLimit', max_unshared_size => $ENV{HYPNOTOAD_SIZELIMIT});
+			#1;
 		}
 		# alternativ way to configure some hypnotoad settings like number of worker threads
 		if ($ENV{HYPNOTOAD_WORKERS}) {
@@ -347,7 +349,7 @@ sub init_app_dirs {
 
 sub load_config {
 	my $app = shift;
-
+	print "load config file " . $app->config_file . "\n";
 	$app->plugin( JSONConfig => {
 		file    => $app->config_file,
 		default => Cinema::Utils::ConfigHelper::get_default_config(),
@@ -378,6 +380,19 @@ sub load_config {
 
 	if ( my $secrets = $app->config->{secrets} ) {
 		$app->secrets($secrets) if @$secrets;
+	}
+}
+
+# configue log file and level if set
+sub init_logging {
+	my $self = shift;
+	if ($self->config->{'logging'}) {
+		my $file = $self->config->{'logging'}->{'file'} || undef;
+		my $level = $self->config->{'logging'}->{'level'} || 'info';
+
+		if ($file) {
+			$self->app->log(Mojo::Log->new(path => $file, level => $level));
+		}
 	}
 }
 

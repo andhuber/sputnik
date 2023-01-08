@@ -4,13 +4,13 @@
       "Stefan Seide"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Module::Build version 0.4218",
+   "generated_by" : "Module::Build version 0.4224",
    "license" : [
       "perl_5"
    ],
    "meta-spec" : {
       "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
-      "version" : "2"
+      "version" : 2
    },
    "name" : "Cinema-Site",
    "no_index" : {
@@ -27,7 +27,7 @@
       },
       "configure" : {
          "requires" : {
-            "Module::Build" : 0.38
+            "Module::Build" : "0.38"
          }
       },
       "runtime" : {
@@ -42,7 +42,7 @@
             "DateTime::TimeZone" : "0",
             "DateTime::TimeZone::SystemV" : "0",
             "DateTime::TimeZone::Tzfile" : "0",
-            "EV" : ">= 4.0",
+            "EV" : "4.0",
             "Email::Valid" : "0.190",
             "File::Copy::Recursive" : "0",
             "File::Next" : "0",
@@ -58,15 +58,14 @@
             "JSON" : "0",
             "List::Util" : "0",
             "MIME::Base64" : "0",
-            "Mojolicious" : ">= 7.70",
+            "Mojolicious" : "7.70",
             "Mojolicious::Plugin::Authentication" : "1.32",
             "Mojolicious::Plugin::Mail" : "1.3",
             "Mojolicious::Plugin::Memorize" : "0",
             "Mojolicious::Plugin::Notifications" : "1.0",
-            "Mojolicious::Plugin::SizeLimit" : "0",
             "Moose" : "0",
             "Net::DNS" : "0",
-            "Net::DNS::Native" : ">= 0.15",
+            "Net::DNS::Native" : "0.15",
             "PDF::FromHTML" : "0",
             "String::Util" : "1.23",
             "Term::Prompt" : "0",
@@ -74,7 +73,7 @@
             "UUID::Tiny" : "1.04",
             "Validator::Custom" : "1.0201",
             "XML::Parser" : "0",
-            "perl" : "v5.10.1"
+            "perl" : "v5.18.0"
          }
       }
    },
@@ -82,8 +81,17 @@
       "Cinema::Domain::CMSImage" : {
          "file" : "lib/Cinema/Domain/CMSImage.pm"
       },
+      "Cinema::Domain::Movies::BaseObject" : {
+         "file" : "lib/Cinema/Domain/Movies/BaseObject.pm"
+      },
+      "Cinema::Domain::Movies::Event" : {
+         "file" : "lib/Cinema/Domain/Movies/Event.pm"
+      },
       "Cinema::Domain::Movies::Movie" : {
          "file" : "lib/Cinema/Domain/Movies/Movie.pm"
+      },
+      "Cinema::Domain::Movies::MoviePreview" : {
+         "file" : "lib/Cinema/Domain/Movies/MoviePreview.pm"
       },
       "Cinema::Domain::Movies::Show" : {
          "file" : "lib/Cinema/Domain/Movies/Show.pm"
@@ -91,11 +99,20 @@
       "Cinema::Domain::NewsEntry" : {
          "file" : "lib/Cinema/Domain/NewsEntry.pm"
       },
+      "Cinema::Domain::NewsletterOptinEntry" : {
+         "file" : "lib/Cinema/Domain/NewsletterOptinEntry.pm"
+      },
       "Cinema::Domain::User" : {
          "file" : "lib/Cinema/Domain/User.pm"
       },
+      "Cinema::Service::BaseMovieService" : {
+         "file" : "lib/Cinema/Service/BaseMovieService.pm"
+      },
       "Cinema::Service::CMSImageService" : {
          "file" : "lib/Cinema/Service/CMSImageService.pm"
+      },
+      "Cinema::Service::MoviePreviewService" : {
+         "file" : "lib/Cinema/Service/MoviePreviewService.pm"
       },
       "Cinema::Service::NewsService" : {
          "file" : "lib/Cinema/Service/NewsService.pm"
@@ -103,15 +120,21 @@
       "Cinema::Service::PagesService" : {
          "file" : "lib/Cinema/Service/PagesService.pm"
       },
+      "Cinema::Service::ProgramEventService" : {
+         "file" : "lib/Cinema/Service/ProgramEventService.pm"
+      },
       "Cinema::Service::ProgramService" : {
          "file" : "lib/Cinema/Service/ProgramService.pm"
+      },
+      "Cinema::Service::SearchService" : {
+         "file" : "lib/Cinema/Service/SearchService.pm"
       },
       "Cinema::Service::UserService" : {
          "file" : "lib/Cinema/Service/UserService.pm"
       },
       "Cinema::Site" : {
          "file" : "lib/Cinema/Site.pm",
-         "version" : "0.1"
+         "version" : "0.2"
       },
       "Cinema::Site::Admin" : {
          "file" : "lib/Cinema/Site/Admin.pm"
@@ -128,8 +151,32 @@
       "Cinema::Site::Program" : {
          "file" : "lib/Cinema/Site/Program.pm"
       },
+      "Cinema::Site::ProgramEvent" : {
+         "file" : "lib/Cinema/Site/ProgramEvent.pm"
+      },
       "Cinema::Site::Useradmin" : {
          "file" : "lib/Cinema/Site/Useradmin.pm"
+      },
+      "Cinema::Utils::CSSHelper" : {
+         "file" : "lib/Cinema/Utils/CSSHelper.pm"
+      },
+      "Cinema::Utils::ConfigHelper" : {
+         "file" : "lib/Cinema/Utils/ConfigHelper.pm"
+      },
+      "Cinema::Utils::DbHelper" : {
+         "file" : "lib/Cinema/Utils/DbHelper.pm"
+      },
+      "Cinema::Utils::FormatHelper" : {
+         "file" : "lib/Cinema/Utils/FormatHelper.pm"
+      },
+      "Cinema::Utils::HTMLHelper" : {
+         "file" : "lib/Cinema/Utils/HTMLHelper.pm"
+      },
+      "Cinema::Utils::RoutingHelper" : {
+         "file" : "lib/Cinema/Utils/RoutingHelper.pm"
+      },
+      "Cinema::Utils::Validators" : {
+         "file" : "lib/Cinema/Utils/Validators.pm"
       },
       "DbModel" : {
          "file" : "lib/DbModel.pm"
@@ -143,11 +190,26 @@
       "DbModel::displayorder" : {
          "file" : "lib/DbModel/displayorder.pm"
       },
+      "DbModel::events" : {
+         "file" : "lib/DbModel/events.pm"
+      },
       "DbModel::movie_image" : {
          "file" : "lib/DbModel/movie_image.pm"
       },
+      "DbModel::movie_previews" : {
+         "file" : "lib/DbModel/movie_previews.pm"
+      },
+      "DbModel::movie_versions" : {
+         "file" : "lib/DbModel/movie_versions.pm"
+      },
+      "DbModel::movies" : {
+         "file" : "lib/DbModel/movies.pm"
+      },
       "DbModel::news" : {
          "file" : "lib/DbModel/news.pm"
+      },
+      "DbModel::newsletter_optin" : {
+         "file" : "lib/DbModel/newsletter_optin.pm"
       },
       "DbModel::pages" : {
          "file" : "lib/DbModel/pages.pm"
@@ -157,6 +219,9 @@
       },
       "DbModel::users" : {
          "file" : "lib/DbModel/users.pm"
+      },
+      "DbModel::view_movies" : {
+         "file" : "lib/DbModel/view_movies.pm"
       }
    },
    "release_status" : "stable",
@@ -171,6 +236,6 @@
          "url" : "https://git.trilobyte-se.de/git/kino/sputnik-website.git"
       }
    },
-   "version" : "0.1",
-   "x_serialization_backend" : "JSON::PP version 2.27203"
+   "version" : "0.2",
+   "x_serialization_backend" : "JSON::PP version 2.97001"
 }

@@ -1,6 +1,6 @@
 % use Cinema::Utils::HTMLHelper qw(schemaorg_span);
 % my $num_days = $self->app->config->{'program'}->{'nav_program_days'} || 4;
-% my $end_of_season = Cinema::Utils::FormatHelper::end_of_cinema_week();
+% my $end_of_season = Cinema::Utils::FormatHelper::end_of_cinema_week($c);
 % my @movies = $self->app->programService->list_shows_short(
 %		DateTime->now()->truncate( to => 'day' ),
 %		$end_of_season->truncate( to => 'day' )
@@ -14,7 +14,7 @@
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
 %     # add '<' and '>' to switch between days visible
 %     if ( $i > 0 && ($i % $num_days) == 0 ) {
-	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" role="presentational">
+	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" style="padding-right:0" role="presentational">
 		<div aria-selected="false" role="tab" onclick="$.programSidebar.navProgramNext(<%= $i %>)"> &gt; </div>
 	</li>
 	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentational">
