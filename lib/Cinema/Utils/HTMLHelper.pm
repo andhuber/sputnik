@@ -14,18 +14,27 @@ sub create_html_video_tag {
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
 		# create alternative watch url for non-iframes
 		my $mid = $url;
-		$mid =~ s/.*embed\/(\w+)\/?.*/$1/;
+		$mid =~ s/.*embed\/([\w-]+)\/?.*/$1/;
 		return qq(
-<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
+<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
 <p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
 	if ( $url =~ /http.*www\.youtube.*watch\?v=.*$/ ) {
 		# watch url not allowed in iframe - reformat
 		my $mid = $url;
-		$mid =~ s/.*v=(\w+).*/$1/;
+		$mid =~ s/.*v=([\w-]+).*/$1/;
 		return qq(
-<iframe type="text/html" style="width:100%;min-height:250px;" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark" frameborder="0">
+<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
+<p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
+</iframe>);
+	}
+	if ( $url =~ /https?:\/\/youtu\.be\/[\w-]+$/ ) {
+		# youtu.be short urls - reformat for iframe
+		my $mid = $url;
+		$mid =~ s/.*\.be\/([\w-]+)/$1/;
+		return qq(
+<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
 <p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
