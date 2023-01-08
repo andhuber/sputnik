@@ -168,7 +168,7 @@ sub startup {
 	$r->get('/contact')->to('homepage#impressum');
 	$r->post('/contact')->to('homepage#send_contact');
 	$r->get('/logout')->to('admin#logout');
-	$r->route('/login')->via( 'GET', 'POST' )->to('admin#login');
+	$r->any('/login')->methods( 'GET', 'POST' )->to('admin#login');
 
 	$r->get('/search')->to('homepage#search');
 
