@@ -11,8 +11,8 @@
 	</div>
 	<!-- header container right -->
 	<div id="search_nav" class="small-4 columns border-black border-no-left header text-center show-for-small-only">
-		<a id="search" href="#"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
-		<a id="nav_small_menu" href="#"> <i class="fi-list" style="font-size:2rem"></i></a>
+		<a id="search" href="#" aria-label="Suchfunktion in der Webseite"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
+		<a id="nav_small_menu" href="#" aria-label="Navigationsmenü"> <i class="fi-list" style="font-size:2rem"></i></a>
 	</div>
 		<div class="medium-4 columns border-black border-no-left header show-for-medium">
 	    <span style="font-size:smaller;display:none;">
