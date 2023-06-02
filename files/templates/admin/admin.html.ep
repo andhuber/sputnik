@@ -1,9 +1,9 @@
 % layout 'default';
 % title 'Adminbereich';
-%== javascript url_for('/js/importData.js') 
+%== javascript url_for('/js/importData.js')
 
 <div id="adminPanel">
-	<div class="panel">
+	<div class="callout panel">
 		<h4>Filmdaten bearbeiten</h4>
 		<hr/>
 		<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
@@ -14,14 +14,14 @@
 		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
 		<a class="small button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
 	</div>
-	
-	<div class="panel">
+
+	<div class="callout panel">
 		<h4>News verwalten</h4>
 		<hr/>
 		<a class="small button" href="<%== url_for('/members/news') %>">Newsmeldungen editieren</a>
 	</div>
-	
-	<div class="panel">
+
+	<div class="callout panel">
 		<h4>CMS</h4>
 		<hr/>
 		<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
@@ -30,8 +30,8 @@
 		<a class="small button" href="<%== url_for('/members/menu/order') %>">Menüstruktur anpassen</a>
 		<br/>
 	</div>
-	
-	<div class="panel">
+
+	<div class="callout panel">
 		<h4>Nutzerverwaltung</h4>
 		<hr/>
 		<a class="small button" href="<%== url_for('/members/users') %>">Nutzer editieren</a>

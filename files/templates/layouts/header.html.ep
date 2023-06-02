@@ -1,4 +1,4 @@
-%= memorize header => begin 
+%= memorize header => begin
 <div class="row header">
 	<!-- header container left -->
 	<div id="sputnik_logo" class="small-8 medium-8 columns border-black header text-center">
@@ -14,7 +14,7 @@
 		<a id="search" href="#"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
 		<a id="nav_small_menu" href="#"> <i class="fi-list" style="font-size:2rem"></i></a>
 	</div>
-	<div class="medium-4 columns border-black border-no-left header show-for-medium-up">
+		<div class="medium-4 columns border-black border-no-left header show-for-medium">
 	    <span style="font-size:smaller;display:none;">
 	    	Hasenheide 54, 10967 Berlin-Kreuzberg<br>
 	        030/ 694 11 47<br>

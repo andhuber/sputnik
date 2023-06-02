@@ -6,7 +6,7 @@ function calculateNextThursday() {
 	// sunday or monday
 	if(date.getDay() <= 1) {
 		date.setDate(date.getDate() + (indexOfThursday - date.getDay()));
-	} 
+	}
 	// tuesday, wednesday or thursday
 	else if(date.getDay() >= 2 && date.getDay() <= indexOfThursday) {
 		date.setDate(date.getDate() + (indexOfThursday - date.getDay()) + 7);
@@ -32,7 +32,7 @@ $(function() {
 			return disableDate ? 'disabled' : '';
 		}
 	}).on('changeDate', function(ev) {
-		filterDate(ev.date);	
+		filterDate(ev.date);
 	});
 
 	$('#tab-panel1').click(function(event) {
@@ -42,20 +42,20 @@ $(function() {
 	$('#search_filters > .tabs a').click(function() {
 		$('.movie').show();
 		$('#filterDate').text('Kein Datum ausgewählt');
-		$('.content a').removeClass('active');
+		$('.tabs-panel a').removeClass('active');
 	});
 
-	$('#panel2 > .option').click(function(event) {
+	$('#sf-panel2 > .option').click(function(event) {
 		markOptionAsActive(event.target);
 	});
-	
-	$('#panel3 > .option').click(function(event) {
+
+	$('#sf-panel3 > .option').click(function(event) {
 		markOptionAsActive(event.target);
 	});
 });
 
 function markOptionAsActive(option) {
-	$(option.parentElement).children('.option').removeClass('active');
+	$(option).siblings('.option').removeClass('active');
 	$(option).addClass('active');
 }
 
@@ -125,13 +125,13 @@ $('#english').click(function() {
 });
 
 $('#french').click(function() {
-    var movies = $('.movie');
+	var movies = $('.movie');
     movies.show();
     movies.not('[data-language*="Französisch"]').hide();
 });
 
 $('#other').click(function() {
-    var movies = $('.movie');
+	var movies = $('.movie');
     movies.show();
 	movies.filter('[data-language="Deutsch"]').hide();
     movies.filter('[data-language="Englisch"]').hide();

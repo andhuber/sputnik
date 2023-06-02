@@ -24,10 +24,11 @@
 <title><%= title %></title>
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
 <link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
-<link rel="stylesheet" href="<%== url_for('/css/app.min.css') %>" />
+<link rel="stylesheet" href="<%== url_for('/f6/css/app.css') %>"/>
 <link rel="stylesheet" href="<%== url_for('/css/foundation-icons.css') %>" />
 <link rel="icon" type="image/png" href="/favicon.png">
-<script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script>
-<script src='<%== url_for("/f5/js/vendor/jquery.js") %>'></script>
-<script src="<%== url_for('/f5/js/foundation.min.js') %>"></script>
+<!--script src="<%== url_for('/f6/js/vendor/modernizr.js') %>"></script-->
+<script src='<%== url_for("/f6/vendor/jquery.js") %>'></script>
+<script src='<%== url_for("/f6/vendor/what-input.js") %>'></script>
+<script src="<%== url_for('/f6/js/foundation.min.js') %>"></script>
 <script src="<%== url_for('/js/programSidebar.js') %>"></script>

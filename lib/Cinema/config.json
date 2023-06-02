@@ -75,7 +75,7 @@
       "max_published" : 10
    },
    "hypnotoad": {
-      "listen": ["http://localhost:3000"],
+      "listen": ["http://localhost:3002"],
       "proxy": 1
    },
    "logging": {
