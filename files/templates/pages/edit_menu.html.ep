@@ -35,7 +35,7 @@ aktiviert werden.</p>
   </div>
   <div class="medium-2 columns">&nbsp;</div>
 </div>
-<button class="small button" id="save-footer" onclick="saveFooter()">
+<button class="button" id="save-footer" onclick="saveFooter()">
   Footer speichern
 </button>
 </div>

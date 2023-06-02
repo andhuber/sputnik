@@ -5,11 +5,11 @@
 <%= include 'layouts/html_head' %>
 </head>
 <body>
-    <!-- header -->
+	<!-- header -->
+% if ( $self->is_user_authenticated ) {
+	<%= include 'layouts/nav_menu_admin' %>
+% }
     <%= include 'layouts/header' %>
-   % if ( $self->is_user_authenticated ) {
-    <%= include 'layouts/nav_menu_admin' %>
-   % }
 
     <!-- main content -->
     <div class="row" style="margin-top:32px;">

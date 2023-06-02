@@ -2,14 +2,14 @@
 % title 'Admin - News - Nachrichten bearbeiten';
 
 %== stylesheet url_for('/js/pagedown/pagedown.css')
-%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
-%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Converter.js')
+%== javascript url_for('/js/pagedown/Markdown.Editor.js')
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
-%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js')
 
 <div class="admin">
 <div id="addNews">
-	<button id="news-create" class="small" onclick="create()"><i class="fi-plus glyph-list"></i>Neue Nachricht</button>
+	<button id="news-create" class="button" onclick="create()"><i class="fi-plus glyph-list"></i>Neue Nachricht</button>
 </div>
 
 <div id="newsList">
@@ -26,12 +26,12 @@
 	&nbsp;
 	<a href="javascript:deleteEntry(<%== $news->{'id'} %>)"><i class="fi-trash"></i></a>
 	<br/>
-	<%== $news->{'body'} %> 
+	<%== $news->{'body'} %>
 	</div>
-	
-	<div id="edit<%== $news->{'id'} %>">
+
+	<div id="edit<%== $news->{'id'} %>" class="editItem">
 	</div>
-	
+
 	<br/>
 % }
 </div>
@@ -40,23 +40,23 @@
 <div class="wmd-panel">
   <div class="well form-inline">
     <label class="nav-header">Titel</label>
-    <input 
-      type="text" 
-      id="page-title" 
-      placeholder="Titel" 
+    <input
+      type="text"
+      id="page-title"
+      placeholder="Titel"
     >
   </div>
   <div id="wmd-button-bar"></div>
   <textarea id="wmd-input" class="wmd-input"></textarea>
   <div id="wmd-preview" class="page-contents"></div>
-  <button class="small" id="save-md" onclick="save()">
+  <button class="button" id="save-md" onclick="save()">
       <i class="fi-check glyph-list"></i> Speichern
   </button>
-  <button class="small" id="cancel-md" onclick="cancel()">
+  <button class="button" id="cancel-md" onclick="cancel()">
       <i class="fi-x glyph-list"></i> Abbrechen
   </button>
 </div>
 
 </div>
 </div>
-%== javascript url_for('/js/newsEdit.js') 
+%== javascript url_for('/js/newsEdit.js')

@@ -70,13 +70,13 @@
 	<div>ODER </div>
 	<div id="preview"></div>
  	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
- 	<button class="button small" id="save-img" onclick="saveImage()">
+ 	<button class="button" id="save-img" onclick="saveImage()">
 	    Speichern
 	</button>
-	<button class="button small" id="preview-img" onclick="preview()">
+	<button class="button" id="preview-img" onclick="preview()">
 	    Bildvorschau
 	</button>
- 	<button class="button small" onclick="closeEditor()">
+ 	<button class="button" onclick="closeEditor()">
       	Abbrechen
  	</button>
  	<hr/>

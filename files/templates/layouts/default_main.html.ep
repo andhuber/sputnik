@@ -6,10 +6,10 @@
 </head>
 <body>
     <!-- header -->
-    <%= include 'layouts/header' %>
-   % if ( $self->is_user_authenticated ) {
+% if ( $self->is_user_authenticated ) {
     <%= include 'layouts/nav_menu_admin' %>
-   % }
+% }
+	<%= include 'layouts/header' %>
 
     <!-- main content -->
     <div class="row medium-flex-dir-row-reverse" style="margin-top:32px;">

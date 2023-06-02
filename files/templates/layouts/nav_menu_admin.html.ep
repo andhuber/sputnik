@@ -2,7 +2,7 @@
 
 <link rel="stylesheet" href="<%== url_for('/css/cinema.admin.css') %>" />
 <div class="data-sticky-container">
-<div class="top-bar" role="navigation">
+<div id="adminMenu" class="top-bar" role="navigation" data-sticky data-options="marginTop:0;">
   <div class="top-bar-left title-area">
     <ul class="menu">
       <li class="menu-text"><a href="#">Sputnik-Admin</a></li>
@@ -36,5 +36,6 @@
       <li><a href="<%== url_for('/members/users') %>"> Nutzerverwaltung </a></li>
     </ul>
   </div>
+</div>
 </div>
 %end

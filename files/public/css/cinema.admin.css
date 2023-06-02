@@ -36,6 +36,7 @@
 
 .nav-header {
 	text-transform: uppercase;
+    font-weight: 500;
 }
 
 .ui-sortable-handle {
@@ -64,9 +65,32 @@
    color: #888;
 }
 
+#adminMenu {
+    width: 100%;
+    padding: 0.2rem 0.5rem;
+}
+
+#adminMenu .menu-text {
+    padding: 0.2rem 0.5rem;
+}
+
+
 #adminPanel > .panel {
+    background-color: #f2f2f2;
     border: lightgray 1px solid;
     margin-bottom: 12px;
+}
+
+.admin .editItem {
+    margin-top: 0.5rem;
+}
+
+.admin .panel {
+    background-color: #f2f2f2;
+}
+
+#editor #button-panel {
+    clear: both;
 }
 
 /* reset margins/paddings */
@@ -84,6 +108,9 @@
     height: 100%;
 }
 
+.reveal .button {
+    margin: 0;
+}
 #updateLog {
     font-size: 0.75rem;
 }

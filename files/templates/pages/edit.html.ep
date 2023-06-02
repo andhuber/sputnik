@@ -5,7 +5,7 @@
 
 <div class="admin">
 <div id="addPage">
-	<button id="page-create" class="small" onclick="create()"><i class="fi-plus glyph-list"></i> Neue Seite erstellen</button>
+	<button id="page-create" class="button" onclick="create()"><i class="fi-plus glyph-list"></i> Neue Seite erstellen</button>
 </div>
 
 <div id="pageList">
@@ -18,23 +18,23 @@
 			<a href="javascript:publish(<%== $page->{'id'} %>, 1)" title="Versteckt" class="gylph-list"><i class="fi-x-circle"></i></a>
 			% }
 		% } else {
-			<i class="fi-check glyph-list"></i> 
+			<i class="fi-check glyph-list"></i>
 		% }
 		<%= $page->{'title'} %>
 		% if ($page->{'editable'}) {
 			<a href="javascript:edit(<%== $page->{'id'} %>);"><i class="fi-page-edit glyph-list-right"></i></a>
 			<a href="javascript:deletePage(<%== $page->{'id'} %>)"><i class="fi-trash glyph-list-right"></i></a>
 		% } else {
-			<span class="glyph-list-right"><i>(Seite nicht editierbar)</i></span> 
+			<span class="glyph-list-right"><i>(Seite nicht editierbar)</i></span>
 		% }
 	</div>
-	
-	<div id="edit<%== $page->{'id'} %>">
+
+	<div id="edit<%== $page->{'id'} %>" class="editItem">
 	</div>
-	
+
 	<br/>
 % }
 </div>
 
 %= include '/editor/page_editor'
-%== javascript url_for('/js/pageEdit.js') 
+%== javascript url_for('/js/pageEdit.js')

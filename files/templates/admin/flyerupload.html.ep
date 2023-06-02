@@ -19,13 +19,13 @@
 	enctype="multipart/form-data" action="<%== $uploadUrl %>">
 	<div class="row">
 		<div class="small-3 columns">
-			<span class="small button success fileinput-button">
+			<span class="button success fileinput-button">
 			    <i class="fi-plus"></i> <span>Datei auswählen</span>
 				<input id="fileupload" type="file" name="file">
 			</span>
 		</div>
 		<div class="small-4 columns">
-			<button id="datepicker" class="small button">
+			<button id="datepicker" class="button">
 				<a id="date_display">Filmwoche wählen (Start)</a>
 			</button>
 		</div>

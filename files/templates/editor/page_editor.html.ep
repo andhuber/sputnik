@@ -15,12 +15,12 @@
         <label class="nav-header">Titel</label>
         <input type="text" id="page-title" placeholder="Titel" >
   	  </div>
-  	  <div class="medium-9 columns">
+  	  <div class="medium-10 columns">
         <label class="nav-header">URL</label>
         <input type="text" id="page-url" placeholder="URL mit /, z.B. '/home'" >
   	  </div>
-  	  <div class="medium-3 columns" style="padding-top:11px">
-        <button onclick="save()" class="button small right">Speichern</button>
+  	  <div class="medium-2 columns align-self-bottom">
+        <button onclick="save()" class="button float-right">Speichern</button>
   	  </div>
     </div>
   </div>
@@ -40,18 +40,18 @@
 	 </div>
   </div>
 
-  <div id="button-panel" class="row" style="clear: both;">
+  <div id="button-panel" class="row">
     <div class="medium-12 columns">
-	  <button class="button small" id="save-md" onclick="save()">
+	  <button class="button" id="save-md" onclick="save()">
 	      Speichern
 	  </button>
-	  <button class="button small" id="cancel-md" onclick="cancel()">
+	  <button class="button" id="cancel-md" onclick="cancel()">
 	      Abbrechen
 	  </button>
-	  <button class="button small glyph-list-right" id="switch-md" onclick="switchEditMode()">
+	  <button class="button glyph-list-right" id="switch-md" onclick="switchEditMode()">
 		  Zum HTML-Editor
 	  </button>
-	  <button class="button small" id="preview-md" onclick="showPreview()">
+	  <button class="button" id="preview-md" onclick="showPreview()">
 		  Textvorschau
 	  </button>
 	 </div>
