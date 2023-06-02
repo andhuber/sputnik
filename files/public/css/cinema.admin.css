@@ -23,7 +23,7 @@
 }
 
 .glyph-list {
-	margin-right: 5px;	
+	margin-right: 5px;
 }
 
 .glyph-list-right {
@@ -53,18 +53,23 @@
 }
 
 :-moz-placeholder { /* Firefox 18- */
-   color: #888;  
+   color: #888;
 }
 
 ::-moz-placeholder {  /* Firefox 19+ */
-   color: #888;  
+   color: #888;
 }
 
-:-ms-input-placeholder {  
-   color: #888;  
+:-ms-input-placeholder {
+   color: #888;
 }
 
-/* reset margins/paddings */ 
+#adminPanel > .panel {
+    border: lightgray 1px solid;
+    margin-bottom: 12px;
+}
+
+/* reset margins/paddings */
 .panel {
 	padding: 1.25rem;
 	height: auto;

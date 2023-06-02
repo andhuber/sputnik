@@ -41,7 +41,7 @@
 	<a href="javascript:moveEntry(<%== $p->id %>, 1);" title="Bearbeiten"><i class="fi-arrow-down glyph-list glyph-list-right"></i></a>
 	<a href="javascript:editEntry(<%== $p->id %>);" title="Bearbeiten"><i class="fi-page-edit glyph-list glyph-list-right"></i></a>
 	<a href="javascript:deleteEntry(<%== $p->id %>);" class="glyph-list-right" title="Löschen"><i class="fi-trash"></i></a>
-	
+
 	<div id="edit<%== $p->id %>"></div>
 	<br/>
 	</li>
@@ -87,18 +87,18 @@
 			<div id="error_image_url" class="adm-error"></div>
 		</div>
 		<div class="medium-8 columns">
-			<button id="btnImageDb" class="small" data-reveal-id="imageDbModal" onclick="loadImagesFromDb()">Bild aus DB</button>
-			<button class="small" data-reveal-id="imageExternModal" onclick="clearExternImageModal()">externes Bild</button>
+			<button id="btnImageDb" class="small" data-open="imageDbModal" onclick="loadImagesFromDb()">Bild aus DB</button>
+			<button class="small" data-open="imageExternModal" onclick="clearExternImageModal()">externes Bild</button>
 			<button class="small" onclick="showImageUpload()">Neues Bild</button>
 		</div>
 	</div>
-	
+
 	<div id="imageEditor" style="display: none;" class="row">
 		<div class="medium-12 columns">
 			<p> W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher: </p>
 			%= include '/uploads/upload-form'
 			%= include '/uploads/upload-js-templates'
-			<script type="text/javascript">	
+			<script type="text/javascript">
 			$(function () {
 				'use strict';
 				var fup = $('#fileupload');
@@ -139,7 +139,7 @@
 			</script>
 		</div>
 	</div>
-	
+
 	<div class="row">
 		<div id="button-panel" class="medium-12 columns">
 	  	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
@@ -148,22 +148,26 @@
   	</div>
 </div>
 
-<div id="imageDbModal" class="reveal-modal" data-reveal>
-  <a class="close-reveal-modal">&#215;</a>
-  <ul id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ul>
-  <button class="small" id="img-md" onclick="includeDbImage()">Übernehmen</button>
+<div id="imageDbModal" class="reveal" data-reveal>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
+	<ul id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ul>
+	<button class="small" id="img-md" onclick="includeDbImage()">Übernehmen</button>
 </div>
 
-<div id="imageExternModal" class="reveal-modal" data-reveal>
-  <a class="close-reveal-modal">&#215;</a>
-  <p>Bild auswählen oder von anderem Browser-Fenster per Drag-And-Drop reinziehen. <br/>
+<div id="imageExternModal" class="reveal" data-reveal>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
+	<p>Bild auswählen oder von anderem Browser-Fenster per Drag-And-Drop reinziehen. <br/>
   	 z.B. http://example.com/images/diagram.jpg
-  </p><p>
-  	<input type="text" name="imageExternUrl" id="imageExternUrl" value=""/>
-  </p><p>
-	  <button class="small" id="img-md-ext" onclick="includeExternImage()">Übernehmen</button>
-  </p>
+	</p><p>
+		<input type="text" name="imageExternUrl" id="imageExternUrl" value=""/>
+	</p><p>
+		<button class="small" id="img-md-ext" onclick="includeExternImage()">Übernehmen</button>
+	</p>
 </div>
 </div>
 
-%== javascript url_for('/js/comingSoonEdit.js') 
+%== javascript url_for('/js/comingSoonEdit.js')

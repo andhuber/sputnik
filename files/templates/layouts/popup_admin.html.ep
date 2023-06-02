@@ -4,8 +4,6 @@
 <title><%= title %></title>
 <!-- minimal template for editor popups within the admin area -->
 <link rel='stylesheet' href="<%== url_for('/css/roboto-condensed.css') %>" type="text/css">
-<!--link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" /-->
-<!--link rel="stylesheet" href="<%== url_for('/f5/css/foundation.min.css') %>" /-->
 <link rel="stylesheet" href="<%== url_for('/f6/css/app.css') %>" />
 <!--link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
 <link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" /-->

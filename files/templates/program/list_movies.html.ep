@@ -171,14 +171,16 @@
   </div>
 </div>
 
-<div id="deleteImagesModal" class="reveal-modal" data-reveal>
+<div id="deleteImagesModal" class="reveal" data-reveal>
 	<h3>Bilder löschen</h3>
 	<fieldset>
 		<ol id="deleteImageList" class="medium-block-grid-5"></ol>
 	</fieldset>
 	<button class="small" onclick="deleteSelectedImages()"> Löschen </button>
 	<button class="small" onclick="cancelDeleteImages()"> Abbrechen </button>
-	<a class="close-reveal-modal">&#215;</a>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
 </div>
 
 </div>

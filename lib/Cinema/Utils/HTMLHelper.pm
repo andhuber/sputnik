@@ -9,6 +9,7 @@ our @EXPORT_OK = ('create_program_download_link', 'create_html_video_tag', 'sche
 
 sub create_html_video_tag {
 	my $url = shift;
+	my $title = escape_html(shift || 'Video mit Filmtrailer');
 	# convert normal youtube links to version with "erweiterter Datenschutz"
 	$url =~ s/(.*)\.youtube\.(.*)/$1.youtube-nocookie.$2/;
 	if ( $url =~ /http.*www\.youtube.*\/embed\/.*$/ ) {
@@ -16,7 +17,8 @@ sub create_html_video_tag {
 		my $mid = $url;
 		$mid =~ s/.*embed\/([\w-]+)\/?.*/$1/;
 		return qq(
-<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
+<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" title="$title"
+src="$url?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
 <p><a href="https://www.youtube-nocookie.com/watch?v=$mid" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}
@@ -25,7 +27,8 @@ sub create_html_video_tag {
 		my $mid = $url;
 		$mid =~ s/.*v=([\w-]+).*/$1/;
 		return qq(
-<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
+<iframe type="text/html" style="width:100%;min-height:250px;border:0" allowfullscreen="" title="$title"
+src="https://www.youtube-nocookie.com/embed/$mid?controls=2&modestbranding=1&fs=1&rel=0&theme=dark">
 <p><a href="$url" target="_blank">Link zum Filmtrailer &gt;&gt;&gt;</a></p>
 </iframe>);
 	}

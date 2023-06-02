@@ -1,11 +1,10 @@
 %== stylesheet url_for('/js/pagedown/pagedown.css')
-%== javascript url_for('/f5/js/foundation/foundation.reveal.js')
-%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
-%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Converter.js')
+%== javascript url_for('/js/pagedown/Markdown.Editor.js')
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
-%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
-%== javascript url_for('/js/he.js') 
-%== javascript url_for('/js/to-markdown.js') 
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js')
+%== javascript url_for('/js/he.js')
+%== javascript url_for('/js/to-markdown.js')
 
 <div id="editor">
 <div class="wmd-panel">
@@ -21,7 +20,7 @@
         <input type="text" id="page-url" placeholder="URL mit /, z.B. '/home'" >
   	  </div>
   	  <div class="medium-3 columns" style="padding-top:11px">
-        <button onclick="save()" class="small right">Speichern</button>
+        <button onclick="save()" class="button small right">Speichern</button>
   	  </div>
     </div>
   </div>
@@ -32,7 +31,7 @@
 	  <div id="wmd-preview" class="page-contents mcl-contentarea-content"></div>
 	</div>
   </div>
-  
+
   <div id="html-wrapper" class="row">
     <div class="medium-12 columns">
    	  <p>Hier bitte HTML schreiben:</p>
@@ -40,20 +39,20 @@
 	  <div id="html-preview" class="page-contents mcl-contentarea-content"></div>
 	 </div>
   </div>
-  
-  <div id="button-panel" class="row">
+
+  <div id="button-panel" class="row" style="clear: both;">
     <div class="medium-12 columns">
-	  <button class="small" id="save-md" onclick="save()">
+	  <button class="button small" id="save-md" onclick="save()">
 	      Speichern
 	  </button>
-	  <button class="small" id="cancel-md" onclick="cancel()">
+	  <button class="button small" id="cancel-md" onclick="cancel()">
 	      Abbrechen
 	  </button>
-	  <button class="small glyph-list-right" id="switch-md" onclick="switchEditMode()">
-		  Zum HTML-Editor 
+	  <button class="button small glyph-list-right" id="switch-md" onclick="switchEditMode()">
+		  Zum HTML-Editor
 	  </button>
-	  <button class="small" id="preview-md" onclick="showPreview()">
-		  Textvorschau 
+	  <button class="button small" id="preview-md" onclick="showPreview()">
+		  Textvorschau
 	  </button>
 	 </div>
   </div>
@@ -61,12 +60,14 @@
 <hr/>
 </div>
 
-<a id="triggerModal" href="#" data-reveal-id="myModal" onclick="loadImages()"></a>
-<div id="myModal" class="reveal-modal" data-reveal>
-  <a class="close-reveal-modal">&#215;</a>
- <fieldset >
-	<ol id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ol>
-</fieldset>
-  <button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
+<a id="triggerModal" href="#" data-open="myModal" onclick="loadImages()"></a>
+<div id="myModal" class="reveal" data-reveal>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
+	<fieldset >
+		<ol id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ol>
+	</fieldset>
+	<button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
 </div>
 </div>
