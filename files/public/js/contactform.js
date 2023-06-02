@@ -12,7 +12,7 @@ function sendMessage() {
     data: JSON.stringify(item),
     dataType: 'json',
     contentType: 'application/json'
-    }).success(function(jqXHR) {
+    }).done(function(jqXHR) {
       console.log('contact request submitted, success callback');
       alert('Vielen Dank für Ihre Nachricht');
       $('.errorfield').empty();

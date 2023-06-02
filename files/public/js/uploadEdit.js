@@ -2,14 +2,14 @@
 		$('#delete-md').css('display', 'none');
 		loadImages();
 	});
-  
+
   	function loadImages() {
   		$.ajax({
 			url: $.appBaseUrl + 'members/cms/images'
-			}).success(function(data) {
+			}).done(function(data) {
 				$('#delete-md').css('display', 'none');
 				$('#imageDisplay').empty();
-				
+
 				if(data.length > 0) {
 //					show delete button
 					$('#delete-md').css('display', 'block');
@@ -19,10 +19,10 @@
 							'for': value
 						});
 						var src = '/thumb/' + value;
-			  	  		var img = $('<img />').attr({ 
+			  	  		var img = $('<img />').attr({
 			  	            'src': src
 			  	        });
-			  	  		var checkbox = $('<input>').attr({ 
+			  	  		var checkbox = $('<input>').attr({
 			  	  			'id': value,
 			  	            'type': 'checkbox',
 			  	            'name': value
@@ -40,9 +40,9 @@
 			$.ajax({
 				url: $.appBaseUrl + 'members/cms/images/' + this.name,
 				method: 'delete'
-				}).success(function(data) {
+				}).done(function(data) {
 					loadImages();
-				}).error(function(data) {
+				}).fail(function(data) {
 					alert(data.responseText);
 					loadImages();
 				});

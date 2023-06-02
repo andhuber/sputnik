@@ -45,7 +45,7 @@ function getEditData() {
 	var url = $.appBaseUrl + 'members/movies/' + currentId;
 	$.ajax({
 		url: url
-		}).success(function(data) {
+		}).done(function(data) {
 			$('#preview').empty();
 			displayImages(data);
 
@@ -101,7 +101,7 @@ function reloadImages() {
 	var url = $.appBaseUrl + 'members/movies/' + currentId + '/images';
 	$.ajax({
 		url: url
-		}).success(function(data) {
+		}).done(function(data) {
 			displayImages(data);
 	});
 }
@@ -199,7 +199,7 @@ function saveImage() {
 		type: 'POST',
 		data: JSON.stringify(data),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			alert('Bild erfolgreich gespeichert');
 			$('#imageEditor').hide();
 			$('#preview').empty();
@@ -244,7 +244,7 @@ function save() {
 			type: 'POST',
 			data: JSON.stringify(data),
 			dataType: 'json'
-			}).success(function(data) {
+			}).done(function(data) {
 				alert('Eintrag erfolgreich gespeichert');
 				console.log('function save, success callback');
 				editPanel.slideUp(600);
@@ -267,7 +267,7 @@ function setAsFeatured() {
 		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured==1 ? 0 : 1),
 		type: 'PUT',
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			if ( was_featured == 1) {
 				// unset
 				$('#setFeatured').removeClass('warning').addClass('info')
@@ -350,7 +350,7 @@ function deleteImageByUrl(url) {
 		type: 'DELETE',
 		data: JSON.stringify(data),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			console.log('Bild gelöscht: ' + url);
 		});
 }

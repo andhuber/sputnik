@@ -1,10 +1,10 @@
 function updateDB() {
 	alert('Datenbank Update startet ...');
-	
+
 	var url = $.appBaseUrl + "members/admin/updatedb";
 	$.ajax({
 		url: url
-		}).complete(function(data) {
+		}).always(function(data) {
 			formatLog(data.responseJSON);
 	});
 }

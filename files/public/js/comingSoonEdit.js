@@ -52,11 +52,11 @@ function publishEntry(id) {
 	}
 	var url = $.appBaseUrl + 'members/program/coming-soon/' + id.toString() + '/publish/' + doPublish;
 	$.ajax({
-		url: url, 
+		url: url,
 		type: 'PUT',
 		dataType: 'json',
 		contentType: 'application/json'
-		}).success(function(data) {
+		}).done(function(data) {
 			var linkTitle = $('#ad' + id.toString() + ' a')[0];
 			if ( doPublish === 0 ) {
 				pubIcon.setAttribute('class', 'fi-x-circle');
@@ -83,9 +83,9 @@ function clearPreview() {
 
 function getEntryData(id) {
 	$.ajax({
-		url: $.appBaseUrl + 'members/program/coming-soon/' + id.toString(), 
+		url: $.appBaseUrl + 'members/program/coming-soon/' + id.toString(),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			$('#e-title').val(data['title']);
 			$('#e-date').val(data['date']);
 			$('#e-lang').val(data['lang']);
@@ -101,7 +101,7 @@ function getEntryData(id) {
 				addImagePreview(data['image_url']);
 			}
 			prepareEditor(data);
-			
+
 		}).fail(function(jqXHR) {
 			console.log('function get data, error callback');
 			alert("Fehler beim Laden des Eintrages \n"
@@ -110,7 +110,7 @@ function getEntryData(id) {
 }
 
 function prepareEditor(data) {
-	// show given content in input textarea 
+	// show given content in input textarea
 	var wmdInput  = $('#wmd-input');
 	wmdInput.val(toMarkdown(wmdInput.val()));
 	$('#markdown-wrapper').css('display', 'block');
@@ -126,21 +126,21 @@ function save() {
     item['image_url'] = $('#e-image').val();
     item['link_url'] = $('#e-link').val();
     item['image_id'] = $('#e-image-id').val();
-    
+
 	var method = 'POST';
 	var url = $.appBaseUrl + 'members/program/coming-soon';
 	if (currentId != 0) {
 		url += '/' + currentId;
 		method = 'PUT';
 	}
-	
+
 	$.ajax({
 		url: url,
 		type: method,
 		data: JSON.stringify(item),
 		dataType: 'json',
 		contentType: 'application/json'
-		}).success(function(jqXHR) {
+		}).done(function(jqXHR) {
 			console.log('function save, success callback');
 			alert('Eintrag erfolgreich gespeichert');
 			editPanel.slideUp(400);
@@ -175,7 +175,7 @@ function addImagePreview(thumbUrl) {
 	}
 }
 
-function removeImagePreview(url) {	
+function removeImagePreview(url) {
 	$('#e-image').val('');
 	$('#e-image-id').val('');
 	$('#imagePreview').empty().append('<p class="text-center"><br/><i>Kein Bild vorhanden</i></p>');
@@ -190,14 +190,14 @@ function deleteEntry(id) {
 	var entry = $('#ad' + id.toString() );
 	if ( ! entry[0] ) return;
 	var text = entry.text().trim();
-	
+
 	if ( confirm("Diesen Eintrag wirklich löschen?\n\n" + text) ) {
-		
+
 		$.ajax({
-			url: $.appBaseUrl + 'members/program/coming-soon/' + id, 
+			url: $.appBaseUrl + 'members/program/coming-soon/' + id,
 			type: 'DELETE',
 			dataType: 'json'
-			}).success(function(data) {
+			}).done(function(data) {
 				alert('Eintrag erfolgreich gelöscht');
 				entry.remove();
 			}).fail(function(jqXHR) {
@@ -216,7 +216,7 @@ function editEntry(id) {
 	clearPreview();
 	currentId = id;
 	getEntryData(id);
-	
+
 	previewPanel = $('#edit' + id.toString());
 	editPanel.appendTo( previewPanel );
 	editPanel.slideDown(300);
@@ -226,21 +226,21 @@ function loadImagesFromDb() {
 	$.ajax({
 		url: $.appBaseUrl + 'members/cms/images',
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			var imgDisplay = $('#imageDisplay');
 		    imgDisplay.empty();
 			if(data.length > 0) {
 				$('#img-md').css('display', 'block');
 				$.each(data, function(key, value) {
 					var src = '/thumb/' + value;
-		  	  		var img = $('<img />').attr({ 
+		  	  		var img = $('<img />').attr({
 		  	            'src': src
 		  	        });
 		  	        var label = $('<label>').attr({
 		  	        	'for': 'img-' + key
 		  	        });
 		  	  		var radio = $('<input>').attr({
-		  	  			'id': 'img-' + key, 
+		  	  			'id': 'img-' + key,
 		  	            'type': 'radio',
 		  	            'value': value,
 		  	            'name': 'imgSelection'
@@ -248,7 +248,7 @@ function loadImagesFromDb() {
 		  	        var li = $('<li>').append( radio, '<br>', label.append(img) );
 		  	  		imgDisplay.prepend(li);
 				});
-			} 
+			}
 			else {
 				// hide button, show infotext only
 				$('#img-md').css('display', 'none');
@@ -315,7 +315,7 @@ function saveSortOrder(order) {
 		data: JSON.stringify(order),
 		dataType: 'json',
 		contentType: 'application/json'
-	}).success(function (jqXHR) {
+	}).done(function (jqXHR) {
 		console.log('function save new order, success callback');
 	}).fail(function (jqXHR) {
 		console.log('function save new order, error callback');
