@@ -7,9 +7,6 @@
 %		);
 % my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
 
-<script src="<%== url_for('/f6/js/plugins/foundation.core.min.js') %>"></script>
-<script src="<%== url_for('/f6/js/plugins/foundation.tabs.min.js') %>"></script>
-
 <!-- main content right date list -->
 <ul class="mcr-movielist tabs" data-tabs id="tabPrgDays" role="tablist">
 % my $list_length = scalar @reslist;
