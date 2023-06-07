@@ -11,18 +11,17 @@
 				$('#imageDisplay').empty();
 
 				if(data.length > 0) {
-//					show delete button
+					// show delete button
 					$('#delete-md').css('display', 'block');
-//					iterate over id array
+					// iterate over id array
 					$.each(data, function(key, value) {
-						var label = $('<label>').attr({
+						const label = $('<label>').attr({
 							'for': value
 						});
-						var src = '/thumb/' + value;
-			  	  		var img = $('<img />').attr({
-			  	            'src': src
+			  	  		const img = $('<img />').attr({
+			  	            'src': '/thumb/' + value
 			  	        });
-			  	  		var checkbox = $('<input>').attr({
+			  	  		const checkbox = $('<input>').attr({
 			  	  			'id': value,
 			  	            'type': 'checkbox',
 			  	            'name': value
@@ -40,7 +39,7 @@
 			$.ajax({
 				url: $.appBaseUrl + 'members/cms/images/' + this.name,
 				method: 'delete'
-				}).done(function(data) {
+				}).done(function() {
 					loadImages();
 				}).fail(function(data) {
 					alert(data.responseText);

@@ -1,11 +1,11 @@
-var editPanel;
-var previewPanel;
-var currentId = 0;
+let editPanel;
+let previewPanel;
+let currentId = 0;
 
-var converter;
-var editor;
-var sortOrderTimer;
-var sortOrderTimeout = 2000;
+let converter;
+let editor;
+let sortOrderTimer;
+let sortOrderTimeout = 2000;
 
 $( document ).ready(function() {
 	editPanel = $('#editor');
@@ -17,8 +17,8 @@ $( document ).ready(function() {
 });
 
 function hideImageButtons() {
-	$('#wmd-image-button').css('display','none');
-	$('#wmd-imageDB-button').css('display','none');
+	$('#wmd-image-button').css('display', 'none');
+	$('#wmd-imageDB-button').css('display', 'none');
 }
 
 function showPreviewNew() {
@@ -45,19 +45,18 @@ function cancel() {
 }
 
 function publishEntry(id) {
-	var doPublish = 1;
-	var pubIcon = $('#ad' + id.toString() + ' i')[0];
+	let doPublish = 1;
+	const pubIcon = $('#ad' + id.toString() + ' i')[0];
 	if ( pubIcon.getAttribute('class') === 'fi-check') {
 		doPublish = 0;
 	}
-	var url = $.appBaseUrl + 'members/program/coming-soon/' + id.toString() + '/publish/' + doPublish;
 	$.ajax({
-		url: url,
+		url: $.appBaseUrl + 'members/program/coming-soon/' + id.toString() + '/publish/' + doPublish,
 		type: 'PUT',
 		dataType: 'json',
 		contentType: 'application/json'
 		}).done(function(data) {
-			var linkTitle = $('#ad' + id.toString() + ' a')[0];
+			const linkTitle = $('#ad' + id.toString() + ' a')[0];
 			if ( doPublish === 0 ) {
 				pubIcon.setAttribute('class', 'fi-x-circle');
 				linkTitle.setAttribute('title', 'Versteckt');
@@ -68,8 +67,8 @@ function publishEntry(id) {
 			}
 		}).fail(function(jqXHR) {
 			console.log('function publish, error callback');
-			alert("Fehler beim Ändern der Sichtbarkeit des Eintrages \n"
-					+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			alert('Fehler beim Ändern der Sichtbarkeit des Eintrages \n'
+					+ `(HTTP ${jqXHR.status}: ${jqXHR.responseText})`);
 		});
 }
 
@@ -104,21 +103,21 @@ function getEntryData(id) {
 
 		}).fail(function(jqXHR) {
 			console.log('function get data, error callback');
-			alert("Fehler beim Laden des Eintrages \n"
-					+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			alert('Fehler beim Laden des Eintrages \n'
+					+ '(HTTP ' + jqXHR.status + ': ' + jqXHR.responseText + ')');
 		});
 }
 
-function prepareEditor(data) {
+function prepareEditor() {
 	// show given content in input textarea
-	var wmdInput  = $('#wmd-input');
+	const wmdInput  = $('#wmd-input');
 	wmdInput.val(toMarkdown(wmdInput.val()));
 	$('#markdown-wrapper').css('display', 'block');
   	editor.refreshPreview();
 }
 
 function save() {
-	var item = {};
+	const item = {};
     item['title'] = $('#e-title').val();
     item['date'] = $('#e-date').val();
     item['lang'] = $('#e-lang').val();
@@ -127,8 +126,8 @@ function save() {
     item['link_url'] = $('#e-link').val();
     item['image_id'] = $('#e-image-id').val();
 
-	var method = 'POST';
-	var url = $.appBaseUrl + 'members/program/coming-soon';
+	let method = 'POST';
+	let url = $.appBaseUrl + 'members/program/coming-soon';
 	if (currentId != 0) {
 		url += '/' + currentId;
 		method = 'PUT';
@@ -149,27 +148,27 @@ function save() {
 			location.reload();
 		}).fail(function(jqXHR) {
 			console.log('function save, error callback');
-			if (jqXHR.status == 400) {
-				var errmsg = jqXHR.responseJSON['messages'];
+			if (jqXHR.status === 400) {
+				const errmsg = jqXHR.responseJSON['messages'];
 				$('.adm-error-input, .adm-error').empty();
-				for (var key in errmsg) {
+				for (let key in errmsg) {
 					if (errmsg.hasOwnProperty(key)) {
 						$('#error_' + key).text(errmsg[key]);
 					}
 				}
 			}
 			else {
-				alert("Fehler beim Speichern des Eintrages \n"
-						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+				alert('Fehler beim Speichern des Eintrages \n'
+					+ `(HTTP ${jqXHR.status}: ${jqXHR.responseText})`);
 			}
 	});
 }
 
 function addImagePreview(thumbUrl) {
-	if(typeof thumbUrl != 'undefined' && thumbUrl != null) {
+	if (typeof thumbUrl != 'undefined' && thumbUrl != null) {
 		// set new image preview
-		var target = $('#imagePreview').empty();
-		var newImg = document.createElement('img');
+		const target = $('#imagePreview').empty();
+		const newImg = document.createElement('img');
 		newImg.src = thumbUrl;
 		target.append( newImg );
 	}
@@ -182,17 +181,16 @@ function removeImagePreview(url) {
 }
 
 function deleteEntry(id) {
-	if ( id == currentId ) {
-		// dont delete while this is open
+	if (id == currentId) {
+		// don't delete while this is open
 		alert('Bitte aktuellen Eintrag erst speichern oder abbrechen');
 		return;
 	}
-	var entry = $('#ad' + id.toString() );
-	if ( ! entry[0] ) return;
-	var text = entry.text().trim();
+	const entry = $('#ad' + id.toString() );
+	if (! entry[0]) return;
+	const text = entry.text().trim();
 
-	if ( confirm("Diesen Eintrag wirklich löschen?\n\n" + text) ) {
-
+	if (confirm('Diesen Eintrag wirklich löschen?\n\n' + text)) {
 		$.ajax({
 			url: $.appBaseUrl + 'members/program/coming-soon/' + id,
 			type: 'DELETE',
@@ -202,8 +200,8 @@ function deleteEntry(id) {
 				entry.remove();
 			}).fail(function(jqXHR) {
 				console.log('function save, error callback');
-				alert("Fehler beim Löschen des Eintrages \n"
-						+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+				alert('Fehler beim Löschen des Eintrages \n'
+					+ `(HTTP ${jqXHR.status}: ${jqXHR.responseText})`);
 			});
 	}
 }
@@ -227,19 +225,18 @@ function loadImagesFromDb() {
 		url: $.appBaseUrl + 'members/cms/images',
 		dataType: 'json'
 		}).done(function(data) {
-			var imgDisplay = $('#imageDisplay');
+			const imgDisplay = $('#imageDisplay');
 		    imgDisplay.empty();
-			if(data.length > 0) {
+			if (data.length > 0) {
 				$('#img-md').css('display', 'block');
 				$.each(data, function(key, value) {
-					var src = '/thumb/' + value;
-		  	  		var img = $('<img />').attr({
-		  	            'src': src
+					const img = $('<img />').attr({
+		  	            'src': '/thumb/' + value
 		  	        });
-		  	        var label = $('<label>').attr({
+					const label = $('<label>').attr({
 		  	        	'for': 'img-' + key
 		  	        });
-		  	  		var radio = $('<input>').attr({
+					const radio = $('<input>').attr({
 		  	  			'id': 'img-' + key,
 		  	            'type': 'radio',
 		  	            'value': value,
@@ -252,21 +249,21 @@ function loadImagesFromDb() {
 			else {
 				// hide button, show infotext only
 				$('#img-md').css('display', 'none');
-				var paragraph = $('<p>');
+				const paragraph = $('<p>');
 				paragraph.text('Momentan sind keine Bilder auf dem Server. Bitte laden Sie Bilder hoch!');
-				$('#imageDisplay').prepend(paragraph);
+				imgDisplay.prepend(paragraph);
 			}
 		});
 }
 
 function includeDbImage() {
-	var selected = $('#imageDisplay').find('input[name=imgSelection]:checked');
-	if(selected.length == 0) {
+	const selected = $('#imageDisplay').find('input[name=imgSelection]:checked');
+	if (selected.length === 0) {
 		alert('Bitte wählen Sie ein Bild aus!');
 	}
 	else {
-		var img = selected.val();
-		$('#imageDbModal').foundation('reveal', 'close');
+		const img = selected.val();
+		$('#imageDbModal').foundation('close');
 		$('#e-image').val('');
 		$('#e-image-id').val(img);
 		createThumbUrl(img);
@@ -281,9 +278,9 @@ function createThumbUrl(img) {
 }
 
 function includeExternImage() {
-	var url = $('#imageExternUrl').val();
+	let url = $('#imageExternUrl').val();
 	if ( url.length > 5 ) {
-		if (! url.indexOf('http') == 0 ) {
+		if (! (url.indexOf('http') === 0)) {
 			url = 'http://' + url;
 		}
 		$('#imageExternModal').foundation('reveal', 'close');
@@ -301,23 +298,20 @@ function showImageUpload() {
 	$('#imageEditor').slideDown(200);
 }
 
-function saveSortOrder(order) {
-	var order = $('#preview-list').sortable('toArray');
-	for (var i = 0; i < order.length; ++i) {
+function saveSortOrder() {
+	const order = $('#preview-list').sortable('toArray');
+	for (let i = 0; i < order.length; ++i) {
 		order[i] = order[i].substring(2);
 	}
-
-	var method = 'POST';
-	var url = $.appBaseUrl + 'members/program/coming-soon/order';
 	$.ajax({
-		url: url,
-		type: method,
+		url: $.appBaseUrl + 'members/program/coming-soon/order',
+		type: 'POST',
 		data: JSON.stringify(order),
 		dataType: 'json',
 		contentType: 'application/json'
-	}).done(function (jqXHR) {
+	}).done(function() {
 		console.log('function save new order, success callback');
-	}).fail(function (jqXHR) {
+	}).fail(function() {
 		console.log('function save new order, error callback');
 	});
 }
@@ -327,8 +321,7 @@ function moveEntry(id, direction) {
 	if (sortOrderTimer) clearTimeout(sortOrderTimer);
 	sortOrderTimer = null;
 	// reorder now...
-	var item = $('#preview-list').find('#ad' + id);
-	var after;
+	const item = $('#preview-list').find('#ad' + id);
 	if (direction < 0) {
 		item.insertBefore(item.prev());
 	}

@@ -1,23 +1,23 @@
-	var converter;
-	var editor;
+	let converter;
+	let editor;
 
-	var currentEditMode;
-	var currentId;
+	let currentEditMode;
+	let currentId;
 
-	var editPanel;
-	var saveButton;
-	var cancelButton;
-	var switchButton;
-	var previewButton;
+	let editPanel;
+	let saveButton;
+	let cancelButton;
+	let switchButton;
+	let previewButton;
 
-	var imageCallback;
+	let imageCallback;
 
 	$( document ).ready(function() {
 		converter = new Markdown.Converter();
 		editor = new Markdown.Editor(converter);
 		editor.run();
 		editPanel = $('#editor');
-		editPanel.css('display','none');
+		editPanel.css('display', 'none');
 
 		saveButton = $('#save-md');
 		cancelButton = $('#cancel-md');
@@ -47,7 +47,6 @@
     	switchButton.text('Zum HTML-Editor');
 
     	editor.refreshPreview();
-
     	editPanel.slideDown(400);
     	$('#page-create').slideUp(100);
 	}
@@ -56,18 +55,15 @@
 		currentId = id;
 
 		// add editor to respective div
-    	var editId = '#edit' + id;
+    	const editId = '#edit' + id;
     	editPanel.appendTo($(editId));
-
     	loadEditData();
-
     	editPanel.slideDown(400);
     }
 
 	function loadEditData() {
-    	var url = $.appBaseUrl + 'members/pages/' + currentId;
     	$.ajax({
-			url: url
+			url: $.appBaseUrl + 'members/pages/' + currentId
 			}).done(function(data) {
 				prepareEditor(data);
 		});
@@ -79,7 +75,7 @@
     	$('#page-url').val(data['url']);
 
 		// use html editor
-		if(data['body_markdown'] == null || data['body_markdown'] == '') {
+		if (data['body_markdown']) {
 			prepareForHTMLMode(data['body']);
 		}
 		// use markdown editor
@@ -95,21 +91,22 @@
 	}
 
 	function getInputValues() {
-		var item = {};
+		const item = {};
         item ['title'] = $('#page-title').val();
 
-        var url = $('#page-url').val().toLowerCase();
+        let url = $('#page-url').val().toLowerCase();
         // check if url starts with '/' - if not add
-        if(url.substring(0, 1) != '/') {
+        if (url.substring(0, 1) !== '/') {
         	url = '/' + url;
         }
         item ['url'] = url;
 
      // different values for html vs. markdown (default) input
-        if(currentEditMode == 'html') {
+        if (currentEditMode === 'html') {
         	item ['body'] = $('#html-input').val();
             item ['body_markdown'] = '';
-        } else {
+        }
+		else {
         	item ['body'] = converter.makeHtml($('#wmd-input').val());
             item ['body_markdown'] = $('#wmd-input').val();
         }
@@ -118,7 +115,7 @@
 
 	function validateInputFields(item) {
 		var inputIsValid = true;
-		if(item ['title'] == '' || item ['title'] == null ||
+		if (item ['title'] == '' || item ['title'] == null ||
 			item ['url'] == '' || item ['url'] == null || item ['url'] == '/' ||
 			((item ['body'] == '' || item ['body'] == null) &&
 					(item ['body_markdown'] == '' || item ['body_markdown'] == null))) {
@@ -129,10 +126,10 @@
 	}
 
 	function save() {
-        var item = getInputValues(currentEditMode);
+        const item = getInputValues(currentEditMode);
 
-        if(validateInputFields(item)) {
-        	var url = $.appBaseUrl + 'members/pages';
+        if (validateInputFields(item)) {
+        	let url = $.appBaseUrl + 'members/pages';
         	if (currentId != 0) url += '/' + currentId;
 
     		$.ajax({
@@ -142,7 +139,7 @@
     			dataType: 'json'
     			}).done(function(data) {
     				alert('Eintrag erfolgreich gespeichert');
-    				//editPanel.css('display', 'none');
+    				// editPanel.css('display', 'none');
     				editPanel.slideUp(400);
     		    	$('#page-create').slideDown(100);
     				// unlink div, remove data and click handlers
@@ -150,8 +147,8 @@
     				// reload page
     				location.reload();
     		}).fail(function(data) {
-    			if(data.status == 409) {
-    				alert("Diese URL existiert bereits. Bitte andere verwenden!");
+    			if (data.status === 409) {
+    				alert('Diese URL existiert bereits. Bitte andere verwenden!');
     			}
     		});
         }
@@ -162,9 +159,10 @@
 		$.ajax({
 			url: $.appBaseUrl + 'members/pages/' + id + '/publish/' + publish
 			}).done(function(data) {
-				if(publish == 1) {
+				if (publish == 1) {
 					alert('Seite erfolgreich veröffentlicht');
-				} else {
+				}
+				else {
 					alert('Seite erfolgreich deaktiviert');
 				}
 				location.reload();
@@ -193,7 +191,6 @@
 		$('#html-preview').empty();
 
 		previewButton.css('display', 'inline');
-
     	switchButton.text('Zum Markdown-Editor');
 	}
 
@@ -208,24 +205,24 @@
 		$('#html-preview').empty();
 
 		previewButton.css('display', 'none');
-
     	switchButton.text('Zum HTML-Editor');
 	}
 
 	function switchEditMode() {
-		if(currentEditMode == 'markdown') {
+		if (currentEditMode === 'markdown') {
 			// convert text to html and show in input textarea, empty preview
-			var html = converter.makeHtml($('#wmd-input').val());
+			const html = converter.makeHtml($('#wmd-input').val());
 			prepareForHTMLMode(html);
 		}
-		else if(currentEditMode == 'html') {
+		else if (currentEditMode === 'html') {
 			// user needs to confirm he knows what he is doing
-			var check = confirm('Wollen Sie wirklich zurück zum Markdown-Editor wechseln? Es könnte Verluste geben.');
-			if (check == false) {
+			const check = confirm('Wollen Sie wirklich zurück zum Markdown-Editor wechseln? Es könnte Verluste geben.');
+			if (check === false) {
 				history.back();
-			} else {
+			}
+			else {
 				// convert html content to markdown
-				var markdown = toMarkdown($('#html-input').val());
+				const markdown = toMarkdown($('#html-input').val());
 				prepareForMarkdownMode(markdown);
 			}
 		}
@@ -233,8 +230,8 @@
 
 	function showPreview() {
 		$('#html-preview').empty();
-		var htmlString = $('#html-input').val();
-		var html = $.parseHTML(htmlString);
+		const htmlString = $('#html-input').val();
+		const html = $.parseHTML(htmlString);
 		$('#html-preview').append(html);
 	}
 
@@ -242,20 +239,21 @@
   		$.ajax({
 			url: $.appBaseUrl + 'members/cms/images'
 			}).done(function(data) {
-				$('#imageDisplay').empty();
-				if(data.length > 0) {
+				const imgDisplay = $('#imageDisplay');
+				imgDisplay.empty();
+				if (data.length > 0) {
 					// show button and all images from 'data'
 					$('#img-md').css('display', 'block');
 					$.each(data, function(key, value) {
-						var label = $('<label>').attr({
+						const label = $('<label>').attr({
 							'for': 'img-' + value
 						});
-						var src = '/thumb/' + value;
-			  	  		var img = $('<img />').attr({
+						const src = '/thumb/' + value;
+			  	  		const img = $('<img />').attr({
 			  	            'src': src
 			  	        });
 			  	  		label.prepend(img);
-			  	  		var radio = $('<input>').attr({
+			  	  		const radio = $('<input>').attr({
 			  	  			'id': 'img-' + value,
 			  	            'type': 'radio',
 			  	            'value': value,
@@ -268,9 +266,9 @@
 				else {
 					// hide button, show text only
 					$('#img-md').css('display', 'none');
-					var paragraph = $('<p>');
+					const paragraph = $('<p>');
 					paragraph.text('Momentan sind keine Bilder auf dem Server. Bitte laden Sie Bilder hoch!');
-					$('#imageDisplay').prepend(paragraph);
+					imgDisplay.prepend(paragraph);
 				}
 		});
   	}
@@ -281,12 +279,12 @@
 	}
 
 	function includeImage() {
-		var selected = $('input[name=imgSelection]:checked');
-		if(selected.length == 0) {
+		const selected = $('input[name=imgSelection]:checked');
+		if (selected.length === 0) {
 			alert('Bitte wählen Sie ein Bild aus!');
 		}
 		else {
-			var img = selected.val();
+			const img = selected.val();
 			if (!window.location.origin) {
 				 window.location.origin = window.location.protocol + '//' + window.location.host;
 			}

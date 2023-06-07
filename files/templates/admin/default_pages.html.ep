@@ -31,13 +31,12 @@
 </div>
 <script>
 function page_save() {
-	var s = $('#page_start').find("option:selected").val();
-	var i = $('#page_impressum').find("option:selected").val();
-	var json = { "page_start":s, "page_impressum":i };
+	const s = $('#page_start').find("option:selected").val();
+	const i = $('#page_impressum').find("option:selected").val();
+	const json = { "page_start":s, "page_impressum":i };
 
-	var url = "<%= url_for('/members/admin/defaultpage') %>";
 	$.ajax({
-		url: url,
+		url: '<%= url_for('/members/admin/defaultpage') %>',
 		type: 'POST',
 		data: JSON.stringify(json),
 		dataType: 'json'
@@ -47,8 +46,8 @@ function page_save() {
 			location.reload();
 		}).fail(function(jqXHR) {
 			console.log('function save, error callback');
-			alert("Fehler beim Speichern des Eintrages \n"
-				+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			alert('Fehler beim Speichern des Eintrages \n'
+				+ `(HTTP ${jqXHR.status}: ${jqXHR.responseText})`);
 		});
 }
 </script>
