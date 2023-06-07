@@ -27,7 +27,10 @@
 			  	            'name': value
 			  	        });
 			  	  		label.prepend(img);
-			  	  		$('#imageDisplay').prepend( $('<li style="padding:10px;"/>').prepend(checkbox, $('<br/>'), label));
+						const div = $('<div class="columns small-4 large-3"></div>')
+							.prepend($('<div class="callout" data-equilizer-watch></div>')
+								.prepend(checkbox, $('<br/>'), label));
+			  	  		$('#imageDisplay').prepend(div);
 					});
 				}
 		});

@@ -13,7 +13,7 @@
 aktiviert werden.</p>
 
 <div class="row drag-drop-menu">
-  <div class="medium-5 columns">
+  <div class="medium-6 columns">
   <div class="callout panel">
     <ul id="foot-active-pages" class="nav connectedSortable">
       <li id="header-active" class="nav-header">Aktive Seiten</li>
@@ -23,7 +23,7 @@ aktiviert werden.</p>
     </ul>
   </div>
   </div>
-  <div class="medium-5 columns">
+  <div class="medium-6 columns">
   <div class="callout panel">
     <ul id="foot-inactive-pages" class="nav connectedSortable">
       <li id="header-inactive" class="nav-header">Inaktive Seiten</li>
@@ -33,7 +33,6 @@ aktiviert werden.</p>
     </ul>
   </div>
   </div>
-  <div class="medium-2 columns">&nbsp;</div>
 </div>
 <button class="button" id="save-footer" onclick="saveFooter()">
   Footer speichern

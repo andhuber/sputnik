@@ -152,8 +152,9 @@
 	<button class="close-button" data-close aria-label="Close modal" type="button">
 		<span aria-hidden="true">&times;</span>
 	</button>
-	<ul id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ul>
+	<div id="imageDisplay" class="row" data-equilizer data-equalize-by-row="true"></div>
 	<button class="button" id="img-md" onclick="includeDbImage()">Übernehmen</button>
+	<br>
 </div>
 
 <div id="imageExternModal" class="reveal" data-reveal>

@@ -259,8 +259,10 @@
 			  	            'value': value,
 			  	            'name': 'imgSelection'
 			  	        });
-			  	  		var li = $('<li style="padding:10px;"/>').prepend(radio, $('<br/>'), label);
-			  	  		$('#imageDisplay').prepend(li);
+			  	  		const div = $('<div class="columns small-4 medium-3 large-2"></div>')
+							.prepend($('<div class="callout" data-equilizer-watch></div>')
+								.prepend(radio, $('<br/>'), label));
+						imgDisplay.prepend(div);
 					});
 				}
 				else {
@@ -288,9 +290,9 @@
 			if (!window.location.origin) {
 				 window.location.origin = window.location.protocol + '//' + window.location.host;
 			}
-			var url = window.location.origin + '/image/' + img;
-			$('#triggerModal').foundation('reveal', 'close');
-			if(typeof imageCallback != 'undefined') {
+			const url = window.location.origin + '/image/' + img;
+			$('#triggerModal').foundation('close');
+			if (typeof imageCallback != 'undefined') {
 				imageCallback(url);
 				imageCallback = undefined;
 			}

@@ -70,15 +70,9 @@
 	<div>ODER </div>
 	<div id="preview"></div>
  	<p>Geben Sie die Bild-URL hier ein:</p><input type="text" id="image_url"></input>
- 	<button class="button" id="save-img" onclick="saveImage()">
-	    Speichern
-	</button>
-	<button class="button" id="preview-img" onclick="preview()">
-	    Bildvorschau
-	</button>
- 	<button class="button" onclick="closeEditor()">
-      	Abbrechen
- 	</button>
+ 	<button class="button" id="save-img" onclick="saveImage()"> Speichern </button>
+	<button class="button" id="preview-img" onclick="preview()"> Bildvorschau </button>
+ 	<button class="button" onclick="closeEditor()"> Abbrechen </button>
  	<hr/>
 </div>
 
@@ -121,8 +115,8 @@
 
   <div class="row">
 	<div id="button-panel" class="medium-12 columns">
-  	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
-      <button class="small" id="cancel-md" onclick="cancel()"> Abbrechen </button>
+  	  <button class="button" id="save-md" onclick="save()"> Speichern </button>
+      <button class="button" id="cancel-md" onclick="cancel()"> Abbrechen </button>
   	</div>
   </div>
 
@@ -133,8 +127,8 @@
 	<fieldset>
 		<ol id="deleteImageList" class="medium-block-grid-5"></ol>
 	</fieldset>
-	<button class="small" onclick="deleteSelectedImages()"> Löschen </button>
-	<button class="small" onclick="cancelDeleteImages()"> Abbrechen </button>
+	<button class="button" onclick="deleteSelectedImages()"> Löschen </button>
+	<button class="button" onclick="cancelDeleteImages()"> Abbrechen </button>
 	<button class="close-button" data-close aria-label="Close modal" type="button">
 		<span aria-hidden="true">&times;</span>
 	</button></div>

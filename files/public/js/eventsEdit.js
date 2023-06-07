@@ -292,7 +292,7 @@ function deleteSelectedImages() {
       // reload image list - wait for ajax completion
       console.log('delete done - reload images');
       reloadImages();
-      $('#deleteImagesModal').foundation('reveal', 'close');
+      $('#deleteImagesModal').foundation('close');
     }, function(jqXHDR) {
       // failure
       reloadImages();
@@ -317,10 +317,10 @@ function deleteImageByUrl(url) {
 }
 
 function cancelDeleteImages() {
-  $('#deleteImagesModal').foundation('reveal', 'close');
+  $('#deleteImagesModal').foundation('close');
 }
 
 function openDeleteImages() {
   showDeleteImages();
-  $('#deleteImagesModal').foundation('reveal', 'open');
+  $('#deleteImagesModal').foundation('open');
 }

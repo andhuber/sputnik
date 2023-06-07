@@ -242,8 +242,10 @@ function loadImagesFromDb() {
 		  	            'value': value,
 		  	            'name': 'imgSelection'
 		  	        });
-		  	        var li = $('<li>').append( radio, '<br>', label.append(img) );
-		  	  		imgDisplay.prepend(li);
+					const div = $('<div class="columns small-4 medium-3 large-2"></div>')
+						.prepend($('<div class="callout" data-equilizer-watch></div>')
+							.prepend(radio, $('<br/>'), label.append(img)));
+		  	  		imgDisplay.prepend(div);
 				});
 			}
 			else {
@@ -283,7 +285,7 @@ function includeExternImage() {
 		if (! (url.indexOf('http') === 0)) {
 			url = 'http://' + url;
 		}
-		$('#imageExternModal').foundation('reveal', 'close');
+		$('#imageExternModal').foundation('close');
 		$('#e-image').val(url);
 		$('#e-image-id').val('');
 		addImagePreview(url);

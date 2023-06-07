@@ -114,3 +114,34 @@
 #updateLog {
     font-size: 0.75rem;
 }
+
+#imageDisplay .callout {
+    padding: 0.5rem;
+}
+
+#fileupload .switch {
+    padding-top: 5px;
+}
+#fileupload .switch-inactive {
+    right: 5%;
+}
+
+#fileupload .full-label {
+    position: absolute;
+    padding: 2% 10px;
+    color: #0a0a0a;
+    font-weight: normal;
+}
+
+#specialImageRow img {
+    padding-top: 0.5rem;
+    max-height: 200px;
+}
+
+#specialImageRow .callout {
+    padding: 0.5rem;
+}
+
+#movieList #images img {
+    max-height: 200px;
+}

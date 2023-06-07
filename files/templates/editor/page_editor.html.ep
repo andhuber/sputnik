@@ -5,6 +5,7 @@
 %== javascript url_for('/js/pagedown-extra/Markdown.Extra.js')
 %== javascript url_for('/js/he.js')
 %== javascript url_for('/js/to-markdown.js')
+%== javascript url_for('/js/pageEdit.js')
 
 <div id="editor">
 <div class="wmd-panel">
@@ -61,13 +62,14 @@
 </div>
 
 <a id="triggerModal" href="#" data-open="myModal" onclick="loadImages()"></a>
-<div id="myModal" class="reveal" data-reveal>
+<div id="myModal" class="reveal large" data-reveal>
 	<button class="close-button" data-close aria-label="Close modal" type="button">
 		<span aria-hidden="true">&times;</span>
 	</button>
 	<fieldset >
-		<ol id="imageDisplay" class="medium-block-grid-4 large-block-grid-6"></ol>
+		<div id="imageDisplay" class="row" data-equilizer data-equalize-by-row="true"></div>
 	</fieldset>
-	<button class="small" id="img-md" onclick="includeImage()">Übernehmen</button>
+	<button class="button" id="img-md" onclick="includeImage()">Übernehmen</button>
+	<br>
 </div>
 </div>

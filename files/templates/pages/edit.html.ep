@@ -37,4 +37,3 @@
 </div>
 
 %= include '/editor/page_editor'
-%== javascript url_for('/js/pageEdit.js')

@@ -131,11 +131,11 @@ function displayImages(data) {
 
             var img = $('<img />').attr({
                 'src': value['link_url'],
-                'width': '100px',
+                'class': 'thumbnail',
                 'draggable': true,
                 'ondragstart': 'dragImg(event)'
             });
-            images.append($('<li>').append(img));
+            images.append($('<div class="columns small-2 medium-4 text-center"></div>').append(img));
         });
     }
 
@@ -143,15 +143,16 @@ function displayImages(data) {
 	const addBtn = $('<button />', {
 		text: 'Neues Bild hinzufügen',
 		onclick: 'addImage()',
-		'class': 'small info'
+		class: 'button small info'
 	});
     const delBtn = $('<button />', {
         text: 'Bilder löschen',
         onclick: 'openDeleteImages()',
-        'class': 'small info'
+        class: 'button small info'
     });
-	var liAdd = $('<li>').append(addBtn, delBtn );
+	const liAdd = $('<div class="columns small-2 medium-4 text-center align-self-middle"></div>').append('<br>', addBtn, delBtn );
     images.append(liAdd);
+	equilizeSpecialImages();
 }
 
 function addImage() {
@@ -333,7 +334,7 @@ function deleteSelectedImages() {
 			// reload image list - wait for ajax completion
 			console.log('delete done - reload images');
 			reloadImages();
-			$('#deleteImagesModal').foundation('reveal', 'close');
+			$('#deleteImagesModal').foundation('close');
 		}, function(jqXHDR) {
 			// failure
 			reloadImages();
@@ -359,12 +360,12 @@ function deleteImageByUrl(url) {
 }
 
 function cancelDeleteImages() {
-	$('#deleteImagesModal').foundation('reveal', 'close');
+	$('#deleteImagesModal').foundation('close');
 }
 
 function openDeleteImages() {
 	showDeleteImages();
-	$('#deleteImagesModal').foundation('reveal', 'open');
+	$('#deleteImagesModal').foundation('open');
 }
 
 //
@@ -376,21 +377,30 @@ function allowDrop(ev) {
 }
 
 function dragImg(ev) {
-	// ev.srcElement.src converts relative paths to absolute with host - must use jquery instead to get
+	// ev.target.src converts relative paths to absolute with host - must use jquery instead to get
 	// real relative one if set
 	// implicit set DataTransferItems use absolute src too, must set own one
-    ev.dataTransfer.setData("imgUrl", $(ev.srcElement).attr('src'));
+    ev.dataTransfer.setData('text/uri-list', $(ev.target).attr('src'));
 }
 
 function dropImgSpecial(dropId, imageId, ev) {
-    ev.preventDefault();
-    var url = ev.dataTransfer.getData("imgUrl");
-    var img = $('<img />').attr({'src': url, 'id': imageId, width: '100px'});
+    const url = ev.dataTransfer.getData('text/uri-list');
+    const img = $('<img />').attr({'src': url, 'id': imageId});
+	ev.preventDefault();
     $('#' + dropId + ' img').replaceWith(img);
+	equilizeSpecialImages();
 }
 
 function deleteImgSpecial(dropId) {
   const img = $('<img />').attr({'src': '', 'id': 'imgArtwork'});
   $('#' + dropId + ' img').replaceWith(img);
+  equilizeSpecialImages();
 }
 
+function equilizeSpecialImages() {
+	setTimeout(function() {
+		$('#specialImageRow').foundation('getHeights', function(heights) {
+			console.log(heights);
+		});
+	}, 1000);
+}

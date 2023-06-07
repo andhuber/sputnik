@@ -30,13 +30,13 @@
 			</button>
 		</div>
 		<div class="small-5 columns">
-		    <div class="switch round small" style="padding-top: 7px;">
-		        <span style="position: absolute; padding: 2px 0 0 60px">Alte Datei überschreiben?</span>
-			    <input type="checkbox" id="override" name="override" />
-			    <label for="override">
-                  <span class="switch-on">ON</span>
-                  <span class="switch-off">OFF</span>
-                </label>
+		    <div class="switch">
+				<input class="switch-input" id="override" name="override" type="checkbox">
+				<label class="switch-paddle" for="override">
+					<span class="switch-active" aria-hidden="true">Ja</span>
+					<span class="switch-inactive" aria-hidden="true">Nein</span>
+				</label>
+				<span class="full-label">Alte Datei überschreiben?</span>
 			</div>
 		</div>
 		<input id="date" type="hidden" name="date">
