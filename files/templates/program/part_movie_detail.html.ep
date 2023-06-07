@@ -45,18 +45,24 @@
         %   for my $show (@{stash('shows')}) {
             <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>" itemprop="subjectOf" itemscope itemtype="http://schema.org/ScreeningEvent">
                 <meta itemprop="name" content="<%= $movie->get_title %>">
+        %     if ( $show->bookable ) {
+                <a href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url" aria-label="Link zum Kauf des Filmtickets für Aufführung">
+        %     }
                 <div class="mcl-content-tickets-box-date">
                     <time itemprop="startDate" content="<%= $show->iso8601 %>"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></time>
                 </div>
                 <div class="mcl-content-tickets-box-buy">
         %     if ( $show->bookable ) {
                     <span itemprop="offers" itemscope itemtype="http://schema.org/Offer">
-                	<a href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url"><%== schemaorg_span('itemOffered', 'Ticket') %></a>
+                	<%== schemaorg_span('itemOffered', 'Ticket') %>
                     </span>
         %     } else {
         		&nbsp;
         %     }
         		</div>
+        %     if ( $show->bookable ) {
+                </a>
+        %     }
             </div>
         %   }
         </div>
