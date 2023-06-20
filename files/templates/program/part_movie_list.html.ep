@@ -16,10 +16,10 @@ $(function() {
 % for my $movie (@{$list}) {
 % dumper {'current_movie' => $movie};
 <div class="row movie" data-id="<%= $movie->id %>" data-language="<%= $movie->language %>" data-version="<%= $movie->version %>" itemscope itemtype="http://schema.org/Movie">
-	<div class='medium-5 columns'>
+	<div class='large-5 medium-12 small-12 columns'>
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== $movie->get_image_for_version // '' %>" itemprop="image"/>
 	</div>
-	<div class="medium-7 columns">
+	<div class="large-7 medium-12 small-12 columns">
 		<p class="mcl-contentarea-movie-title">
 			% if ( $movie->is_linkable ) {
                 <a href="<%== create_link($movie, $c) %>" itemprop="url"><%== schemaorg_span('name', $movie->get_title) %></a>
