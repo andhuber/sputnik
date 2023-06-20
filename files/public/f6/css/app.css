@@ -493,6 +493,9 @@ a:focus {
 #mcl-contentarea {
   margin-bottom: 6em;
 }
+#mcl-contentarea .row {
+  margin-left: -0.3333333333rem;
+}
 
 #header-form-field-search {
   background-position: left center;
