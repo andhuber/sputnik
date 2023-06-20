@@ -1,4 +1,4 @@
-<div id="search_filters" class="small-8 medium-6 columns">
+<div id="search_filters" class="small-8 columns">
     %== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
     %== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
 	<ul class="tabs float-right" data-tabs id="search-filters-tabs">
