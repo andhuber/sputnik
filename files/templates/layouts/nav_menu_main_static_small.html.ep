@@ -1,7 +1,7 @@
 %= memorize nav_menu_main_small => begin
 	<div id="nav_main_small_bg"></div>
 	<div id="nav_main_small">
-	    <ul id="nav_small_ul" class="side-nav">
+	    <ul id="nav_small_ul" class="side-nav" aria-label="Hauptmenü der Webseite">
             <li>
                 <a href="<%== url_for('/') %>">Home</a>
             </li>

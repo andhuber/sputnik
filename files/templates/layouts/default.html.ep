@@ -24,7 +24,7 @@
 		</div><!-- END left content -->
 
 		<!-- main content right -->
-		<div id="mcr-movielist" class="medium-4 columns show-for-medium">
+		<div id="mcr-movielist" class="medium-4 columns show-for-medium" aria-label="Programmübersicht der kommenden Tage">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
 	</div><!-- END main content -->

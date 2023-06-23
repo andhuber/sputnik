@@ -1,6 +1,6 @@
 %= memorize nav_menu_main => begin
             <div class="no-padding show-for-medium" style="width:100%;">
-                <ul id="navi">
+                <ul id="navi" aria-label="Hauptmenü der Webseite">
                     <li class="menu-main-column" style="margin-right:2.7rem">
                         <a href="<%== url_for('/') %>">Home</a>
                     </li>

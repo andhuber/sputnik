@@ -27,7 +27,6 @@
 <link rel="stylesheet" href="<%== url_for('/f6/css/app.css') %>"/>
 <link rel="stylesheet" href="<%== url_for('/css/foundation-icons.css') %>" />
 <link rel="icon" type="image/png" href="/favicon.png">
-<!--script src="<%== url_for('/f6/js/vendor/modernizr.js') %>"></script-->
 <script src='<%== url_for("/f6/vendor/jquery.js") %>'></script>
 <script src='<%== url_for("/f6/vendor/what-input.min.js") %>'></script>
 <script src="<%== url_for('/f6/js/foundation.min.js') %>"></script>

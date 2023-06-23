@@ -1,48 +1,50 @@
 %= memorize nav_footer => begin
 % my @pages = $self->app->pagesService->sortedList($self->app->pagesService->menu_footer);
 <!-- footer -->
-<div id="footer">
+<div id="footer" aria-label="Footer der Webseite mit allgemeinen Links">
 	<footer class="row border-black" style="height: 48px;">
             <div class="medium-7 columns" style="padding-left: 0; padding-right: 0">
                 <!-- footer icons left-->
                 <div style="clear:both; overflow:hidden; height:23px;">
                     <span class="footer-social">
 						<a href="https://www.facebook.com/pages/SPUTNIK-KINO-Höfe-am-Südstern-Berlin-Kreuzberg/234120463286303?fref=ts" target="_blank">
-                        <img src="<%== url_for('/images/icon_facebook.png') %>" title="Facebook" alt="icon facebook"
+                        <img src="<%== url_for('/images/icon_facebook.png') %>" title="Facebook" alt="Facebook"
                             style="height:20px;padding-top:2px;margin:0;vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://www.flickr.com/photos/93581504@N02/" target="_blank">
-                        <img src="<%== url_for('/images/icon_flickr.png') %>" title="Flickr" alt="icon flickr"
+                        <img src="<%== url_for('/images/icon_flickr.png') %>" title="Flickr" alt="Flickr"
                             style="height:20px; padding:2px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://www.instagram.com/sputnik_kino/" target="_blank">
-                        <img src="<%== url_for('/images/icon_instagram.png') %>" title="Instagram" alt="icon instagram"
+                        <img src="<%== url_for('/images/icon_instagram.png') %>" title="Instagram" alt="Instagram"
                             style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://twitter.com/Sputnik_Kino" target="_blank">
-                        <img src="<%== url_for('/images/icon_twitter.png') %>" title="Twitter" alt="icon twitter"
+                        <img src="<%== url_for('/images/icon_twitter.png') %>" title="Twitter" alt="Twitter"
                             style="height:20px; padding:3px 0 0 3px; margin:0; vertical-align:top;">
 						</a>
 					</span>
                     <span class="footer-social">
 						<a href="https://google.de/search?q=Sputnik+Kino+Berlin" target="_blank">
-                        <img src="<%== url_for('/images/icon_google.png') %>" title="Google Suche" alt="Google Icon by Google Inc."
+                        <img src="<%== url_for('/images/icon_google.png') %>" title="Google Suche" alt="Google Suche nach Sputnik Kino"
                             style="height:20px;margin:0;vertical-align:top;padding:4px 0 0 5px;">
 						</a>
 					</span>
-					<span class="footer-text">Hasenheide 54 | 10967 Berlin</span>
-					<span class="footer-text">Tel: 030 694 11 47</span>
-					<span class="footer-text"><a href="mailto:post@sputnik-kino.com">post@sputnik-kino.com</a></span>
+					<span aria-description="Kontaktdaten des Kinos">
+						<span class="footer-text">Hasenheide 54 | 10967 Berlin</span>
+						<span class="footer-text">Tel: 030 694 11 47</span>
+						<span class="footer-text"><a href="mailto:post@sputnik-kino.com">post@sputnik-kino.com</a></span>
+					</span>
 				</div>
                 <!-- footer icons right -->
 				<div class="footer-left">
-					<ul class="button-group left no-bullet">
+					<ul class="button-group left no-bullet" aria-label="Links innerhalb der Webseite">
 					% for my $page (@pages) {
 					% 	if( $page->{'published'} ) {
 						<li class="border-black link-small">

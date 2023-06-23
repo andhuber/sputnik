@@ -8,16 +8,16 @@
 % my @reslist = Cinema::Utils::FormatHelper::reformat_week_list(@movies);
 
 <!-- main content right date list -->
-<ul class="mcr-movielist tabs" data-tabs id="tabPrgDays" role="tablist">
+<ul class="mcr-movielist tabs" data-tabs id="tabPrgDays" role="tablist" aria-label="Auswahl der nächsten Kino-Tage">
 % my $list_length = scalar @reslist;
 % for (my $i = 0; $i < $list_length; $i++) {
 %   if ( (scalar @{$reslist[$i]->{'movies'}}) > 0 ) {
 %     # add '<' and '>' to switch between days visible
 %     if ( $i > 0 && ($i % $num_days) == 0 ) {
-	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" style="padding-right:0" role="presentation">
+	<li class="mcr-movielist-header mcr-movielist-prev-next <%== 'hide' if ($i > $num_days) %>" style="padding-right:0" role="presentation" aria-disabled="true">
 		<div aria-selected="false" role="tab" onclick="$.programSidebar.navProgramNext(<%= $i %>)"> &gt; </div>
 	</li>
-	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentation">
+	<li class="mcr-movielist-header mcr-movielist-prev-next hide" role="presentation" aria-disabled="true">
 		<div aria-selected="false" role="tab" onclick="$.programSidebar.navProgramPrevious(<%= $i-1 %>)"> &lt; </div>
 	</li>
 %     }

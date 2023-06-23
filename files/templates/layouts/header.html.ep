@@ -11,7 +11,7 @@
 	</div>
 	<!-- header container right -->
 	<div id="search_nav" class="small-4 columns border-black border-no-left header text-center show-for-small-only">
-		<a id="search" href="#" aria-label="Suchfunktion in der Webseite"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
+		<a id="search" href="#" aria-label="Suche starten"><i class="fi-magnifying-glass" style="font-size:2rem"></i></a>
 		<a id="nav_small_menu" href="#" aria-label="Navigationsmenü"> <i class="fi-list" style="font-size:2rem"></i></a>
 	</div>
 		<div class="medium-4 columns border-black border-no-left header show-for-medium">
@@ -21,7 +21,7 @@
 	        Mail an: post(at)sputnik-kino.com</span>
 		<!-- header container right searchfield -->
 		<div class="border-black border-no-left border-no-right div-search-field">
-			<form method="get" action="<%== url_for('/search') %>">
+			<form method="get" action="<%== url_for('/search') %>" aria-label="Filmsuche auf der Webseite">
 				<input type="text" style="background-image:url('<%== url_for('/images/fi-magnifying-glass.svg'); %>')"
 					placeholder="Titel, Regisseur, Schauspieler" id="header-form-field-search" name="search">
 			</form>
@@ -30,7 +30,7 @@
 </div>
 <!-- search for mobile view -->
 <div class="row show-for-small-only">
-	<form style="margin-left:1px;" method="get" action="<%== url_for('/search') %>">
+	<form style="margin-left:1px;" method="get" action="<%== url_for('/search') %>" aria-label="Filmsuche auf der Webseite">
 		<input id="search_small" type="text" placeholder="Titel, Regisseur, Schauspieler" name="search">
 	</form>
 </div>
