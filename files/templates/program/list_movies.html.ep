@@ -61,48 +61,44 @@
 
 <div id="editor">
 
-  <div class="row">
-  	<div class="medium-12 columns">
-  	<fieldset>
-    	<legend>Filmbilder</legend>
-    	<ul id="images" class="medium-block-grid-3 large-block-grid-5"></ul>
-  	</fieldset>
-  	</div>
+<div class="row">
+  <div class="medium-12 columns">
+	<hr>
+	<fieldset>
+		<legend>Filmbilder</legend>
+		<div id="images" class="row"></div>
+	</fieldset>
+	</div>
   </div>
   <div class="row">
   	<div class="medium-12 columns">
   	<fieldset>
     	<legend>spezielle Filmbilder - per Drag-And-Drop von oben hier hin ziehen</legend>
-    	<ul class="medium-block-grid-3">
-    	<li class="text-center">
-			<div style="border:1" id="dropArtwork" ondrop="dropImgSpecial('dropArtwork', 'imgArtwork', event)" ondragover="allowDrop(event)">
-			<span>Filmplakat (Hochformat)</span> <a href="javascript:deleteImgSpecial('dropArtwork');"> ( <i class="fi-trash"></i> ) </a><br/>
-			<img src="" id="imgArtwork" width="100px" height="50px"/>
+    	<div id="specialImageRow" class="row" data-equalizer data-equalize-by-row="true">
+	    	<div class="columns small-2 medium-4 text-center">
+				<div id="dropArtwork" class="callout" data-equalizer-watch ondragover="allowDrop(event)"
+					 ondragenter="allowDrop(event)" ondrop="dropImgSpecial('dropArtwork', 'imgArtwork', event)">
+				<span>Filmplakat (Hochformat)</span> <a href="javascript:deleteImgSpecial('dropArtwork');"> ( <i class="fi-trash"></i> ) </a><br/>
+				<img src="" id="imgArtwork"/>
+				</div>
 			</div>
-		</li>
-    	<li class="text-center">
-			<div style="border-width:1px" id="dropFeatured" ondrop="dropImgSpecial('dropFeatured', 'imgFeatured', event)" ondragover="allowDrop(event)">
-			<span>Featured Bild (Startseite)</span> <a href="javascript:deleteImgSpecial('dropFeatured');"> ( <i class="fi-trash"></i> ) </a><br/>
-			<img src="" id="imgFeatured" width="100px" height="50px"/>
+    		<div class="columns small-2 medium-4 text-center">
+				<div id="dropFeatured" class="callout" data-equalizer-watch ondragover="allowDrop(event)"
+					 ondragenter="allowDrop(event)" ondrop="dropImgSpecial('dropFeatured', 'imgFeatured', event)">
+				<span>Featured Bild (Startseite)</span> <a href="javascript:deleteImgSpecial('dropFeatured');"> ( <i class="fi-trash"></i> ) </a><br/>
+				<img src="" id="imgFeatured"/>
+				</div>
+				<button class="button small info" id="setFeatured" onclick="setAsFeatured()"> Zur Startseite hinzufügen </button>
+				<input type="hidden" name="movie_featured" id="movie_featured" value="0"/>
 			</div>
-		</li>
-    	<li class="text-center">
-			<div style="border-width:1px" id="dropMovieVersionImage" ondrop="dropImgSpecial('dropMovieVersionImage', 'imgMovieVersion', event)" ondragover="allowDrop(event)">
-			<span>Bild für Filmliste</span> <a href="javascript:deleteImgSpecial('dropMovieVersionImage');"> ( <i class="fi-trash"></i> ) </a><br/>
-			<img src="" id="imgMovieVersion" width="100px" height="50px"/>
+	    	<div class="columns small-2 medium-4 text-center">
+				<div id="dropMovieVersionImage" class="callout" data-equalizer-watch ondragover="allowDrop(event)"
+					 ondragenter="allowDrop(event)" ondrop="dropImgSpecial('dropMovieVersionImage', 'imgMovieVersion', event)">
+				<span>Bild für Filmliste</span> <a href="javascript:deleteImgSpecial('dropMovieVersionImage');"> ( <i class="fi-trash"></i> ) </a><br/>
+				<img src="" id="imgMovieVersion"/>
+				</div>
 			</div>
-		</li>
-    	<li class="text-center">
-			<div style="border-width:1px" id="dropNonePlaceholder">
-			<span></span><br/>
-			<img src="" id="imgNone" width="100px" height="50px"/>
-			</div>
-		</li>
-    	<li class="text-center">
-			<button class="small info" id="setFeatured" onclick="setAsFeatured()"> Zur Startseite hinzufügen </button>
-			<input type="hidden" name="movie_featured" id="movie_featured" value="0"/>
-		</li>
-		</ul>
+		</div>
   	</fieldset>
   	</div>
   </div>
@@ -165,20 +161,22 @@
 
   <div class="row">
 	<div id="button-panel" class="medium-12 columns">
-  	  <button class="small" id="save-md" onclick="save()"> Speichern </button>
-      <button class="small" id="cancel-md" onclick="cancel()"> Abbrechen </button>
+  	  <button class="button" id="save-md" onclick="save()"> Speichern </button>
+      <button class="button" id="cancel-md" onclick="cancel()"> Abbrechen </button>
   	</div>
   </div>
 </div>
 
-<div id="deleteImagesModal" class="reveal-modal" data-reveal>
+<div id="deleteImagesModal" class="reveal" data-reveal>
 	<h3>Bilder löschen</h3>
 	<fieldset>
 		<ol id="deleteImageList" class="medium-block-grid-5"></ol>
 	</fieldset>
-	<button class="small" onclick="deleteSelectedImages()"> Löschen </button>
-	<button class="small" onclick="cancelDeleteImages()"> Abbrechen </button>
-	<a class="close-reveal-modal">&#215;</a>
+	<button class="button" onclick="deleteSelectedImages()"> Löschen </button>
+	<button class="button" onclick="cancelDeleteImages()"> Abbrechen </button>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
 </div>
 
 </div>

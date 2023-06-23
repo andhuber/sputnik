@@ -3,10 +3,10 @@
 
 <div class="medium-12 columns">***Aufschlag beim Online-Kartenkauf: Ticketpreis + 10% (Servicepauschale des Providers)***</div>
 
-<iframe width="100%" height="830" style="border: 0 none;" name="kinoheld-widget" 
+<iframe width="100%" height="830" style="border: 0 none;" name="kinoheld-widget" aria-label="Kartenkauf über Kinoheld"
 	src="<%== $shopUrl %>">
-    <p>Dein Browser kann leider keine eingebetteten Frames anzeigen: 
-    Du kannst die eingebettete Seite &uuml;ber den folgenden Verweis aufrufen: 
+    <p>Dein Browser kann leider keine eingebetteten Frames anzeigen:
+    Du kannst die eingebettete Seite &uuml;ber den folgenden Verweis aufrufen:
     <a href="<%== $shopUrl %>">www.kinoheld.de</a></p>
 </iframe>
 

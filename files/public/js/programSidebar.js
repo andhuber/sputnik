@@ -8,13 +8,13 @@ $(function(root) {
 			$.programSidebar = $.programSidebar || programSidebar;
 		}
 	}
-	
+
 	programSidebar.numDays = 3;
-	
+
 	programSidebar.init = function(numDays) {
 		this.numDays = numDays;
 	};
-	
+
 	programSidebar.storeNavProgramDay = function(panel) {
 		if (typeof(Storage) !== "undefined") {
 			sessionStorage.navProgramPanel = panel;
@@ -33,10 +33,10 @@ $(function(root) {
 				// only if in 1st panel and not 1st day
 				else if ( panelId != 0 ) {
 					var tab = 'tabPrg' + panelId;
-					$('#tabPrg0').removeClass('active').children('a').attr('aria-selected', 'false');
-					$('#panelPrg0').removeClass('active').attr('aria-hidden', 'true');
-					$('#' + tab).addClass('active').children('a').attr('aria-selected', 'true');
-					$('#' + panel).addClass('active').attr('aria-hidden', 'false');
+					$('#tabPrg0').removeClass('is-active').children('a').attr('aria-selected', 'false');
+					$('#panelPrg0').removeClass('is-active').attr('aria-hidden', 'true');
+					$('#' + tab).addClass('is-active').children('a').attr('aria-selected', 'true');
+					$('#' + panel).addClass('is-active').attr('aria-hidden', 'false');
 				}
 			}
 		}
@@ -83,7 +83,7 @@ $(function(root) {
 		arrowPrev.nextUntil('.mcr-movielist-prev-next').removeClass('hide');
 		this.addActiveTab( elem );
 		this.addActivePanel( panel );
-		
+
 		// hide everything before
 		this.removeActiveTabs( arrowPrev.prevAll().addClass('hide') );
 		this.removeActivePanels( panel.prevAll().addClass('hide') );
@@ -92,24 +92,24 @@ $(function(root) {
 	};
 
 	programSidebar.removeActiveTabs = function(elemList) {
-		elemList.filter('.active').removeClass('active').children('a').attr('aria-selected', 'false');
+		elemList.filter('.is-active').removeClass('is-active').children('a').attr('aria-selected', 'false');
 	};
 
 	programSidebar.removeActivePanels = function(elemList) {
-		elemList.filter('.active').removeClass('active').attr('aria-hidden', 'true')
+		elemList.filter('.is-active').removeClass('is-active').attr('aria-hidden', 'true')
 	};
 
 	programSidebar.addActiveTab = function(elem) {
-		elem.addClass('active').children('a').attr('aria-selected', 'true');
+		elem.addClass('is-active').children('a').attr('aria-selected', 'true');
 	};
 
 	programSidebar.addActivePanel = function(elem) {
-		elem.addClass('active').attr('aria-hidden', 'false');
+		elem.addClass('is-active').attr('aria-hidden', 'false');
 	};
 
 	$('#tabPrgDays').on('toggled', function (event, tab) {
 		$.programSidebar.storeNavProgramDay(tab.find('a').attr('href').substring(1));
-	}); 
-	
+	});
+
 	programSidebar.restoreNavProgramDay();
 });

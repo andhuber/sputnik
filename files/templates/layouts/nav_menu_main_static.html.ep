@@ -1,47 +1,39 @@
 %= memorize nav_menu_main => begin
-            <div class="no-padding show-for-medium-up" style="width:100%;">
-                <ul id="navi" class="medium-12 columns">
-                    <div class="menu-main-column" style="margin-right:2.7rem">
-                        <li>
-                            <a href="<%== url_for('/') %>">Home</a>
-                        </li>
-                    </div>
-                    <div class="menu-main-column" style="margin-right:0.8rem">
-                        <li>
-                            <a href="#" style="width:156px" class="nav-no-click">Filme</a>
-                            <ul class="main-sub-menu">
-                                <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
-                                <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
-                                <li><a href="https://indiekino-club.cinemalovers.de/de/home" target="_blank">IndieKinoClub</a></li>
-                                <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
-                            </ul>
-                        </li>
-                    </div>
-                    <div class="menu-main-column" style="margin-right:.3rem">
-                        <li>
-                             <a href="#" style="width:174px" class="nav-no-click">Events</a>
-                             <ul class="main-sub-menu">
-                                 <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
-                                 <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
-                                 <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
-                                 <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
-                                 <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
-                             </ul>
-                        </li>
-                    </div>
-                    <div class="menu-main-column">
-                        <li>
-                            <a href="#" class="nav-show-sputnik" style="width:177px;text-decoration: none;">Sputnik</a>
-                            <ul class="main-sub-menu">
-                                <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank" class="nav-show-sputnik">Shop</a></li>
-                                <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
-                                <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
-                                <li><a href="<%== url_for('/show/contact') %>" class="nav-show-sputnik">Kontakt + Preise</a></li>
-                            </ul>
-                        </li>
-                    </div>
+            <div class="no-padding show-for-medium" style="width:100%;">
+                <ul id="navi">
+                    <li class="menu-main-column" style="margin-right:2.7rem">
+                        <a href="<%== url_for('/') %>">Home</a>
+                    </li>
+                    <li class="menu-main-column" style="margin-right:0.8rem">
+                        <a href="#" style="width:156px" class="nav-no-click">Filme</a>
+                        <ul class="main-sub-menu">
+                            <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
+                            <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
+                            <li><a href="https://indiekino-club.cinemalovers.de/de/home" target="_blank">IndieKinoClub</a></li>
+                            <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-main-column" style="margin-right:.3rem">
+                         <a href="#" style="width:174px" class="nav-no-click">Events</a>
+                         <ul class="main-sub-menu">
+                             <li><a href="<%== url_for('/program/events') %>">Specials</a></li>
+                             <li><a href="<%== url_for('/show/festivals') %>">Festivals</a></li>
+                             <li><a href="<%== url_for('/show/openscreening') %>">Open Screening</a></li>
+                             <li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li>
+                             <li><a href="<%== url_for('/show/concerts') %>">Konzerte</a></li>
+                         </ul>
+                    </li>
+                    <li class="menu-main-column">
+                        <a href="#" class="nav-show-sputnik" style="width:177px;text-decoration: none;">Sputnik</a>
+                        <ul class="main-sub-menu">
+                            <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank" class="nav-show-sputnik">Shop</a></li>
+                            <li><a href="<%== url_for('/show/history') %>" class="nav-show-sputnik">Geschichte</a></li>
+                            <li><a href="<%== url_for('/show/mietbar') %>" class="nav-show-sputnik">Mietbar</a></li>
+                            <li><a href="<%== url_for('/show/contact') %>" class="nav-show-sputnik">Kontakt + Preise</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
 
-		    <div class="show-for-medium-up" style="margin-top:5em;">&nbsp;</div>
+		    <div class="show-for-medium" style="margin-top:5em;">&nbsp;</div>
 % end

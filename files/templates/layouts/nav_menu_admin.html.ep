@@ -1,33 +1,32 @@
-%= memorize nav_menu_admin => begin 
-<script src="<%== url_for('/f5/js/foundation/foundation.topbar.js') %>"></script>
-<link rel="stylesheet" href="<%== url_for('/css/cinema.admin.css') %>" />
-<div class="fixed">
-<nav class="top-bar" data-topbar role="navigation">
-  <ul class="title-area">
-    <li class="name">
-      <h1><a href="#">Sputnik-Admin</a></h1>
-    </li>
-     <!-- Remove the class "menu-icon" to get rid of menu icon. Take out "Menu" to just have icon alone -->
-    <li class="toggle-topbar menu-icon"><a href="#"><span>Menu</span></a></li>
-  </ul>
+%= memorize nav_menu_admin => begin
 
-  <section class="top-bar-section">
+<link rel="stylesheet" href="<%== url_for('/css/cinema.admin.css') %>" />
+<div class="data-sticky-container">
+<div id="adminMenu" class="top-bar" role="navigation" data-sticky data-options="marginTop:0;">
+  <div class="top-bar-left title-area">
+    <ul class="menu">
+      <li class="menu-text"><a href="#">Sputnik-Admin</a></li>
+  	  <li class="menu-text"><a href="<%== url_for('/logout') %>" class="small button"> Logout </a></li>
+    </ul>
+  </div>
+
+  <div class="top-bar-right">
     <!-- Right Nav Section -->
-    <ul class="right">
+    <ul class="dropdown menu" data-dropdown-menu>
   	  <li><a href="<%== url_for('/members/admin') %>"> Admin-Bereich </a></li>
       <li><a href="<%== url_for('/members/news') %>">News verwalten</a></li>
-      <li class="has-dropdown">
+      <li>
         <a href="#">Filme</a>
-        <ul class="dropdown">
+        <ul class="menu vertical">
           <li><a href="<%== url_for('/members/movies') %>"> Filmdetails bearbeiten</a></li>
           <li><a href="<%== url_for('/members/program/events') %>"> Events bearbeiten</a></li>
           <li><a href="<%== url_for('/members/admin/im-export') %>"> Film Import/Export </a></li>
           <li><a href="<%== url_for('/members/program/coming-soon') %>"> Demnächst im Programm </a></li>
         </ul>
       </li>
-      <li class="has-dropdown">
+      <li>
         <a href="#">CMS Editor</a>
-        <ul class="dropdown">
+        <ul class="menu vertical">
 	      <li><a href="<%== url_for('/members/pages') %>"> Webseiten editieren </a></li>
 		  <li><a href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a></li>
 		  <li><a href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a></li>
@@ -36,12 +35,7 @@
       </li>
       <li><a href="<%== url_for('/members/users') %>"> Nutzerverwaltung </a></li>
     </ul>
-
-    <!-- Left Nav Section -->
-    <ul class="left">
-  	  <li><a href="<%== url_for('/logout') %>" class="small button"> Logout </a></li>
-    </ul>
-  </section>
-</nav>		      
+  </div>
+</div>
 </div>
 %end

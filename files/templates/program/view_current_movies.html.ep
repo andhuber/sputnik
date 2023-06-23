@@ -1,13 +1,13 @@
 % layout 'default';
 % title 'Sputnik Kino - Berlins höchstes Programmkino';
 %== stylesheet url_for('/css/foundation-icons.css')
-<div class="row">
+<div class="row align-justify">
   	<div class="small-4 columns"><%= include 'program/flyer_download' %></div>
 	<%= include 'program/search_filters' %>
 </div>
 
 <%= include 'program/part_movie_list' %>
 
-<div class="row"><div class="column-12 columns"> Aktuelles Programm als 
+<div class="row"><div class="column-12 columns"> Aktuelles Programm als
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
 </div></div>

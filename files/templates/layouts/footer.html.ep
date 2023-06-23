@@ -42,7 +42,7 @@
 				</div>
                 <!-- footer icons right -->
 				<div class="footer-left">
-					<ul class="button-group left">
+					<ul class="button-group left no-bullet">
 					% for my $page (@pages) {
 					% 	if( $page->{'published'} ) {
 						<li class="border-black link-small">

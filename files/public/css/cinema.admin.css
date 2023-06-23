@@ -23,7 +23,7 @@
 }
 
 .glyph-list {
-	margin-right: 5px;	
+	margin-right: 5px;
 }
 
 .glyph-list-right {
@@ -36,6 +36,7 @@
 
 .nav-header {
 	text-transform: uppercase;
+    font-weight: 500;
 }
 
 .ui-sortable-handle {
@@ -53,18 +54,46 @@
 }
 
 :-moz-placeholder { /* Firefox 18- */
-   color: #888;  
+   color: #888;
 }
 
 ::-moz-placeholder {  /* Firefox 19+ */
-   color: #888;  
+   color: #888;
 }
 
-:-ms-input-placeholder {  
-   color: #888;  
+:-ms-input-placeholder {
+   color: #888;
 }
 
-/* reset margins/paddings */ 
+#adminMenu {
+    width: 100%;
+    padding: 0.2rem 0.5rem;
+}
+
+#adminMenu .menu-text {
+    padding: 0.2rem 0.5rem;
+}
+
+
+#adminPanel > .panel {
+    background-color: #f2f2f2;
+    border: lightgray 1px solid;
+    margin-bottom: 12px;
+}
+
+.admin .editItem {
+    margin-top: 0.5rem;
+}
+
+.admin .panel {
+    background-color: #f2f2f2;
+}
+
+#editor #button-panel {
+    clear: both;
+}
+
+/* reset margins/paddings */
 .panel {
 	padding: 1.25rem;
 	height: auto;
@@ -79,6 +108,40 @@
     height: 100%;
 }
 
+.reveal .button {
+    margin: 0;
+}
 #updateLog {
     font-size: 0.75rem;
+}
+
+#imageDisplay .callout {
+    padding: 0.5rem;
+}
+
+#fileupload .switch {
+    padding-top: 5px;
+}
+#fileupload .switch-inactive {
+    right: 5%;
+}
+
+#fileupload .full-label {
+    position: absolute;
+    padding: 2% 10px;
+    color: #0a0a0a;
+    font-weight: normal;
+}
+
+#specialImageRow img {
+    padding-top: 0.5rem;
+    max-height: 200px;
+}
+
+#specialImageRow .callout {
+    padding: 0.5rem;
+}
+
+#movieList #images img {
+    max-height: 200px;
 }

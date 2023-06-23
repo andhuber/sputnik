@@ -5,7 +5,7 @@
 <div class="row featured-row">
 % my $i = 0;
 % for my $page (@{$list}) {
-	<div class="medium-6 columns featured-row-movie">
+	<div class="medium-6 small-12 columns featured-row-movie">
 		<div class="hover img-panel">
 			<a href="<%== $page->link_url %>">
 			<div class="flip flip-mouseover">
@@ -29,7 +29,7 @@
 % }
 </div>
 
-<div class="row"><div class="columns medium-12"><br/>Das aktuelle Programm als 
+<div class="row"><div class="columns medium-12"><br/>Das aktuelle Programm als
 <a href="<%== url_for('/program.rss') %>"> RSS Feed <i class="fi-rss"></i></a>
 </div></div>
 
@@ -37,8 +37,10 @@
     $(document).ready(function(){
         $('.hover').hover(function(){
             $(this).find('.back').removeClass('hide');
+			$(this).find('.front').addClass('hide');
         },function(){
             $(this).find('.back').addClass('hide');
+			$(this).find('.front').removeClass('hide');
         });
     });
 

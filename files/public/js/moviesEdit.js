@@ -1,16 +1,16 @@
-var currentId;
-var imageUploadUrl;
+let currentId;
+let imageUploadUrl;
 
-var editPanel;
-var saveButton;
-var cancelButton;
+let editPanel;
+let saveButton;
+let cancelButton;
 
-var converter;
-var editor;
+let converter;
+let editor;
 
 $( document ).ready(function() {
 	editPanel = $('#editor');
-	editPanel.css('display','none');
+	editPanel.css('display', 'none');
 
 	saveButton = $('#save-md');
 	cancelButton = $('#cancel-md');
@@ -24,14 +24,14 @@ $( document ).ready(function() {
 });
 
 function hideImageButtons() {
-	$('#wmd-image-button').css('display','none');
-	$('#wmd-imageDB-button').css('display','none');
+	$('#wmd-image-button').css('display', 'none');
+	$('#wmd-imageDB-button').css('display', 'none');
 }
 
 function edit(id) {
 	currentId = id;
 	// add editor to respective div
-	var editId = '#edit' + currentId;
+	const editId = '#edit' + currentId;
 	editPanel.appendTo($(editId));
 	getEditData();
 
@@ -42,10 +42,9 @@ function edit(id) {
 
 // put correct values in all fields
 function getEditData() {
-	var url = $.appBaseUrl + 'members/movies/' + currentId;
 	$.ajax({
-		url: url
-		}).success(function(data) {
+		url: $.appBaseUrl + 'members/movies/' + currentId
+		}).done(function(data) {
 			$('#preview').empty();
 			displayImages(data);
 
@@ -101,13 +100,13 @@ function reloadImages() {
 	var url = $.appBaseUrl + 'members/movies/' + currentId + '/images';
 	$.ajax({
 		url: url
-		}).success(function(data) {
+		}).done(function(data) {
 			displayImages(data);
 	});
 }
 
 function displayImages(data) {
-	var images = $('#images');
+	const images = $('#images');
 	images.empty();
 	deleteImgSpecial('dropArtwork');
 	deleteImgSpecial('dropFeatured');
@@ -118,45 +117,46 @@ function displayImages(data) {
         $.each(data['images'], function(index, value) {
             // check logo and featured
             if (value['is_artwork'] == 1) {
-                var imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork', width: '100px'});
+                const imgA = $('<img />').attr({'src': value['link_url'], 'id': 'imgArtwork'});
                 $('#dropArtwork img').replaceWith(imgA);
             }
             if (value['is_featured'] == 1) {
-                var imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured', width: '100px'});
+				const imgF = $('<img />').attr({'src': value['link_url'], 'id': 'imgFeatured'});
                 $('#dropFeatured img').replaceWith(imgF);
             }
             if (value['is_version_image'] == 1) {
-                var imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion', width: '100px'});
+				const imgL = $('<img />').attr({'src': value['link_url'], 'id': 'imgMovieVersion'});
                 $('#dropMovieVersionImage img').replaceWith(imgL);
             }
 
             var img = $('<img />').attr({
                 'src': value['link_url'],
-                'width': '100px',
+                'class': 'thumbnail',
                 'draggable': true,
                 'ondragstart': 'dragImg(event)'
             });
-            images.append($('<li>').append(img));
+            images.append($('<div class="columns small-2 medium-4 text-center"></div>').append(img));
         });
     }
 
 	// .. and link to add more
-	var addBtn = $('<button />', {
+	const addBtn = $('<button />', {
 		text: 'Neues Bild hinzufügen',
 		onclick: 'addImage()',
-		'class': 'small info'
+		class: 'button small info'
 	});
-    var delBtn = $('<button />', {
+    const delBtn = $('<button />', {
         text: 'Bilder löschen',
         onclick: 'openDeleteImages()',
-        'class': 'small info'
+        class: 'button small info'
     });
-	var liAdd = $('<li>').append(addBtn, delBtn );
+	const liAdd = $('<div class="columns small-2 medium-4 text-center align-self-middle"></div>').append('<br>', addBtn, delBtn );
     images.append(liAdd);
+	equilizeSpecialImages();
 }
 
 function addImage() {
-	var editId = '#edit' + currentId;
+	const editId = '#edit' + currentId;
 	imageUploadUrl = $.appBaseUrl + 'members/movies/' + currentId + '/images/upload';
 	$('#fileupload').attr('action', imageUploadUrl);
 	$('#save-img').css('display', 'none');
@@ -165,17 +165,18 @@ function addImage() {
 
 function preview() {
 	// TODO: check with regex if it is a valid url
-	var imageUrl = $('#image_url').val();
-	if(imageUrl.length > 0) {
-		var preview = $('#preview');
+	const imageUrl = $('#image_url').val();
+	if (imageUrl.length > 0) {
+		const preview = $('#preview');
 		preview.empty();
-  		var previewImg = $('<img />').attr({
+		const previewImg = $('<img />').attr({
             'src': imageUrl,
             'width': '200px'
         });
   		preview.append(previewImg);
   		$('#save-img').css('display', 'inline');
-	} else {
+	}
+	else {
 		alert("Bitte URL eingeben!");
 	}
 }
@@ -191,15 +192,16 @@ function closeEditor() {
 
 // saves external image with provided URL
 function saveImage() {
-	var data = {};
-    data['url'] = $('#image_url').val();
+	const data = {
+		url: $('#image_url').val()
+	};
 
     $.ajax({
 		url: $.appBaseUrl + 'members/movies/' + currentId + '/images',
 		type: 'POST',
 		data: JSON.stringify(data),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			alert('Bild erfolgreich gespeichert');
 			$('#imageEditor').hide();
 			$('#preview').empty();
@@ -209,17 +211,18 @@ function saveImage() {
 }
 
 function validateInputFields(data) {
-	if(data['movie.title'] === '' || data['movie.title'] == null ||
+	if (data['movie.title'] === '' || data['movie.title'] == null ||
 			data['movie.duration'] === '' || data['movie.duration'] == null ) {
 		alert('Die Felder mit Titel und Dauer dürfen nicht leer sein.');
 		return false;
-	} else {
+	}
+	else {
 		return true;
 	}
 }
 
 function save() {
-	var data = {};
+	const data = {};
 	data['image.artwork'] = $('#imgArtwork').attr('src');
 	data['image.featured'] = $('#imgFeatured').attr('src');
     data['image.version'] = $('#imgMovieVersion').attr('src');
@@ -238,13 +241,13 @@ function save() {
     data['movie.trailer'] = $('#trailer').val();
     data['movie.website'] = $('#website').val();
 
-	if(validateInputFields(data)) {
+	if (validateInputFields(data)) {
 		$.ajax({
 			url: $.appBaseUrl + 'members/movies/' + currentId,
 			type: 'POST',
 			data: JSON.stringify(data),
 			dataType: 'json'
-			}).success(function(data) {
+			}).done(function(data) {
 				alert('Eintrag erfolgreich gespeichert');
 				console.log('function save, success callback');
 				editPanel.slideUp(600);
@@ -260,15 +263,15 @@ function cancel() {
 }
 
 function setAsFeatured() {
-	var inp = $('#movie_featured');
-	var was_featured = inp.val();
+	const inp = $('#movie_featured');
+	const wasFeatured = inp.val();
 
 	$.ajax({
-		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (was_featured==1 ? 0 : 1),
+		url: $.appBaseUrl + 'members/movies/' + currentId + '/featured/' + (wasFeatured == 1 ? 0 : 1),
 		type: 'PUT',
 		dataType: 'json'
-		}).success(function(data) {
-			if ( was_featured == 1) {
+		}).done(function(data) {
+			if ( wasFeatured == 1) {
 				// unset
 				$('#setFeatured').removeClass('warning').addClass('info')
 						.text('Zur Startseite hinzufügen');
@@ -293,22 +296,22 @@ function setAsFeatured() {
 //
 // loads all urls from the current #images list and adds them to the modal dialog
 function showDeleteImages() {
-	var deleteList = $('#deleteImageList').empty();
+	const deleteList = $('#deleteImageList').empty();
 	$.each($('#images img'), function(index, value) {
-		var url = value.getAttribute('src');
-		if (url.substring(0,4) === 'http' || url.substring(0,1) === '/') {
-			var check = $('<input>').attr({
+		const url = value.getAttribute('src');
+		if (url.substring(0, 4) === 'http' || url.substring(0, 1) === '/') {
+			const check = $('<input>').attr({
 	            'type': 'checkbox',
 	            'name': 'logo',
 	            'value': url,
 	            'id': 'image_movie_check_' + index
 	        });
-			var img = $('<img />').attr({
+			const img = $('<img />').attr({
 	            'src': url,
 	            'width': '100px',
 	            'class': 'glyph-list'
 	        });
-	        var label = $('<label/>').attr({
+			const label = $('<label/>').attr({
 	        	'for': 'image_movie_check_' + index
 	        });
 			deleteList.append( $('<li style="padding:10px;"/>').append(check, label.append(img)) );
@@ -318,8 +321,8 @@ function showDeleteImages() {
 
 // checks all images in the modal, deletes the selected ones
 function deleteSelectedImages() {
-	if ( confirm('Bilder wirklich löschen?') ) {
-		var promises = [];
+	if (confirm('Bilder wirklich löschen?')) {
+		const promises = [];
 		$.each($('#deleteImageList li'), function(index, value) {
 			var check = this.getElementsByTagName('input')[0];
 			if ( check.checked ) {
@@ -331,7 +334,7 @@ function deleteSelectedImages() {
 			// reload image list - wait for ajax completion
 			console.log('delete done - reload images');
 			reloadImages();
-			$('#deleteImagesModal').foundation('reveal', 'close');
+			$('#deleteImagesModal').foundation('close');
 		}, function(jqXHDR) {
 			// failure
 			reloadImages();
@@ -342,26 +345,27 @@ function deleteSelectedImages() {
 }
 
 function deleteImageByUrl(url) {
-	var data = {};
-    data['url'] = url;
+	const data = {
+		url: url
+	};
 
     return $.ajax({
 		url: $.appBaseUrl + 'members/movies/' + currentId + '/images',
 		type: 'DELETE',
 		data: JSON.stringify(data),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			console.log('Bild gelöscht: ' + url);
 		});
 }
 
 function cancelDeleteImages() {
-	$('#deleteImagesModal').foundation('reveal', 'close');
+	$('#deleteImagesModal').foundation('close');
 }
 
 function openDeleteImages() {
 	showDeleteImages();
-	$('#deleteImagesModal').foundation('reveal', 'open');
+	$('#deleteImagesModal').foundation('open');
 }
 
 //
@@ -373,21 +377,30 @@ function allowDrop(ev) {
 }
 
 function dragImg(ev) {
-	// ev.srcElement.src converts relative paths to absolute with host - must use jquery instead to get
+	// ev.target.src converts relative paths to absolute with host - must use jquery instead to get
 	// real relative one if set
 	// implicit set DataTransferItems use absolute src too, must set own one
-    ev.dataTransfer.setData("imgUrl", $(ev.srcElement).attr('src'));
+    ev.dataTransfer.setData('text/uri-list', $(ev.target).attr('src'));
 }
 
 function dropImgSpecial(dropId, imageId, ev) {
-    ev.preventDefault();
-    var url = ev.dataTransfer.getData("imgUrl");
-    var img = $('<img />').attr({'src': url, 'id': imageId, width: '100px'});
+    const url = ev.dataTransfer.getData('text/uri-list');
+    const img = $('<img />').attr({'src': url, 'id': imageId});
+	ev.preventDefault();
     $('#' + dropId + ' img').replaceWith(img);
+	equilizeSpecialImages();
 }
 
 function deleteImgSpecial(dropId) {
-  var img = $('<img />').attr({'src': '', 'id': 'imgArtwork', width: '100px', heigth: '50px'});
+  const img = $('<img />').attr({'src': '', 'id': 'imgArtwork'});
   $('#' + dropId + ' img').replaceWith(img);
+  equilizeSpecialImages();
 }
 
+function equilizeSpecialImages() {
+	setTimeout(function() {
+		$('#specialImageRow').foundation('getHeights', function(heights) {
+			console.log(heights);
+		});
+	}, 1000);
+}

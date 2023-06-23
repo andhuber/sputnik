@@ -1,40 +1,40 @@
 % layout 'default';
 % title 'Adminbereich';
-%== javascript url_for('/js/importData.js') 
+%== javascript url_for('/js/importData.js')
 
 <div id="adminPanel">
 	<div class="panel">
 		<h4>Filmdaten bearbeiten</h4>
 		<hr/>
-		<a class="small button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
-		<a class="small button" href="<%== url_for('/members/program/events') %>">Events bearbeiten</a>
-		<a class="small button" href="<%== url_for('/members/program/coming-soon') %>">Demnächst im Programm</a>
-		<!--a class="small button" href="<%== url_for('/members/admin/export/next_week.pdf') %>">Programm als PDF herunterladen</a-->
-		<a class="small button" target="_blank" href="<%== url_for('/members/admin/export/next_week_flyer') %>">Rohdaten für Programmflyer</a>
-		<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
-		<a class="small button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
+		<a class="button" href="<%== url_for('/members/movies') %>">Filmdetails bearbeiten</a>
+		<a class="button" href="<%== url_for('/members/program/events') %>">Events bearbeiten</a>
+		<a class="button" href="<%== url_for('/members/program/coming-soon') %>">Demnächst im Programm</a>
+		<!--a class="button" href="<%== url_for('/members/admin/export/next_week.pdf') %>">Programm als PDF herunterladen</a-->
+		<a class="button" target="_blank" href="<%== url_for('/members/admin/export/next_week_flyer') %>">Rohdaten für Programmflyer</a>
+		<a class="button" href="javascript:updateDB()">Cinetixx Filmimport</a>
+		<a class="button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
 	</div>
-	
+
 	<div class="panel">
 		<h4>News verwalten</h4>
 		<hr/>
-		<a class="small button" href="<%== url_for('/members/news') %>">Newsmeldungen editieren</a>
+		<a class="button" href="<%== url_for('/members/news') %>">Newsmeldungen editieren</a>
 	</div>
-	
+
 	<div class="panel">
 		<h4>CMS</h4>
 		<hr/>
-		<a class="small button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
-		<a class="small button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
-		<a class="small button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
-		<a class="small button" href="<%== url_for('/members/menu/order') %>">Menüstruktur anpassen</a>
+		<a class="button" href="<%== url_for('/members/pages') %>">Webseiten editieren</a>
+		<a class="button" href="<%== url_for('/members/admin/defaultpage') %>">Startseite festlegen</a>
+		<a class="button" href="<%== url_for('/members/admin/imageupload') %>">Bilderupload</a>
+		<a class="button" href="<%== url_for('/members/menu/order') %>">Menüstruktur anpassen</a>
 		<br/>
 	</div>
-	
+
 	<div class="panel">
 		<h4>Nutzerverwaltung</h4>
 		<hr/>
-		<a class="small button" href="<%== url_for('/members/users') %>">Nutzer editieren</a>
+		<a class="button" href="<%== url_for('/members/users') %>">Nutzer editieren</a>
 	</div>
 </div>
 

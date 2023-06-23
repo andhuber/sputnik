@@ -5,7 +5,7 @@
 
 <div class="admin">
 <div id="addUser">
-	<button id="create-user" class="small" onclick="createUser()"><i class="fi-plus glyph-list"></i>Neuer Nutzer</button>
+	<button id="create-user" class="button" onclick="createUser()"><i class="fi-plus glyph-list"></i>Neuer Nutzer</button>
 </div>
 
 <div id="userList">
@@ -13,29 +13,29 @@
 <div id="ad<%== $user->{'user_id'} %>">
 	<%= $user->{'login'} %> (<%= $user->{'fullname'} %>)
 	% if ($user->{'is_admin'}) {
-	<em class="glyph-list">Admin</em> 
+	<em class="glyph-list">Admin</em>
 	% }
 	% if ($user->{'is_author'}) {
 	<em class="glyph-list">Author</em>
 	% }
 	<a href="javascript:editUser(<%== $user->{'user_id'} %>);"> <i class="glyph-list fi-pencil"></i></a>
 	<a href="javascript:deleteUser(<%== $user->{'user_id'} %>)"> <i class="glyph-list fi-trash"></i></a>
-	<div id="edit<%== $user->{'user_id'} %>">
+	<div id="edit<%== $user->{'user_id'} %>" class="editItem">
 	</div>
 	<br/>
 </div>
-	
+
 % }
 </div>
 
 <div id="userEditor">
   <div class="well form-inline">
     <label>Login</label>
-    <input type="text" id="userlogin" 
+    <input type="text" id="userlogin"
       placeholder="Login Name" />
 
     <label>Kompletter Name</label>
-    <input type="text" id="fullname" 
+    <input type="text" id="fullname"
       placeholder="Full Name" />
 
 	<label>Nutzerberechtigungen</label>
@@ -52,10 +52,10 @@
     <input type="password" id="pwnew_2" />
 
   </div>
-  <button class="small" id="save-user" onclick="javascript:saveUser()"> 
+  <button class="button" id="save-user" onclick="javascript:saveUser()">
   	<i class="fi-check glyph-list"></i> Speichern </button>
-  <button class="small" id="cancel-user" onclick="javascript:cancelUser()"> 
+  <button class="button" id="cancel-user" onclick="javascript:cancelUser()">
   	<i class="fi-x glyph-list"></i> Abbrechen </button>
 </div>
 </div>
-%== javascript url_for('/js/userEdit.js') 
+%== javascript url_for('/js/userEdit.js')

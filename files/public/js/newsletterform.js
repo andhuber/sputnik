@@ -1,6 +1,6 @@
 function subscribeNewsletter() {
 	var url = $.appBaseUrl + 'newsletter/subscribe';
-	var item = { 
+	var item = {
 			'n_email': $('#EMAIL').val(),
 	};
 	sendNewsletterRequest(url, item);
@@ -9,7 +9,7 @@ function subscribeNewsletter() {
 
 function unsubscribeNewsletter() {
 	var url = $.appBaseUrl + 'newsletter/unsubscribe';
-	var item = { 
+	var item = {
 			'n_email': $('#EMAIL').val(),
 	};
 	sendNewsletterRequest(url, item);
@@ -23,7 +23,7 @@ function sendNewsletterRequest(url, item) {
 		data: JSON.stringify(item),
 		dataType: 'json',
 		contentType: 'application/json'
-		}).success(function(jqXHR) {
+		}).done(function(jqXHR) {
 			console.log('contact request submitted, success callback');
 			alert('Vielen Dank für Ihre Nachricht');
 			$('.errorfield').empty();

@@ -27,28 +27,27 @@
 	</select>
 	</div>
 </div>
-<button name="submit" class="small" onClick="javascript:page_save()">Speichern</button>
+<button name="submit" class="button" onClick="javascript:page_save()">Speichern</button>
 </div>
 <script>
 function page_save() {
-	var s = $('#page_start').find("option:selected").val();
-	var i = $('#page_impressum').find("option:selected").val();
-	var json = { "page_start":s, "page_impressum":i };
-	
-	var url = "<%= url_for('/members/admin/defaultpage') %>";
+	const s = $('#page_start').find("option:selected").val();
+	const i = $('#page_impressum').find("option:selected").val();
+	const json = { "page_start":s, "page_impressum":i };
+
 	$.ajax({
-		url: url,
+		url: '<%= url_for('/members/admin/defaultpage') %>',
 		type: 'POST',
 		data: JSON.stringify(json),
 		dataType: 'json'
-		}).success(function(jqXHR) {
+		}).done(function(jqXHR) {
 			console.log('function save, success callback');
 			alert('Eintrag erfolgreich gespeichert');
 			location.reload();
 		}).fail(function(jqXHR) {
 			console.log('function save, error callback');
-			alert("Fehler beim Speichern des Eintrages \n"
-				+ "(HTTP " + jqXHR.status + ": " + jqXHR.responseText + ")");
+			alert('Fehler beim Speichern des Eintrages \n'
+				+ `(HTTP ${jqXHR.status}: ${jqXHR.responseText})`);
 		});
 }
 </script>

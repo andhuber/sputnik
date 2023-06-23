@@ -1,24 +1,24 @@
 % import DateTime
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head profile="http://dublincore.org/documents/dcq-html/">
 <%= include 'layouts/html_head' %>
 </head>
 <body>
     <!-- header -->
-    <%= include 'layouts/header' %>
-   % if ( $self->is_user_authenticated ) {
+% if ( $self->is_user_authenticated ) {
     <%= include 'layouts/nav_menu_admin' %>
-   % }
+% }
+	<%= include 'layouts/header' %>
 
     <!-- main content -->
-    <div class="row" style="margin-top:20px;">
+    <div class="row medium-flex-dir-row-reverse" style="margin-top:32px;">
 		<!-- main content right -->
-		<div id="mcr-movielist" class="medium-4 medium-push-8 columns">
+		<div id="mcr-movielist" class="medium-4 small-12 columns">
 	    <%= include 'layouts/nav_program' %>
 		</div><!-- END right content -->
         <!-- main content left -->
-        <div class="medium-8 medium-pull-4 columns no-padding-left">
+        <div class="medium-8 small-12 columns no-padding-left">
 		    <%= include 'layouts/nav_menu_main_static' %>
 		    <!-- main content left contentarea -->
 		    <div id="mcl-contentarea">
@@ -26,9 +26,9 @@
 		    </div>
 		</div><!-- END left content -->
 	</div><!-- END main content -->
-    
+
 	<%= include 'layouts/footer' %>
-  
+
 	<script>
 		$.appBaseUrl = "<%== url_for('/') %>";
 		$(document).foundation();

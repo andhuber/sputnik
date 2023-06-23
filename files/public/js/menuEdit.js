@@ -9,7 +9,7 @@ function saveFooter() {
 		type: 'PUT',
 		data: JSON.stringify(data),
 		dataType: 'json'
-		}).success(function(data) {
+		}).done(function(data) {
 			alert('Footer-Menü gespeichert');
 			location.reload();
 		}).fail(function(jqXHR) {

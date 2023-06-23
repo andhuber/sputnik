@@ -9,12 +9,12 @@
 
 % for my $page (@{$list}) {
   <div class="row" itemprop="event" itemscope itemtype="http://schema.org/ScreeningEvent">
-	<div class='medium-5 columns'>
+	<div class='large-5 medium-12 small-12 columns'>
 %   if ( $page->image_url ) {
 		<img class="mcl-image-list" width="100%" alt="movie image" src="<%== url_for($page->image_url) %>" itemprop="image"/>
 %   }
 	</div>
-	<div class="medium-7 columns">
+	<div class="large-7 medium-12 small-12 columns">
 		<p class="mcl-contentarea-movie-title" itemprop="name"><%= $page->title %></p>
 		<p class="mcl-contentarea-movie-subtitle">
 %       if ( $page->lang ) {

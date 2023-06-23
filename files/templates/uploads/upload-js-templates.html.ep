@@ -15,13 +15,13 @@
         </td>
         <td>
             {% if (!i && !o.options.autoUpload) { %}
-                <button class="small start" disabled>
+                <button class="button small start" disabled>
                     <i class="fi-upload"></i>
                     <span>Start</span>
                 </button>
             {% } %}
             {% if (!i) { %}
-                <button class="small cancel">
+                <button class="button small cancel">
                     <i class="fi-x"></i>
                     <span>Cancel</span>
                 </button>
@@ -29,7 +29,7 @@
         </td>
     </tr>
 {% } %}
-	</script>	
+	</script>
 	<!-- The template to display files available for download -->
 	<script id="template-download" type="text/x-tmpl">
 {% for (var i=0, file; file=o.files[i]; i++) { %}
@@ -50,7 +50,7 @@
                 {% } %}
             </p>
             {% if (file.error) { %}
-                <div><span class="label label-danger">Error</span> {%=file.error%}</div>
+                <div><span class="label alert">Error</span> {%=file.error%}</div>
             {% } %}
         </td>
         <td>
@@ -58,13 +58,13 @@
         </td>
         <td>
             {% if (file.deleteUrl) { %}
-                <button class="small warning delete" data-type="{%=file.deleteType%}" data-url="{%=file.deleteUrl%}"{% if (file.deleteWithCredentials) { %} data-xhr-fields='{"withCredentials":true}'{% } %}>
+                <button class="button small warning delete" data-type="{%=file.deleteType%}" data-url="{%=file.deleteUrl%}"{% if (file.deleteWithCredentials) { %} data-xhr-fields='{"withCredentials":true}'{% } %}>
                     <i class="fi-trash"></i>
                     <span>Delete</span>
                 </button>
                 <input type="checkbox" name="delete" value="1" class="toggle">
             {% } else { %}
-                <button class="small warning cancel">
+                <button class="button small warning cancel">
                     <i class="fi-x-circle"></i>
                     <span>Cancel</span>
                 </button>
@@ -72,4 +72,4 @@
         </td>
     </tr>
 {% } %}
-	</script>	
+	</script>

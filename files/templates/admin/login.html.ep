@@ -6,7 +6,7 @@
 <form method="post">
 <div class="row">
   <div class="small-5 columns">
-    <label>Username 
+    <label>Username
     <input id="user-lbl" autofocus="autofocus" name="name" type="text"/>
     </label>
   </div>
@@ -20,7 +20,7 @@
 <div class="row">
   <div class="small-4 columns">
     <input type="hidden" name="from" value="<%== $from_url %>"/>
-    <input type="submit" class="small button" value="LOGIN" name='login'/>
+    <input type="submit" class="button" value="LOGIN" name='login'/>
   </div>
 </div>
 </form>

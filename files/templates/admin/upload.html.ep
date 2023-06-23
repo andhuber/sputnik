@@ -18,8 +18,8 @@
 <div id="imageEditor">
 	<p>W&auml;hlen Sie ein Bild von Ihrem Rechner aus oder ziehen es per Drag-And-Drop hierher:</p>
 	<%= include '/uploads/upload-form' %>
-	<%= include '/uploads/upload-js-templates' %> 
-	<script>	
+	<%= include '/uploads/upload-js-templates' %>
+	<script>
 	$(function () {
 		'use strict';
 		$('#fileupload').fileupload({
@@ -49,10 +49,10 @@
 </div>
 
 <fieldset >
-	<ol id="imageDisplay" class="medium-block-grid-3 large-block-grid-4"></ol>
+	<div id="imageDisplay" class="row" data-equilizer data-equalize-by-row="true"></div>
 </fieldset>
 
-<button class="btn" id="delete-md" onclick="deleteSelected()">Löschen</button>
+<button class="button" id="delete-md" onclick="deleteSelected()">Ausgewählte Löschen</button>
 </div>
 %== javascript url_for('/js/uploadEdit.js')
 

@@ -1,7 +1,7 @@
 % use Cinema::Utils::CSSHelper qw(css_class_for_movie_version has_non_german_version);
 % use Cinema::Utils::HTMLHelper qw(create_html_video_tag schemaorg_split schemaorg_span);
 %== javascript url_for('/js/unslider/unslider.min.js')
-<div class="row show-for-medium-up" itemscope itemtype="http://schema.org/Movie">
+<div class="row show-for-medium" itemscope itemtype="http://schema.org/Movie">
     <div class="medium-5 columns">
     	<div style="height:180px;max-height:180px;">
         <div class="mcl-contentarea-details-gallery normal">
@@ -45,18 +45,24 @@
         %   for my $show (@{stash('shows')}) {
             <div class="mcl-content-tickets-box <%== css_class_for_movie_version( $show->version ) %>" itemprop="subjectOf" itemscope itemtype="http://schema.org/ScreeningEvent">
                 <meta itemprop="name" content="<%= $movie->get_title %>">
+        %     if ( $show->bookable ) {
+                <a href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url" aria-label="Link zum Kauf des Filmtickets für Aufführung">
+        %     }
                 <div class="mcl-content-tickets-box-date">
                     <time itemprop="startDate" content="<%= $show->iso8601 %>"><b><%= $show->get_date_short %></b><br><%= $show->get_time %></time>
                 </div>
                 <div class="mcl-content-tickets-box-buy">
         %     if ( $show->bookable ) {
                     <span itemprop="offers" itemscope itemtype="http://schema.org/Offer">
-                	<a href="<%= url_for( '/program/tickets/' . $show->external_id) %>" itemprop="url"><%== schemaorg_span('itemOffered', 'Ticket') %></a>
+                	<%== schemaorg_span('itemOffered', 'Ticket') %>
                     </span>
         %     } else {
         		&nbsp;
         %     }
         		</div>
+        %     if ( $show->bookable ) {
+                </a>
+        %     }
             </div>
         %   }
         </div>

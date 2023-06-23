@@ -1,22 +1,22 @@
 <div id="search_filters" class="small-8 columns">
     %== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
     %== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
-	<ul class="tabs right" data-tab>
-	  <li class="tab-title text-left"><a id="tab-panel1" href="#panel1">Datum</a><span id="tab-panel1-span"></span></li>
-	  <li class="tab-title text-center"><a href="#panel2">Sprache</a></li>
-	  <li class="tab-title text-right"><a href="#panel3">Fassung</a></li>
+	<ul class="tabs float-right" data-tabs id="search-filters-tabs">
+	  <li class="tabs-title text-left"><a id="tab-panel1" href="#sf-panel1">Datum</a><span id="tab-panel1-span"></span></li>
+	  <li class="tabs-title text-center"><a href="#sf-panel2">Sprache</a></li>
+	  <li class="tabs-title text-right"><a href="#sf-panel3">Fassung</a></li>
 	</ul>
-	<div class="tabs-content right">
-	  <div class="content text-right" id="panel1">
+	<div class="tabs-content float-right" data-tabs-content="search-filters-tabs">
+	  <div class="tabs-panel text-right" id="sf-panel1">
 		<span id="filterDate"></span>
 		<a class="clear_filter_date right" title="Filter zurücksetzen"><i class="fi-x filter-reset"></i></a>
 	  </div>
-	  <div class="content text-right" id="panel2">
+	  <div class="tabs-panel text-right" id="sf-panel2">
 	    <a id="german" class="option">deutsch</a> | <a id="english" class="option">englisch</a> |
 	    	<a id="french" class="option">französisch</a> | <a id="other" class="option">andere</a>
 	    <a class="clear_filter right" title="Filter zurücksetzen"><i class="fi-x filter-reset"></i></a>
 	  </div>
-	  <div class="content text-right" id="panel3">
+	  <div class="tabs-panel text-right" id="sf-panel3">
 	  	<a id="df" class="option">DF</a> | <a id="ov" class="option">OV</a> |
 	  		<a id="omu" class="option">OmU</a> | <a id="omeu" class="option">OmeU</a>
 	  	<a class="clear_filter right" title="Filter zurücksetzen"><i class="fi-x filter-reset"></i></a>

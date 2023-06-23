@@ -1,21 +1,21 @@
 % layout 'default';
 % title 'Import und Export von Filmdaten';
-%== javascript url_for('/js/importData.js') 
+%== javascript url_for('/js/importData.js')
 
 <div id="adminPanel">
 
 <div class="panel">
 	<h4>Datenimport</h4>
 	<hr/>
-	<a class="small button" href="javascript:updateDB()">Cinetixx Filmimport</a>
-	<a class="small button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
+	<a class="button" href="javascript:updateDB()">Cinetixx Filmimport</a>
+	<a class="button" href="<%== url_for('/members/admin/flyerupload') %>">Programmflyer Upload</a>
 </div>
 
 <div class="panel">
 	<h4>Datenexport</h4>
 	<hr/>
-	<!--a class="small button" href="<%== url_for('/members/admin/export/next_week.pdf') %>">Programm als PDF herunterladen</a-->
-	<a class="small button" target="_blank" href="<%== url_for('/members/admin/export/next_week_flyer') %>">Rohdaten für Programmflyer</a>
+	<!--a class="button" href="<%== url_for('/members/admin/export/next_week.pdf') %>">Programm als PDF herunterladen</a-->
+	<a class="button" target="_blank" href="<%== url_for('/members/admin/export/next_week_flyer') %>">Rohdaten für Programmflyer</a>
 </div>
 
 </div>

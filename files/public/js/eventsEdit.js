@@ -55,7 +55,7 @@ function getEditData() {
   var url = $.appBaseUrl + 'members/program/events/' + currentId;
   $.ajax({
     url: url
-    }).success(function(data) {
+    }).done(function(data) {
       $('#preview').empty();
       displayImages(data);
 
@@ -94,7 +94,7 @@ function save() {
       type: 'PUT',
       data: JSON.stringify(data),
       dataType: 'json'
-      }).success(function(data) {
+      }).done(function(data) {
         alert('Eintrag erfolgreich gespeichert');
         console.log('function save, success callback');
         editPanel.slideUp(600);
@@ -124,7 +124,7 @@ function publish(id, publish) {
   $.ajax({
     url: $.appBaseUrl + 'members/program/events/' + id + '/publish/' + publish,
     type: 'PUT'
-    }).success(function(data) {
+    }).done(function(data) {
       var a = $('#ad' + id.toString() + ' a')[0];
       if (publish == 1) {
         alert('Eintrag erfolgreich veröffentlicht');
@@ -145,7 +145,7 @@ function reloadImages() {
   var url = $.appBaseUrl + 'members/events/' + currentId + '/images';
   $.ajax({
     url: url
-    }).success(function(data) {
+    }).done(function(data) {
       displayImages(data);
   });
 }
@@ -228,7 +228,7 @@ function saveImage() {
     type: 'POST',
     data: JSON.stringify(data),
     dataType: 'json'
-    }).success(function(data) {
+    }).done(function(data) {
       alert('Bild erfolgreich gespeichert');
       $('#imageEditor').hide();
       $('#preview').empty();
@@ -292,7 +292,7 @@ function deleteSelectedImages() {
       // reload image list - wait for ajax completion
       console.log('delete done - reload images');
       reloadImages();
-      $('#deleteImagesModal').foundation('reveal', 'close');
+      $('#deleteImagesModal').foundation('close');
     }, function(jqXHDR) {
       // failure
       reloadImages();
@@ -311,16 +311,16 @@ function deleteImageByUrl(url) {
     type: 'DELETE',
     data: JSON.stringify(data),
     dataType: 'json'
-  }).success(function(data) {
+  }).done(function(data) {
     console.log('Bild gelöscht: ' + url);
   });
 }
 
 function cancelDeleteImages() {
-  $('#deleteImagesModal').foundation('reveal', 'close');
+  $('#deleteImagesModal').foundation('close');
 }
 
 function openDeleteImages() {
   showDeleteImages();
-  $('#deleteImagesModal').foundation('reveal', 'open');
+  $('#deleteImagesModal').foundation('open');
 }

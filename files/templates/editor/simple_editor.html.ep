@@ -1,11 +1,10 @@
 %== stylesheet url_for('/js/pagedown/pagedown.css')
-%== javascript url_for('/f5/js/foundation/foundation.reveal.js')
-%== javascript url_for('/js/pagedown/Markdown.Converter.js') 
-%== javascript url_for('/js/pagedown/Markdown.Editor.js') 
+%== javascript url_for('/js/pagedown/Markdown.Converter.js')
+%== javascript url_for('/js/pagedown/Markdown.Editor.js')
 %== javascript url_for('/js/pagedown/Markdown.Sanitizer.js')
-%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js') 
-%== javascript url_for('/js/he.js') 
-%== javascript url_for('/js/to-markdown.js') 
+%== javascript url_for('/js/pagedown-extra/Markdown.Extra.js')
+%== javascript url_for('/js/he.js')
+%== javascript url_for('/js/to-markdown.js')
 
 <div id="simple_editor">
 	<div class="wmd-panel">
@@ -15,7 +14,7 @@
 		  <textarea class="wmd-input" id="wmd-input"></textarea>
 		  <div id="wmd-preview" class="page-contents mcl-contentarea-content"></div>
 	  </div>
-	  
+
 	</div>
 <hr/>
 </div>
