@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="<%== url_for('/css/webicons.css') %>" />
 <!--script src="<%== url_for('/f6/js/vendor/modernizr.js') %>"></script-->
 <script src='<%== url_for("/f6/vendor/jquery.js") %>'></script>
-<script src='<%== url_for("/f6/vendor/what-input.js") %>'></script>
+<script src='<%== url_for("/f6/vendor/what-input.min.js") %>'></script>
 <script src='<%== url_for("/f6/js/foundation.min.js") %>'></script>
 </head>
 <body>

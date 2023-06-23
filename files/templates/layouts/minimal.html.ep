@@ -2,16 +2,11 @@
 <html>
 <head profile="http://www.w3.org/2005/10/profile">
 <title><%= title %></title>
-<!-- these are for foundation 5 template -->
-<!--link rel="stylesheet" href="<%== url_for('/f5/css/normalize.css') %>" /-->
-<!--link rel="stylesheet" href="<%== url_for('/f5/css/foundation.min.css') %>" /-->
+<!-- these are for foundation 6 template -->
 <link rel="stylesheet" href="<%== url_for('/f6/css/app.css') %>" />
-<!--link rel="stylesheet" href="<%== url_for('/css/spk.main.css') %>" />
-<link rel="stylesheet" href="<%== url_for('/css/spk.menue.css') %>" /-->
 <link rel="icon" type="image/png" href="/favicon.png">
-<!--script src="<%== url_for('/f5/js/vendor/modernizr.js') %>"></script-->
 <script src='<%== url_for("/f6/vendor/jquery.js") %>'></script>
-<script src='<%== url_for("/f6/vendor/what-input.js") %>'></script>
+<script src='<%== url_for("/f6/vendor/what-input.min.js") %>'></script>
 <script src="<%== url_for('/f6/js/foundation.min.js') %>"></script>
 </head>
 <body>
