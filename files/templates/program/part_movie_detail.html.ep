@@ -19,7 +19,7 @@
         </div>
         <div class="mcl-contentarea-details-info img-chg-opacity">
 			% if ( $movie->genre ) {
-            <b>Genre:</b> <%== schemaorg_split('genre', $movie->genre) %><br>
+            <b id="movie_genre">Genre:</b> <%== schemaorg_split('genre', $movie->genre) %><br>
 			% }
 			% if ( $movie->cast ) {
             <b>Darsteller:</b> <%== schemaorg_split('actor', $movie->cast) %><br>
