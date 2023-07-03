@@ -1,4 +1,4 @@
-<div id="search_filters" class="small-8 columns">
+<div id="search_filters" class="small-8 columns" aria-label="Suchfilter für die Filmliste">
     %== javascript url_for('/js/datepicker/foundation-datepicker.min.js')
     %== stylesheet url_for('/css/datepicker/foundation-datepicker.min.css')
 	<ul class="tabs float-right" data-tabs id="search-filters-tabs">

@@ -8,12 +8,12 @@
 		% if ( $movie->image_url ) {
 			<ul>
         %   foreach ( @{$movie->image_url} ) {
-            <li><img src="<%= $_ %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image"></li>
+            <li><img src="<%= $_ %>" alt="Bild aus dem Film" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image"></li>
 		%   }
 			</ul>
 		% }
 		% elsif ( $movie->logo_url ) {
-            <img src="<%= $movie->logo_url %>" alt="1" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image">
+            <img src="<%= $movie->logo_url %>" alt="Bild aus dem Film" class="mcl-image-list" onClick="javascript:resizeImage('mcl-contentarea-details-gallery');" itemprop="image">
 		% }
         </div>
         </div>
