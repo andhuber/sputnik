@@ -47,10 +47,10 @@ sub reformat_week_list {
 			$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
 			$a_day->{'date'} = $show->get_day;
 			$a_day->{'movies'} = [];
-			$cur_day = $show->datetime->day_name;
+			$cur_day = $show->get_day;
 		}
 		else {
-			my $movie_day = $show->datetime->day_name;
+			my $movie_day = $show->get_day;
 			if ( $cur_day ne $movie_day ) {
 
 				# start a new day, save the last to our result set
@@ -59,7 +59,7 @@ sub reformat_week_list {
 				$a_day->{'day'} = $show->datetime->day_name . " " . $show->get_day;
 				$a_day->{'date'} = $show->get_day;
 				$a_day->{'movies'} = [];
-				$cur_day = $show->datetime->day_name;
+				$cur_day = $show->get_day;
 			}
 		}
 		push @{$a_day->{'movies'}}, $show;
