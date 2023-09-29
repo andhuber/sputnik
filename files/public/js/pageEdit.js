@@ -2,7 +2,7 @@ let converter;
 let editor;
 
 let currentEditMode;
-let currentId;
+let currentId = 0;
 
 let editPanel;
 let saveButton;
@@ -127,11 +127,11 @@ function validateInputFields(item) {
 }
 
 function save() {
-    const item = getInputValues(currentEditMode);
+    const item = getInputValues();
 
     if (validateInputFields(item)) {
         let url = $.appBaseUrl + 'members/pages';
-        if (currentId != 0) url += '/' + currentId;
+        if (currentId !== 0) url += '/' + currentId;
 
         $.ajax({
             url: url,
@@ -140,7 +140,6 @@ function save() {
             dataType: 'json'
         }).done(function(data) {
             alert('Eintrag erfolgreich gespeichert');
-            // editPanel.css('display', 'none');
             editPanel.slideUp(400);
             $('#page-create').slideDown(100);
             // unlink div, remove data and click handlers
@@ -160,7 +159,7 @@ function publish(id, publish) {
     $.ajax({
         url: $.appBaseUrl + 'members/pages/' + id + '/publish/' + publish
     }).done(function(data) {
-        if (publish == 1) {
+        if (publish === 1) {
             alert('Seite erfolgreich veröffentlicht');
         }
         else {
@@ -277,11 +276,16 @@ function loadImages() {
     });
 }
 
+/** programmatically click the button to open the image selection modal dialog, calling the
+ *  given function on close.
+ *  @param {function} fn callback function after modal dialog is closed
+ */
 function imageSelectModal(fn) {
     imageCallback = fn;
     $('#triggerModal')[0].click();
 }
 
+/** get all ids for selected images and close the modal dialog */
 function includeImage() {
     const selected = $('input[name=imgSelection]:checked');
     if (selected.length === 0) {
@@ -293,7 +297,7 @@ function includeImage() {
             window.location.origin = window.location.protocol + '//' + window.location.host;
         }
         const url = window.location.origin + '/image/' + img;
-        $('#triggerModal').foundation('close');
+        $('#imageDbModal').foundation('close');
         if (typeof imageCallback != 'undefined') {
             imageCallback(url);
             imageCallback = undefined;

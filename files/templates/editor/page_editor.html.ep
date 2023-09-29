@@ -61,8 +61,8 @@
 <hr/>
 </div>
 
-<a id="triggerModal" href="#" data-open="myModal" onclick="loadImages()"></a>
-<div id="myModal" class="reveal large" data-reveal>
+<a id="triggerModal" href="#" data-open="imageDbModal" onclick="loadImages()"></a>
+<div id="imageDbModal" class="reveal large" data-reveal>
 	<button class="close-button" data-close aria-label="Close modal" type="button">
 		<span aria-hidden="true">&times;</span>
 	</button>
