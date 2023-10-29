@@ -81,11 +81,13 @@ Or inside Eclipse within the perl project:
 
 INSTALLATION OF PYTHON WEBSERVICE-IMPORTER
 
-The script needs Python 2.7 and the following packages to be installed:
+The script needs Python and the following packages to be installed
 
-	apt-get install python-suds python-mysqldb python-tz
+### Python 2.7
+	apt-get install python-suds python-mysqldb python-tz poppler-utils
 
-	apt-get install poppler-utils
+### Python 3.x
+	apt-get install python-suds python3-mysqldb python3-tz poppler-utils
 
 USAGE DURING DEVELOPMENT
 

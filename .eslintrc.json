@@ -1,7 +1,7 @@
 {
   "extends": "google",
   "parserOptions": {
-    "ecmaVersion": 6
+    "ecmaVersion": 5
   },
   "rules": {
     "max-len": [ "warn", {
