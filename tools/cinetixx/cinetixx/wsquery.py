@@ -379,10 +379,7 @@ class WebserviceQuery:
                         "duration_minutes": entry.Duration
                     }
                     if hasattr(entry, 'LanguageVersion') and entry.LanguageVersion:
-                        show["lang_version"] = entry.LanguageVersion.strip()
-                        tmp_str = show["lang_version"].split(",", 1)
-                        show["version"] = tmp_str[0]
-                        show["language"] = tmp_str[1].strip()
+                        self.map_language_version(show, entry.LanguageVersion.strip())
                     else:
                         show["lang_version"] = ""
                         show["version"] = ""
@@ -407,6 +404,28 @@ class WebserviceQuery:
         result = self.client.service.GetShowInformation(showId=showId)
         self.dump_xml_to_file('GetShowInformation_' + str(showId) + '.txt', result)
         return result
+
+    def map_language_version(self, show, language_version):
+        show["lang_version"] = language_version
+        tmp_str = show["lang_version"].split(",", 1)
+        if len(tmp_str) == 2:
+            show["version"] = tmp_str[0]
+            show["language"] = tmp_str[1].strip()
+        elif len(tmp_str) == 1:
+            eprint("WARN show: sid=%s, mid=%s, langver='%s' has only partial language information" % (str(show["external_id"]), str(show["movie_id"]), safe_str(show["lang_version"])))
+            show["language"] = tmp_str[0]
+            if (tmp_str[0] == 'Originalversion'):
+                show["version"] = 'OV'
+            elif (tmp_str[0] == 'Deutsch'):
+                show["version"] = 'D'
+            elif (tmp_str[0] == 'Englisch'):
+                show["version"] = 'E'
+            else:
+                show["version"] = 'OV'
+        else:
+            eprint("WARN show: sid=%s, mid=%s, langver='%s' has completly unexpected language version" % (str(show["external_id"]), str(show["movie_id"]), safe_str(show["lang_version"])))
+            show["version"] = 'OV'
+            show["language"] = tmp_str[0]
 
     def dump_xml_to_file(self, filename, xml_str, force_debug=False):
         if force_debug or self.debug:
