@@ -17,9 +17,9 @@ has event_id => ( is => 'rw', isa => 'Maybe[Int]', required => 0, default => 0 )
 has start_time => ( is => 'rw', isa =>'Item', required => 1 );
 has movie => ( is => 'rw', isa => 'Item' );
 has event => ( is => 'rw', isa => 'Item' );
-has version => ( is => 'rw', isa => 'Str', required => 1 );
+has version => ( is => 'rw', isa => 'Str', required => 1, default => 'OV' );
 has kino => ( is => 'rw', isa => 'Str' );
-has datetime => (is => 'ro', isa=>'Item', lazy => 1, 
+has datetime => (is => 'ro', isa=>'Item', lazy => 1,
 				builder => '_build_datetime', init_arg => undef );
 has timezone => ( is => 'rw', isa => 'Item', required => 0 );
 has bookable => ( is => 'rw', isa => 'Maybe[Int]' );
@@ -28,12 +28,12 @@ has external_id => ( is => 'rw', isa => 'Maybe[Str]' );
 
 sub get_day {
 	my $self = shift;
-	return $self->datetime->dmy('.'); 	
+	return $self->datetime->dmy('.');
 }
 
 sub _build_datetime {
 	my $self = shift;
-	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, 'UTC' );	
+	my $dt = DateTime::Format::DateParse->parse_datetime( $self->start_time, 'UTC' );
 	# this second call to set timezone converts values from utc into local time
 	$dt->set_time_zone( $self->timezone->name() );
 	# TODO - konfigurierbar
@@ -76,14 +76,14 @@ sub get_title_without_version {
 	my $self = shift;
 	my $version = shift;
     my $title = $self->get_title;
-    $title =~ s/(.+)\s*\($version\)\s*$/$1/;	
-    return $title;	
+    $title =~ s/(.+)\s*\($version\)\s*$/$1/;
+    return $title;
 }
 
 
 sub TO_JSON {
-	my $self = shift;	
-	my %data = (day => $self->get_day, 
+	my $self = shift;
+	my %data = (day => $self->get_day,
 		start_time => $self->get_time);
 	if ( $self->movie_id ) {
 		$data{movie_id} = $self->movie_id;
@@ -102,10 +102,10 @@ sub TO_JSON {
 }
 
 sub TO_JSON_LONG {
-	my $self = shift;	
-	my $data = {day => $self->get_day, 
+	my $self = shift;
+	my $data = {day => $self->get_day,
 		start_time => $self->get_time,
-		movie_id=> $self->movie_id, 
+		movie_id=> $self->movie_id,
 		kino => $self->kino,
 		movie => $self->movie->TO_JSON};
 	return $data;
