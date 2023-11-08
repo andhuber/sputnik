@@ -115,7 +115,7 @@ class Database:
                 raise
         else:
             row = str(self.cur.lastrowid)
-            print("movie version with id " + str(movie["external_id"]) + " (" + row + ") successfully inserted ")
+            print("movie version with id", movie["external_id"], "(", row, ") successfully inserted ")
 
     def update_movie_version(self, movie):
         try:
@@ -128,7 +128,7 @@ class Database:
             eprint("error: " + safe_str(message.args[0]))
             raise
         else:
-            print("movie version with id " + str(movie["external_id"]) + " successfully updated")
+            print("movie version with id", movie["external_id"], "successfully updated")
 
     def insert_event(self, event):
         try:
@@ -149,7 +149,7 @@ class Database:
                 raise
         else:
             new_id = self.cur.lastrowid
-            print("event with id " + str(event["external_id"]) + " (" + new_id + ") successfully inserted")
+            print("event with id", event["external_id"], "(", new_id, ") successfully inserted")
             return new_id
 
     def update_event(self, event):
@@ -178,7 +178,7 @@ class Database:
             eprint("error: " + safe_str(message.args[0]))
             raise
         else:
-            print("event with id " + str(event["external_id"]) + " successfully updated")
+            print("event with id", event["external_id"], "successfully updated")
             return self.get_id_for_event(event["external_id"])
 
     def get_id_for_event(self, external_id):
@@ -201,7 +201,7 @@ class Database:
                     "INSERT INTO movies_for_event (event_id, movie_id) VALUES (%s, (SELECT id FROM movie_versions WHERE external_id=%s))" %
                     (event_id, ext_id))
             except MySQLdb.Error as message:
-                eprint("error: adding movie %s to event %s: %s" % (str(ext_id), str(event_id), safe_str(message.args[0])))
+                eprint("ERROR: adding movie %s to event %s: %s" % (str(ext_id), str(event_id), safe_str(message.args[0])))
             else:
                 eprint("event with id %s added new movie: %s" % (str(event_id), str(ext_id)))
 
@@ -228,7 +228,7 @@ class Database:
                 raise
         else:
             row = str(self.cur.lastrowid)
-            print("image with id " + row + " successfully inserted")
+            print("image with id", row, "successfully inserted")
         return row
 
     def update_movie_image(self, image, movie_id):
@@ -239,7 +239,7 @@ class Database:
             eprint("error: " + safe_str(message.args[0]))
             raise
         else:
-            print("image with id " + str(image["external_id"]) + " successfully updated")
+            print("image with id", image["external_id"], "successfully updated")
 
     def get_id_for_show(self, external_id):
         self.cur.execute("SELECT id FROM shows WHERE external_id = %s" % external_id)
@@ -268,13 +268,13 @@ class Database:
         except MySQLdb.IntegrityError as message:
             errorcode = message.args[0]
             if errorcode == self.kmysqlduplicateentry:
-                print("duplicate key error inserting show " + str(show["external_id"]) + ", updating instead")
+                print("duplicate key error inserting show", show["external_id"], ", updating instead")
                 self.update_show(show, movie_id, auditorium_id)
             else:
                 raise
         else:
             row = str(self.cur.lastrowid)
-            print("show with id " + row + " successfully inserted")
+            print("show with id", row, "successfully inserted", flush=True)
 
     def update_show(self, show, movie_id=None, auditorium_id=None):
         # TODO: calculate extra time -> subtract movie's duration from show's duration
@@ -301,7 +301,7 @@ class Database:
             raise
         else:
             row = str(self.cur.lastrowid)
-            print("show with id " + str(show["external_id"]) + " successfully updated")
+            print("show with id", show["external_id"], " successfully updated", flush=True)
 
     def get_id_for_movie(self, external_id):
         self.cur.execute("SELECT id FROM movies WHERE external_id = %s" % external_id)

@@ -8,10 +8,11 @@ import sys
 # program had error and set exitcode accordingly (used for cron)
 exit_error_code = 0
 
+
 def eprint(*args, **kwargs):
     args = list(args)
     args[0] = "ERROR: " + args[0]
-    print(*args, file=sys.stderr, **kwargs)
+    print(*args, file=sys.stderr, **kwargs, flush=True)
     global exit_error_code
     exit_error_code = 1
 
