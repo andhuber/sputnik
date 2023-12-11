@@ -12,7 +12,7 @@ exit_error_code = 0
 def eprint(*args, **kwargs):
     args = list(args)
     args[0] = "ERROR: " + args[0]
-    print(*args, file=sys.stderr, **kwargs, flush=True)
+    print(*args, file=sys.stderr, flush=True, **kwargs)
     global exit_error_code
     exit_error_code = 1
 

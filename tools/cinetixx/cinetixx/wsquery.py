@@ -56,8 +56,8 @@ class WebserviceQuery:
         return self.sputnikId
 
     def auditoriums_for_cinema(self, cinema_id):
-        """ get an list with all auditoriums and their information for an given cinema.
-            The id can be get from the method getCinemaId().
+        """ get a list with all auditoriums and their information for a given cinema.
+            The id can be got from the method getCinemaId().
         """
         auditoriums = []
         result = self.client.service.GetAuditoriumsForCinema(cinemaId=cinema_id)
@@ -67,7 +67,7 @@ class WebserviceQuery:
         return auditoriums
 
     def auditorium_information(self, auditorium):
-        """ get all information for an given auditorium id
+        """ get all information for a given auditorium id
         """
         result = self.client.service.GetAuditoriumInformation(auditoriumId=auditorium)
         self.dump_xml_to_file('GetAuditoriumInformation_' + str(auditorium) + '.txt', result)
@@ -87,7 +87,7 @@ class WebserviceQuery:
         return auditorium_information
 
     def get_all_auditoriums(self, cinema_id):
-        """ get an list with all auditoriums for a cinema with all information from these
+        """ get a list with all auditoriums for a cinema with all information from these
             auditoriums.
             This method calls auditoriums_for_cinema() and auditorium_information()
         """
@@ -98,23 +98,23 @@ class WebserviceQuery:
         return auditorium_info
 
     def get_movie_information(self, mid):
-        """ this method calls the ws method GetMovieInformation for an given movie id
+        """ this method calls the ws method GetMovieInformation for a given movie id
         """
         result = self.client.service.GetMovieInformation(movieId=mid)
         self.dump_xml_to_file('GetMovieInformation' + str(mid) + '.txt', result)
         movie = {
             "external_id": result._MovieId
         }
-        aMovie = result.MovieDetails.DTORMovie[0]
+        dtor_movie = result.MovieDetails.DTORMovie[0]
 
-        # sometime the movie does not have the attributes, sometimes they exists but are None
-        if hasattr(aMovie, 'Name') and aMovie.Name:
-            movie["title"] = aMovie.Name.strip()
+        # sometimes the movie does not have the attributes, sometimes they exist but are None
+        if hasattr(dtor_movie, 'Name') and dtor_movie.Name:
+            movie["title"] = dtor_movie.Name.strip()
         else:
             movie["title"] = ""
 
-        if hasattr(aMovie, 'OriginalName') and aMovie.OriginalName:
-            movie["original_title"] = aMovie.OriginalName.strip()
+        if hasattr(dtor_movie, 'OriginalName') and dtor_movie.OriginalName:
+            movie["original_title"] = dtor_movie.OriginalName.strip()
         else:
             movie["original_title"] = ""
 
@@ -123,37 +123,37 @@ class WebserviceQuery:
         else:
             movie["duration_minutes"] = ""
 
-        if hasattr(aMovie, 'Rating') and aMovie.Rating:
-            movie["rating"] = aMovie.Rating.strip()
+        if hasattr(dtor_movie, 'Rating') and dtor_movie.Rating:
+            movie["rating"] = dtor_movie.Rating.strip()
         else:
             movie["rating"] = ""
 
-        if hasattr(aMovie, 'Country') and aMovie.Country:
-            movie["country"] = aMovie.Country.strip()
+        if hasattr(dtor_movie, 'Country') and dtor_movie.Country:
+            movie["country"] = dtor_movie.Country.strip()
         else:
             movie["country"] = ""
 
-        if hasattr(aMovie, 'Year'):
-            movie["year"] = aMovie.Year
+        if hasattr(dtor_movie, 'Year'):
+            movie["year"] = dtor_movie.Year
         else:
             movie["year"] = None
 
-        movie["genre"] = [ ]
+        movie["genre"] = []
 
-        if hasattr(aMovie, 'Genre') and len(aMovie.Genre) > 0:
-            for genre in aMovie.Genre[0]:
+        if hasattr(dtor_movie, 'Genre') and len(dtor_movie.Genre) > 0:
+            for genre in dtor_movie.Genre[0]:
                 movie["genre"].append(genre.strip())
 
         # movie["producer"] = ?
-        if hasattr(aMovie, 'Distributor') and aMovie.Distributor:
-            movie["distributor"] = aMovie.Distributor.strip()
+        if hasattr(dtor_movie, 'Distributor') and dtor_movie.Distributor:
+            movie["distributor"] = dtor_movie.Distributor.strip()
         else:
             movie["distributor"] = ""
 
         movie["director"] = []
         movie["cast"] = []
-        if hasattr(aMovie, 'CastList') and len(aMovie.CastList) > 0:
-            for person in aMovie.CastList[0]:
+        if hasattr(dtor_movie, 'CastList') and len(dtor_movie.CastList) > 0:
+            for person in dtor_movie.CastList[0]:
                 # strange at cinetixx - sometimes object without FirstName attribute?!?
                 # sometimes Name + FirstName ...
                 try:
@@ -205,19 +205,19 @@ class WebserviceQuery:
         # sometimes the links are something like "n/a" or "http://n/a"
         movie["website"] = ""
         if hasattr(result, 'LinkMovieInfo') and result.LinkMovieInfo:
-            if result.LinkMovieInfo[0:4] == 'http' and not result.LinkMovieInfo == 'http://n/a':
+            if result.LinkMovieInfo[0:4] == 'http' and result.LinkMovieInfo != 'http://n/a':
                 if self.check_if_trailer_link(result.LinkMovieInfo):
                     movie["trailer"] = result.LinkMovieInfo
                 else:
                     movie["website"] = result.LinkMovieInfo
 
         # another location is MovieDetails.Link - check there too
-        if not movie.get("website") and hasattr(aMovie, 'Link') and aMovie.Link:
-            if aMovie.Link[0:4] == 'http' and not aMovie.Link == 'http://n/a':
-                if self.check_if_trailer_link(aMovie.Link):
-                    movie["trailer"] = aMovie.Link
+        if not movie.get("website") and hasattr(dtor_movie, 'Link') and dtor_movie.Link:
+            if dtor_movie.Link[0:4] == 'http' and dtor_movie.Link != 'http://n/a':
+                if self.check_if_trailer_link(dtor_movie.Link):
+                    movie["trailer"] = dtor_movie.Link
                 else:
-                    movie["website"] = aMovie.Link
+                    movie["website"] = dtor_movie.Link
 
         movie["Images"] = []
         if hasattr(result, 'Images') and len(result.Images) > 0:
@@ -241,8 +241,8 @@ class WebserviceQuery:
 
         return movie
 
-    def check_if_trailer_link(selfself, url):
-        """ return true if this link points to an youtube url (probably a trailer than and no movie website
+    def check_if_trailer_link(self, url):
+        """ return true if this link points to an YouTube url (probably a trailer than and no movie website
         """
         if not url:
             return False
@@ -257,9 +257,9 @@ class WebserviceQuery:
     # returns movie and movie_version objects with all movie properties and images
     # tested ok
     def get_movie_version(self, event_id):
-        """ This method calls the ws method GetEventInformation to get an movie_version object
+        """ This method calls the ws method GetEventInformation to get a movie_version object
             It does not call the GetMovieInformation method to query base movie data - this must be
-            done manually for all movies needed (to not call getMovieInformation to often)
+            done manually for all movies needed (to not call getMovieInformation too often)
         """
         event_info = self.client.service.GetEventInformation(eventId=event_id)
         self.dump_xml_to_file('GetEventInformation_' + str(event_id) + '.txt', event_info)
@@ -319,15 +319,15 @@ class WebserviceQuery:
         m_version["description"] = None
         tmp_text = ""
         for text_tuple in event_info.TextList:
-            for DTOText in text_tuple[1]:
-                if 'Text' in DTOText and not DTOText.Text == 'Dummy':
-                    if DTOText.Type == "WEB_TEXT_1":
-                        m_version["description_short"] = DTOText.Text.strip()
+            for dto_text in text_tuple[1]:
+                if 'Text' in dto_text and dto_text.Text != 'Dummy':
+                    if dto_text.Type == "WEB_TEXT_1":
+                        m_version["description_short"] = dto_text.Text.strip()
                     else:
                         if tmp_text:
-                            tmp_text += "\n" + DTOText.Text.strip()
+                            tmp_text += "\n" + dto_text.Text.strip()
                         else:
-                            tmp_text = DTOText.Text.strip()
+                            tmp_text = dto_text.Text.strip()
         if m_version["description_short"]:
             m_version["description"] = m_version["description_short"] + "\n" + tmp_text
         else:
@@ -367,17 +367,17 @@ class WebserviceQuery:
         print("query ws for shows from %s until %s" % (str(start_date), str(end_date)))
         result = self.client.service.GetShowsForCinema(cinemaId=self.get_cinema_id(), dateFrom=start_date, dateUntil=end_date)
         self.dump_xml_to_file('GetShowsForCinema_' + str(self.get_cinema_id()) + '.txt', result)
-        shows = [ ]
+        shows = []
         if result.ShowInfoList:
             for entry in result.ShowInfoList[0]:
+                show = {
+                    "external_id": entry.ShowId,
+                    "movie_id": entry.MovieId,
+                    "start_time": self._set_timezone(entry.Beginning),
+                    "auditorium": entry.Auditorium,
+                    "duration_minutes": entry.Duration
+                }
                 try:
-                    show = {
-                        "external_id": entry.ShowId,
-                        "movie_id": entry.MovieId,
-                        "start_time": self._set_timezone(entry.Beginning),
-                        "auditorium": entry.Auditorium,
-                        "duration_minutes": entry.Duration
-                    }
                     if hasattr(entry, 'LanguageVersion') and entry.LanguageVersion:
                         self.map_language_version(show, entry.LanguageVersion.strip())
                     else:
@@ -400,9 +400,9 @@ class WebserviceQuery:
                     eprint("ERROR checking movie with id %s:" % (str(show["movie_id"])), e)
         return shows
 
-    def get_show_information(self, showId):
-        result = self.client.service.GetShowInformation(showId=showId)
-        self.dump_xml_to_file('GetShowInformation_' + str(showId) + '.txt', result)
+    def get_show_information(self, show_id):
+        result = self.client.service.GetShowInformation(showId=show_id)
+        self.dump_xml_to_file('GetShowInformation_' + str(show_id) + '.txt', result)
         return result
 
     def map_language_version(self, show, language_version):
@@ -414,11 +414,11 @@ class WebserviceQuery:
         elif len(tmp_str) == 1:
             eprint("WARN show: sid=%s, mid=%s, langver='%s' has only partial language information" % (str(show["external_id"]), str(show["movie_id"]), safe_str(show["lang_version"])))
             show["language"] = tmp_str[0]
-            if (tmp_str[0] == 'Originalversion'):
+            if tmp_str[0] == 'Originalversion':
                 show["version"] = 'OV'
-            elif (tmp_str[0] == 'Deutsch'):
+            elif tmp_str[0] == 'Deutsch':
                 show["version"] = 'D'
-            elif (tmp_str[0] == 'Englisch'):
+            elif tmp_str[0] == 'Englisch':
                 show["version"] = 'E'
             else:
                 show["version"] = 'OV'
@@ -439,23 +439,21 @@ class WebserviceQuery:
         tz_dt = self.default_timezone.localize(date, is_dst=None)
         return tz_dt
 
-# Testing Section
-#import config
-#query = WebserviceQuery(config.webservice)
-#sputnikId = query.get_cinema_id()
-#query.getAllAuditoriums(cinema_id=sputnikId)
+## Testing Section
+# import config
+# query = WebserviceQuery(config.webservice)
+# sputnikId = query.get_cinema_id()
+# query.getAllAuditoriums(cinema_id=sputnikId)
 
-#startDate = datetime.now()
-#startDate = datetime.now() + timedelta( days=-7 )
-#query.getMoviesForPeriod(startDate, 7)
+# startDate = datetime.now()
+# startDate = datetime.now() + timedelta( days=-7 )
+# query.getMoviesForPeriod(startDate, 7)
 
-#event=1300744728 # 1328914512
-#query.getMovieInformation(event)
-#query.getShowsForEvent(event, startDate, 20)
-#query.getAllShows(sputnikId, startDate, 7)
+# event=1300744728 # 1328914512
+# query.getMovieInformation(event)
+# query.getShowsForEvent(event, startDate, 20)
+# query.getAllShows(sputnikId, startDate, 7)
 
-#show = 1326929195
-#query.getShowInformation(show)
-#query.getEventDetails(1329080969) # 1329080969
-
-
+# show = 1326929195
+# query.getShowInformation(show)
+# query.getEventDetails(1329080969) # 1329080969

@@ -79,7 +79,7 @@ class Main:
             #  - short description to long
             if mv['description_short'] and len(mv['description_short']) > Main.SHORT_DESCR_LENGTH:
                 mv['description_short'] = mv['description_short'][0:Main.SHORT_DESCR_LENGTH-3] + '...'
-
+            mv_id = "<unset>"
             try:
                 mv_id = self.output.get_id_for_movie_version(mv['external_id'])
                 if mv_id:
@@ -122,11 +122,11 @@ class Main:
                                     ev['movie_version_ids'].append(item[0])
                                     break
                             if not item_found:
-                                new_mv = self.create_movie_version_from_event(ev, mid)
+                                self.create_movie_version_from_event(ev, mid)
                                 ev['movie_version_ids'].append(mid)
                         else:
                             # create new from event data
-                            new_mv = self.create_movie_version_from_event(ev, mid)
+                            self.create_movie_version_from_event(ev, mid)
                             ev['movie_version_ids'].append(mid)
 
                 self.output.insert_event_movies(ev_id, ev['movie_version_ids'])
