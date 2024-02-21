@@ -152,14 +152,18 @@ class Main:
                 else:
                     show_id = self.output.insert_show(show)
             except:
-                console_log.eprint("Error getting show %s: %s" % (show['external_id'], sys.exc_info()[0]))
+                exc_info = sys.exc_info()
+                msg = str(exc_info[0]) + str('' if len(exc_info) < 2 else exc_info[1])
+                console_log.eprint("Error getting show %s: %s" % (show['external_id'], msg))
 
         # all shows in current list have no new version / must be cancelled
         for show in current_shows:
             try:
                 self.output.cancel_show(show['external_id'])
             except:
-                console_log.eprint("Error cancelling show %s: %s" % (show['external_id'], sys.exc_info()[0]))
+                exc_info = sys.exc_info()
+                msg = str(exc_info[0]) + str('' if len(exc_info) < 2 else exc_info[1])
+                console_log.eprint("Error cancelling show %s: %s" % (show['external_id'], msg))
 
         if not was_open:
             self.output.close()

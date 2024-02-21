@@ -42,7 +42,9 @@ class CinetixxImport:
                     if movie_info:
                         movie_versions[mv_id] = movie_info
             except:
-                eprint("Error getting movie version for show %s: %s" % (show["id"], sys.exc_info()[0]))
+                exc_info = sys.exc_info()
+                msg = str(exc_info[0]) + str('' if len(exc_info) < 2 else exc_info[1])
+                eprint("Error getting movie version for show %s: %s" % (show["id"], msg))
 
         print("%s got different movie_versions from webservice: %s" % (str(datetime.datetime.now()), len(movie_versions)))
 
@@ -63,7 +65,9 @@ class CinetixxImport:
                         else:
                             del_list.append(mid)
                     except:
-                        eprint("Error getting movie version for movie %s: %s" % (mid, sys.exc_info()[0]))
+                        exc_info = sys.exc_info()
+                        msg = str(exc_info[0]) + str('' if len(exc_info) < 2 else exc_info[1])
+                        eprint("Error getting movie version for movie %s: %s" % (mid, msg))
             for i in del_list:
                 mv["movie_ids"].remove(i)
 

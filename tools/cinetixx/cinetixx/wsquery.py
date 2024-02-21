@@ -102,6 +102,9 @@ class WebserviceQuery:
         """
         result = self.client.service.GetMovieInformation(movieId=mid)
         self.dump_xml_to_file('GetMovieInformation' + str(mid) + '.txt', result)
+        if not result:
+            raise ValueError('NO RESULT FOR movieId ON GetMovieInformation : ' + str(mid))
+
         movie = {
             "external_id": result._MovieId
         }
