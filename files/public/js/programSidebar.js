@@ -107,7 +107,7 @@ $(function(root) {
 		elem.addClass('is-active').attr('aria-hidden', 'false');
 	};
 
-	$('#tabPrgDays').on('toggled', function (event, tab) {
+	$('#tabPrgDays').on('change.zf.tabs', function(event, tab) {
 		$.programSidebar.storeNavProgramDay(tab.find('a').attr('href').substring(1));
 	});
 
