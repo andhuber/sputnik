@@ -9,7 +9,6 @@
                         <ul class="main-sub-menu">
                             <li><a href="<%== url_for('/program/movies') %>">aktuell</a></li>
                             <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
-                            <li><a href="https://indiekino-club.cinemalovers.de/de/home" target="_blank">IndieKinoClub</a></li>
                             <li><a href="<%== url_for('/program/coming-soon') %>">demnächst</a></li>
                         </ul>
                     </li>

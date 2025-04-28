@@ -7,7 +7,6 @@
             </li>
             <li><a href="<%== url_for('/program/movies') %>">Filme aktuell</a></li>
             <li><a href="<%== url_for('/program') %>">Spielwoche</a></li>
-            <li><a href="https://indiekino-club.cinemalovers.de/de/home" target="_blank">IndieKinoClub</a></li>
             <li><a href="<%== url_for('/program/coming-soon') %>">demnächst im Programm</a></li>
             <li><a href="https://www.seedshirt.de/shop/sputnik-kino" target="_blank">Shop</a></li>
             <!--li><a href="<%== url_for('/show/reading') %>">Lesungen</a></li-->
